@@ -43,7 +43,7 @@ export class Explorer {
     this.screen = new PathOverlay(document.getElementById('origins') as HTMLCanvasElement)
   }
   get enabled() {
-    return traceIds().includes(this.api.state().storm.id)
+    return this.api.state().storm.kind === 'check' || traceIds().includes(this.api.state().storm.id)
   }
   get active() {
     return !!this.q || this.progress !== undefined
@@ -76,7 +76,7 @@ export class Explorer {
     const {
       storm: { id },
     } = this.api.state()
-    if (!this.enabled) return
+    if (!traceIds().includes(id)) return
     if (this.refs?.summary.storm === id) return this.refs
     if (this.requested?.id === id) return this.requested.pending
     const pending = fetchTrace(id)

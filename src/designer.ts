@@ -215,37 +215,42 @@ export class Designer {
     this.ui.refresh(false)
     this.ui.hint(message)
   }
+  get canExport() {
+    return !!this.pair || this.available.includes('showcase')
+  }
+  async designForReport() {
+    return this.pair ?? this.saved('showcase')
+  }
+  private async saved(key: Key): Promise<Pair> {
+    const { storm, replay } = this.ui.state()
+    const [data, other] = await Promise.all([
+      (this.pending ??= getDesign()),
+      getReplay(storm.id, key, replay.frames),
+    ])
+    this.loaded = data
+    const o = data.plans.options.find((p) => p.id === key)!
+    validatePlan(this.drawing.inv, o.plan)
+    if (other.run.dx !== replay.run.dx || other.run.storm !== storm.id)
+      throw new Error('Mismatched replay')
+    return {
+      before: replay.run,
+      after: other.run,
+      frameA: replay.frames,
+      frameB: other.frames,
+      plan: o.plan,
+      cost: o.cost,
+      title: o.label,
+      mode: 'Reference',
+      key,
+      steps: o.steps,
+    }
+  }
   async open(key: Key) {
     if (!this.available.includes(key)) return
     this.page = 'auto'
-    const { storm, replay } = this.ui.state()
     const ctrl = this.start('Opening the paired reference runs…')
     try {
-      const [data, other] = await Promise.all([
-        (this.pending ??= getDesign()),
-        getReplay(storm.id, key, replay.frames),
-      ])
-      if (this.ctrl !== ctrl) return
-      this.loaded = data
-      const o = data.plans.options.find((p) => p.id === key)!
-      validatePlan(this.drawing.inv, o.plan)
-      if (other.run.dx !== replay.run.dx || other.run.storm !== storm.id)
-        throw new Error('Mismatched replay')
-      this.finish(
-        {
-          before: replay.run,
-          after: other.run,
-          frameA: replay.frames,
-          frameB: other.frames,
-          plan: o.plan,
-          cost: o.cost,
-          title: o.label,
-          mode: 'Reference',
-          key,
-          steps: o.steps,
-        },
-        ctrl,
-      )
+      this.finish(await this.saved(key), ctrl)
     } catch {
       if (!this.loaded) {
         this.pending = undefined

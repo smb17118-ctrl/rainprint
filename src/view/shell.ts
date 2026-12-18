@@ -38,7 +38,10 @@ export function shell() {
     <div id="paint-brush" aria-hidden="true" hidden></div>
     <div id="comparison" hidden>
      <div id="division"><button id="split-handle" role="slider" aria-valuemin="8" aria-valuemax="92" aria-label="Move the before and after divider">${icon('right', 16)}${icon('right', 16)}</button></div>
-     <span class="tag-before">Before</span><span class="tag-after">With plan</span>
+     <div id="compare-readout">
+     <div id="compare-name"></div>
+     <span>Before <b id="compare-a"></b></span><span>With plan <b id="compare-b"></b></span>
+     </div>
     </div>
     <div class="weather" id="weather"></div>
     <div class="map-tools">
@@ -60,7 +63,8 @@ export function shell() {
     <nav role="tablist" aria-label="Investigation steps">${tabs.map((t) => `<button role="tab" id="tab-${t}" aria-controls="detail" data-tab="${t}">${icon(t, 17)} ${t.toUpperCase()}</button>`).join('')}</nav>
     <section id="detail" role="tabpanel"></section>
    </aside>
-   <div id="tour-card" hidden></div>
+   <div id="tour-drawing" aria-hidden="true" hidden></div>
+   <section id="tour-card" aria-label="Guided tour" aria-live="polite" hidden></section>
   </main>
   <footer>
    <button id="evidence" aria-label="Open the evidence panel">${icon('verified', 16)}<span id="evidence-summary">4 sensors</span><i></i><span>${gateLine}</span><i class="desktop"></i><span class="desktop">Open data</span>${icon('right', 14)}</button>

@@ -1,45 +1,77 @@
-export type Scene = { title: string; copy: string; start: number; end: number }
-export const tour: Scene[] = [
-  {
-    title: 'A street under water',
-    copy: 'Replay a cloudburst over Hollis, Queens. The bars below show how hard it rained.',
-    start: 0,
-    end: 11,
-  },
-  {
-    title: 'A measurement at the curb',
-    copy: 'The white line is a street sensor. The blue line is the model. Gaps mean no reported reading.',
-    start: 11,
-    end: 23,
-  },
-  {
-    title: 'Follow the flood',
-    copy: 'Each marker is another street measurement. Compare peaks even a few blocks apart.',
-    start: 23,
-    end: 34,
-  },
-  {
-    title: 'Change the drainage',
-    copy: 'Try a different capacity. The browser solves both cases on the same coarse grid.',
-    start: 34,
-    end: 46,
-  },
-  {
-    title: 'Check the evidence',
-    copy: 'A model can pass physics tests and still miss the depth at a sensor. Inspect both.',
-    start: 46,
-    end: 56,
-  },
-  {
-    title: 'Explore Hollis',
-    copy: 'Choose a sensor or drag the timeline to inspect the storm.',
-    start: 56,
-    end: 60,
-  },
+import { esc, icon } from './icons.ts'
+import { shortMoney } from './format.ts'
+import P from '../model/parameters.json' with { type: 'json' }
+export const tour = [
+  { start: 0, end: 9 },
+  { start: 9, end: 17 },
+  { start: 17, end: 29 },
+  { start: 29, end: 42 },
+  { start: 42, end: 53 },
+  { start: 53, end: 60 },
 ]
-export function tourText(index: number) {
-  const scene = tour[index]
-  return `<div class="tour-top"><span class="overline">TOUR · ${index + 1} / ${tour.length}</span><button id="skip">End tour</button></div>
- <h3>${scene.title}</h3><p>${scene.copy}</p>
- <div class="tour-bottom"><button id="prev" ${index === 0 ? 'disabled' : ''}>Back</button><progress max="60" value="${scene.start}"></progress><button id="next">${index === tour.length - 1 ? 'Finish' : 'Next'}</button></div>`
+export type Guide = {
+  observed: string
+  modeled: string
+  trace: boolean
+  plans: boolean
+  evidence?: { count: number; depthHits: number }
+}
+export function tourText(index: number, q: Guide) {
+  const budget = shortMoney(P.optimization.budgets.value[1])
+  const scenes = [
+    [
+      'A cloudburst in Hollis',
+      'Watch rain collect along 183rd Street in Queens. Brighter blue means deeper water.',
+    ],
+    [
+      'Water at the curb',
+      'FloodNet measured ' +
+        q.observed +
+        ' here. Our model peaked at ' +
+        q.modeled +
+        '. The two peaks can occur at different times.',
+    ],
+    q.trace
+      ? [
+          'Where did that water fall?',
+          'Follow the amber paths back from this flooded block. Each path follows a sample of the rain picked up by the model.',
+        ]
+      : [
+          'Flooding across the neighborhood',
+          'The sensors show different depths even a few blocks apart.',
+        ],
+    q.plans
+      ? [
+          'Test a ' + budget + ' plan',
+          'Green marks roof storage and rain gardens. The divider compares the same storm with and without those changes.',
+        ]
+      : [
+          'Test a drainage change',
+          'A separate browser run screens the effect of changing the available drainage capacity.',
+        ],
+    [
+      'Check a storm left out',
+      q.evidence
+        ? 'Across withheld storms, ' +
+          q.evidence.depthHits +
+          ' of ' +
+          q.evidence.count +
+          ' peaks were within ±30%. The measured line shows where the model misses.'
+        : 'Solver tests check the equations. Compare the model with street measurements too.',
+    ],
+    q.plans
+      ? [
+          'Take the evidence with you',
+          'Open the plan, quantities and costs. Export the proposed sites for GIS or CAD and review the assumptions before a survey.',
+        ]
+      : [
+          'Explore the evidence',
+          'Choose a sensor, replay a different storm or open the solver checks.',
+        ],
+  ]
+  const [title, copy] = scenes[index]
+  return `<div class="tour-top"><span class="overline">${['TRACE', 'TRACE', 'TRACE', 'FIX', 'PROVE', 'PROVE'][index]} &nbsp; / &nbsp; ${index + 1} OF ${tour.length}</span><button id="skip">End tour</button></div>
+ <h3>${esc(title)}</h3><p>${esc(copy)}</p>
+ ${index === 5 && q.plans ? `<button id="tour-export">${icon('file', 14)} Open report and exports</button>` : ''}
+ <div class="tour-bottom"><button id="prev" ${index === 0 ? 'disabled' : ''}>Back</button><progress aria-label="Tour progress" max="${tour.at(-1)!.end}" value="${tour[index].start}"></progress><button id="next">${index === tour.length - 1 ? 'Finish' : 'Next'}</button></div>`
 }

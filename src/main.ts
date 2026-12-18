@@ -2,6 +2,7 @@ import './style.css'
 import './evidence.css'
 import './trace.css'
 import './design.css'
+import './view/workbook.css'
 import { Designer } from './designer.ts'
 import { Explorer } from './explorer.ts'
 import { chartRun, evidencePanel, evidenceDetails, type Comparison } from './view/evidence.ts'
@@ -10,7 +11,7 @@ import { icon, esc } from './view/icons.ts'
 import { shell, tabs, type Tab } from './view/shell.ts'
 import { tracePanel, fixPanel, provePanel, impactHelp, help, scorecard } from './view/details.ts'
 import { markers, readings, overlays } from './view/overlays.ts'
-import { dateName, timeName, Units } from './view/format.ts'
+import { dateName, timeName, Units, modelDepth } from './view/format.ts'
 import { timeline, graphCursor } from './view/charts.ts'
 import { View, paintMap, bindCamera, clamp, type Layer, type Point } from './view/map.ts'
 import { displayDepth } from './model/frames.ts'
@@ -168,6 +169,29 @@ async function start(assets: Assets) {
     byId('dialog-body').innerHTML = html
     dialog.showModal()
   }
+  async function openReport() {
+    endTour()
+    pause()
+    const snapshot = storm,
+      index = k
+    const title = 'Engineering report and exports'
+    showDialog(
+      title,
+      '<p role="status" id="preparing-report">Preparing the drawing and storm comparisons…</p>',
+    )
+    const spinner = document.getElementById('preparing-report')
+    try {
+      const [packet, pair] = await Promise.all([
+        import('./view/workbook.ts'),
+        designer.designForReport(),
+      ])
+      if (!dialog.open || !spinner?.isConnected || storm !== snapshot) return
+      packet.mountReport(dialog, { assets, pair, storm: snapshot, k: index })
+    } catch {
+      if (spinner?.isConnected)
+        spinner.textContent = 'Could not prepare the report. Reconnect or try another plan.'
+    }
+  }
   function updatePlayback() {
     byId('play').innerHTML = icon(playing ? 'pause' : 'play', 22)
     byId('play').setAttribute('aria-label', playing ? 'Pause replay' : 'Play replay')
@@ -187,6 +211,16 @@ async function start(assets: Assets) {
     bar.setAttribute('aria-valuetext', timeName(storm, minute))
     graphCursor(storm, graphSource, k, minute, u)
     readings(storm, replay.run, minute, k, u)
+    if (layer.after) {
+      const pair = designer.pair
+      const a = pair?.before ?? before,
+        b = pair?.after ?? after
+      if (a && b) {
+        byId('compare-name').textContent = site.sensors[k].name + ' · Model'
+        byId('compare-a').textContent = u.d(modelDepth(a, minute, k), 2)
+        byId('compare-b').textContent = u.d(modelDepth(b, minute, k), 2)
+      }
+    }
     dirty = true
   }
   function pause() {
@@ -243,6 +277,14 @@ async function start(assets: Assets) {
       graphSource = chartRun(study, storm, replay.run, comparison)
       detail.innerHTML = evidencePanel(study, site, storm, graphSource, k, u, comparison)
     } else detail.innerHTML = provePanel(site, storm, replay.run, k, u)
+    if (tab === 'prove' && designer.canExport) {
+      const text = designer.pair?.title ?? 'Surface & roof plan'
+      const target = detail.querySelector('#scorecard')
+      target?.insertAdjacentHTML(
+        'afterend',
+        `<button id="open-exports">${icon('file', 17)} Report and exports</button><p class="note">${esc(text)} · GeoJSON, DXF, CSV</p>`,
+      )
+    }
     detail.scrollTop = reset ? 0 : old
     const depth = byId<HTMLInputElement>('depth-scrub')
     if (depth) depth.oninput = () => go(Number(depth.value))
@@ -445,6 +487,9 @@ async function start(assets: Assets) {
     byId('tour-card').hidden = true
     byId('tour').setAttribute('aria-pressed', 'false')
     app.classList.remove('touring')
+    app.removeAttribute('data-stage')
+    byId('tour-drawing').hidden = true
+    byId('tour-drawing').replaceChildren()
   }
   function tourStage(index: number, now = performance.now()) {
     if (index < 0 || index >= tour.length) {
@@ -456,7 +501,15 @@ async function start(assets: Assets) {
     tourStart = now - tour[index].start * 1000
     drawer(false)
     byId('tour-card').hidden = false
-    byId('tour-card').innerHTML = tourText(index)
+    app.dataset.stage = String(index)
+    byId('tour-drawing').hidden = true
+    byId('tour-card').innerHTML = tourText(index, {
+      observed: u.d(storm.observations[0]!.peakIn * 0.0254, 2),
+      modeled: u.d(replay.run.deepest[0], 2),
+      trace: origins.enabled,
+      plans: designer.available.includes('showcase'),
+      evidence: study?.held.pooled,
+    })
     byId('tour').setAttribute('aria-pressed', 'true')
     app.classList.add('touring')
     pause()
@@ -464,7 +517,9 @@ async function start(assets: Assets) {
       k = 0
       change('trace')
       focus()
-      position(71)
+      position(tourBeginning())
+      origins.preload()
+      void designer.preload()
     }
     if (index === 1) {
       choose(0)
@@ -472,27 +527,58 @@ async function start(assets: Assets) {
       position(storm.observations[0]!.peakSec / 60)
     }
     if (index === 2) {
-      choose(1)
       change('trace')
-      fit()
+      choose(0)
+      if (origins.enabled) void origins.select()
+      else fit()
     }
     if (index === 3) {
       choose(0)
+      split = 0.5
       change('fix')
-      if (designer.available.includes('showcase')) void designer.open('showcase')
-      else {
+      if (designer.available.includes('showcase')) {
+        const sensor = site.sensors[0]
+        view.focus(sensor.x - 214, sensor.y - (mobile() ? 42 : 118), mobile() ? 645 : 890)
+        reposition()
+        if (designer.pair?.key !== 'showcase') void designer.open('showcase')
+        else position(replay.run.peakMinute)
+      } else {
         designer.select('drains')
         if (!after) void runTrial()
       }
     }
     if (index === 4) {
+      comparison = 'withheld'
+      k = 0
       change('prove')
       focus()
+      position(storm.observations[0]!.peakSec / 60)
     }
     if (index === 5) {
-      change('trace')
-      focus()
+      change('prove')
+      if (designer.canExport) {
+        detail.scrollTop = detail.scrollHeight
+        void showDrawing()
+      } else focus()
     }
+  }
+  async function showDrawing() {
+    try {
+      const [sheet, data, pair] = await Promise.all([
+        import('./view/plan-sheet.ts'),
+        import('./model/deliverables.ts'),
+        designer.designForReport(),
+      ])
+      if (stage !== 5) return
+      const drawing = byId('tour-drawing')
+      drawing.innerHTML = sheet.planSheet(assets, data.lots(grid, pair.plan), pair.title)
+      drawing.hidden = false
+    } catch {
+      if (stage === 5) hint('Open the report to retry loading the drawing.')
+    }
+  }
+  function tourBeginning() {
+    return Math.max(0, storm.observations[0]!.peakSec / 60 - 38)
   }
   function tickTour(now: number) {
     const t = (now - tourStart) / 1000
@@ -501,9 +587,9 @@ async function start(assets: Assets) {
       return
     }
     byId('tour-card').querySelector('progress')!.value = t
-    if (stage === 0) position(71 + t * 3.45)
-    if (stage === 3 && layer.after) {
-      split = 0.48 + 0.33 * Math.sin(t)
+    if (stage === 0) position(tourBeginning() + (t * 38) / tour[0].end)
+    if (stage === 3 && layer.after && !reduced.matches) {
+      split = 0.5 + 0.29 * Math.sin(((t - tour[3].start) * Math.PI * 2) / (tour[3].end - tour[3].start))
       reposition()
     }
   }
@@ -607,6 +693,11 @@ async function start(assets: Assets) {
         change('prove')
         if (mobile()) drawer(true)
         break
+      case 'tour-export':
+      case 'open-report':
+      case 'open-exports':
+        void openReport()
+        break
       case 'scorecard':
         showDialog('Benchmark scorecard', scorecard())
         break
@@ -631,6 +722,7 @@ async function start(assets: Assets) {
         break
       case 'skip':
         endTour()
+        byId('tour').focus({ preventScroll: true })
         break
       case 'next':
         tourStage(stage + 1)
@@ -663,6 +755,10 @@ async function start(assets: Assets) {
   panel()
   position(minute)
   new ResizeObserver(resize).observe(region)
+  new ResizeObserver(([box]) => {
+    const height = box.borderBoxSize[0]?.blockSize ?? byId('tour-card').offsetHeight
+    byId('tour-drawing').style.setProperty('--card-height', height + 'px')
+  }).observe(byId('tour-card'))
   let last = performance.now(),
     lastPaint = 0
   function animate(now: number) {

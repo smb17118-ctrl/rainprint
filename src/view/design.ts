@@ -130,6 +130,7 @@ export function pairPanel(pair: Pair, k: number, u: Units, data: DesignAssets | 
    ${compareLine('Road length', a.kpi.street, b.kpi.street, (x) => u.l(x))}
    ${extra ? row('Damage avoided', signedMoney(extra[1]), 'Difference in direct loss at the middle entry assumption.') : ''}
    <button class="text-cta" id="impact-detail">All thresholds and hazards${icon('right', 15)}</button>
+   <button id="open-report">${icon('file', 17)} Report and exports</button>
    </div><div class="section design-summary">
    <div class="section-heading"><h3>Project cost</h3><strong>${shortMoney(e.capital[1])}</strong></div>
    ${row('Capital range', range(e.capital))}
@@ -211,12 +212,12 @@ export function designComparison(
     base && surface && pipe
       ? `<h3>${esc(title)} · ${base.dx} m check</h3>
  <p>The same ${shortMoney(a.cost.capital[1])} buys different changes. Positive values mean lower exposure. The sewer upgrade assumes spare capacity downstream.</p>
- <div class="compare-line compare-head"><span>Reduction</span><span>Surface</span><span>Sewer</span></div>
- ${compareLine('Deep water', base.kpi.harmful - surface.kpi.harmful, base.kpi.harmful - pipe.kpi.harmful, volume, false)}
- ${compareLine('Homes exposed', base.kpi.residential - surface.kpi.residential, base.kpi.residential - pipe.kpi.residential, count, false)}
- ${compareLine('Direct loss', avoided(base.impact.damage, surface.impact.damage)[1], avoided(base.impact.damage, pipe.impact.damage)[1], signedMoney, false)}
+ <div class="compare-line compare-head"><span>At equal cost</span><span>Surface</span><span>Sewer</span></div>
+ ${compareLine('Water avoided', base.kpi.harmful - surface.kpi.harmful, base.kpi.harmful - pipe.kpi.harmful, volume, false)}
+ ${compareLine('Fewer at risk¹', base.kpi.residential - surface.kpi.residential, base.kpi.residential - pipe.kpi.residential, count, false)}
+ ${compareLine('Loss avoided', avoided(base.impact.damage, surface.impact.damage)[1], avoided(base.impact.damage, pipe.impact.damage)[1], signedMoney, false)}
  ${compareLine('Annual care', a.cost.maintenance[1], b.cost.maintenance[1], shortMoney, false)}
- <p>The surface plan adds ${u.surface(a.cost.vegetated)} of planting and ${u.surface(a.cost.permeable)} of porous paving. Cooling and water quality benefits are unpriced.</p>`
+ <p>¹ Change in the number of residential buildings with deep exterior water.</p><p>The surface plan adds ${u.surface(a.cost.vegetated)} of planting${a.cost.permeable ? ' and ' + u.surface(a.cost.permeable) + ' of porous paving' : ''}. Cooling and water quality benefits are unpriced.</p>`
       : ''
   return `${equal}<h3>May cost curve · ${plans.dx} m search</h3>
  <p>Each dot is a separate full storm run at the search resolution. Fine-grid results can change sign.</p>

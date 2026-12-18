@@ -87,7 +87,7 @@ export function measured(profile: Profile | null, m: number) {
   const f = (m * 60 - profile.seconds[j - 1]) / width
   return (profile.depthIn[j - 1] * (1 - f) + profile.depthIn[j] * f) * INCH
 }
-export function modelDepth(run: Run, m: number, k: number) {
+export function modelDepth(run: Pick<Run, 'series'>, m: number, k: number) {
   const t = Math.min(run.series.length - 1, Math.max(0, m)),
     i = Math.floor(t),
     j = Math.ceil(t)
