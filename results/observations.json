@@ -1,0 +1,175 @@
+{
+  "networkEventsMay20Local": 98,
+  "deepestId": "Q-183rd-st-90th-ave-1lmow0",
+  "deepestIn": 46.14,
+  "sensors": [
+    {
+      "sensor_id": "Q-183rd-st-90th-ave-1lmow0",
+      "latitude": "40.711128",
+      "longitude": "-73.777904",
+      "date_installed": "2023-10-26T00:00:00.000",
+      "lowest_point_height_delta_inches": "9.49",
+      "tidally_influenced": "No"
+    },
+    {
+      "sensor_id": "Q-184th-st-91st-ave-1lmro0",
+      "latitude": "40.710475",
+      "longitude": "-73.776529",
+      "date_installed": "2023-10-26T00:00:00.000",
+      "lowest_point_height_delta_inches": "7.83",
+      "tidally_influenced": "No"
+    },
+    {
+      "sensor_id": "Q-liberty-ave-183rd-st-2msf80",
+      "latitude": "40.70549",
+      "longitude": "-73.77576",
+      "date_installed": "2025-10-17T00:00:00.000",
+      "lowest_point_height_delta_inches": "15",
+      "tidally_influenced": "No"
+    },
+    {
+      "sensor_id": "Q-woodhull-ave-193rd-st-2msf80",
+      "latitude": "40.71099",
+      "longitude": "-73.76662",
+      "date_installed": "2025-10-17T00:00:00.000",
+      "lowest_point_height_delta_inches": "9.53",
+      "tidally_influenced": "No"
+    }
+  ],
+  "recordCount": 22,
+  "stormCount": 4,
+  "storms": [
+    {
+      "id": "2025-10-30",
+      "start": "2025-10-30T18:00:00Z",
+      "mm": 45.3,
+      "gauges": {
+        "JFK": {
+          "coverage": 1.0,
+          "mm": 38.862
+        },
+        "LGA": {
+          "coverage": 0.0,
+          "mm": null
+        }
+      },
+      "kind": "event",
+      "peaks": [
+        11.61,
+        11.61,
+        19.96,
+        19.17
+      ]
+    },
+    {
+      "id": "2026-05-20",
+      "start": "2026-05-20T22:00:00Z",
+      "mm": 52.1,
+      "gauges": {
+        "JFK": {
+          "coverage": 1.0,
+          "mm": 27.94
+        },
+        "LGA": {
+          "coverage": 0.125,
+          "mm": 0.0
+        }
+      },
+      "kind": "event",
+      "peaks": [
+        46.14,
+        32.09,
+        39.65,
+        37.56
+      ]
+    },
+    {
+      "id": "2026-08-20",
+      "start": "2026-08-20T21:00:00Z",
+      "mm": 62.8,
+      "gauges": {
+        "JFK": {
+          "coverage": 0.0,
+          "mm": null
+        },
+        "LGA": {
+          "coverage": 1.0,
+          "mm": 60.452
+        }
+      },
+      "kind": "event",
+      "peaks": [
+        24.06,
+        19.37,
+        31.3,
+        27.09
+      ]
+    },
+    {
+      "id": "2026-11-12",
+      "start": "2026-11-12T16:00:00Z",
+      "mm": 61.2,
+      "gauges": {
+        "JFK": {
+          "coverage": 1.0,
+          "mm": 90.424
+        },
+        "LGA": {
+          "coverage": 1.0,
+          "mm": 26.416
+        }
+      },
+      "kind": "event",
+      "peaks": [
+        7.28,
+        7.01,
+        null,
+        7.2
+      ]
+    },
+    {
+      "id": "2026-08-23",
+      "start": "2026-08-23T10:00:00Z",
+      "mm": 27.3,
+      "gauges": {
+        "JFK": {
+          "coverage": 0.0,
+          "mm": null
+        },
+        "LGA": {
+          "coverage": 1.0,
+          "mm": 36.576
+        }
+      },
+      "kind": "check",
+      "peaks": [
+        null,
+        null,
+        null,
+        1.5
+      ]
+    },
+    {
+      "id": "2026-09-27",
+      "start": "2026-09-27T00:00:00Z",
+      "mm": 6.7,
+      "gauges": {
+        "JFK": {
+          "coverage": 0.9583333333333334,
+          "mm": 5.588
+        },
+        "LGA": {
+          "coverage": 0.0,
+          "mm": null
+        }
+      },
+      "kind": "check",
+      "peaks": [
+        0.67,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

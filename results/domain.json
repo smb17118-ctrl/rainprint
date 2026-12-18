@@ -1,0 +1,42 @@
+{
+  "method": "Eight-neighbour priority flood with exterior outlets and a retained street sag, then steepest D8 descent",
+  "crs": "EPSG:26918",
+  "vertical": "NAVD88 metres",
+  "sourceResolutionM": 1,
+  "scanBounds": [
+    600000,
+    4502400,
+    609600,
+    4512000
+  ],
+  "scanCellM": 8,
+  "outletRadiusM": 24,
+  "catchmentCells": 68945,
+  "catchmentM2": 4412480,
+  "catchmentBounds": [
+    602164.0,
+    4506860.0,
+    605588.0,
+    4509556.0
+  ],
+  "touchesScanEdge": false,
+  "insideCells": 68945,
+  "included": 1.0,
+  "sensorMarginsM": [
+    944.46,
+    873.59,
+    321.12,
+    942.47
+  ],
+  "bounds": [
+    602112,
+    4506464,
+    605632,
+    4509600
+  ],
+  "dx": 4,
+  "nx": 880,
+  "ny": 784,
+  "conditionedCells": 58924,
+  "conditionedIncluded": 1.0
+}

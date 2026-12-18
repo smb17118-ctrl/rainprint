@@ -1,0 +1,610 @@
+{
+  "id": "hollis",
+  "nx": 880,
+  "ny": 784,
+  "dx": 4,
+  "bounds": [
+    602112,
+    4506464,
+    605632,
+    4509600
+  ],
+  "floor": 9,
+  "sensors": [
+    {
+      "id": "Q-183rd-st-90th-ave-1lmow0",
+      "name": "183rd St / 90th Ave",
+      "lat": 40.711128,
+      "lon": -73.777904,
+      "x": 1116.75,
+      "y": 2191.54,
+      "offsetIn": 9.49,
+      "cell": 481640,
+      "sampleDistanceM": 5.47,
+      "streetZ": 12.88,
+      "sensorGroundZ": 13.06
+    },
+    {
+      "id": "Q-184th-st-91st-ave-1lmro0",
+      "name": "184th St / 91st Ave",
+      "lat": 40.710475,
+      "lon": -73.776529,
+      "x": 1233.91,
+      "y": 2262.41,
+      "offsetIn": 7.83,
+      "cell": 495747,
+      "sampleDistanceM": 9.27,
+      "streetZ": 12.52,
+      "sensorGroundZ": 12.69
+    },
+    {
+      "id": "Q-liberty-ave-183rd-st-2msf80",
+      "name": "Liberty Ave / 183rd St",
+      "lat": 40.70549,
+      "lon": -73.77576,
+      "x": 1306.58,
+      "y": 2814.88,
+      "offsetIn": 15.0,
+      "cell": 620727,
+      "sampleDistanceM": 7.9,
+      "streetZ": 10.03,
+      "sensorGroundZ": 10.09
+    },
+    {
+      "id": "Q-woodhull-ave-193rd-st-2msf80",
+      "name": "Woodhull Ave / 193rd St",
+      "lat": 40.71099,
+      "lon": -73.76662,
+      "x": 2070.13,
+      "y": 2193.53,
+      "offsetIn": 9.53,
+      "cell": 480999,
+      "sampleDistanceM": 10.89,
+      "streetZ": 13.77,
+      "sensorGroundZ": 13.96
+    }
+  ],
+  "existing": [
+    [
+      151836,
+      "ROWSGS",
+      20.44,
+      "2021-11-18"
+    ],
+    [
+      249298,
+      "ROWB",
+      3.72,
+      "2021-12-15"
+    ],
+    [
+      239632,
+      "ROWB",
+      5.43,
+      "2021-12-15"
+    ],
+    [
+      230654,
+      "ROWB",
+      6.27,
+      "2021-12-15"
+    ],
+    [
+      186619,
+      "ROWB",
+      5.02,
+      "2021-12-15"
+    ],
+    [
+      188378,
+      "ROWB",
+      5.43,
+      "2021-12-15"
+    ],
+    [
+      140804,
+      "ROWB",
+      5.2,
+      "2021-12-15"
+    ],
+    [
+      205210,
+      "ROWB",
+      5.95,
+      "2021-12-15"
+    ],
+    [
+      220163,
+      "ROWB",
+      4.18,
+      "2021-12-15"
+    ],
+    [
+      216646,
+      "ROWB",
+      5.85,
+      "2021-12-15"
+    ],
+    [
+      215772,
+      "ROWB",
+      4.83,
+      "2021-12-15"
+    ],
+    [
+      214893,
+      "ROWB",
+      4.83,
+      "2021-12-15"
+    ],
+    [
+      157636,
+      "ROWB",
+      8.36,
+      "2021-12-15"
+    ],
+    [
+      176137,
+      "ROWRG",
+      7.43,
+      "2021-12-15"
+    ],
+    [
+      128542,
+      "ROWB",
+      4.65,
+      "2021-12-15"
+    ],
+    [
+      196486,
+      "ROWB",
+      5.85,
+      "2021-12-15"
+    ],
+    [
+      191182,
+      "ROWB",
+      4.83,
+      "2021-12-15"
+    ],
+    [
+      185016,
+      "ROWB",
+      4.6,
+      "2021-12-15"
+    ],
+    [
+      200829,
+      "ROWB",
+      7.53,
+      "2021-12-15"
+    ],
+    [
+      99553,
+      "ROWB",
+      3.72,
+      "2021-12-15"
+    ],
+    [
+      82041,
+      "ROWB",
+      8.36,
+      "2021-12-15"
+    ],
+    [
+      115287,
+      "ROW Infiltration Basin with Concrete Top",
+      7.25,
+      "2021-12-15"
+    ],
+    [
+      116165,
+      "ROW Infiltration Basin with Concrete Top",
+      7.25,
+      "2021-12-15"
+    ],
+    [
+      1837,
+      "ROW Infiltration Basin with Concrete Top",
+      7.43,
+      "2021-12-15"
+    ],
+    [
+      6239,
+      "ROW Infiltration Basin with Concrete Top",
+      4.09,
+      "2021-12-15"
+    ],
+    [
+      164665,
+      "ROWB",
+      5.57,
+      "2021-12-15"
+    ],
+    [
+      163787,
+      "ROWB",
+      4.46,
+      "2021-12-15"
+    ],
+    [
+      672868,
+      "Blue Roof",
+      297.29,
+      "2014-12-01"
+    ],
+    [
+      672868,
+      "Green Roof",
+      297.29,
+      "2014-12-01"
+    ],
+    [
+      436361,
+      "ROWB",
+      18.58,
+      "2014-12-01"
+    ],
+    [
+      213907,
+      "ROW Infiltration Basin with Grass Top",
+      4.46,
+      "2021-12-15"
+    ],
+    [
+      120842,
+      "ROW Infiltration Basin with Grass Top",
+      7.43,
+      "2021-11-18"
+    ],
+    [
+      75940,
+      "ROW Infiltration Basin with Grass Top",
+      4.09,
+      "2021-11-18"
+    ],
+    [
+      61875,
+      "ROW Infiltration Basin with Grass Top",
+      7.43,
+      "2021-11-18"
+    ],
+    [
+      36283,
+      "ROW Infiltration Basin with Concrete Top",
+      4.65,
+      "2021-11-18"
+    ],
+    [
+      33642,
+      "ROW Infiltration Basin with Concrete Top",
+      5.57,
+      "2021-11-18"
+    ],
+    [
+      32761,
+      "ROW Infiltration Basin with Concrete Top",
+      4.65,
+      "2021-11-18"
+    ],
+    [
+      294916,
+      "ROW Infiltration Basin with Grass Top",
+      5.85,
+      "2021-12-15"
+    ],
+    [
+      294914,
+      "ROW Infiltration Basin with Grass Top",
+      5.85,
+      "2021-12-15"
+    ],
+    [
+      253542,
+      "ROW Infiltration Basin with Grass Top",
+      6.27,
+      "2021-12-15"
+    ],
+    [
+      218299,
+      "ROW Infiltration Basin with Grass Top",
+      4.18,
+      "2021-12-15"
+    ],
+    [
+      123201,
+      "ROW Infiltration Basin with Concrete Top",
+      5.02,
+      "2021-12-15"
+    ],
+    [
+      192944,
+      "ROW Infiltration Basin with Grass Top",
+      4.83,
+      "2021-12-15"
+    ],
+    [
+      179756,
+      "ROW Infiltration Basin with Grass Top",
+      4.18,
+      "2021-12-15"
+    ],
+    [
+      111072,
+      "ROW Infiltration Basin with Grass Top",
+      9.29,
+      "2021-12-15"
+    ],
+    [
+      112833,
+      "ROW Infiltration Basin with Concrete Top",
+      6.97,
+      "2021-12-15"
+    ],
+    [
+      99488,
+      "ROW Infiltration Basin with Concrete Top",
+      5.2,
+      "2021-12-15"
+    ],
+    [
+      141300,
+      "ROW Infiltration Basin with Grass Top",
+      5.57,
+      "2021-11-18"
+    ],
+    [
+      105009,
+      "ROW Infiltration Basin with Grass Top",
+      8.36,
+      "2021-11-18"
+    ],
+    [
+      34562,
+      "ROW Infiltration Basin with Grass Top",
+      6.27,
+      "2021-11-18"
+    ],
+    [
+      37203,
+      "ROW Infiltration Basin with Grass Top",
+      7.94,
+      "2021-11-18"
+    ],
+    [
+      159313,
+      "ROW Infiltration Basin with Grass Top",
+      5.43,
+      "2021-12-15"
+    ],
+    [
+      154033,
+      "ROW Infiltration Basin with Grass Top",
+      7.43,
+      "2021-12-15"
+    ],
+    [
+      110227,
+      "ROW Infiltration Basin with Grass Top",
+      3.72,
+      "2021-12-15"
+    ],
+    [
+      110226,
+      "ROW Infiltration Basin with Grass Top",
+      7.43,
+      "2021-12-15"
+    ],
+    [
+      101507,
+      "ROW Infiltration Basin with Grass Top",
+      6.32,
+      "2021-11-18"
+    ],
+    [
+      101507,
+      "ROW Infiltration Basin with Grass Top",
+      4.83,
+      "2021-11-18"
+    ],
+    [
+      102393,
+      "ROW Infiltration Basin with Grass Top",
+      4.83,
+      "2021-11-18"
+    ],
+    [
+      108556,
+      "ROW Infiltration Basin with Grass Top",
+      7.43,
+      "2021-11-18"
+    ],
+    [
+      109418,
+      "ROW Infiltration Basin with Grass Top",
+      7.43,
+      "2021-11-18"
+    ],
+    [
+      68059,
+      "ROW Infiltration Basin with Grass Top",
+      4.46,
+      "2021-11-18"
+    ],
+    [
+      64537,
+      "ROW Infiltration Basin with Grass Top",
+      6.69,
+      "2021-11-18"
+    ],
+    [
+      100623,
+      "ROW Infiltration Basin with Grass Top",
+      7.94,
+      "2021-11-18"
+    ],
+    [
+      101501,
+      "ROW Infiltration Basin with Grass Top",
+      8.36,
+      "2021-11-18"
+    ],
+    [
+      68912,
+      "ROW Infiltration Basin with Grass Top",
+      7.43,
+      "2021-11-18"
+    ],
+    [
+      90047,
+      "ROW Infiltration Basin with Grass Top",
+      3.72,
+      "2021-11-18"
+    ],
+    [
+      108520,
+      "ROW Infiltration Basin with Grass Top",
+      4.83,
+      "2021-11-18"
+    ],
+    [
+      60994,
+      "ROW Infiltration Basin with Grass Top",
+      5.95,
+      "2021-11-18"
+    ],
+    [
+      16978,
+      "ROW Infiltration Basin with Grass Top",
+      8.36,
+      "2021-11-18"
+    ],
+    [
+      9935,
+      "ROW Infiltration Basin with Grass Top",
+      5.2,
+      "2021-11-18"
+    ],
+    [
+      10794,
+      "ROW Infiltration Basin with Grass Top",
+      5.43,
+      "2021-11-18"
+    ],
+    [
+      134659,
+      "ROW Infiltration Basin with Grass Top",
+      6.32,
+      "2021-12-15"
+    ],
+    [
+      282601,
+      "ROW Infiltration Basin with Grass Top",
+      7.43,
+      "2021-12-15"
+    ],
+    [
+      284361,
+      "ROW Infiltration Basin with Grass Top",
+      5.57,
+      "2021-12-15"
+    ],
+    [
+      230647,
+      "ROW Infiltration Basin with Grass Top",
+      3.72,
+      "2021-12-15"
+    ],
+    [
+      224495,
+      "ROWRG",
+      4.18,
+      "2021-12-15"
+    ],
+    [
+      223616,
+      "ROWRG",
+      4.18,
+      "2021-12-15"
+    ],
+    [
+      216576,
+      "ROW Infiltration Basin with Concrete Top",
+      5.43,
+      "2021-12-15"
+    ],
+    [
+      188529,
+      "ROW Infiltration Basin with Grass Top",
+      3.72,
+      "2021-12-15"
+    ],
+    [
+      176187,
+      "ROW Infiltration Basin with Grass Top",
+      7.9,
+      "2021-12-15"
+    ],
+    [
+      209014,
+      "ROW Infiltration Basin with Grass Top",
+      8.36,
+      "2021-11-18"
+    ],
+    [
+      51345,
+      "Subsurface Storage",
+      31.49,
+      "2013-07-01"
+    ],
+    [
+      38163,
+      "Subsurface Storage",
+      10.5,
+      "2013-07-01"
+    ],
+    [
+      35528,
+      "Subsurface Storage",
+      10.5,
+      "2013-07-01"
+    ],
+    [
+      383073,
+      "ROW Porous Concrete",
+      0.0,
+      "2026-04-10"
+    ],
+    [
+      382201,
+      "ROW Porous Concrete",
+      0.0,
+      "2026-04-10"
+    ],
+    [
+      381327,
+      "ROW Porous Concrete",
+      0.0,
+      "2026-04-10"
+    ]
+  ],
+  "crs": "EPSG:26918",
+  "lonLatCorners": [
+    [
+      -73.79076487873733,
+      40.73100565988566
+    ],
+    [
+      -73.74908948334436,
+      40.730561476568944
+    ],
+    [
+      -73.79127591215087,
+      40.70276073383913
+    ],
+    [
+      -73.74961811814592,
+      40.70231699027038
+    ]
+  ]
+}

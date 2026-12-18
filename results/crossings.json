@@ -1,0 +1,223 @@
+[
+  {
+    "street": "170 ST",
+    "xy": [
+      602336,
+      4506702
+    ],
+    "crossingCount": 8,
+    "gradeProfileM": [
+      14.7,
+      14.67,
+      14.74,
+      14.8,
+      14.79,
+      14.78,
+      14.78,
+      14.78,
+      14.78,
+      14.78,
+      14.78
+    ],
+    "spanM": 21.2,
+    "centerRiseM": 0.0,
+    "approachMinM": 14.12,
+    "approachMaxM": 15.06,
+    "maxStepM": 0.13
+  },
+  {
+    "street": "177 ST",
+    "xy": [
+      602800,
+      4506855
+    ],
+    "crossingCount": 8,
+    "gradeProfileM": [
+      12.46,
+      12.46,
+      12.33,
+      12.35,
+      12.38,
+      12.38,
+      12.28,
+      12.21,
+      12.22,
+      12.29,
+      12.32
+    ],
+    "spanM": 33.2,
+    "centerRiseM": -0.08,
+    "approachMinM": 12.18,
+    "approachMaxM": 16.23,
+    "maxStepM": 0.15
+  },
+  {
+    "street": "183 ST",
+    "xy": [
+      603338,
+      4507006
+    ],
+    "crossingCount": 17,
+    "gradeProfileM": [
+      17.33,
+      17.27,
+      17.41,
+      17.37,
+      17.34,
+      17.26,
+      17.26,
+      17.16,
+      17.21,
+      17.12,
+      17.31
+    ],
+    "spanM": 40.0,
+    "centerRiseM": -0.07,
+    "approachMinM": 10.6,
+    "approachMaxM": 17.65,
+    "maxStepM": 5.52,
+    "underpass": {
+      "method": "Linear interpolation between measured approaches, inside the CSCL width",
+      "source": "https://www.nyc.gov/html/ddc/downloads/pdf/brochures/Hwq1027.pdf",
+      "widthM": 7.62,
+      "lengthM": 91.06,
+      "approachZ": [
+        10.99,
+        11.42
+      ],
+      "beforeMaxM": 17.65,
+      "afterMaxM": 11.42,
+      "changedM2": 678
+    }
+  },
+  {
+    "street": "195 ST",
+    "xy": [
+      604358,
+      4507375
+    ],
+    "crossingCount": 5,
+    "gradeProfileM": [
+      15.98,
+      15.98,
+      15.98,
+      15.98,
+      15.98,
+      15.96,
+      15.82,
+      15.87,
+      15.8,
+      15.93,
+      15.97
+    ],
+    "spanM": 21.0,
+    "centerRiseM": -0.02,
+    "approachMinM": 14.48,
+    "approachMaxM": 18.65,
+    "maxStepM": 0.22
+  },
+  {
+    "street": "202 ST",
+    "xy": [
+      604887,
+      4507555
+    ],
+    "crossingCount": 4,
+    "gradeProfileM": [
+      17.37,
+      17.33,
+      17.23,
+      17.19,
+      17.33,
+      17.42,
+      17.46,
+      17.46,
+      17.46,
+      17.46,
+      17.46
+    ],
+    "spanM": 21.1,
+    "centerRiseM": -0.04,
+    "approachMinM": 17.13,
+    "approachMaxM": 19.53,
+    "maxStepM": 0.14
+  },
+  {
+    "street": "FRANCIS LEWIS BLVD",
+    "xy": [
+      605269,
+      4507681
+    ],
+    "crossingCount": 4,
+    "gradeProfileM": [
+      17.64,
+      17.64,
+      17.64,
+      17.64,
+      17.64,
+      17.59,
+      17.57,
+      17.49,
+      17.38,
+      17.24,
+      17.25
+    ],
+    "spanM": 20.9,
+    "centerRiseM": -0.05,
+    "approachMinM": 17.02,
+    "approachMaxM": 18.86,
+    "maxStepM": 0.17
+  },
+  {
+    "street": "HOLLIS AVE",
+    "xy": [
+      604018,
+      4507262
+    ],
+    "crossingCount": 5,
+    "gradeProfileM": [
+      14.92,
+      14.92,
+      14.92,
+      14.92,
+      14.92,
+      14.91,
+      14.97,
+      14.93,
+      14.82,
+      14.72,
+      14.72
+    ],
+    "spanM": 21.1,
+    "centerRiseM": -0.01,
+    "approachMinM": 14.72,
+    "approachMaxM": 17.14,
+    "maxStepM": 0.14
+  },
+  {
+    "street": "LIBERTY AVE",
+    "xy": [
+      603073,
+      4506777
+    ],
+    "crossingCount": 3,
+    "gradeProfileM": [
+      13.49,
+      13.56,
+      13.48,
+      13.35,
+      13.46,
+      13.29,
+      13.18,
+      13.17,
+      13.17,
+      13.17,
+      13.17
+    ],
+    "spanM": 25.0,
+    "centerRiseM": -0.2,
+    "approachMinM": 12.88,
+    "approachMaxM": 14.29,
+    "maxStepM": 0.25
+  }
+]

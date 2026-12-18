@@ -13,7 +13,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --test tests/*.test.ts",
     "bench": "node tests/bench.ts",
-    "verify": "npm test && npm run bench && tsc --noEmit"
+    "verify": "npm test && npm run bench && tsc --noEmit",
+    "data": "node scripts/python.ts data-pipeline/build.py"
   },
   "dependencies": {
     "fflate": "0.8.4",

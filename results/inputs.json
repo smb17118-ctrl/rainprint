@@ -1,0 +1,1140 @@
+{
+  "sources": {
+    "3dep.json": {
+      "url": "https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Digital+Elevation+Model+%28DEM%29+1+meter&bbox=-73.8%2C40.69%2C-73.74%2C40.74",
+      "sha256": "d6b9f034da9df8dd978eb42adb9d1c38558d498a66be37f04f083aab25008c6b",
+      "bytes": 22774,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20251030-190000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20251030/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20251030-190000.grib2.gz",
+      "sha256": "0c3bdc067b7c89de826c00991cdcbe72dc2d86bcc07f5df7ff18322f8eb446d2",
+      "bytes": 632155,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20251030-200000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20251030/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20251030-200000.grib2.gz",
+      "sha256": "dcfd33e49f9eda0065ab572ed86ba652e4b8d2c1dcfd4e1ae8e84cf51546a143",
+      "bytes": 629428,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20251030-210000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20251030/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20251030-210000.grib2.gz",
+      "sha256": "07a4a33df18504f1890d235b2755212c6f174c2e7284cffa228e810b74fff018",
+      "bytes": 612975,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20251030-220000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20251030/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20251030-220000.grib2.gz",
+      "sha256": "04245f7807bbfacbbe6aaffae276cd9545f3475bf92efadff0200e0ed2cfae83",
+      "bytes": 588374,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20251030-230000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20251030/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20251030-230000.grib2.gz",
+      "sha256": "0772d5815623d29b5b52b54df11b36a5270ed2ac63d264164d5586aebf9392a1",
+      "bytes": 633624,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260520-230000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260520/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260520-230000.grib2.gz",
+      "sha256": "80efdd7e66cc22443d0e851e37af997feac171247c862ef35bb6d5969ec4a855",
+      "bytes": 681029,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260521-000000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260521/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260521-000000.grib2.gz",
+      "sha256": "65789af4f4bb133f03939805f9ababfbf6ca03825395b0853d24bcb2475c5d15",
+      "bytes": 640646,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260521-010000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260521/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260521-010000.grib2.gz",
+      "sha256": "635ee536c8f4f2c18c2b7ffe832510908d2aedf35e10aff0982a78c4e6e9647c",
+      "bytes": 626230,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260521-020000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260521/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260521-020000.grib2.gz",
+      "sha256": "51da124da36d826b1fb685c0ebcf5dcf288d021eafa93e14fe0ecfea23344661",
+      "bytes": 594509,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260820-220000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260820/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260820-220000.grib2.gz",
+      "sha256": "accff130bcf5260f196f3fa49a2f456d391d7488ed3070cd00cef374ee807ca0",
+      "bytes": 598001,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260820-230000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260820/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260820-230000.grib2.gz",
+      "sha256": "2615639493bffaf037eaf13da090f41bc2da9149c05ab091320f01a6f86cac9d",
+      "bytes": 595251,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260821-000000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260821/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260821-000000.grib2.gz",
+      "sha256": "3cc0a1914ef78cc45fb003b4f237bd8d558426e751f39d5137d30282b719b0f7",
+      "bytes": 559144,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260821-010000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260821/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260821-010000.grib2.gz",
+      "sha256": "5385356dd3ee710fa31b7d15a1a78eccfced4624a1021bf2aa9c420bb84128d2",
+      "bytes": 496169,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260823-110000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260823/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260823-110000.grib2.gz",
+      "sha256": "5e4d31e9df95169a4954f11905c7d0455609c3fd4015216ed9b6dd6eb5306e1a",
+      "bytes": 710952,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260823-120000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260823/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260823-120000.grib2.gz",
+      "sha256": "1c075e2d990f8e62321c37f61f0794f399db7427936ceaba9ed0aa7936f57ed8",
+      "bytes": 729642,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260823-130000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260823/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260823-130000.grib2.gz",
+      "sha256": "daca98734f3b2610986e0e0ea253661e878c21c4ca7d4bc3c60e0e51c5d7a425",
+      "bytes": 729194,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260927-010000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260927/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260927-010000.grib2.gz",
+      "sha256": "4fd13710b78462f152d5a034ede2d21334e64a4fafb502f5dd714072492c81d3",
+      "bytes": 570586,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260927-020000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260927/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260927-020000.grib2.gz",
+      "sha256": "be8ae2a5f63fbf3187886abe303f5b3fd402260dbfab2b623d6e703ecd1f8a64",
+      "bytes": 537058,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260927-030000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260927/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260927-030000.grib2.gz",
+      "sha256": "679473f6d29418c41424fcbe5cfcbbf0322c38480c002ab77bdf17dd33118d82",
+      "bytes": 509651,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20260927-040000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20260927/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20260927-040000.grib2.gz",
+      "sha256": "6cc00774c9f9f48ddb3da92cce6edb29050503dbf4aca57da43a15a13d10967c",
+      "bytes": 502014,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261112-170000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261112/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261112-170000.grib2.gz",
+      "sha256": "8191dcc6f4b777c7107c6c06bc907d80eb914c2a526495f3d3ec5a627e94b5a6",
+      "bytes": 626017,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261112-180000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261112/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261112-180000.grib2.gz",
+      "sha256": "859b4fd7880914ef8e4e12774b9f04fd33448b40d4d1828ea45262b7819e62e1",
+      "bytes": 640326,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261112-190000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261112/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261112-190000.grib2.gz",
+      "sha256": "e83cd3205fb24678a5fe0a61d260357af593ce8dd7122e3569ed907c6fdc24f9",
+      "bytes": 653697,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261112-200000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261112/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261112-200000.grib2.gz",
+      "sha256": "4ed89fec467bffc7f49407c51653974333e87be483ff3a9dd557bb8f972b9bcd",
+      "bytes": 671384,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261112-210000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261112/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261112-210000.grib2.gz",
+      "sha256": "05630972fbef80a2d4d448efa75c05dff3bf0c7a9e34af29c16a73da38c6bd68",
+      "bytes": 656724,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261112-220000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261112/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261112-220000.grib2.gz",
+      "sha256": "9493951098c7f3eb9ba9e10f459245fac547365c4050fd40d08710505dcbdf1a",
+      "bytes": 629016,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261112-230000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261112/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261112-230000.grib2.gz",
+      "sha256": "09f00cbab77539a43332e090aec5273087503c451951942f10e72bfa4a7d8a92",
+      "bytes": 623598,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261113-000000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261113/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261113-000000.grib2.gz",
+      "sha256": "fbc2d673c48403a5e319c65d310bfd4994ea4242a01a013eacdd1ad12cf2556d",
+      "bytes": 609603,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261113-010000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261113/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261113-010000.grib2.gz",
+      "sha256": "d6b2d4592d20bf02862926135444190aada744d5d7748c939a84807c04e09c74",
+      "bytes": 581068,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261113-020000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261113/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261113-020000.grib2.gz",
+      "sha256": "5e52dde00107ca27597d8c01fa564e84cb35b79044bb1e900862a63b6f75d3f2",
+      "bytes": 577555,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261113-030000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261113/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261113-030000.grib2.gz",
+      "sha256": "3f109b2a453cdeac1032e677922a503b84fd4f028e90d1718d88d02643300d27",
+      "bytes": 566017,
+      "date": "2026-12-18"
+    },
+    "MultiSensor_QPE_01H_Pass2-20261113-040000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20261113/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20261113-040000.grib2.gz",
+      "sha256": "9cdae982f50168d6546eeef43ed4eb06d185bed3e6ca3a624b100971861ce7f8",
+      "bytes": 579515,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-181500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-181500.grib2.gz",
+      "sha256": "83f44d2138541d12a5424eecb45f519923e173eba01c14c9875d9d89d37fda50",
+      "bytes": 377618,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-183000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-183000.grib2.gz",
+      "sha256": "9b6c9eb905c0a6082a8550685d0c031131785a89ea3f550de1f207704a173da2",
+      "bytes": 364913,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-184500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-184500.grib2.gz",
+      "sha256": "4480dc3d7c76c117d656fbb9d9b3a90a3a104c4f61ee4cf6e62c16acdc3229b7",
+      "bytes": 357461,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-190000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-190000.grib2.gz",
+      "sha256": "d9a9f571c6198ca87a15d99f222103366c5c577f3bed2ee6f3db764452bb8486",
+      "bytes": 358277,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-191500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-191500.grib2.gz",
+      "sha256": "94fa632583b64728869bceaa564abbec34f18fb97cfaaceb31638d0d84657bde",
+      "bytes": 363412,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-193000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-193000.grib2.gz",
+      "sha256": "ca7bf99cc65dc120e9ed2728e86e221c8da916c8fc51cfae4073264c61467f18",
+      "bytes": 366190,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-194500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-194500.grib2.gz",
+      "sha256": "045d0d65f051557910736a5ee23e30ddfcf97504d7fec3cd3d3dcf08930b0492",
+      "bytes": 367919,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-200000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-200000.grib2.gz",
+      "sha256": "f3bb9a82b1ea0d68f8613485c8bba9695f0a962e1305a0ae8d94f9806bbdde38",
+      "bytes": 358411,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-201500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-201500.grib2.gz",
+      "sha256": "db99dfaf91ec2fd2fc9bc3044c400f5ec7bbdbc1e13511bd1dd8ac618234953e",
+      "bytes": 354244,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-203000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-203000.grib2.gz",
+      "sha256": "c423c118a5cde5014ec9e160a495bbe750f4966a674b3dccff0a6ffa489a9a14",
+      "bytes": 355577,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-204500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-204500.grib2.gz",
+      "sha256": "f23b23882d45578285e3b6fd9d24f9b4ae816cfc1c76e9bcc2d2340decc8f761",
+      "bytes": 359038,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-210000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-210000.grib2.gz",
+      "sha256": "15f66f0cbfe84a354ce48613e0be3e63b4046d07c518d9e4efa5f681c43def6c",
+      "bytes": 297246,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-211500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-211500.grib2.gz",
+      "sha256": "ed1ff0170f74855046e9359207a283acf05d4bdc76403a84da1446924a4f2c33",
+      "bytes": 300593,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-213000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-213000.grib2.gz",
+      "sha256": "3add25632facb036d7ec8d9fa92250d6b458db23d9de06fe65ffe4b65520eb9b",
+      "bytes": 373053,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-214500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-214500.grib2.gz",
+      "sha256": "7d3488a8644c3ed97692795b5bdbe1c8b52590ef01ae9180ab264806ae043b36",
+      "bytes": 380382,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-220000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-220000.grib2.gz",
+      "sha256": "ba514972ae4f79c227dd4c615b9fbc4ddeee8fb0601757512bc28f4ab75a0ac2",
+      "bytes": 382164,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-221500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-221500.grib2.gz",
+      "sha256": "36630424b8b00b28079c1164693e7a5f995911d46cf05f34ec0ecd88ca50f5e1",
+      "bytes": 391904,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-223000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-223000.grib2.gz",
+      "sha256": "b090caa697ef5254d31f788d86b5c12d200f12ecec0631da6aad4ceed54815e0",
+      "bytes": 397441,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-224500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-224500.grib2.gz",
+      "sha256": "cd06f180fed226c2ee0c882be505c2dca229be2bb1758b1a54416ef9c94735bd",
+      "bytes": 403745,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20251030-230000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20251030/MRMS_RadarOnly_QPE_15M_00.00_20251030-230000.grib2.gz",
+      "sha256": "e0f8baff379e2feaf938cc5b5e8f55504a77a13baa13a4e99e55eeca9eb6c16e",
+      "bytes": 403289,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260520-221500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260520/MRMS_RadarOnly_QPE_15M_00.00_20260520-221500.grib2.gz",
+      "sha256": "21dd01f62855f782d262d0138961115849d4597a11407072e83df0259dfcbcaa",
+      "bytes": 563170,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260520-223000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260520/MRMS_RadarOnly_QPE_15M_00.00_20260520-223000.grib2.gz",
+      "sha256": "bad3b7440c3ab4ca7a923c3d69c2d3e6ac47fb7105cc1c1fa4ec5a8d0b9b33bd",
+      "bytes": 562113,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260520-224500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260520/MRMS_RadarOnly_QPE_15M_00.00_20260520-224500.grib2.gz",
+      "sha256": "96508c606b478e9d5371b8f7ba54058b39ce87b35794907f82bdfd6bb997b00b",
+      "bytes": 562301,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260520-230000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260520/MRMS_RadarOnly_QPE_15M_00.00_20260520-230000.grib2.gz",
+      "sha256": "2119d913f7ca9cdcee27e07a73e19d74945383dafd23a0db671cfe24b65d6067",
+      "bytes": 554234,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260520-231500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260520/MRMS_RadarOnly_QPE_15M_00.00_20260520-231500.grib2.gz",
+      "sha256": "1dfbe1773a473af91ecdb7fdee827727846917ad87b87b6248c07211fc091df4",
+      "bytes": 543616,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260520-233000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260520/MRMS_RadarOnly_QPE_15M_00.00_20260520-233000.grib2.gz",
+      "sha256": "da3c087ea5c4903a397488e40f413e39120457e3b2da69684949d3b0e66fec17",
+      "bytes": 532003,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260520-234500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260520/MRMS_RadarOnly_QPE_15M_00.00_20260520-234500.grib2.gz",
+      "sha256": "3fb07f2925a34057e9bf7b0a4c1531591675ba2d0c91d48bc48441f9efaebf12",
+      "bytes": 531005,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-000000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-000000.grib2.gz",
+      "sha256": "7196c14625ff4f7f6189c51a8643e2f18af4eb646ab50054b161c4a2132260ed",
+      "bytes": 529773,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-001500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-001500.grib2.gz",
+      "sha256": "1fe98b13c6b8191ae1504ececdc9d4167823246d0dd91b4fd4cfd8b9cad772fc",
+      "bytes": 530538,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-003000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-003000.grib2.gz",
+      "sha256": "534c16a54efcba0e11467f9f8f45c5c297f00e9409335f9a6a721ec6726fec44",
+      "bytes": 527839,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-004500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-004500.grib2.gz",
+      "sha256": "67708246b65657781e63d4fafe1ab57a68e82f645e9f254ecd4ce1121594f7c8",
+      "bytes": 521491,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-010000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-010000.grib2.gz",
+      "sha256": "aeb980b206bda982128878075ebb167af4e44ef12fb8e0745e9fb2f1ff065c86",
+      "bytes": 516451,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-011500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-011500.grib2.gz",
+      "sha256": "7e3015c769fed04fe8d4bcfae9cbfd6546c5da574d031ed39615e36250959b23",
+      "bytes": 513655,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-013000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-013000.grib2.gz",
+      "sha256": "15a63d3d1591a743d8dd60be15039d578a13efa377c061a18ac0be691388e3aa",
+      "bytes": 503124,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-014500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-014500.grib2.gz",
+      "sha256": "f9cd6233ff6abbd4c4551aa86110a56fcf699bf81865cfba390d04f9677cc8e0",
+      "bytes": 498349,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260521-020000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260521/MRMS_RadarOnly_QPE_15M_00.00_20260521-020000.grib2.gz",
+      "sha256": "f75fe2e0028d457103bc93d30cc187210abb4bce4660eda0226def0b876dd3b1",
+      "bytes": 497238,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-211500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-211500.grib2.gz",
+      "sha256": "16d5630fda0f2ddfd8d3d707a3b37c8bb6001ab32d0c936213b0e40bd92b4701",
+      "bytes": 427218,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-213000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-213000.grib2.gz",
+      "sha256": "accac0d9204c6f17aeb64300a4311a2cbb9fce4e4f8bb37240a4129feb6bc791",
+      "bytes": 435733,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-214500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-214500.grib2.gz",
+      "sha256": "145cc8d493c1644f86fe42034c22dc13e06d087acfd910123bb3f4d5eb98d626",
+      "bytes": 437541,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-220000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-220000.grib2.gz",
+      "sha256": "50db9443568feb5629fdf4610e67b5bcc7e22a68c92b271a56d7ed5a0b5b8bc4",
+      "bytes": 435152,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-221500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-221500.grib2.gz",
+      "sha256": "71f274c22b862a4b33de00be7583fb49b51f30a10134ff1c30ad32689f1abee0",
+      "bytes": 435041,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-223000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-223000.grib2.gz",
+      "sha256": "325b47dafa0593201a37db03c9528caad8d924dd9f759f5647eade712808ddb2",
+      "bytes": 434272,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-224500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-224500.grib2.gz",
+      "sha256": "605fdf6b145ce24852981c42634fd93529ec8782f465e918054d6c13aa8b5d2e",
+      "bytes": 429282,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-230000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-230000.grib2.gz",
+      "sha256": "b5e95ee9c4b27f96707bced0dc7cb9128365b7e71d8832c97542f8a4216e3501",
+      "bytes": 425870,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-231500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-231500.grib2.gz",
+      "sha256": "61ad37deab5e098db99cfd2dd2cdbfe80b8f1baf09de8b812276d0e6ff515dc1",
+      "bytes": 425945,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-233000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-233000.grib2.gz",
+      "sha256": "4d5713df1da38ec134baa61964cee4b1b659080cac088666612ab971195fe4dd",
+      "bytes": 422050,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260820-234500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260820/MRMS_RadarOnly_QPE_15M_00.00_20260820-234500.grib2.gz",
+      "sha256": "03d2d35c7e3384f3faf08f33ed6fe202d3076e8c58167f1dd55a4240e2d8d297",
+      "bytes": 423510,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260821-000000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260821/MRMS_RadarOnly_QPE_15M_00.00_20260821-000000.grib2.gz",
+      "sha256": "1c0cf2eba5f160415ef8ffc03dc7383386d69efe36b659c04462726f7d610a0d",
+      "bytes": 412657,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260821-001500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260821/MRMS_RadarOnly_QPE_15M_00.00_20260821-001500.grib2.gz",
+      "sha256": "eb6a413e1d2b4bf5257b042bba998dd95f3f6984b8b7708f411697faa82e1299",
+      "bytes": 404553,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260821-003000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260821/MRMS_RadarOnly_QPE_15M_00.00_20260821-003000.grib2.gz",
+      "sha256": "2b0e20e931b7c7583f6b0e90790b89c79a8a8a7be8b846fca06a6b0be60deb0e",
+      "bytes": 400399,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260821-004500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260821/MRMS_RadarOnly_QPE_15M_00.00_20260821-004500.grib2.gz",
+      "sha256": "9fc182329d0c4a2b56f9d945c6b118a64e3f5d115d62cf43ac61a69463aa1920",
+      "bytes": 395939,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260821-010000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260821/MRMS_RadarOnly_QPE_15M_00.00_20260821-010000.grib2.gz",
+      "sha256": "4de5bca39fe5a1508b18b27b78f21678623822cfad1883e765bd3f385739175c",
+      "bytes": 387449,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-101500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-101500.grib2.gz",
+      "sha256": "9fbdd0b1d065bcc778ecd03b7838406b7a1986a17b1540be82f77923fbb409a5",
+      "bytes": 520276,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-103000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-103000.grib2.gz",
+      "sha256": "73023c92b7953f553c60f39bdff55c490648b28c7ff9bd6b605e3d377706dc7c",
+      "bytes": 516873,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-104500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-104500.grib2.gz",
+      "sha256": "afbc07ef373fbef57eb24378e80c74e8d574ee829b20789cec90643fcd16838c",
+      "bytes": 518337,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-110000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-110000.grib2.gz",
+      "sha256": "7dc856351ce32548bb7c94033101246dc2a72bfb2692ef0ecc27c58d098579a2",
+      "bytes": 520444,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-111500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-111500.grib2.gz",
+      "sha256": "b63474dc62a316e4a5f7dff97b4cdff4e029a901802eb25a3e4075ea5f68d555",
+      "bytes": 518161,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-113000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-113000.grib2.gz",
+      "sha256": "e562345ee377bc92fc0be8bc97383cf1b9d40b0bf243ecf4d1176371af417f5b",
+      "bytes": 514768,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-114500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-114500.grib2.gz",
+      "sha256": "6a06508bafc899ee0ce34de145358b61fa41754618416c3a09792362e6e6f17b",
+      "bytes": 517909,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-120000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-120000.grib2.gz",
+      "sha256": "ba3811e35fde857e5cf649e6156fc4ca381c3e01633cd6b2cd59b5f82cab58be",
+      "bytes": 519781,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-121500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-121500.grib2.gz",
+      "sha256": "fd6c377036aa938b2fce63cb0951d63d25be025f83c593fa7760a6427293bda4",
+      "bytes": 517366,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-123000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-123000.grib2.gz",
+      "sha256": "16166200cae7091522ddc4afe8a1bb3a40f0c68aecbb52f3389cf6afc0e0fde6",
+      "bytes": 509233,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-124500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-124500.grib2.gz",
+      "sha256": "33d4d114eade47a0e5eb6218f5a0cab073bf4859b3b36eb7a0a9711886fac56b",
+      "bytes": 512300,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260823-130000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260823/MRMS_RadarOnly_QPE_15M_00.00_20260823-130000.grib2.gz",
+      "sha256": "f2a40ef59d56709fb06defc112dbc3cf227418183cbb1e705729354de4f90429",
+      "bytes": 506468,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-001500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-001500.grib2.gz",
+      "sha256": "f6bf87a8eeac0de0beebab10445391b0724fbe107615845681fa25dcf891cdf1",
+      "bytes": 349630,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-003000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-003000.grib2.gz",
+      "sha256": "7d79bda3f17032e0eb2f5eab2b3fdf915e9011cd30d40c11a8ebe7d0f4edbb7e",
+      "bytes": 273559,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-004500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-004500.grib2.gz",
+      "sha256": "39adae922f21d528f4de59b106f1b95c197f1c38c6989d6ca1ed1a1ebfa4d7c9",
+      "bytes": 332985,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-010000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-010000.grib2.gz",
+      "sha256": "a0fa74ae8e656a3c6b3bb46e63a6ca4219939cc06b45f1310a960058a9e9bf59",
+      "bytes": 260726,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-011500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-011500.grib2.gz",
+      "sha256": "7e4fafe62e7560cfa86143825dff615a7bae5f45a11de1a20a126772302e4457",
+      "bytes": 259303,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-013000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-013000.grib2.gz",
+      "sha256": "79677ae4bd510962e8beda2b28aac4854739ec092e9d7cec60e4e0be816e36b9",
+      "bytes": 252807,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-014500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-014500.grib2.gz",
+      "sha256": "6be6297b35a2b5d0649417ae6ab83bcffdbeb19bdafcba556f409aa93d8b077f",
+      "bytes": 253041,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-020000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-020000.grib2.gz",
+      "sha256": "e06512ec5776b722dc7269b138057f7aafbf3c87a9b6b585548656d0c29ef89d",
+      "bytes": 248478,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-021500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-021500.grib2.gz",
+      "sha256": "58fdc8fdd047373cc533b94d9e794023dec5a9e6c2dc325e0bba71a0233d095e",
+      "bytes": 300585,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-023000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-023000.grib2.gz",
+      "sha256": "3c2481840b7c4256b732bcb602a159e01f78ae833d6ca005eb9cc1ceae7bce54",
+      "bytes": 238487,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-024500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-024500.grib2.gz",
+      "sha256": "715fb4162d77939c6eeb96869c448e64f35981b5fe1d935f08745c45f0a62a37",
+      "bytes": 291421,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-030000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-030000.grib2.gz",
+      "sha256": "f018c8d80a2e99b0ef5349bd8b522958552a9656bb4c0380d494f57d5405a42e",
+      "bytes": 283256,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-031500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-031500.grib2.gz",
+      "sha256": "0d6d1214c0d4510de7068e45d992ee4f4a4a413d71d71efb359a823f06ae2d8e",
+      "bytes": 230570,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-033000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-033000.grib2.gz",
+      "sha256": "80177756d43305460234bd490042febd7c21381889033504cc3deb6f903dd4ac",
+      "bytes": 283062,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-034500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-034500.grib2.gz",
+      "sha256": "d8859af3ba80c546d74ec9738370a275682282a2e7ab97513dfbef5de9f75b65",
+      "bytes": 228523,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20260927-040000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20260927/MRMS_RadarOnly_QPE_15M_00.00_20260927-040000.grib2.gz",
+      "sha256": "37fc5a9a89629328a95ee356df51d88e4454a4589ae9bf50e5a2559ff8f5865e",
+      "bytes": 229480,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-161500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-161500.grib2.gz",
+      "sha256": "c3b68437bbc447d404209217ddfa30e87eb83158187fc17c30ccca1c45e82b40",
+      "bytes": 287775,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-163000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-163000.grib2.gz",
+      "sha256": "96530ca2384d8e529ec2501d6cd84d8ac40f8d48231f2aead1e81c306c153460",
+      "bytes": 283295,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-164500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-164500.grib2.gz",
+      "sha256": "3c3625ea7d35e8afd30d390982812c1de3e60d1f79f08d585c0bbdd1f8ac3b2b",
+      "bytes": 352117,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-170000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-170000.grib2.gz",
+      "sha256": "03832c84eae929f9e7b73cbf3365d371e7f2c2395296c9beec3d77b5e1fa19ae",
+      "bytes": 346536,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-171500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-171500.grib2.gz",
+      "sha256": "984b1dd37cd6c0bc52a2792081074743186f3da1955dc98d3c469557f2c34933",
+      "bytes": 344133,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-173000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-173000.grib2.gz",
+      "sha256": "b53506a349620cf4f0087bc487c76af0b0267e792b65d1b18a48de2122210c1c",
+      "bytes": 340505,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-174500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-174500.grib2.gz",
+      "sha256": "61029002fb33ee9be531c975cc99ca1fea88d85a6a667ad511e64d4671484a42",
+      "bytes": 339101,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-180000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-180000.grib2.gz",
+      "sha256": "ddd2fe002e6f1491872b322d3f9ab5f2a36c37d19d8e425b0974d5b820760be7",
+      "bytes": 338876,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-181500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-181500.grib2.gz",
+      "sha256": "3eefda310dbd65e1baae7b3fc02ba8d631a8daafa1241f6b7e2a5458bae89081",
+      "bytes": 345819,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-183000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-183000.grib2.gz",
+      "sha256": "9be34694559984fed5c3dd94e31bbcf578430d9f93a9625166965496ef3ebed1",
+      "bytes": 345986,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-184500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-184500.grib2.gz",
+      "sha256": "30d54a2c63350d939d2b50feca4d195439e23669749b903bdcc8f8cec5a5237d",
+      "bytes": 349914,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-190000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-190000.grib2.gz",
+      "sha256": "4915b60931af8f59b77713a726468253058ec9fb980e9580854f7182ac577ee4",
+      "bytes": 346098,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-191500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-191500.grib2.gz",
+      "sha256": "1e062660070f9c26cdcdf07f700afa46873efcf51e0f7324b28a6dda78ad2b35",
+      "bytes": 344376,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-193000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-193000.grib2.gz",
+      "sha256": "4cf1c26e25f7f2e32e38bc6975dc8a01494191bba39c527743fce16088185cbb",
+      "bytes": 281377,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-194500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-194500.grib2.gz",
+      "sha256": "6a8572af864655cb4d8c6a5cb9e6c14ce64b375a6cab2fb047165d42f0beab62",
+      "bytes": 349997,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-200000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-200000.grib2.gz",
+      "sha256": "ac0689a8f666565050270a40e23fe84fe64e76c70fff3e321fba2350e2099d3d",
+      "bytes": 350996,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-201500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-201500.grib2.gz",
+      "sha256": "4d52966894a7e4066e16e0539d153009d88a1aeee3b25ec2d5397e69ace79f57",
+      "bytes": 356411,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-203000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-203000.grib2.gz",
+      "sha256": "481c0c16c44bccb2a81bdc42349a0033838c7725fe88003bbe90f10e82317ef0",
+      "bytes": 352399,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-204500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-204500.grib2.gz",
+      "sha256": "d33f6e7d60c3dd47452d186a6f28798864ac74c4dcc56817426f377c57a58104",
+      "bytes": 354639,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-210000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-210000.grib2.gz",
+      "sha256": "082194db323e548d248276cc8284111d9f5972fd2c18d18a1e05c42e33e5f4d0",
+      "bytes": 339065,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-211500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-211500.grib2.gz",
+      "sha256": "93013c75c3b4821234c5a391d2915d66c7e5452322a1ea1089e16670fc7a02eb",
+      "bytes": 354233,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-213000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-213000.grib2.gz",
+      "sha256": "69411886c27ac76752969cb53ffe573b2068043cd2fa5051f5708abcecef71f0",
+      "bytes": 355514,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-214500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-214500.grib2.gz",
+      "sha256": "7b8cb664788940483eb6a9887e0f3f8809c093e4b87c7465488734842282f5d9",
+      "bytes": 361778,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-220000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-220000.grib2.gz",
+      "sha256": "53f1d283cd040c1b61ff85c7e92ea983490d6206df77d81b6a1f9705fa662f0d",
+      "bytes": 358722,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-221500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-221500.grib2.gz",
+      "sha256": "3a5dc24c47cc009a128bbb93769229088d8f306840405d8f999d7c8b75322dd4",
+      "bytes": 356459,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-223000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-223000.grib2.gz",
+      "sha256": "558707af61de968603ef652aa8288a4c408fba8ae098704f5e1822ca000057a3",
+      "bytes": 352034,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-224500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-224500.grib2.gz",
+      "sha256": "e0a5ec914bddaf7152ce42d69e323735e924445691e9ae1df82c582c5189e255",
+      "bytes": 357321,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-230000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-230000.grib2.gz",
+      "sha256": "3770ff339d4f6507c988790341cb0e0444644289be0a91c786658dece05c90e0",
+      "bytes": 349953,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-231500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-231500.grib2.gz",
+      "sha256": "5375007401aa2aa42045d1be1411bbaf0702a15beca08ff3354af83bfaf06eb8",
+      "bytes": 349786,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-233000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-233000.grib2.gz",
+      "sha256": "04af294ceb0e11a35fdbb2b039f62f5439ddc9527c29a42ca1e6197ebdfe40ae",
+      "bytes": 337135,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261112-234500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261112/MRMS_RadarOnly_QPE_15M_00.00_20261112-234500.grib2.gz",
+      "sha256": "12a5e5cc2d0381c6676ed6b7fea0c3e782f0bf74c09ad1aab97c9b5dc93a3958",
+      "bytes": 334344,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-000000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-000000.grib2.gz",
+      "sha256": "d5de9bb4c3a1a487678a41d5a6d8941b28f801b9525283f5c9a14ab1c5a98d89",
+      "bytes": 327035,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-001500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-001500.grib2.gz",
+      "sha256": "b0a4db7f4b76608dffa3a97fed89f4a3ede46118e0f49b25c7f3617accf2ae4b",
+      "bytes": 323962,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-003000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-003000.grib2.gz",
+      "sha256": "2b3c9e949d9bc4aa0d119c4becb34e5eb5d7082e7c623e007d56749815c8c552",
+      "bytes": 317574,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-004500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-004500.grib2.gz",
+      "sha256": "2ba048fda484b0dcbd2e3f6b805458a1c000f4039cf644d95e439599a19f1344",
+      "bytes": 316915,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-010000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-010000.grib2.gz",
+      "sha256": "f914bf561f73000424860711d295d83104a814fbe01169114671f0de4d7451a3",
+      "bytes": 310499,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-011500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-011500.grib2.gz",
+      "sha256": "01fb09cf362708db9eb9cdaeeb0c6bf485e8f65558a620bd65633f15e4d913a8",
+      "bytes": 304615,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-013000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-013000.grib2.gz",
+      "sha256": "fba813121330160efdafcc2615f220b6e060701f5d717d9476fe42bf9d851131",
+      "bytes": 298601,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-014500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-014500.grib2.gz",
+      "sha256": "61afe057e8c29bded1db082d05f22442f5e5aaf9618d6cac6539a6e62df8d085",
+      "bytes": 301062,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-020000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-020000.grib2.gz",
+      "sha256": "563117e0897f4a1da4154fcb9cef430a6016808fefa2032eac0b2ef3b6b6ab0b",
+      "bytes": 299700,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-021500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-021500.grib2.gz",
+      "sha256": "099a03d79140059eb9315018fba4e978d1beb555691a9e26c7e6c8257f97ec02",
+      "bytes": 295711,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-023000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-023000.grib2.gz",
+      "sha256": "97a28a32912729582d4cd86fe73ff1cdd51c85eecd45cc3f6e8ecfda99fec9bd",
+      "bytes": 288110,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-024500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-024500.grib2.gz",
+      "sha256": "d0f0c1d429c052f308d3a280ab4ce01ae62d10c0fbd61dd8f7984ae531a0b5d6",
+      "bytes": 287047,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-030000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-030000.grib2.gz",
+      "sha256": "7e999e4c2c996b943da92f379978fca4b7ffa2daa54e1dbd7a6418dd42e4cdf9",
+      "bytes": 280214,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-031500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-031500.grib2.gz",
+      "sha256": "d9cf45a057345d99f1a19d7365e3b33898c89246fe8ce0e28d89a408a2098c0b",
+      "bytes": 274276,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-033000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-033000.grib2.gz",
+      "sha256": "74efe31e023150ac220e80dd3757db5583c9ea88a7fd433383fd76af9900167f",
+      "bytes": 265196,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-034500.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-034500.grib2.gz",
+      "sha256": "9f160a87536d4f57c6313b1686e1220f21e1d6bcbf0c527d920b4ccdbae80acf",
+      "bytes": 219249,
+      "date": "2026-12-18"
+    },
+    "RadarOnly_QPE_15M-20261113-040000.grib2.gz": {
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/RadarOnly_QPE_15M_00.00/20261113/MRMS_RadarOnly_QPE_15M_00.00_20261113-040000.grib2.gz",
+      "sha256": "a8195a0be5d4d056dfa29c4633334f10071b033bf3056225f4f7f3fb6d965f29",
+      "bytes": 212473,
+      "date": "2026-12-18"
+    },
+    "buildings.json": {
+      "url": "https://data.cityofnewyork.us/resource/5zhs-2jue.json?%24select=the_geom%2Cbin%2Cbase_bbl%2Cmappluto_bbl%2Cheight_roof%2Cground_elevation%2Cfeature_code%2Cobjectid&%24where=within_box%28the_geom%2C40.732101%2C-73.792716%2C40.701221%2C-73.747648%29&%24order=objectid&%24limit=50000",
+      "sha256": "fb619c59e88c7b798e250e002edeb95d6cc1e8b3bc66a627652752c34a352d3d",
+      "bytes": 14134343,
+      "date": "2026-12-18"
+    },
+    "cmpg-x60y451.tif": {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CMPG_2013/TIFF/USGS_one_meter_x60y451_NY_CMPG_2013.tif",
+      "sha256": "7245b846bfe6de2e0dd44a1b495ec8422e3e98cf22ec58e2fbf2f4d2421137f9",
+      "bytes": 310326619,
+      "date": "2026-12-18"
+    },
+    "cmpg-x60y452.tif": {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_CMPG_2013/TIFF/USGS_one_meter_x60y452_NY_CMPG_2013.tif",
+      "sha256": "7ec36000d6a17438e527e3712eab11f447e5abff34190c22334be63486ac72f4",
+      "bytes": 212648185,
+      "date": "2026-12-18"
+    },
+    "events.json": {
+      "url": "https://data.cityofnewyork.us/resource/aq7i-eu5q.json?%24select=sensor_id%2Cflood_start_time%2Cflood_end_time%2Cmax_depth_inches%2Conset_time_mins%2Cduration_mins%2Cduration_above_4_inches_mins%2Cduration_above_12_inches_mins%2Cduration_above_24_inches_mins%2Cflood_profile_depth_inches%2Cflood_profile_time_secs&%24where=sensor_id+IN+%28%27Q-183rd-st-90th-ave-1lmow0%27%2C%27Q-184th-st-91st-ave-1lmro0%27%2C%27Q-liberty-ave-183rd-st-2msf80%27%2C%27Q-woodhull-ave-193rd-st-2msf80%27%29+AND+flood_start_time+%3C+%272026-12-18T00%3A00%3A00%27&%24order=flood_start_time%2Csensor_id&%24limit=50000",
+      "sha256": "34c9dd31b75e89767957b836cec3dd6c66e140090c05b6f85f5e9a66dbd97d90",
+      "bytes": 40308,
+      "date": "2026-12-18"
+    },
+    "gauge-2025-10-30.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=JFK&station=LGA&year1=2025&month1=10&day1=30&year2=2025&month2=11&day2=1&tz=UTC&sample=1min&what=download&delim=comma&gis=no&vars=precip",
+      "sha256": "92f6cc5172a1751d26c8396abdf34273e9fd062731cadff2eb345b0f61266ffc",
+      "bytes": 214848,
+      "date": "2026-12-18"
+    },
+    "gauge-2026-05-20.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=JFK&station=LGA&year1=2026&month1=5&day1=20&year2=2026&month2=5&day2=22&tz=UTC&sample=1min&what=download&delim=comma&gis=no&vars=precip",
+      "sha256": "4c1d07f4566301f94538de714926d5099635e481d298394cfaee6cc98bb142d5",
+      "bytes": 180860,
+      "date": "2026-12-18"
+    },
+    "gauge-2026-08-20.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=JFK&station=LGA&year1=2026&month1=8&day1=20&year2=2026&month2=8&day2=22&tz=UTC&sample=1min&what=download&delim=comma&gis=no&vars=precip",
+      "sha256": "d59925f6d4156f035546afa1eae5b2c3a46ac2102aed34b6357fb9bade48f9f8",
+      "bytes": 115065,
+      "date": "2026-12-18"
+    },
+    "gauge-2026-08-23.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=JFK&station=LGA&year1=2026&month1=8&day1=23&year2=2026&month2=8&day2=25&tz=UTC&sample=1min&what=download&delim=comma&gis=no&vars=precip",
+      "sha256": "fc618376d9d41b9deb09633980b0894d5c9b7488aa25a664cbdb99b35593da35",
+      "bytes": 103879,
+      "date": "2026-12-18"
+    },
+    "gauge-2026-09-27.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=JFK&station=LGA&year1=2026&month1=9&day1=27&year2=2026&month2=9&day2=29&tz=UTC&sample=1min&what=download&delim=comma&gis=no&vars=precip",
+      "sha256": "e16760ea7b2d332f17bb360ada216459da8e322f2db653a023936389980f0b2a",
+      "bytes": 122977,
+      "date": "2026-12-18"
+    },
+    "gauge-2026-11-12.csv": {
+      "url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=JFK&station=LGA&year1=2026&month1=11&day1=12&year2=2026&month2=11&day2=14&tz=UTC&sample=1min&what=download&delim=comma&gis=no&vars=precip",
+      "sha256": "17071893de7a8f4d170265d21cc556306a05f880b3a2a99ecbb8d3eef181c52a",
+      "bytes": 256681,
+      "date": "2026-12-18"
+    },
+    "gi.json": {
+      "url": "https://data.cityofnewyork.us/resource/df32-vzax.json?%24select=the_geom%2Casset_id%2Cgi_id%2Cstatus%2Casset_type%2Casset_area%2Cconstructed_date&%24where=within_box%28the_geom%2C40.732101%2C-73.792716%2C40.701221%2C-73.747648%29&%24order=asset_id&%24limit=50000",
+      "sha256": "048ad228e2ecaada19b1e12c906d1953d49d4bf495ee76e0e5cda90c9d5897eb",
+      "bytes": 29342,
+      "date": "2026-12-18"
+    },
+    "inlets.json": {
+      "url": "https://data.cityofnewyork.us/resource/2w2g-fk3i.json?%24select=the_geom%2Cunitid&%24where=within_box%28the_geom%2C40.732101%2C-73.792716%2C40.701221%2C-73.747648%29&%24order=unitid&%24limit=50000",
+      "sha256": "06dbde9b87ee4986895649cbd88811b03402de943ce83680f9776957a3b395b8",
+      "bytes": 363310,
+      "date": "2026-12-18"
+    },
+    "lots.json": {
+      "url": "https://data.cityofnewyork.us/resource/64uk-42ks.json?%24select=bbl%2Cblock%2Cbldgclass%2Clanduse%2Cunitsres%2Cnumfloors%2Cbsmtcode%2Cbldgarea%2Clotarea%2Clatitude%2Clongitude%2Cyearbuilt&%24where=latitude+BETWEEN+40.701221+AND+40.732101+AND+longitude+BETWEEN+-73.792716+AND+-73.747648&%24order=bbl&%24limit=50000",
+      "sha256": "5ea362a1befa956ef9e0929ff60152ccb62fc64812841e96c154ece7e598d2e4",
+      "bytes": 4243889,
+      "date": "2026-12-18"
+    },
+    "may-city.json": {
+      "url": "https://data.cityofnewyork.us/resource/aq7i-eu5q.json?%24select=sensor_id%2Cflood_start_time%2Cmax_depth_inches&%24where=flood_start_time+%3E%3D+%272026-05-20T04%3A00%3A00%27+AND+flood_start_time+%3C+%272026-05-21T04%3A00%3A00%27&%24order=max_depth_inches+DESC%2Csensor_id&%24limit=50000",
+      "sha256": "fbeff1c0811d409aaa05ab5e99b3c8e137e8bbcf8bd1f9db6dfe64bcd668e3a3",
+      "bytes": 11767,
+      "date": "2026-12-18"
+    },
+    "medians.json": {
+      "url": "https://data.cityofnewyork.us/resource/drep-uzs7.json?%24select=the_geom%2Casset_id%2Cgi_id%2Cstatus%2Casset_type%2Casset_area%2Cconstructe&%24where=within_box%28the_geom%2C40.732101%2C-73.792716%2C40.701221%2C-73.747648%29&%24order=asset_id&%24limit=50000",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "date": "2026-12-18"
+    },
+    "parks.json": {
+      "url": "https://data.cityofnewyork.us/resource/ghu2-eden.json?%24select=the_geom%2Cgispropnum%2Cretired&%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-73.792716+40.701221%2C+-73.747648+40.701221%2C+-73.747648+40.732101%2C+-73.792716+40.732101%2C+-73.792716+40.701221%29%29%27%29&%24order=gispropnum&%24limit=50000",
+      "sha256": "c0ab0d162a9daefaf219872297fb0bc69d654c47a3575ce37015fabed3889c9c",
+      "bytes": 321296,
+      "date": "2026-12-18"
+    },
+    "pavement.json": {
+      "url": "https://data.cityofnewyork.us/resource/i36f-5ih7.json?%24select=the_geom%2Csource_id%2Csub_code%2Cstatus&%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-73.792716+40.701221%2C+-73.747648+40.701221%2C+-73.747648+40.732101%2C+-73.792716+40.732101%2C+-73.792716+40.701221%29%29%27%29&%24order=source_id&%24limit=50000",
+      "sha256": "51eaa4895bbf3c821ea095bf1db1aa773fa4d4528181e156cfc07a73ba5ac0cf",
+      "bytes": 12719265,
+      "date": "2026-12-18"
+    },
+    "rail.json": {
+      "url": "https://data.cityofnewyork.us/resource/anc7-97cy.json?%24select=the_geom%2Csource_id%2Csub_code%2Cstatus&%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-73.792716+40.701221%2C+-73.747648+40.701221%2C+-73.747648+40.732101%2C+-73.792716+40.732101%2C+-73.792716+40.701221%29%29%27%29&%24order=source_id&%24limit=50000",
+      "sha256": "b37aa8ba88f45ebda56f89a4b619c65c9ffaa20acec6c048974962878d3a6d4d",
+      "bytes": 731041,
+      "date": "2026-12-18"
+    },
+    "railbed.json": {
+      "url": "https://data.cityofnewyork.us/resource/dwer-xbgx.json?%24select=the_geom%2Csource_id%2Csub_code%2Cstatus&%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-73.792716+40.701221%2C+-73.747648+40.701221%2C+-73.747648+40.732101%2C+-73.792716+40.732101%2C+-73.792716+40.701221%29%29%27%29&%24order=source_id&%24limit=50000",
+      "sha256": "fd5fc024533c8927e79a7be1a234bd6f1b4a41cdfb504dd88c84cb1b132ec722",
+      "bytes": 56886,
+      "date": "2026-12-18"
+    },
+    "regulated.json": {
+      "url": "https://data.cityofnewyork.us/resource/fm4z-qud6.json?%24select=the_geom%2Casset_id%2Cgi_id%2Cstatus%2Casset_type%2Casset_area%2Cconstructe&%24where=within_box%28the_geom%2C40.732101%2C-73.792716%2C40.701221%2C-73.747648%29&%24order=asset_id&%24limit=50000",
+      "sha256": "b0cd8095fa7a34ea2cdc8416d1861689359ac6012edf2f2ec8e99c26c17d0448",
+      "bytes": 21897,
+      "date": "2026-12-18"
+    },
+    "sensors.json": {
+      "url": "https://data.cityofnewyork.us/resource/kb2e-tjy3.json?%24select=sensor_id%2Clatitude%2Clongitude%2Cdate_installed%2Clowest_point_height_delta_inches%2Ctidally_influenced&%24where=sensor_id+IN+%28%27Q-183rd-st-90th-ave-1lmow0%27%2C%27Q-184th-st-91st-ave-1lmro0%27%2C%27Q-liberty-ave-183rd-st-2msf80%27%2C%27Q-woodhull-ave-193rd-st-2msf80%27%29&%24order=sensor_id&%24limit=50000",
+      "sha256": "9809d4cddd6761a7f0ffec7bf45b0e6dd63704105cb0271860a130a894ac0b9f",
+      "bytes": 814,
+      "date": "2026-12-18"
+    },
+    "streets.json": {
+      "url": "https://data.cityofnewyork.us/resource/inkn-q76z.json?%24select=the_geom%2Cphysicalid%2Cstatus%2Crw_type%2Cfull_street_name%2Cstreetwidth%2Cfrom_level_code%2Cto_level_code%2Csegment_type&%24where=intersects%28the_geom%2C+%27POLYGON+%28%28-73.792716+40.701221%2C+-73.747648+40.701221%2C+-73.747648+40.732101%2C+-73.792716+40.732101%2C+-73.792716+40.701221%29%29%27%29&%24order=physicalid&%24limit=50000",
+      "sha256": "ca636539e8ef5382d0755f64ab0233d723de0edbb47e400bbb1c0348c0ba139d",
+      "bytes": 783344,
+      "date": "2026-12-18"
+    },
+    "x60y451.tif": {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_LongIsland_A24/TIFF/USGS_1M_18_x60y451_NY_LongIsland_A24.tif",
+      "sha256": "5bd260a4cbf45bf9ec7b10089c80fcad3fdc37117fb26af89435cd24e79ad11b",
+      "bytes": 157021442,
+      "date": "2026-12-18"
+    },
+    "x60y452.tif": {
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NY_LongIsland_A24/TIFF/USGS_1M_18_x60y452_NY_LongIsland_A24.tif",
+      "sha256": "28ceef74cf448e76764a515a2b72c1f85fd35244838d47bfc474bcadc0d98e65",
+      "bytes": 160291441,
+      "date": "2026-12-18"
+    }
+  },
+  "processed": {
+    "site.json": {
+      "sha256": "e0e79e633f23beef278f5145bf71b42384d9492bef75606e6c31baeebe6ecc31",
+      "bytes": 9856
+    },
+    "grid.gz": {
+      "sha256": "13467114aab37555b902e6cb6739c63ee03c8eed4d9c2251428c7b4979230ebc",
+      "bytes": 1740282
+    },
+    "buildings.gz": {
+      "sha256": "8c419e01a43f23066954941d8bc01bed381ca3581bdc216bbba57ff4e90bf6d5",
+      "bytes": 801373
+    },
+    "streets.gz": {
+      "sha256": "9a5d34ce3d9aece1d431a2efee6c4bfd6a7e51d8f039bf72b08b21f50983312e",
+      "bytes": 16836
+    },
+    "storms.json": {
+      "sha256": "7170adf2d1f5ac6c20caaa64f9e4892fe7499d11170a20da42f702d35771788e",
+      "bytes": 49353
+    },
+    "catchment.gz": {
+      "sha256": "66093609e12de0d592f9fb6755935b356ae2ba9cb120dc2dcbc42498bea818ed",
+      "bytes": 1561
+    }
+  }
+}

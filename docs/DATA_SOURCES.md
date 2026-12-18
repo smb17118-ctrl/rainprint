@@ -1,0 +1,44 @@
+# Evidence and data provenance
+
+The scenario is a snapshot accessed on December 18, 2026. The [download manifest](../results/inputs.json) records each GET, date, byte count and SHA-256, plus checksums for the processed inputs. All requests are public and read-only. External data retain their source terms. The repository MIT license covers the project software.
+
+## Rebuild
+
+Use Python 3.14 in a local virtual environment named `.venv`, install [the pinned requirements](../data-pipeline/requirements.txt) and run `npm run data`. This recreates the mesh, storm series, inventory, catchment tests and ledger. The initial download includes four large elevation tiles. Subsequent runs read `.cache/raw`. Versioned scenario files are the reproducibility target. A new API snapshot may legitimately change if an agency revises its records.
+
+## Observations
+
+Credit **FloodNet (New York University and The City University of New York)**. Mydlarz et al. (2024), [FloodNet: Low-cost ultrasonic sensors for real-time measurement of hyperlocal, street-level floods in New York City](https://doi.org/10.1029/2023WR036806), Water Resources Research 60, e2023WR036806. See the [measurement method](https://www.floodnet.nyc/methodology), [deployment metadata](https://data.cityofnewyork.us/d/kb2e-tjy3), [event records](https://data.cityofnewyork.us/d/aq7i-eu5q) and [publisher's data description](https://data.cityofnewyork.us/api/views/aq7i-eu5q/files/babcd697-b065-4ef2-8990-fae85df3809f?download=true&filename=Floodnet_Open_Data_-_Data_Description_03.05.2026.pdf). Open city data terms apply.
+
+- The [event schema](https://data.cityofnewyork.us/api/views/aq7i-eu5q) specifies GMT. We use UTC internally and show local New York time in the replay. Samples are nominally one minute apart. We keep the actual second offsets and gaps. Where several QC events fall in a window, the largest peak supplies its comparison profile.
+- The sensor reports depth immediately below its transducer. The [metadata](https://data.cityofnewyork.us/api/views/kb2e-tjy3) describe a height above the nearby low point. Before calibration we selected the lowest street pixel within 12 m of each device and subtract its published offset from modeled water depth, flooring the result at zero. This assumes a locally level water surface and an accurate identification of the low point. No offset is added to the observations.
+- The [records](../results/observations.json) include a citywide query for events beginning on May 20 in local time. A missing Liberty profile in November is unobserved. It provides no evidence of dry conditions. Small events are checks outside the selection process.
+
+## Rainfall
+
+NOAA Multi-Radar/Multi-Sensor System (MRMS), [NODD public archive and reuse terms](https://registry.opendata.aws/noaa-mrms-pds/), accessed December 18, 2026. These are derived time series. NOAA does not endorse Rainprint. We extracted the 0.01-degree pixel containing 183rd Street at 90th Avenue from hourly MultiSensor QPE Pass 2. We split each total in proportion to the four radar-only quarter-hour accumulations, then apply a constant rate in each quarter-hour. An hour without radar weight gets a uniform split. The four-hour May accumulation is a grid estimate, distinct from a street gauge.
+
+[NOAA ASOS one-minute precipitation via the Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/request/asos/1min.phtml) supplies the independent check. These are US federal weather observations, publicly distributed by Iowa State University. Rainprint does not redistribute their site or software. Accumulation timestamps mark interval ends. We convert inches to mm, disclose coverage and prioritize JFK then LaGuardia at 95% or better coverage. Unavailable minutes within an accepted gauge window contribute zero. Airport totals can be very different from the storm over Hollis. See the [NWS New York May event summary](https://www.weather.gov/okx/20260520) for local context.
+
+## Terrain and connectivity
+
+[USGS 3DEP one-metre bare-earth lidar DEMs](https://www.usgs.gov/3d-elevation-program) are public domain. See the [National Map catalogue query](https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Digital%20Elevation%20Model%20%28DEM%29%201%20meter&bbox=-73.8,40.69,-73.74,40.74). Horizontal coordinates are NAD83 / UTM zone 18N (EPSG:26918). Heights are metres NAVD88. We use complete 1 m source tiles, including NYC CMPG 2013 under the sensors. The newer Long Island A24 tiles do not cover the sensors and contribute valid pixels only in the wider search area. No missing heights are synthesized.
+
+The [domain audit](../results/domain.json) uses an 8 m preliminary terrain over a 9.6 km square. A priority flood fills secondary pits to spill, retaining the 24 m radius sag around the target and the scan perimeter as outlets. Steepest descent over eight neighbors, with diagonal distance and a small filling increment to resolve flats, delineates a contributing area. The rectangular 4 m mesh takes this extent plus sensor margins. We repeat the delineation after correcting the rail crossing. Both variants fit entirely. Neither calculation identifies the buried sewer catchment.
+
+A [street-by-street check](../results/crossings.json) samples mapped road and rail crossings and both approaches. At 183rd Street the DEM followed the deck across the yard. [NYC DDC project HWQ1027](https://www.nyc.gov/html/ddc/downloads/pdf/brochures/Hwq1027.pdf) identifies an underpass. The pipeline reconnects its two measured approaches inside the centerline width, preserving the side embankments. The grade beneath the deck is interpolated and requires survey confirmation. Other crossings retained the original DEM. Road cells use the low paved sample to retain gutters. Elsewhere we average the native pixels.
+
+## City layers
+
+The [NYC Open Data FAQ](https://www.nyc.gov/opendata/get-started/FAQs) describes unrestricted use of open data. All layers below were accessed December 18, 2026, under those terms. These are independent analyses. No city agency sponsors the project.
+
+| Layer and publisher | Treatment |
+| --- | --- |
+| OTI [building outlines](https://data.cityofnewyork.us/d/5zhs-2jue) and [field definitions](https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_BuildingFootprints.md) | Building, garage, auxiliary and cantilevered footprints, clipped at the edge. Height above ground is in feet. Where absent it is estimated from stories at 3 m each. Separate building flags restrict exposure counts to main buildings. |
+| City Planning [PLUTO](https://data.cityofnewyork.us/d/64uk-42ks) and [dictionary](https://data.cityofnewyork.us/api/views/64uk-42ks/files/0da609e2-8e7a-45f4-afa9-ee35d9d13893?download=true&filename=pluto_datadictionary.pdf) | Join on the mapped lot number then base lot. Residential means positive residential units. Codes 2 and 4 indicate a full or partial below-grade basement. The code is for a lot and does not prove occupancy. Nearest tax-lot points approximate the block of each non-building pixel. No owner fields were requested. |
+| OTI [street centerlines](https://data.cityofnewyork.us/d/inkn-q76z), [roadbed](https://data.cityofnewyork.us/d/i36f-5ih7) and Parks [properties](https://data.cityofnewyork.us/d/ghu2-eden) | Centerline length sampled at intervals up to 1 m. Paved cells include roadbeds, a one-cell verge and selected commercial, industrial, transport or parking lots. Active parks and land use 09 identify open space. Remaining non-roof cells are a mixed yard proxy. |
+| OTI [rail lines](https://data.cityofnewyork.us/d/anc7-97cy) and [structures](https://data.cityofnewyork.us/d/dwer-xbgx) | Track buffers in land cover, intersections for terrain review. Structure inventory retained for review only. |
+| DEP [catch basins](https://data.cityofnewyork.us/d/2w2g-fk3i) | Snap to paved cells within 8 m, or use original cell if on open ground. A point on a roof is reassigned to the nearest pavement. Collocated grate counts are retained. |
+| DEP green infrastructure [points](https://data.cityofnewyork.us/d/df32-vzax), [regulated](https://data.cityofnewyork.us/d/fm4z-qud6) and [medians](https://data.cityofnewyork.us/d/drep-uzs7) | Keep constructed assets only. Convert area from square feet. Locations without a usable area are disclosed separately. |
+
+The [inventory](../results/inventory.json) reports joining gaps and the raster/vector area comparison. We rasterize on a 1 m intermediate grid, retain building coverage of at least 40% with a center or majority test, and protect mapped carriageways. The public massing mesh stores simplified geometry, roof height, block, area and coarse use flags. It excludes names, addresses, lot IDs and raw individual records. Block labels are approximate hydrologic summaries and carry no assignment of responsibility.
