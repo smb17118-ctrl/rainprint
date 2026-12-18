@@ -114,6 +114,8 @@ export const copyFacts: Record<string, Spec> = {
   smallSites: ui('design/smallSites'),
   feasible: ui('design/smallCases'),
   exhaustive: control('fraction', 'percent 0'),
+  mayHeldWhole: ui('study/mayHeldIn', 'fixed 0'),
+  mayHeld: ui('study/mayHeldIn', 'fixed 2'),
   mayPeak: ui('may/sensorIn/0', 'fixed 2'),
   afterPeak: ui('may/sensorIn/1', 'fixed 2'),
   exposed: ui('may/initial', 'grouped'),

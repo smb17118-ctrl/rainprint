@@ -69,7 +69,7 @@ export function display(input: Primitive, rule: Display): string {
   if (rule === 'two digits') return String(input).padStart(2, '0')
   if (rule === 'grouped') return Math.round(input).toLocaleString('en-US')
   if (rule === 'percent') return String(100 * input)
-  if (rule === 'dollars in millions') return String(input / 1e6)
+  if (rule === 'dollars in millions') return String(Math.round(input * 100) / 1e8)
   if (rule.startsWith('fixed ')) return input.toFixed(n)
   if (rule.startsWith('percent ')) return (input * 100).toFixed(n)
   if (rule.startsWith('millions ')) return (input / 1e6).toFixed(n)

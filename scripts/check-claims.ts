@@ -117,7 +117,7 @@ export function check() {
         }
       }
     const local = existsSync(file)
-    if (!local && file.startsWith('submission/') && !existsSync('submission')) {
+    if (!local && file.startsWith('submission/') && !existsSync('.agent/devpost.in')) {
       // Public checkouts intentionally omit handoff text. Resolve every stored
       // claim above. The local release check also verifies every occurrence.
       continue

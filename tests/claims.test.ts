@@ -8,6 +8,8 @@ import { publications } from '../scripts/public-facts.ts'
 test('Numeric claims must match their source, degree of rounding and visible context', () => {
   const r = new Register()
   const file = 'test.md'
+  assert.equal(display(6000000.000000001, 'dollars in millions'), '6')
+  assert.equal(display(6123456.78, 'dollars in millions'), '6.12345678')
   const a = prose(
     'Rainprint\nDepth **{{@measured}} in** for [the block](https://example.org/2026).',
     r,

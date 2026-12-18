@@ -57,6 +57,7 @@ export function interfaceRecord() {
   const study = existsSync('results/validation.json') ? json<Study>('results/validation.json') : null
   const suite = existsSync('results/suite.json') ? json<Suite>('results/suite.json') : null
   const projected = domain.crs
+  const mayHeld = study?.held.pairs.find((p) => p.storm === featured && p.sensor === 0)
   const sample = suite?.models.find((r) => r.storm === featured && r.plan === 'base')
   const plan = suite?.models.find((r) => r.storm === featured && r.plan === 'showcase')
   const published =
@@ -138,6 +139,7 @@ export function interfaceRecord() {
         minimumPct: 100 * tolerances.share,
       },
       forcingPct: rainfall.map((h) => Math.round(100 * (h - 1))),
+      ...(mayHeld ? { mayHeldIn: mayHeld.model / INCH } : {}),
       depthHits: study?.held.pooled.depthHits ?? null,
       timingHits: study?.held.pooled.timeHits ?? null,
     },
