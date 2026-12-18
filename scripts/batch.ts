@@ -9,7 +9,7 @@ import { folder, json } from './local-site.ts'
 import { designStorms, type Candidate, type Treatment } from '../src/model/hydrology.ts'
 import { sum } from '../src/model/statistics.ts'
 import { candidateKey } from '../src/model/protocol.ts'
-import type { Run } from '../src/model/simulate.ts'
+import type { Run, Hooks } from '../src/model/simulate.ts'
 import type { Storm } from '../src/model/site.ts'
 import { record } from './reference.ts'
 import P from '../src/model/parameters.json' with { type: 'json' }
@@ -86,12 +86,20 @@ export function ready(job: Experiment) {
     ['run.json', 'frames.gz', 'peak.bin'].every((f) => existsSync(dir + f))
   )
 }
-function execute(job: Experiment) {
+export function execute(job: Experiment, hooks: Hooks = {}) {
   if (ready(job)) return
   const original = events.find((s) => s.id === job.storm)!
   if (!original) throw new Error('Unknown storm')
   const forced = force(original, job.forcing)
-  const { run } = record(job.storm, job.factor, job.candidate, job.edits, identifier(job), {}, forced)
+  const { run } = record(
+    job.storm,
+    job.factor,
+    job.candidate,
+    job.edits,
+    identifier(job),
+    hooks,
+    forced,
+  )
   if (!Number.isFinite(run.budget.relative) || run.budget.relative > 1e-9 || run.budget.clip !== 0)
     throw new Error('Batch budget check')
   writeFileSync(runPath(job) + 'complete', hash(job))

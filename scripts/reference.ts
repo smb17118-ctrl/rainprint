@@ -43,6 +43,7 @@ export function record(
   // Auxiliary record of the worst one-minute FD2321 hazard rating. This
   // observer never modifies the flow state, fitting inputs or selection.
   const hazard = factor === 1 ? new Float32Array(mesh.nx * mesh.ny) : null
+  const schedule: number[][] = []
   const start = performance.now()
   let max = 0,
     peak = 0,
@@ -51,6 +52,10 @@ export function record(
   const { run, state } = simulate(mesh, footprints, storm, {
     ...batchHooks(),
     ...hooks,
+    before: (st, dt, rate) => {
+      if (storm.kind === 'design' && factor === 1 && !edits.length) schedule.push([dt, rate])
+      hooks.before?.(st, dt, rate)
+    },
     minute: (st, m, s) => {
       hooks.minute?.(st, m, s)
       if (hazard) {
@@ -77,6 +82,7 @@ export function record(
   const directory = '.cache/runs/' + prefix + '-' + mesh.dx + '/'
   mkdirSync(directory, { recursive: true })
   writeFileSync(directory + 'peak.bin', new Uint8Array(state.flow.peak.buffer))
+  if (schedule.length) writeFileSync(directory + 'schedule.json', JSON.stringify(schedule))
   if (hazard) writeFileSync(directory + 'hazard.bin', new Uint8Array(hazard.buffer))
   const data = packFrames(mesh.nx, mesh.ny, frames)
   writeFileSync(directory + 'frames.gz', data)
