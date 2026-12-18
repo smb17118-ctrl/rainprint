@@ -124,6 +124,18 @@ shot(
   async (p) => p.locator('#tab-trace').click(),
 )
 const timecode = (n: number) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0')
+if (process.argv.includes('--manifest')) {
+  const cues = shots.map((s) => ({
+    start: timecode(s.start),
+    end: timecode(s.start + s.duration),
+    copy: (s.act + ' — ' + s.line)
+      .replace('1.75 inches', '{{@sewerRate}} inches')
+      .replace('MAY 20, 2026', 'MAY {{@mayDay}}, {{@mayYear}}')
+      .replace(peak.peakIn.toFixed(2) + ' inches', '{{@measured}} inches'),
+  }))
+  writeFileSync('results/film.json', JSON.stringify({ seconds, fps, cues }, null, 2) + '\n')
+  process.exit(0)
+}
 const notes = shots
   .map(
     (s) =>

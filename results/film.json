@@ -1,0 +1,51 @@
+{
+  "seconds": 52,
+  "fps": 12,
+  "cues": [
+    {
+      "start": "0:00",
+      "end": "0:06",
+      "copy": "HOLLIS, QUEENS — New York designs new sewers for {{@sewerRate}} inches of rain per hour."
+    },
+    {
+      "start": "0:06",
+      "end": "0:12",
+      "copy": "A FLOODNET MEASUREMENT · MAY {{@mayDay}}, {{@mayYear}} — A street sensor here measured {{@measured}} inches of standing water."
+    },
+    {
+      "start": "0:12",
+      "end": "0:18",
+      "copy": "TRACE · COMPARE THE CURVES — The sensor falls back to zero. The blue model curve stays too high."
+    },
+    {
+      "start": "0:18",
+      "end": "0:23",
+      "copy": "TRACE · THE NEIGHBORHOOD — Check another street before trusting a local match."
+    },
+    {
+      "start": "0:23",
+      "end": "0:28",
+      "copy": "FIX · TEST AN ASSUMPTION — What changes if drains can take more water?"
+    },
+    {
+      "start": "0:28",
+      "end": "0:36",
+      "copy": "FIX · MATCHED COARSE PREVIEWS — Two runs on the same grid isolate the effect of drainage capacity."
+    },
+    {
+      "start": "0:36",
+      "end": "0:41",
+      "copy": "PROVE · CHECK THE PHYSICS — Conservation and known solutions test the solver itself."
+    },
+    {
+      "start": "0:41",
+      "end": "0:46",
+      "copy": "PROVE · CHECK THE STREET — A physics test cannot tell us how well the next storm will match."
+    },
+    {
+      "start": "0:46",
+      "end": "0:52",
+      "copy": "RAINPRINT · AI-ASSISTED DESIGN AND IMPLEMENTATION — Every flood has a rainprint. Trace it. Fix it. Prove it."
+    }
+  ]
+}

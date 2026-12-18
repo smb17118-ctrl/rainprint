@@ -1,0 +1,294 @@
+{
+  "context": "Derived by scripts/interface.ts from the indicated sources. Interface settings and labels are part of the design, not field observations.",
+  "configuration": {
+    "engine": "GPT-6",
+    "cpuPrecision": "Float64",
+    "webgl": "webgl2",
+    "dataCheck": "e2e:live",
+    "format": "A4",
+    "registeredPractices": 7,
+    "tourSeconds": 60,
+    "chapters": 6,
+    "depthKey": {
+      "metric": [
+        "2",
+        "10",
+        "30",
+        "60",
+        "120+"
+      ],
+      "us": [
+        "1",
+        "4",
+        "12",
+        "24",
+        "48+"
+      ]
+    },
+    "usGallonsPerM3": 264.172052,
+    "thresholdsIn": [
+      4,
+      12,
+      24
+    ],
+    "pageCount": 5,
+    "sheets": [
+      {
+        "name": "Preliminary engineering report",
+        "page": 1
+      },
+      {
+        "name": "Site plan and legend",
+        "page": 2
+      },
+      {
+        "name": "Cost and drainage checks",
+        "page": 3
+      },
+      {
+        "name": "Scenario comparison",
+        "page": 4
+      },
+      {
+        "name": "Engineering basis",
+        "page": 5
+      }
+    ],
+    "zero": 0,
+    "fullScalePercent": 100,
+    "halfScalePercent": 50,
+    "initialPlayback": 1,
+    "sensorNumber": 1,
+    "mapDimensions": [
+      "2D",
+      "3D"
+    ],
+    "levelNames": [
+      "L0",
+      "L1"
+    ],
+    "drawNumber": "C-01",
+    "planGrid": "NAD83  /  UTM ZONE 18N",
+    "projected": "EPSG:26918",
+    "sensorCount": 4,
+    "sites": [
+      "183rd St / 90th Ave",
+      "184th St / 91st Ave",
+      "Liberty Ave / 183rd St",
+      "Woodhull Ave / 193rd St"
+    ],
+    "priceYear": "2025",
+    "inletReference": "HEC-22",
+    "terrainReference": "3DEP",
+    "hazardReference": "FD2321",
+    "nodeMajor": 24,
+    "designBudgets": [
+      2000000,
+      6000000
+    ],
+    "quickSeconds": 45
+  },
+  "dates": {
+    "featured": "2026-05-20",
+    "primary": "183rd St / 90th Ave",
+    "firstSensor": "Q-183rd-st-90th-ave-1lmow0"
+  },
+  "events": [
+    {
+      "id": "2025-10-30",
+      "kind": "event",
+      "utc": "2025-10-30T18:00:00Z",
+      "duration": 300,
+      "mm": 45.3,
+      "inches": 1.7834645669291338,
+      "sensorPeaksIn": [
+        11.61,
+        11.61,
+        19.96,
+        19.17
+      ]
+    },
+    {
+      "id": "2026-05-20",
+      "kind": "event",
+      "utc": "2026-05-20T22:00:00Z",
+      "duration": 240,
+      "mm": 52.1,
+      "inches": 2.051181102362205,
+      "sensorPeaksIn": [
+        46.14,
+        32.09,
+        39.65,
+        37.56
+      ]
+    },
+    {
+      "id": "2026-08-20",
+      "kind": "event",
+      "utc": "2026-08-20T21:00:00Z",
+      "duration": 240,
+      "mm": 62.8,
+      "inches": 2.47244094488189,
+      "sensorPeaksIn": [
+        24.06,
+        19.37,
+        31.3,
+        27.09
+      ]
+    },
+    {
+      "id": "2026-11-12",
+      "kind": "event",
+      "utc": "2026-11-12T16:00:00Z",
+      "duration": 720,
+      "mm": 61.2,
+      "inches": 2.409448818897638,
+      "sensorPeaksIn": [
+        7.28,
+        7.01,
+        null,
+        7.2
+      ]
+    },
+    {
+      "id": "2026-08-23",
+      "kind": "check",
+      "utc": "2026-08-23T10:00:00Z",
+      "duration": 180,
+      "mm": 27.3,
+      "inches": 1.0748031496062993,
+      "sensorPeaksIn": [
+        null,
+        null,
+        null,
+        1.5
+      ]
+    },
+    {
+      "id": "2026-09-27",
+      "kind": "check",
+      "utc": "2026-09-27T00:00:00Z",
+      "duration": 240,
+      "mm": 6.7,
+      "inches": 0.26377952755905515,
+      "sensorPeaksIn": [
+        0.67,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "limited",
+      "kind": "design",
+      "utc": "",
+      "duration": 60,
+      "mm": 44.958,
+      "inches": 1.77,
+      "sensorPeaksIn": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "moderate",
+      "kind": "design",
+      "utc": "",
+      "duration": 60,
+      "mm": 54.102,
+      "inches": 2.13,
+      "sensorPeaksIn": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "extreme",
+      "kind": "design",
+      "utc": "",
+      "duration": 60,
+      "mm": 92.964,
+      "inches": 3.66,
+      "sensorPeaksIn": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "ida",
+      "kind": "design",
+      "utc": "",
+      "duration": 60,
+      "mm": 80.00999999999999,
+      "inches": 3.15,
+      "sensorPeaksIn": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "study": {
+    "sensorEvents": 15,
+    "folds": 4,
+    "trainingStorms": 3,
+    "candidates": 16,
+    "controlEvents": 2,
+    "designStorms": 4,
+    "protocols": [
+      "2025-10-30",
+      "2026-05-20",
+      "2026-08-20",
+      "2026-11-12",
+      "2026-08-23",
+      "2026-09-27"
+    ],
+    "tolerances": {
+      "depthPct": 30,
+      "timeMin": 15,
+      "minimumPct": 60
+    },
+    "forcingPct": [
+      -20,
+      0,
+      20
+    ],
+    "depthHits": null,
+    "timingHits": null
+  },
+  "checks": {
+    "labels": [
+      "A1",
+      "A2",
+      "A3a",
+      "A3b",
+      "A4",
+      "A5",
+      "A6",
+      "B1",
+      "P1",
+      "G1"
+    ],
+    "count": 10,
+    "passed": 10
+  },
+  "design": {
+    "rounds": 12,
+    "controls": 200,
+    "moreEffective": 11,
+    "smallCases": 32,
+    "smallSites": 6,
+    "reductionVsMeanPercent": 62.858564189605445,
+    "plans": 3,
+    "publishedRuns": 4,
+    "complete": false
+  },
+  "may": null
+}

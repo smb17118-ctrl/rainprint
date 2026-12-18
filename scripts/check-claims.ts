@@ -1,0 +1,147 @@
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import assert from 'node:assert/strict'
+import { appCopy } from './copy.ts'
+import { bindApp, Register, inputs, type Facts, type Usage } from './claims.ts'
+import { prose, timedScript, verifyWords, copyFacts } from './writing.ts'
+import { publications } from './public-facts.ts'
+import { interfaceRecord } from './interface.ts'
+import { live } from '../src/data.ts'
+
+const ledger = 'docs/claims.json'
+const summary = 'results/interface.json'
+const load = (file: string) => readFileSync(file, 'utf8').replaceAll('\r\n', '\n')
+const book = <T>(file: string) => JSON.parse(load(file)) as T
+const encode = (v: unknown) => JSON.stringify(v, null, 2) + '\n'
+const releaseFiles = ['README.md', 'submission/DEVPOST.md', 'submission/script.md'] as const
+type Medium = (typeof releaseFiles)[number]
+type Film = { cues: { start: string; end: string; copy: string }[]; seconds: number; fps: number }
+const runtime = {
+  scope:
+    'Literal UI, README, Devpost and video copy are indexed by file and line. Live chart ticks, user edits, synthetic design inputs and sensor values are outputs, described below by the series or function that generates them.',
+  precipitation:
+    'results/interface.json#/events. Rain profiles and reported depths use the exact storms.json archive pinned by results/inputs.json#/processed/storms.json. Display clocks use America/New_York or elapsed minutes for design events.',
+  geometry:
+    'results/domain.json and results/inventory.json, plus the site and grid hashes in results/inputs.json. Cell positions, block numbers, asset IDs and projection coordinates come from those files.',
+  reference:
+    'results/suite.json#/models. Each row pins a complete time series and map with separate dataHash and mapHash. tests/suite.test.ts checks decoded cells against offset-corrected hydrographs and verifies every reported maximum and budget.',
+  evaluation:
+    'results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero.',
+  solver:
+    'results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.',
+  rainprint:
+    'results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.',
+  placement:
+    'results/optimizer.json and results/placements.json. Every dot in the control figure is one sample. The site and unit-price checks reprice the stored plans. User paintings are priced from the same parameter register.',
+  previews:
+    'Live counts and monetary changes depend on user input. src/model/metrics.ts, impact.ts, practices.ts and optimize.ts compute them. The reference grid never inherits results from user edits.',
+  units:
+    'results/interface.json#/configuration. Metric storage uses m³. US display multiplies by usGallonsPerM3 and rounds to whole gallons. Sensor depth divides metres by 0.0254 for inches. Tooltips specify local precision.',
+  video:
+    'results/film.json records the cue boundaries and linked caption inputs. Dynamic numbers shown by the filmed interface use the same models, dates and display functions as the live application.',
+}
+type Ledger = {
+  publications: typeof publications
+  facts: Facts
+  ui: Usage[]
+  media: Record<Medium, Usage[]>
+  runtime: typeof runtime
+}
+function filmCopy(r: Register) {
+  const file = 'submission/script.md'
+  const film = book<Film>('results/film.json')
+  const seconds = (t: string) => {
+    assert(/^\d+:\d\d$/.test(t) && Number(t.split(':')[1]) < 60, 'Invalid film time ' + t)
+    return Number(t.split(':')[0]) * 60 + Number(t.split(':')[1])
+  }
+  let end = 0
+  for (const cue of film.cues) {
+    assert.equal(seconds(cue.start), end, 'Gap or overlap in video cues')
+    end = seconds(cue.end)
+    assert(end > seconds(cue.start))
+  }
+  assert(film.seconds === end && end > 0 && end <= 180)
+  const script = timedScript(film.cues, r)
+  const body =
+    '# Rainprint · caption script\n\n' + script.map((c) => c.text).join('\n') + '\n\n' + live + '\n'
+  const uses = script.map(({ usage }, i) => ({ ...usage, file, line: i + 3 }))
+  verifyWords(file, body, uses, r)
+  return { body, uses }
+}
+
+export function update() {
+  const uiRecord = interfaceRecord()
+  const other = inputs()
+  const custodian = new Register((file) => (file === summary ? uiRecord : other(file)))
+  const ui = bindApp(appCopy(), custodian)
+  const readme = prose(load('.agent/readme.in'), custodian, 'README.md')
+  const devpost = prose(load('.agent/devpost.in'), custodian, 'submission/DEVPOST.md')
+  const film = filmCopy(custodian)
+  const media = {
+    'README.md': readme.uses,
+    'submission/DEVPOST.md': devpost.uses,
+    'submission/script.md': film.uses,
+  }
+  const record: Ledger = { publications, facts: custodian.facts, ui, media, runtime }
+  // All private templates must resolve before updating any output.
+  const files = [readme, devpost, film]
+  for (const [i, file] of releaseFiles.entries())
+    verifyWords(file, files[i].body, media[file], custodian)
+  writeFileSync(summary, encode(uiRecord))
+  for (const [i, file] of releaseFiles.entries()) writeFileSync(file, files[i].body)
+  writeFileSync(ledger, encode(record))
+}
+
+export function check() {
+  const record = book<Ledger>(ledger)
+  const r = new Register()
+  assert.deepEqual(record.publications, publications, 'External citation changed')
+  assert.deepEqual(record.runtime, runtime, 'Numeric output documentation changed')
+  assert.deepEqual(book(summary), interfaceRecord(), 'Interface evidence is not current')
+  r.audit(record.facts)
+  const ui = bindApp(appCopy(), r)
+  assert.deepEqual(record.ui, ui, 'Untracked numeric interface copy')
+  const cueSheet = filmCopy(r)
+  assert.deepEqual(record.media['submission/script.md'], cueSheet.uses)
+  let checked = 0,
+    privateFiles = 0
+  for (const file of releaseFiles) {
+    const uses = record.media[file]
+    assert(Array.isArray(uses) && uses.length, 'No evidence for ' + file)
+    for (const use of uses)
+      for (const id of use.claims) {
+        if (id.startsWith('copy.')) {
+          const spec = copyFacts[id.slice(5)]
+          assert(spec, 'Unknown registered name ' + id)
+          r.add(id, ...spec)
+        }
+      }
+    const local = existsSync(file)
+    if (!local && file.startsWith('submission/') && !existsSync('submission')) {
+      // Public checkouts intentionally omit handoff text. Resolve every stored
+      // claim above. The local release check also verifies every occurrence.
+      continue
+    }
+    const value = load(file)
+    if (file === 'submission/script.md')
+      assert.equal(value, cueSheet.body, 'Movie captions and script differ')
+    checked += verifyWords(file, value, uses, r)
+    if (file.startsWith('submission/')) privateFiles++
+  }
+  assert.deepEqual(r.facts, record.facts, 'The ledger has missing or unused fields')
+  console.log(
+    'Claim check passed.',
+    Object.keys(r.facts).length,
+    'fields,',
+    ui.length,
+    'interface fragments,',
+    checked,
+    'document numbers and',
+    privateFiles,
+    'private texts.',
+  )
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.includes('--write')) update()
+  check()
+}

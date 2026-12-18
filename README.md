@@ -12,10 +12,10 @@ A browser-based stormwater study asks where to intercept rain before it collects
 
 The FloodNet sensor at 183rd Street and 90th Avenue [recorded 46.14 inches of water](results/observations.json) on May 20, 2026. Open the replay and move either time cursor. White shows FloodNet measurements. Blue shows the shallow-water solution. The model can miss the recession even when it gets close to a measured peak.
 
-This first release supports sensor inspection, drainage experiments and solver checks. The replay uses a preliminary uniform drainage assumption. It has no independent storm validation yet.
+The latest research build uses mapped inlets. The [comparison protocol](docs/PROTOCOL.md) defines the test before any model is selected.
 
 - **Trace** the measured rise at each sensor in the storm replay.
-- **Fix** changes drainage capacity and runs a matched pair of coarse simulations on your device.
+- **Fix** prices a site plan and runs a matched pair of coarse simulations on your device. Explore the [placement controls](docs/DESIGN_RESULTS.md).
 - **Prove** compares depth curves with available observations and opens the numerical scorecard.
 
 ## Reproduce
@@ -29,7 +29,7 @@ npm run verify
 npm run dev
 ```
 
-Use `npm run e2e` after the production build or `npm run e2e:live` for the public site. See [Data sources](docs/DATA_SOURCES.md) to rebuild inputs from public records. Use `npm run reference -- 2026-05-20 4` to regenerate the initial coarse replay. The second argument is the aggregation factor relative to the source mesh.
+Use `npm run e2e` after the production build or `npm run e2e:live` for the public site. See [Data sources](docs/DATA_SOURCES.md) to rebuild inputs from public records. Use `npm run analysis` for the full numerical study. This is a long offline computation. See the [selection protocol](docs/PROTOCOL.md) and [design experiment](docs/OPTIMIZATION.md).
 
 ## Evidence
 

@@ -1,0 +1,1241 @@
+{
+  "publications": {
+    "newSewers": {
+      "url": "https://www.bers.nyc.gov/assets/dep/downloads/pdf/water/stormwater/2024-stormwater-analysis-report.pdf#page=10",
+      "accessed": "2026-12-18",
+      "quote": "new sewer construction citywide is set to capture 1.75 inches of rainfall per hour",
+      "scope": "NYC DEP design level for new construction, not measured capacity at this block."
+    },
+    "priority": {
+      "url": "https://www.bers.nyc.gov/assets/dep/downloads/pdf/water/stormwater/2024-stormwater-analysis-report.pdf#page=8",
+      "accessed": "2026-12-18",
+      "quote": "roughly $1 billion per year, it would take approximately 30 years",
+      "scope": "Priority areas citywide at the stated capital spending rate."
+    },
+    "pilot": {
+      "url": "https://www.nyc.gov/site/dep/news/25-031/mayor-adams-nyc-department-environmental-protection-delivered-historic-progress-climate",
+      "accessed": "2026-12-18",
+      "quote": "at a cost of $6 million, at the NYCHA South Jamaica Houses",
+      "scope": "Separate built project used for budget context only."
+    },
+    "pilotStorage": {
+      "url": "https://www.nyc.gov/site/dep/news/25-031/mayor-adams-nyc-department-environmental-protection-delivered-historic-progress-climate",
+      "accessed": "2026-12-18",
+      "quote": "capture 330,000 gallons per rain event",
+      "scope": "Reported storage capacity, not a measured reduction in Hollis."
+    },
+    "idaRain": {
+      "url": "https://www.nyc.gov/site/em/about/press-releases/20210902_pr_nycem_updates-new-yorkers-on--response-to-flash-flooding.page",
+      "accessed": "2026-12-18",
+      "quote": "Central Park broke its all-time 1-hour rainfall rate with 3.15 inches of rain",
+      "scope": "New York City Emergency Management, September 2021."
+    },
+    "idaDate": {
+      "url": "https://www.nyc.gov/site/em/about/press-releases/20210902_pr_nycem_updates-new-yorkers-on--response-to-flash-flooding.page",
+      "accessed": "2026-12-18",
+      "quote": "September 2, 2021",
+      "scope": "Date of the bulletin about the preceding day."
+    },
+    "lives": {
+      "url": "https://www.nyc.gov/assets/cdbgdr/documents/nyc-hurricane-ida-action-plan-08-26-22.pdf#page=25",
+      "accessed": "2026-12-18",
+      "quote": "PTC Ida took the lives of 13 NYC residents, 11 of whom were residents of cellar or basement subgrade apartments.",
+      "scope": "New York City disaster recovery action plan, citywide."
+    },
+    "exposure": {
+      "url": "https://repository.tudelft.nl/file/File_0e7d8de9-fa4b-4893-af18-765a13c9cdac#page=4",
+      "accessed": "2026-12-18",
+      "quote": "1.81 billion people (23% of world population) are directly exposed to 1-in-100-year floods",
+      "scope": "Rentschler, Salhab and Jafino. Includes more than rainfall-driven flooding."
+    }
+  },
+  "facts": {
+    "event1": {
+      "source": "results/observations.json#/storms/1/id",
+      "format": "as written",
+      "value": "2026-05-20"
+    },
+    "levelNames/0": {
+      "source": "results/interface.json#/configuration/levelNames/0",
+      "format": "token 0",
+      "value": "0"
+    },
+    "levelNames/1": {
+      "source": "results/interface.json#/configuration/levelNames/1",
+      "format": "token 0",
+      "value": "1"
+    },
+    "mapDimensions/0": {
+      "source": "results/interface.json#/configuration/mapDimensions/0",
+      "format": "token 0",
+      "value": "2"
+    },
+    "event0": {
+      "source": "results/observations.json#/storms/0/id",
+      "format": "as written",
+      "value": "2025-10-30"
+    },
+    "event2": {
+      "source": "results/observations.json#/storms/2/id",
+      "format": "as written",
+      "value": "2026-08-20"
+    },
+    "event3": {
+      "source": "results/observations.json#/storms/3/id",
+      "format": "as written",
+      "value": "2026-11-12"
+    },
+    "event4": {
+      "source": "results/observations.json#/storms/4/id",
+      "format": "as written",
+      "value": "2026-08-23"
+    },
+    "event5": {
+      "source": "results/observations.json#/storms/5/id",
+      "format": "as written",
+      "value": "2026-09-27"
+    },
+    "zero": {
+      "source": "results/interface.json#/configuration/zero",
+      "format": "as written",
+      "value": "0"
+    },
+    "designGrid": {
+      "source": "results/optimizer.json#/dx",
+      "format": "as written",
+      "value": "32"
+    },
+    "mapDimensions/1": {
+      "source": "results/interface.json#/configuration/mapDimensions/1",
+      "format": "token 0",
+      "value": "3"
+    },
+    "depthPct": {
+      "source": "results/interface.json#/study/tolerances/depthPct",
+      "format": "as written",
+      "value": "30"
+    },
+    "timeMin": {
+      "source": "results/interface.json#/study/tolerances/timeMin",
+      "format": "as written",
+      "value": "15"
+    },
+    "forcing0": {
+      "source": "results/interface.json#/study/forcingPct/0",
+      "format": "absolute",
+      "value": "20"
+    },
+    "forcing2": {
+      "source": "results/interface.json#/study/forcingPct/2",
+      "format": "absolute",
+      "value": "20"
+    },
+    "streetName": {
+      "source": "results/interface.json#/configuration/sites/0",
+      "format": "token 0",
+      "value": "183"
+    },
+    "depthKey/metric/0": {
+      "source": "results/interface.json#/configuration/depthKey/metric/0",
+      "format": "token 0",
+      "value": "2"
+    },
+    "depthKey/metric/1": {
+      "source": "results/interface.json#/configuration/depthKey/metric/1",
+      "format": "token 0",
+      "value": "10"
+    },
+    "depthKey/metric/2": {
+      "source": "results/interface.json#/configuration/depthKey/metric/2",
+      "format": "token 0",
+      "value": "30"
+    },
+    "depthKey/metric/3": {
+      "source": "results/interface.json#/configuration/depthKey/metric/3",
+      "format": "token 0",
+      "value": "60"
+    },
+    "depthKey/metric/4": {
+      "source": "results/interface.json#/configuration/depthKey/metric/4",
+      "format": "token 0",
+      "value": "120"
+    },
+    "depthKey/us/0": {
+      "source": "results/interface.json#/configuration/depthKey/us/0",
+      "format": "token 0",
+      "value": "1"
+    },
+    "depthKey/us/1": {
+      "source": "results/interface.json#/configuration/depthKey/us/1",
+      "format": "token 0",
+      "value": "4"
+    },
+    "depthKey/us/2": {
+      "source": "results/interface.json#/configuration/depthKey/us/2",
+      "format": "token 0",
+      "value": "12"
+    },
+    "depthKey/us/3": {
+      "source": "results/interface.json#/configuration/depthKey/us/3",
+      "format": "token 0",
+      "value": "24"
+    },
+    "depthKey/us/4": {
+      "source": "results/interface.json#/configuration/depthKey/us/4",
+      "format": "token 0",
+      "value": "48"
+    },
+    "drawNumber": {
+      "source": "results/interface.json#/configuration/drawNumber",
+      "format": "token 0",
+      "value": "01"
+    },
+    "sensorNumber": {
+      "source": "results/interface.json#/configuration/sensorNumber",
+      "format": "as written",
+      "value": "1"
+    },
+    "datum": {
+      "source": "results/interface.json#/configuration/planGrid",
+      "format": "token 0",
+      "value": "83"
+    },
+    "utmZone": {
+      "source": "results/interface.json#/configuration/planGrid",
+      "format": "token 1",
+      "value": "18"
+    },
+    "pageCountPadded": {
+      "source": "results/interface.json#/configuration/pageCount",
+      "format": "two digits",
+      "value": "05"
+    },
+    "thresholdsIn/1": {
+      "source": "results/interface.json#/configuration/thresholdsIn/1",
+      "format": "as written",
+      "value": "12"
+    },
+    "thresholdsIn/0": {
+      "source": "results/interface.json#/configuration/thresholdsIn/0",
+      "format": "as written",
+      "value": "4"
+    },
+    "hazardReference": {
+      "source": "results/interface.json#/configuration/hazardReference",
+      "format": "token 0",
+      "value": "2321"
+    },
+    "priceYear": {
+      "source": "results/interface.json#/configuration/priceYear",
+      "format": "as written",
+      "value": "2025"
+    },
+    "minimumPct": {
+      "source": "results/interface.json#/study/tolerances/minimumPct",
+      "format": "as written",
+      "value": "60"
+    },
+    "referenceGrid": {
+      "source": "results/domain.json#/dx",
+      "format": "as written",
+      "value": "4"
+    },
+    "terrainReference": {
+      "source": "results/interface.json#/configuration/terrainReference",
+      "format": "token 0",
+      "value": "3"
+    },
+    "inletReference": {
+      "source": "results/interface.json#/configuration/inletReference",
+      "format": "token 0",
+      "value": "22"
+    },
+    "tourSeconds": {
+      "source": "results/interface.json#/configuration/tourSeconds",
+      "format": "as written",
+      "value": "60"
+    },
+    "initialPlayback": {
+      "source": "results/interface.json#/configuration/initialPlayback",
+      "format": "as written",
+      "value": "1"
+    },
+    "sensorCount": {
+      "source": "results/interface.json#/configuration/sensorCount",
+      "format": "as written",
+      "value": "4"
+    },
+    "fullScalePercent": {
+      "source": "results/interface.json#/configuration/fullScalePercent",
+      "format": "as written",
+      "value": "100"
+    },
+    "halfScalePercent": {
+      "source": "results/interface.json#/configuration/halfScalePercent",
+      "format": "as written",
+      "value": "50"
+    },
+    "copy.street": {
+      "source": "results/interface.json#/configuration/sites/0",
+      "format": "token 0",
+      "value": "183"
+    },
+    "copy.avenue": {
+      "source": "results/interface.json#/configuration/sites/0",
+      "format": "token 1",
+      "value": "90"
+    },
+    "copy.measured": {
+      "source": "results/observations.json#/storms/1/peaks/0",
+      "format": "fixed 2",
+      "value": "46.14"
+    },
+    "copy.mayDay": {
+      "source": "results/interface.json#/dates/featured",
+      "format": "token 2",
+      "value": "20"
+    },
+    "copy.mayYear": {
+      "source": "results/interface.json#/dates/featured",
+      "format": "token 0",
+      "value": "2026"
+    },
+    "copy.node": {
+      "source": "results/interface.json#/configuration/nodeMajor",
+      "format": "as written",
+      "value": "24"
+    },
+    "copy.e2e": {
+      "source": "results/interface.json#/configuration/dataCheck",
+      "format": "token 0",
+      "value": "2"
+    },
+    "copy.cpu": {
+      "source": "results/interface.json#/configuration/cpuPrecision",
+      "format": "token 0",
+      "value": "64"
+    },
+    "copy.webgl": {
+      "source": "results/interface.json#/configuration/webgl",
+      "format": "token 0",
+      "value": "2"
+    },
+    "clock.start0": {
+      "source": "results/film.json#/cues/0/start",
+      "format": "as written",
+      "value": "0:00"
+    },
+    "clock.end0": {
+      "source": "results/film.json#/cues/0/end",
+      "format": "as written",
+      "value": "0:06"
+    },
+    "copy.sewerRate": {
+      "source": "publications/newSewers",
+      "format": "token 0",
+      "value": "1.75"
+    },
+    "clock.start1": {
+      "source": "results/film.json#/cues/1/start",
+      "format": "as written",
+      "value": "0:06"
+    },
+    "clock.end1": {
+      "source": "results/film.json#/cues/1/end",
+      "format": "as written",
+      "value": "0:12"
+    },
+    "clock.start2": {
+      "source": "results/film.json#/cues/2/start",
+      "format": "as written",
+      "value": "0:12"
+    },
+    "clock.end2": {
+      "source": "results/film.json#/cues/2/end",
+      "format": "as written",
+      "value": "0:18"
+    },
+    "clock.start3": {
+      "source": "results/film.json#/cues/3/start",
+      "format": "as written",
+      "value": "0:18"
+    },
+    "clock.end3": {
+      "source": "results/film.json#/cues/3/end",
+      "format": "as written",
+      "value": "0:23"
+    },
+    "clock.start4": {
+      "source": "results/film.json#/cues/4/start",
+      "format": "as written",
+      "value": "0:23"
+    },
+    "clock.end4": {
+      "source": "results/film.json#/cues/4/end",
+      "format": "as written",
+      "value": "0:28"
+    },
+    "clock.start5": {
+      "source": "results/film.json#/cues/5/start",
+      "format": "as written",
+      "value": "0:28"
+    },
+    "clock.end5": {
+      "source": "results/film.json#/cues/5/end",
+      "format": "as written",
+      "value": "0:36"
+    },
+    "clock.start6": {
+      "source": "results/film.json#/cues/6/start",
+      "format": "as written",
+      "value": "0:36"
+    },
+    "clock.end6": {
+      "source": "results/film.json#/cues/6/end",
+      "format": "as written",
+      "value": "0:41"
+    },
+    "clock.start7": {
+      "source": "results/film.json#/cues/7/start",
+      "format": "as written",
+      "value": "0:41"
+    },
+    "clock.end7": {
+      "source": "results/film.json#/cues/7/end",
+      "format": "as written",
+      "value": "0:46"
+    },
+    "clock.start8": {
+      "source": "results/film.json#/cues/8/start",
+      "format": "as written",
+      "value": "0:46"
+    },
+    "clock.end8": {
+      "source": "results/film.json#/cues/8/end",
+      "format": "as written",
+      "value": "0:52"
+    }
+  },
+  "ui": [
+    {
+      "file": "src/data.ts",
+      "line": 19,
+      "claims": [
+        "event1"
+      ],
+      "fingerprint": "9398ed39585376c99e3fb15bd748538403170f692ef0aaa5f536636c0ad336b4"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 45,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 45,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 45,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 45,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 45,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 386,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 386,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 386,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 433,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 638,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 638,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/main.ts",
+      "line": 793,
+      "claims": [
+        "mapDimensions/0"
+      ],
+      "fingerprint": "8ba5edea7e581b10337de76b0557548a83301369766d9db2c63fd8db0a7cb03f"
+    },
+    {
+      "file": "src/model/hydrology.ts",
+      "line": 10,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/model/hydrology.ts",
+      "line": 10,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/model/hydrology.ts",
+      "line": 11,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/model/hydrology.ts",
+      "line": 135,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/model/hydrology.ts",
+      "line": 191,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/model/protocol.ts",
+      "line": 6,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/model/protocol.ts",
+      "line": 8,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/model/protocol.ts",
+      "line": 13,
+      "claims": [
+        "event0"
+      ],
+      "fingerprint": "f128f45cac14c7878f601bfc9f4607d8cda3f62d9cf5a05fdfc9cb1669119809"
+    },
+    {
+      "file": "src/model/protocol.ts",
+      "line": 13,
+      "claims": [
+        "event1"
+      ],
+      "fingerprint": "9398ed39585376c99e3fb15bd748538403170f692ef0aaa5f536636c0ad336b4"
+    },
+    {
+      "file": "src/model/protocol.ts",
+      "line": 13,
+      "claims": [
+        "event2"
+      ],
+      "fingerprint": "414302dbf5eaf5ea08ff10ca75f88d4043b969d4a4c6d4cf61be9c503f272ea5"
+    },
+    {
+      "file": "src/model/protocol.ts",
+      "line": 13,
+      "claims": [
+        "event3"
+      ],
+      "fingerprint": "c0fbeb5078d4b7e20262d61a0442100c3c13b6405d3436bb319a3cc96a2baa52"
+    },
+    {
+      "file": "src/model/protocol.ts",
+      "line": 14,
+      "claims": [
+        "event4"
+      ],
+      "fingerprint": "ebaf4b33e75fd793a29956a4abd794f519631327002b13c4ced61a7afce11c41"
+    },
+    {
+      "file": "src/model/protocol.ts",
+      "line": 14,
+      "claims": [
+        "event5"
+      ],
+      "fingerprint": "298842c5b8729d443df7c5162f0380c990c57593c0ac3216584595d4631f636d"
+    },
+    {
+      "file": "src/view/charts.ts",
+      "line": 43,
+      "claims": [
+        "zero"
+      ],
+      "fingerprint": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "src/view/design.ts",
+      "line": 75,
+      "claims": [
+        "designGrid"
+      ],
+      "fingerprint": "a83e40d513911d3dc585d8d7e894cd4283fd39bfe78f0aebd07995d71ce2ff92"
+    },
+    {
+      "file": "src/view/design.ts",
+      "line": 180,
+      "claims": [
+        "zero"
+      ],
+      "fingerprint": "7b22fb31dcd014e58553e327c1d4e09610ebd591c2df314668c8274c76e25363"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 24,
+      "claims": [
+        "zero"
+      ],
+      "fingerprint": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 58,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 58,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 63,
+      "claims": [
+        "designGrid"
+      ],
+      "fingerprint": "b025ee94fc89dbcf28ce839a1170b0c8b275d129601184c613dbafbfac41b229"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 67,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 67,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 68,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "929172fae51e7c4fedc288349b430c1ca2ee1b35f6a9493f3ca7c83b44786791"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 68,
+      "claims": [
+        "levelNames/0"
+      ],
+      "fingerprint": "47a13fef45103cb6d7d198d5812713e20dab10e27008ed91bae432c6c5ab9e16"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 68,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "4754ead765135115126fd833a403eb26166bb7c6ee7dfd04605fb829152e3271"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 134,
+      "claims": [
+        "mapDimensions/0"
+      ],
+      "fingerprint": "4423c7ac1bf5a75f6e69b3d0266759e3afcc8fad1afd24d5ee5a5f83c11e349a"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 134,
+      "claims": [
+        "mapDimensions/1"
+      ],
+      "fingerprint": "290e1f1cc59598c477e3fc8d34a0e17c76acbada625c9029cc2dc8c2aaffc1c0"
+    },
+    {
+      "file": "src/view/details.ts",
+      "line": 134,
+      "claims": [
+        "mapDimensions/1"
+      ],
+      "fingerprint": "48e8c003b5e9e66d417c368428f6911c782348219ee10237f188dca77b7a5522"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 95,
+      "claims": [
+        "depthPct"
+      ],
+      "fingerprint": "146095e52452641bd4070ff3b7a039958bcf248b36b27b97413b74929b613a7b"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 96,
+      "claims": [
+        "timeMin"
+      ],
+      "fingerprint": "1ea07b9ad5e988102783a2a2a620b9067b66f3a969bce42f4335fab6853bd99f"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 125,
+      "claims": [
+        "forcing0"
+      ],
+      "fingerprint": "6b0b1ac47460d32ded0ef895469c1afece1171a0a5ef6fc114a6634a5a0d872e"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 126,
+      "claims": [
+        "forcing2"
+      ],
+      "fingerprint": "9e79864c51f54dc166a8cfda2a1d8a3cc39048e95cbffb89ee520bfd263f2649"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 131,
+      "claims": [
+        "streetName"
+      ],
+      "fingerprint": "8228a7eae0392fee3b8629d9b7a6394a0475836bf9d70a45de404d1f62e6b7c8"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 143,
+      "claims": [
+        "depthPct"
+      ],
+      "fingerprint": "39babf7cca09b126d54b15b38d607e39772f4b2e11dfd2b5057e1a1388c2b75c"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 152,
+      "claims": [
+        "depthPct"
+      ],
+      "fingerprint": "146095e52452641bd4070ff3b7a039958bcf248b36b27b97413b74929b613a7b"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 153,
+      "claims": [
+        "timeMin"
+      ],
+      "fingerprint": "abc49f0be8580bb944cb024ed226e24645a7129ba352d84daf6e3335b4b31ad1"
+    },
+    {
+      "file": "src/view/evidence.ts",
+      "line": 161,
+      "claims": [
+        "levelNames/0",
+        "levelNames/1"
+      ],
+      "fingerprint": "5aab74cd839fa8be95fac7d7fe244c3b15c74290840fd5d86ae72332a4cbbc1c"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/metric/0"
+      ],
+      "fingerprint": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/metric/1"
+      ],
+      "fingerprint": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/metric/2"
+      ],
+      "fingerprint": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/metric/3"
+      ],
+      "fingerprint": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/metric/4"
+      ],
+      "fingerprint": "cdae7659f106bab9dcf38bec304110a1d66dfbad8b6b71b8126f0e59fc01690e"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/us/0"
+      ],
+      "fingerprint": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/us/1"
+      ],
+      "fingerprint": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/us/2"
+      ],
+      "fingerprint": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/us/3"
+      ],
+      "fingerprint": "c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db"
+    },
+    {
+      "file": "src/view/format.ts",
+      "line": 35,
+      "claims": [
+        "depthKey/us/4"
+      ],
+      "fingerprint": "7d20efa5781cb650b32076770a4a70d732fdc3b0af51b1930958113b475bf89e"
+    },
+    {
+      "file": "src/view/plan-sheet.ts",
+      "line": 165,
+      "claims": [
+        "zero"
+      ],
+      "fingerprint": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "src/view/plan-sheet.ts",
+      "line": 239,
+      "claims": [
+        "drawNumber"
+      ],
+      "fingerprint": "2de103670cbda54bf58484dd2ad97c6a3be70087137b44593bacac4609028803"
+    },
+    {
+      "file": "src/view/plan-sheet.ts",
+      "line": 241,
+      "claims": [
+        "sensorNumber",
+        "streetName"
+      ],
+      "fingerprint": "9ef011ab3014c74ed34ca5b0211f03b5fad3dc087f9bb975e288ed6b0713ca9e"
+    },
+    {
+      "file": "src/view/plan-sheet.ts",
+      "line": 250,
+      "claims": [
+        "datum",
+        "utmZone"
+      ],
+      "fingerprint": "f1362aa112701065e0ebafdd4d8bf9cf1d9b19bcd94fff0755b096c21f4d6e03"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 27,
+      "claims": [
+        "zero",
+        "pageCountPadded"
+      ],
+      "fingerprint": "1bd0c7fb33e047c0d4283c2e2b1613d56813667af7bb3e2f719e328123af45a5"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 80,
+      "claims": [
+        "thresholdsIn/1",
+        "thresholdsIn/1"
+      ],
+      "fingerprint": "d47001fcb80b8df59d119bdce5cada89574613cd8112f10ede60895eb3491109"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 102,
+      "claims": [
+        "thresholdsIn/1"
+      ],
+      "fingerprint": "e7c217fd858898d61074502ac13802cf8f7b6f850e86912abda066b792e0b36c"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 104,
+      "claims": [
+        "thresholdsIn/0"
+      ],
+      "fingerprint": "35a732e18542fb88e0c8ee819d42f0762e1323209206b2ed87e684ecfd0f6881"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 105,
+      "claims": [
+        "thresholdsIn/1"
+      ],
+      "fingerprint": "cdf87deb14e514f869e483cde7f09cbe70f795a589780dc3464e379275de3858"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 193,
+      "claims": [
+        "thresholdsIn/1",
+        "hazardReference",
+        "priceYear"
+      ],
+      "fingerprint": "ebcc640959dbb7281c3b67eff1081e60ccfed9ba96bbdcbeefa6cbd0c40ebcd8"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 230,
+      "claims": [
+        "depthPct",
+        "timeMin",
+        "minimumPct"
+      ],
+      "fingerprint": "b4d9917c548b5a4372a56fae017af725445b9b4377f146e89856704ce2377f4c"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 236,
+      "claims": [
+        "referenceGrid",
+        "terrainReference",
+        "inletReference"
+      ],
+      "fingerprint": "8140d45643f938f0eb9e8a8fb065c74a67c93da0bbf85b33b46a2d2bb901ffec"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 240,
+      "claims": [
+        "levelNames/1"
+      ],
+      "fingerprint": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0"
+    },
+    {
+      "file": "src/view/shell.ts",
+      "line": 22,
+      "claims": [
+        "tourSeconds",
+        "initialPlayback",
+        "sensorCount"
+      ],
+      "fingerprint": "0a0e02f4b11ed70320be5e2f311c767f5390432bc053f6884a356c1335153f83"
+    },
+    {
+      "file": "src/view/tour.ts",
+      "line": 24,
+      "claims": [
+        "streetName"
+      ],
+      "fingerprint": "784b19041de5efc22fa801b9b875226943863f86a81cdaa9d3ddba3fcc7911c6"
+    },
+    {
+      "file": "src/view/tour.ts",
+      "line": 59,
+      "claims": [
+        "depthPct"
+      ],
+      "fingerprint": "a438647181040d72ef4c8ee0bdf1fe6cc1f89739162461d02f30ddbb09ff8515"
+    },
+    {
+      "file": "src/view/trace.ts",
+      "line": 28,
+      "claims": [
+        "fullScalePercent",
+        "halfScalePercent",
+        "zero",
+        "zero",
+        "halfScalePercent",
+        "fullScalePercent"
+      ],
+      "fingerprint": "dd16483686d5f126fe4f54b13a7601102a04b24d96981c14f1597d07975055b1"
+    },
+    {
+      "file": "src/view/trace.ts",
+      "line": 130,
+      "claims": [
+        "designGrid"
+      ],
+      "fingerprint": "818dff227b2f7ca270b2cf26854f64f8da70e3e300036cf2034db41551ffa668"
+    },
+    {
+      "file": "src/view/trace.ts",
+      "line": 130,
+      "claims": [
+        "designGrid"
+      ],
+      "fingerprint": "f962c3bb4592ac1a403b809049275e0752c4b0de866bdc744e40d6b18380810f"
+    }
+  ],
+  "media": {
+    "README.md": [
+      {
+        "file": "README.md",
+        "line": 13,
+        "claims": [
+          "copy.street",
+          "copy.avenue",
+          "copy.measured",
+          "copy.mayDay",
+          "copy.mayYear"
+        ],
+        "fingerprint": "9cc98640ab7c0b7adcdf700072af3b7f9352c7b6c3630828cc5f2b357711a241"
+      },
+      {
+        "file": "README.md",
+        "line": 23,
+        "claims": [
+          "copy.node"
+        ],
+        "fingerprint": "32852838ae3154e8028edf48562685ae24408d39420a5a0c068788de7f0e4ac5"
+      },
+      {
+        "file": "README.md",
+        "line": 32,
+        "claims": [
+          "copy.e2e",
+          "copy.e2e"
+        ],
+        "fingerprint": "7c4ca06b4d57bef6f507cb842248bc8e9c7bc5c4ab0e547cee3f93ea7e41072e"
+      },
+      {
+        "file": "README.md",
+        "line": 39,
+        "claims": [
+          "copy.cpu"
+        ],
+        "fingerprint": "ce3f39225ec36ca42f68c7463120a779acdffaa063dc1640ce5e9c3af84160f7"
+      }
+    ],
+    "submission/DEVPOST.md": [
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 7,
+        "claims": [
+          "copy.webgl"
+        ],
+        "fingerprint": "e56a01c07c50b7a9d31d3df6d8170746f82663e6db6bb691d49a05f9b7522d7a"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 23,
+        "claims": [
+          "copy.mayDay",
+          "copy.mayYear",
+          "copy.measured",
+          "copy.street"
+        ],
+        "fingerprint": "d4b2d3ce934a73c389e41345140790057e948b1292a53196128de5ab358ad36e"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 51,
+        "claims": [
+          "copy.webgl"
+        ],
+        "fingerprint": "21ca3859612f9cefbd6a6498687579d48536a9832825dc3b132d8fe912888f81"
+      }
+    ],
+    "submission/script.md": [
+      {
+        "file": "submission/script.md",
+        "line": 3,
+        "claims": [
+          "clock.start0",
+          "clock.end0",
+          "copy.sewerRate"
+        ],
+        "fingerprint": "fcff9f6db7dbc750cf1d006c4a77e55659ac5ea68c9df3a33a6dd6635fdb53d9"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 4,
+        "claims": [
+          "clock.start1",
+          "clock.end1",
+          "copy.mayDay",
+          "copy.mayYear",
+          "copy.measured"
+        ],
+        "fingerprint": "ca1e3dd39e3e81cc5714d0f676ba3c8496f4a34b7565f3f28f1f1c6955542794"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 5,
+        "claims": [
+          "clock.start2",
+          "clock.end2"
+        ],
+        "fingerprint": "bf89bcd8fb8599e3409df7ea32fe562b8d7885d2ab2b80661e156e6e3034261e"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 6,
+        "claims": [
+          "clock.start3",
+          "clock.end3"
+        ],
+        "fingerprint": "22ee02d8df4832ef59451048f1e8663451429fd8db2fec64f5d086a56a5a08db"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 7,
+        "claims": [
+          "clock.start4",
+          "clock.end4"
+        ],
+        "fingerprint": "cf9052bd7e7a988d5cf65fe185a65be08681e35a4d1f5f307c22e429472e3a2a"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 8,
+        "claims": [
+          "clock.start5",
+          "clock.end5"
+        ],
+        "fingerprint": "92190c62715369e02861e433e4affdf69cdceca092088589afee253020139914"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 9,
+        "claims": [
+          "clock.start6",
+          "clock.end6"
+        ],
+        "fingerprint": "625e5b2daf1e235295a3f5ffe465550da65e32c0fec1ef0aae4feefc85eed24a"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 10,
+        "claims": [
+          "clock.start7",
+          "clock.end7"
+        ],
+        "fingerprint": "a874de6f7829dc75f0b8ced4dc2450d435fdfbf99f0cddbb40e1fe53c7d8e38a"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 11,
+        "claims": [
+          "clock.start8",
+          "clock.end8"
+        ],
+        "fingerprint": "a41df4e8db204e3960993b065a5d98d2c56432c94c1c6ec9bd7b83f946aeb424"
+      }
+    ]
+  },
+  "runtime": {
+    "scope": "Literal UI, README, Devpost and video copy are indexed by file and line. Live chart ticks, user edits, synthetic design inputs and sensor values are outputs, described below by the series or function that generates them.",
+    "precipitation": "results/interface.json#/events. Rain profiles and reported depths use the exact storms.json archive pinned by results/inputs.json#/processed/storms.json. Display clocks use America/New_York or elapsed minutes for design events.",
+    "geometry": "results/domain.json and results/inventory.json, plus the site and grid hashes in results/inputs.json. Cell positions, block numbers, asset IDs and projection coordinates come from those files.",
+    "reference": "results/suite.json#/models. Each row pins a complete time series and map with separate dataHash and mapHash. tests/suite.test.ts checks decoded cells against offset-corrected hydrographs and verifies every reported maximum and budget.",
+    "evaluation": "results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero.",
+    "solver": "results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.",
+    "rainprint": "results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.",
+    "placement": "results/optimizer.json and results/placements.json. Every dot in the control figure is one sample. The site and unit-price checks reprice the stored plans. User paintings are priced from the same parameter register.",
+    "previews": "Live counts and monetary changes depend on user input. src/model/metrics.ts, impact.ts, practices.ts and optimize.ts compute them. The reference grid never inherits results from user edits.",
+    "units": "results/interface.json#/configuration. Metric storage uses m³. US display multiplies by usGallonsPerM3 and rounds to whole gallons. Sensor depth divides metres by 0.0254 for inches. Tooltips specify local precision.",
+    "video": "results/film.json records the cue boundaries and linked caption inputs. Dynamic numbers shown by the filmed interface use the same models, dates and display functions as the live application."
+  }
+}
