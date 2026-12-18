@@ -1,0 +1,605 @@
+{
+  "spec": "3df6a3aa9a6bde9bee6badb68e2327b9a8022a2ea3943977ff20f0c9d7f0b2ea",
+  "model": {
+    "level": "L1",
+    "capacity": 44.45,
+    "clog": 0.75
+  },
+  "storm": "2026-05-20",
+  "dx": 32,
+  "tags": [
+    "0b2dad2690f75e13181085362b1a0009b744f59b14757a616f22b9d5d0a61f83",
+    "3d939a0af5e8f5449c8091231c6ee2e629b73b892e3317cdc7129b8ea4066bdd"
+  ],
+  "referenceMinute": 119,
+  "baseline": 75454.84651858549,
+  "eligibleCells": {
+    "green": 35467,
+    "blue": 35467,
+    "permeable": 53073,
+    "garden": 26451,
+    "plaza": 33679,
+    "tank": 206595,
+    "sewer": 57846
+  },
+  "options": [
+    {
+      "id": "starter",
+      "label": "Starter portfolio",
+      "cost": {
+        "lines": [
+          {
+            "kind": "blue",
+            "quantity": 9613.473684210529,
+            "capital": [
+              432606.31578947377,
+              913280.0000000002,
+              1922694.7368421056
+            ],
+            "maintenance": [
+              2163.031578947369,
+              13699.200000000004,
+              57680.842105263175
+            ],
+            "storage": 488.3644631578949,
+            "outlet": 0.005652366471734894,
+            "hours": 24,
+            "limit": 24,
+            "meets": true,
+            "conveyance": 0
+          },
+          {
+            "kind": "garden",
+            "quantity": 987.9272727272727,
+            "capital": [
+              592756.3636363636,
+              1086720,
+              1975854.5454545454
+            ],
+            "maintenance": [
+              17782.690909090907,
+              65203.2,
+              177826.9090909091
+            ],
+            "storage": 341.2695970909091,
+            "outlet": 0.0034851878787878787,
+            "hours": 27.2,
+            "limit": 48,
+            "meets": true,
+            "conveyance": 0
+          }
+        ],
+        "capital": [
+          1025362.6794258375,
+          2000000.0000000002,
+          3898549.282296651
+        ],
+        "maintenance": [
+          19945.722488038275,
+          78902.4,
+          235507.75119617226
+        ],
+        "storage": 829.634060248804,
+        "conveyance": 0,
+        "outlet": 0.009137554350522773,
+        "vegetated": 987.9272727272727,
+        "permeable": 0,
+        "area": 10601.400956937801,
+        "blocks": 10
+      },
+      "harmful": 74991.79734115423,
+      "groups": 17,
+      "cells": 664,
+      "avoided": 463.04917743125407,
+      "hash": "193cb9425fabcbba4b52a63673c422ef3074951c58c1233e85f0bb160636d6d8"
+    },
+    {
+      "id": "showcase",
+      "label": "Surface & roof plan",
+      "cost": {
+        "lines": [
+          {
+            "kind": "blue",
+            "quantity": 13341.473684210529,
+            "capital": [
+              600366.3157894738,
+              1267440.0000000002,
+              2668294.7368421056
+            ],
+            "maintenance": [
+              3001.831578947369,
+              19011.600000000006,
+              80048.84210526317
+            ],
+            "storage": 677.7468631578948,
+            "outlet": 0.00784429239766082,
+            "hours": 24,
+            "limit": 24,
+            "meets": true,
+            "conveyance": 0
+          },
+          {
+            "kind": "garden",
+            "quantity": 4302.327272727273,
+            "capital": [
+              2581396.363636364,
+              4732560.000000001,
+              8604654.545454547
+            ],
+            "maintenance": [
+              77441.89090909093,
+              283953.6000000001,
+              774418.9090909092
+            ],
+            "storage": 1486.1959330909094,
+            "outlet": 0.015177654545454548,
+            "hours": 27.2,
+            "limit": 48,
+            "meets": true,
+            "conveyance": 0
+          }
+        ],
+        "capital": [
+          3181762.679425838,
+          6000000.000000001,
+          11272949.282296652
+        ],
+        "maintenance": [
+          80443.7224880383,
+          302965.20000000007,
+          854467.7511961723
+        ],
+        "storage": 2163.9427962488044,
+        "conveyance": 0,
+        "outlet": 0.02302194694311537,
+        "vegetated": 4302.327272727273,
+        "permeable": 0,
+        "area": 17643.8009569378,
+        "blocks": 18
+      },
+      "harmful": 74464.79447031664,
+      "groups": 41,
+      "cells": 1109,
+      "avoided": 990.0520482688444,
+      "hash": "814d3f8dfbdc2d716ada39587ce9e1621d92681c34187195f8f33aab52854c67"
+    },
+    {
+      "id": "grey",
+      "label": "Sewer upgrade",
+      "cost": {
+        "lines": [
+          {
+            "kind": "sewer",
+            "quantity": 279.0697674418604,
+            "capital": [
+              2232558.139534883,
+              5999999.999999998,
+              10241860.465116275
+            ],
+            "maintenance": [
+              11162.790697674416,
+              59999.99999999998,
+              256046.5116279069
+            ],
+            "storage": 0,
+            "outlet": 0,
+            "hours": 0,
+            "limit": 0,
+            "meets": true,
+            "conveyance": 1.2640304896919108
+          }
+        ],
+        "capital": [
+          2232558.139534883,
+          5999999.999999998,
+          10241860.465116275
+        ],
+        "maintenance": [
+          11162.790697674416,
+          59999.99999999998,
+          256046.5116279069
+        ],
+        "storage": 0,
+        "conveyance": 1.2640304896919108,
+        "outlet": 0,
+        "vegetated": 0,
+        "permeable": 0,
+        "area": 0,
+        "blocks": 1
+      },
+      "harmful": 74644.83937377387,
+      "groups": 2,
+      "cells": 79,
+      "avoided": 810.0071448116214,
+      "hash": "72e91445d511c4949efc8ac5a181a834e8eea3cd5dcbff392929d95d13924a5a"
+    }
+  ],
+  "steps": [
+    {
+      "index": 1,
+      "cost": 500000,
+      "harmful": 75231.09426769971,
+      "trials": [
+        {
+          "id": "0555e61263973fd1f9313f6265819fe2056a4a14d28308add01d0289b4c40b2e",
+          "rule": "all",
+          "amount": 500000,
+          "harmful": 75231.09426769971,
+          "gain": 223.7522508857801,
+          "perDollar": 0.00044750450177156016
+        },
+        {
+          "id": "10e2da6d4dcc0d8f0ddcf9ff1cbe7968bf210ab009eedc6a2e21eaf5d9d793cd",
+          "rule": "on",
+          "amount": 500000,
+          "harmful": 75231.7923762393,
+          "gain": 223.05414234618365,
+          "perDollar": 0.0004461082846923673
+        },
+        {
+          "id": "f317b4e22b70ce93eae10b538646a9c4e0bacf932757d791c6a5b626c349d79d",
+          "rule": "past",
+          "amount": 500000,
+          "harmful": 75400.70953897483,
+          "gain": 54.13697961065918,
+          "perDollar": 0.00010827395922131837
+        }
+      ],
+      "winner": "all"
+    },
+    {
+      "index": 2,
+      "cost": 1000000,
+      "harmful": 75130.173955498,
+      "trials": [
+        {
+          "id": "f4cdac8ae2cb3f8b7fa0c77c81f90eb51567149c78a97b32a5474bdb3ef700f7",
+          "rule": "all",
+          "amount": 1000000,
+          "harmful": 75130.173955498,
+          "gain": 100.92031220170611,
+          "perDollar": 0.00020184062440341223
+        },
+        {
+          "id": "8ecddff0450a63ecec8e340aa30a5bd6c37b9b33e916d9b6656f21f432594799",
+          "rule": "on",
+          "amount": 1000000,
+          "harmful": 75137.76711234443,
+          "gain": 93.32715535527677,
+          "perDollar": 0.00018665431071055355
+        },
+        {
+          "id": "372f2e828e55b631b0e1c5e7b49af4da75a7e017dc6d9c5c10085b1762f4b586",
+          "rule": "past",
+          "amount": 1000000,
+          "harmful": 75175.3181419516,
+          "gain": 55.77612574810337,
+          "perDollar": 0.00011155225149620673
+        }
+      ],
+      "winner": "all"
+    },
+    {
+      "index": 3,
+      "cost": 1500000,
+      "harmful": 75064.51467218407,
+      "trials": [
+        {
+          "id": "57b86f18704314ecd4b10c4b6389a984c25e7de9d3f4c06525cd61f5a477aaa4",
+          "rule": "all",
+          "amount": 1500000,
+          "harmful": 75064.51467218407,
+          "gain": 65.65928331392934,
+          "perDollar": 0.00013131856662785868
+        },
+        {
+          "id": "f8bb678cdce46aae6d6617be0969297d742a363a4c3ec3ce08a53e3976a72d60",
+          "rule": "on",
+          "amount": 1500000,
+          "harmful": 75091.82155799436,
+          "gain": 38.352397503636894,
+          "perDollar": 0.00007670479500727379
+        },
+        {
+          "id": "831325bec3e91e10c27314095ebb72f888e85a555ba01a859a5ac61e401145bb",
+          "rule": "past",
+          "amount": 1500000,
+          "harmful": 75072.77796358282,
+          "gain": 57.395991915182094,
+          "perDollar": 0.00011479198383036419
+        }
+      ],
+      "winner": "all"
+    },
+    {
+      "index": 4,
+      "cost": 2000000,
+      "harmful": 74991.79734115423,
+      "trials": [
+        {
+          "id": "89176ee93b1903ab7d8cb9648379e2d5f3ab6a207daf292a374be49ce9b078be",
+          "rule": "all",
+          "amount": 2000000,
+          "harmful": 74994.71640431439,
+          "gain": 69.79826786968624,
+          "perDollar": 0.00013959653573937248
+        },
+        {
+          "id": "82bad5cb0013d2946c7b69e95d9ff6a273666d5c259aa895fdfa2f7e4fad627f",
+          "rule": "on",
+          "amount": 2000000,
+          "harmful": 75026.16227410965,
+          "gain": 38.35239807442122,
+          "perDollar": 0.00007670479614884244
+        },
+        {
+          "id": "193cb9425fabcbba4b52a63673c422ef3074951c58c1233e85f0bb160636d6d8",
+          "rule": "past",
+          "amount": 2000000,
+          "harmful": 74991.79734115423,
+          "gain": 72.71733102983853,
+          "perDollar": 0.00014543466205967708
+        }
+      ],
+      "winner": "past"
+    },
+    {
+      "index": 5,
+      "cost": 2500000,
+      "harmful": 74921.48931541639,
+      "trials": [
+        {
+          "id": "c523ac9e89dacf010686736ec6b78f7c47960544bc5d6c4d9bbce92cddfaf174",
+          "rule": "all",
+          "amount": 2500000,
+          "harmful": 74924.05916839732,
+          "gain": 67.73817275691545,
+          "perDollar": 0.00013547634551383089
+        },
+        {
+          "id": "7194e81422e6729f514d60826a63befe0b5ae008a0ee118fa4442c583c8a3931",
+          "rule": "on",
+          "amount": 2500000,
+          "harmful": 74953.44499723292,
+          "gain": 38.35234392131679,
+          "perDollar": 0.00007670468784263358
+        },
+        {
+          "id": "436689a89fb0c289e65a7ec58e53540884855cd767585ffa72bdcffe152484ea",
+          "rule": "past",
+          "amount": 2500000,
+          "harmful": 74921.48931541639,
+          "gain": 70.30802573784604,
+          "perDollar": 0.00014061605147569207
+        }
+      ],
+      "winner": "past"
+    },
+    {
+      "index": 6,
+      "cost": 3000000,
+      "harmful": 74848.23964566362,
+      "trials": [
+        {
+          "id": "0ade4b869574aa4ceef7a06619fefacfab0f995a9e30ce7664b51980b7d2a616",
+          "rule": "all",
+          "amount": 3000000,
+          "harmful": 74848.23964566362,
+          "gain": 73.24966975276766,
+          "perDollar": 0.0001464993395055353
+        },
+        {
+          "id": "c855c59eb33991049f7772a1ae4da56ca6fb1f597edd6f7cd4394dd92fd1736c",
+          "rule": "on",
+          "amount": 3000000,
+          "harmful": 74883.13699833788,
+          "gain": 38.35231707850471,
+          "perDollar": 0.00007670463415700942
+        },
+        {
+          "id": "074948c4ecbd3cc1ec2339c5e30e1b06b651fff447147eb01aef270784143e61",
+          "rule": "past",
+          "amount": 3000000,
+          "harmful": 74855.62357738141,
+          "gain": 65.86573803497595,
+          "perDollar": 0.00013173147606995188
+        }
+      ],
+      "winner": "all"
+    },
+    {
+      "index": 7,
+      "cost": 3500000,
+      "harmful": 74775.61718263871,
+      "trials": [
+        {
+          "id": "1f6145536cf7bae0c0e38e8ba8ab1e19b4c95de9b26f060773f2621f83e9b1e8",
+          "rule": "all",
+          "amount": 3500000,
+          "harmful": 74775.61718263871,
+          "gain": 72.6224630249053,
+          "perDollar": 0.0001452449260498106
+        },
+        {
+          "id": "34c4654d0ed264ab59d6e27e45433fc2b4eda4c9e1a20378522bb515ef6e0686",
+          "rule": "on",
+          "amount": 3500000,
+          "harmful": 74809.92282043517,
+          "gain": 38.31682522845222,
+          "perDollar": 0.00007663365045690444
+        },
+        {
+          "id": "1f6145536cf7bae0c0e38e8ba8ab1e19b4c95de9b26f060773f2621f83e9b1e8",
+          "rule": "past",
+          "amount": 3500000,
+          "harmful": 74775.61718263871,
+          "gain": 72.6224630249053,
+          "perDollar": 0.0001452449260498106
+        }
+      ],
+      "winner": "all"
+    },
+    {
+      "index": 8,
+      "cost": 4000000,
+      "harmful": 74708.22705504569,
+      "trials": [
+        {
+          "id": "f2e7417112824aa3f1b505c7ad14bf3c92deabfffce38fb1c0ccfbc9e82b264a",
+          "rule": "all",
+          "amount": 4000000,
+          "harmful": 74708.22705504569,
+          "gain": 67.39012759302568,
+          "perDollar": 0.00013478025518605136
+        },
+        {
+          "id": "b11951c2a987a823f05c11ceedc09fca19a17e3361762a7c44ec00b896685da5",
+          "rule": "on",
+          "amount": 4000000,
+          "harmful": 74737.32494162058,
+          "gain": 38.29224101813452,
+          "perDollar": 0.00007658448203626904
+        },
+        {
+          "id": "4071e4706abea885be6829edf439d8a54a41486f7912ca4c56837e733410ec0e",
+          "rule": "past",
+          "amount": 4000000,
+          "harmful": 74708.22705504569,
+          "gain": 67.39012759302568,
+          "perDollar": 0.00013478025518605136
+        }
+      ],
+      "winner": "all"
+    },
+    {
+      "index": 9,
+      "cost": 4500000,
+      "harmful": 74643.13137049615,
+      "trials": [
+        {
+          "id": "613f5f067e99bf9f84dcfff04e267dc0d428811b512f62136ee7667f3313c527",
+          "rule": "all",
+          "amount": 4500000,
+          "harmful": 74643.13137049615,
+          "gain": 65.09568454953842,
+          "perDollar": 0.00013019136909907684
+        },
+        {
+          "id": "a8836820205dd31c50c20bc191ff4a09788631cd7210ce5e70ae6188d1ffc607",
+          "rule": "on",
+          "amount": 4500000,
+          "harmful": 74669.87026685444,
+          "gain": 38.35678819124587,
+          "perDollar": 0.00007671357638249174
+        },
+        {
+          "id": "3dfb4a6f6f274d6155a47b0fccb9fa0e348847f4c1ec890a84a3d685842b9bb8",
+          "rule": "past",
+          "amount": 4500000,
+          "harmful": 74643.13137049615,
+          "gain": 65.09568454953842,
+          "perDollar": 0.00013019136909907684
+        }
+      ],
+      "winner": "all"
+    },
+    {
+      "index": 10,
+      "cost": 5000000,
+      "harmful": 74589.74996015719,
+      "trials": [
+        {
+          "id": "1f5a8599c9bb71940d16e20c97f5045fca3a7aa653b58f662208d862686beff5",
+          "rule": "all",
+          "amount": 5000000,
+          "harmful": 74611.377894535,
+          "gain": 31.75347596114443,
+          "perDollar": 0.00006350695192228886
+        },
+        {
+          "id": "0d3a65daa588f56635cce86aa44e52da5fdcdd20f426ad31b295e68fa3a6a5fd",
+          "rule": "on",
+          "amount": 5000000,
+          "harmful": 74604.77464295298,
+          "gain": 38.356727543170564,
+          "perDollar": 0.00007671345508634112
+        },
+        {
+          "id": "8606a1692831333291ad37bdd2458f6b72de29100e3716efacf54cbe4c4340e4",
+          "rule": "past",
+          "amount": 5000000,
+          "harmful": 74589.74996015719,
+          "gain": 53.38141033895954,
+          "perDollar": 0.00010676282067791907
+        }
+      ],
+      "winner": "past"
+    },
+    {
+      "index": 11,
+      "cost": 5500000,
+      "harmful": 74528.27276390325,
+      "trials": [
+        {
+          "id": "547629ee140c3777fecd7f5062f255707b48e4fa3b6af28ed2c27c5f5830bb50",
+          "rule": "all",
+          "amount": 5500000,
+          "harmful": 74564.42808826051,
+          "gain": 25.32187189668184,
+          "perDollar": 0.00005064374379336368
+        },
+        {
+          "id": "b99faf5d5c6d0905a50faa92938f9e405f63728eb60ad00b46a36e8a01fa086d",
+          "rule": "on",
+          "amount": 5500000,
+          "harmful": 74551.39327467182,
+          "gain": 38.35668548537069,
+          "perDollar": 0.00007671337097074139
+        },
+        {
+          "id": "e53cc2b5ab9fb0cc18b0714acf1b42372cf3922fc0f34665482b56e5a99d69e8",
+          "rule": "past",
+          "amount": 5500000,
+          "harmful": 74528.27276390325,
+          "gain": 61.47719625393802,
+          "perDollar": 0.00012295439250787604
+        }
+      ],
+      "winner": "past"
+    },
+    {
+      "index": 12,
+      "cost": 6000000,
+      "harmful": 74464.79447031664,
+      "trials": [
+        {
+          "id": "f55949f115d2f35057dcde343078c016d22f8ee6ef8415fdc2fe63b8630c3fe3",
+          "rule": "all",
+          "amount": 6000000,
+          "harmful": 74502.9509286654,
+          "gain": 25.321835237846244,
+          "perDollar": 0.000050643670475692486
+        },
+        {
+          "id": "3606f6dba6263e7e981cd233cd235e521a683176c752a0ae370799ff78452eff",
+          "rule": "on",
+          "amount": 6000000,
+          "harmful": 74489.91610969772,
+          "gain": 38.35665420553414,
+          "perDollar": 0.00007671330841106829
+        },
+        {
+          "id": "814d3f8dfbdc2d716ada39587ce9e1621d92681c34187195f8f33aab52854c67",
+          "rule": "past",
+          "amount": 6000000,
+          "harmful": 74464.79447031664,
+          "gain": 63.47829358660965,
+          "perDollar": 0.00012695658717321932
+        }
+      ],
+      "winner": "past"
+    }
+  ],
+  "bundle": "8b1d3834cf7808caa3b39ab0f80ee01cd7d8aef7f5ef57307dd818db6f8f05d2",
+  "bytes": 32823
+}
