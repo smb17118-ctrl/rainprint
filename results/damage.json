@@ -1,0 +1,56 @@
+{
+  "source": {
+    "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC105688/copy_of_global_flood_depth-damage_functions__30102017.xlsx",
+    "sha256": "5b944b59167e6cf5215885cccd99fae762c40a2e6c9f8d5b5d2afdad2cf5ddad",
+    "bytes": 517723,
+    "date": "2026-12-18"
+  },
+  "unit": "EUR 2010 per m2 of footprint",
+  "uses": {
+    "residential": {
+      "fractions": [
+        0.20180454348279775,
+        0.44326985656702733,
+        0.582754693231323,
+        0.6825219115800791,
+        0.783957148211158,
+        0.8543489222586077,
+        0.9236701008849423,
+        0.9585227725931244,
+        1
+      ],
+      "structure": 552.6462020957377,
+      "contents": 276.3231010478689,
+      "maximum": 828.9693031436066,
+      "cells": "Damage functions!D4:D12, MaxDamage-Residential!B207:D207"
+    },
+    "commercial": {
+      "fractions": [
+        0.018404907975460124,
+        0.23926380368098157,
+        0.37423312883435583,
+        0.4662576687116564,
+        0.5521472392638037,
+        0.6871165644171779,
+        0.8220858895705521,
+        0.9079754601226995,
+        1
+      ],
+      "structure": 572.1047130532011,
+      "contents": 572.1047130532011,
+      "maximum": 1144.2094261064021,
+      "cells": "Damage functions!D13:D21, MaxDamage-Commercial!B207:D207"
+    }
+  },
+  "depthM": [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    4,
+    5,
+    6
+  ]
+}

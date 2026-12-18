@@ -362,5 +362,295 @@
     "unit": "mm",
     "range": [5, 30],
     "source": "scripts/reference.ts. Display threshold for centimetre frames, independent of solver depths."
+  },
+  "impact": {
+    "exchange": {
+      "value": 1.3261,
+      "unit": "USD per EUR, 2010 average",
+      "range": [1.3261, 1.3261],
+      "source": "https://fred.stlouisfed.org/data/AEXUSEU"
+    },
+    "cpi": {
+      "value": [218.056, 321.943],
+      "unit": "US CPI-U, 2010 and 2025",
+      "range": [218.056, 321.943],
+      "source": "https://www.bls.gov/regions/northeast/data/consumerpriceindex_us_table.htm"
+    },
+    "entry": {
+      "value": [12, 4, 1],
+      "unit": "in, less exposed / screening / more exposed",
+      "range": [1, 12],
+      "source": "Exterior contact sensitivity, no surveyed sill heights. docs/ECONOMICS.md"
+    },
+    "curves": {
+      "value": "results/damage.json",
+      "unit": "JRC North America and US 2010 values",
+      "range": "Published residential and commercial curves at depths 0–6 m",
+      "source": "https://publications.jrc.ec.europa.eu/repository/handle/JRC105688"
+    }
+  },
+  "practice": {
+    "green": {
+      "capital": {
+        "value": [270, 430, 650],
+        "unit": "USD/m², low / typical / high",
+        "range": [270, 650],
+        "source": "DEP green roof incentives and Newark cost cross-check · docs/COSTS.md"
+      },
+      "maintenance": {
+        "value": [1, 3, 6],
+        "unit": "annual % of construction, low / typical / high",
+        "range": [1, 6],
+        "source": "Screening bracket against US EPA 1999 pp. 6-15 to 6-17. docs/COSTS.md"
+      },
+      "storage": {
+        "value": 30.48,
+        "unit": "mm",
+        "range": [30.48, 30.48],
+        "source": "Six inches of growing medium × 20% available water · NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      },
+      "intake": {
+        "value": 254,
+        "unit": "mm/h",
+        "range": [25.4, 1200],
+        "source": "Effective capture cap on site, assuming clean openings. docs/COSTS.md"
+      },
+      "drawdown": {
+        "value": 48,
+        "unit": "h",
+        "range": [1, 72],
+        "source": "NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      }
+    },
+    "blue": {
+      "capital": {
+        "value": [45, 95, 200],
+        "unit": "USD/m², low / typical / high",
+        "range": [45, 200],
+        "source": "EPA Newark blue roof and retrofit transfer allowance · docs/COSTS.md"
+      },
+      "maintenance": {
+        "value": [0.5, 1.5, 3],
+        "unit": "annual % of construction, low / typical / high",
+        "range": [0.5, 3],
+        "source": "Screening bracket against US EPA 1999 pp. 6-15 to 6-17. docs/COSTS.md"
+      },
+      "storage": {
+        "value": 50.8,
+        "unit": "mm",
+        "range": [50.8, 50.8],
+        "source": "Two inches below a four inch limit · NYC Stormwater Manual Appendix G.b and Table 4.5. docs/COSTS.md"
+      },
+      "intake": {
+        "value": 360,
+        "unit": "mm/h",
+        "range": [25.4, 1200],
+        "source": "Effective capture cap on site, assuming clean openings. docs/COSTS.md"
+      },
+      "drawdown": {
+        "value": 24,
+        "unit": "h",
+        "range": [1, 24],
+        "source": "NYC Stormwater Manual Appendix G.b and Table 4.5. docs/COSTS.md"
+      }
+    },
+    "permeable": {
+      "capital": {
+        "value": [480, 1820, 2700],
+        "unit": "USD/m², low / typical / high",
+        "range": [480, 2700],
+        "source": "NYC seven-mile curb lane proxy, width assumption · docs/COSTS.md"
+      },
+      "maintenance": {
+        "value": [1, 3, 6],
+        "unit": "annual % of construction, low / typical / high",
+        "range": [1, 6],
+        "source": "Screening bracket against US EPA 1999 pp. 6-15 to 6-17. docs/COSTS.md"
+      },
+      "storage": {
+        "value": 121.92,
+        "unit": "mm",
+        "range": [121.92, 121.92],
+        "source": "One foot stone base × 40% voids · NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      },
+      "intake": {
+        "value": 254,
+        "unit": "mm/h",
+        "range": [25.4, 1200],
+        "source": "Effective capture cap on site, assuming clean openings. docs/COSTS.md"
+      },
+      "drawdown": {
+        "value": 9.6,
+        "unit": "h",
+        "range": [1, 48],
+        "source": "NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      }
+    },
+    "garden": {
+      "capital": {
+        "value": [600, 1100, 2000],
+        "unit": "USD/m², low / typical / high",
+        "range": [600, 2000],
+        "source": "DEP mixed facility contract assuming 32 m² each · docs/COSTS.md"
+      },
+      "maintenance": {
+        "value": [3, 6, 9],
+        "unit": "annual % of construction, low / typical / high",
+        "range": [3, 9],
+        "source": "Screening bracket against US EPA 1999 pp. 6-15 to 6-17. docs/COSTS.md"
+      },
+      "storage": {
+        "value": 345.44,
+        "unit": "mm",
+        "range": [345.44, 345.44],
+        "source": "Four inches ponding + two feet soil at 20% + one foot stone at 40% · DEP On-site Design Manual p. 23 and NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      },
+      "intake": {
+        "value": 360,
+        "unit": "mm/h",
+        "range": [25.4, 1200],
+        "source": "Effective capture cap on site, assuming clean openings. docs/COSTS.md"
+      },
+      "drawdown": {
+        "value": 27.2,
+        "unit": "h",
+        "range": [1, 48],
+        "source": "DEP On-site Design Manual p. 23 and NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      }
+    },
+    "plaza": {
+      "capital": {
+        "value": [700, 1465, 2500],
+        "unit": "USD/m², low / typical / high",
+        "range": [700, 2500],
+        "source": "South Jamaica project capital per unit volume times ponding depth · docs/COSTS.md"
+      },
+      "maintenance": {
+        "value": [0.5, 1, 3],
+        "unit": "annual % of construction, low / typical / high",
+        "range": [0.5, 3],
+        "source": "Screening bracket against US EPA 1999 pp. 6-15 to 6-17. docs/COSTS.md"
+      },
+      "storage": {
+        "value": 304.8,
+        "unit": "mm",
+        "range": [304.8, 304.8],
+        "source": "Twelve inches of effective temporary storage · Dry basin analogue. NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      },
+      "intake": {
+        "value": 720,
+        "unit": "mm/h",
+        "range": [25.4, 1200],
+        "source": "Effective capture cap on site, assuming clean openings. docs/COSTS.md"
+      },
+      "drawdown": {
+        "value": 24,
+        "unit": "h",
+        "range": [1, 48],
+        "source": "Dry basin analogue. NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      }
+    },
+    "tank": {
+      "capital": {
+        "value": [2400, 4800, 8500],
+        "unit": "USD/m², low / typical / high",
+        "range": [2400, 8500],
+        "source": "South Jamaica storage proxy and EPA vault · docs/COSTS.md"
+      },
+      "maintenance": {
+        "value": [0.5, 1.5, 4],
+        "unit": "annual % of construction, low / typical / high",
+        "range": [0.5, 4],
+        "source": "Screening bracket against US EPA 1999 pp. 6-15 to 6-17. docs/COSTS.md"
+      },
+      "storage": {
+        "value": 1000,
+        "unit": "mm",
+        "range": [1000, 1000],
+        "source": "One metre effective water depth, enclosed vault · NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      },
+      "intake": {
+        "value": 720,
+        "unit": "mm/h",
+        "range": [25.4, 1200],
+        "source": "Effective capture cap on site, assuming clean openings. docs/COSTS.md"
+      },
+      "drawdown": {
+        "value": 48,
+        "unit": "h",
+        "range": [1, 72],
+        "source": "NYC Stormwater Manual §4, Tables 4.2–4.5. docs/COSTS.md"
+      }
+    },
+    "sewer": {
+      "capital": {
+        "value": [8000, 21500, 36700],
+        "unit": "USD/m, low / typical / high",
+        "range": [8000, 36700],
+        "source": "Two Queens combined sewer and street project envelopes · docs/COSTS.md"
+      },
+      "maintenance": {
+        "value": [0.5, 1, 2.5],
+        "unit": "annual % of construction, low / typical / high",
+        "range": [0.5, 2.5],
+        "source": "Screening bracket against US EPA 1999 pp. 6-15 to 6-17. docs/COSTS.md"
+      },
+      "storage": {
+        "value": 0,
+        "unit": "mm",
+        "range": [0, 0],
+        "source": "Increased conveyance without detention · Manning normal flow with assumed downstream fall. docs/COSTS.md"
+      },
+      "intake": {
+        "value": 0,
+        "unit": "mm/h",
+        "range": [0, 0],
+        "source": "Conveyance only. docs/COSTS.md"
+      },
+      "drawdown": {
+        "value": 0,
+        "unit": "h",
+        "range": [0, 0],
+        "source": "Manning normal flow with assumed downstream fall. docs/COSTS.md"
+      }
+    }
+  },
+  "siting": {
+    "minRoof": {
+      "value": 325.16,
+      "unit": "m²",
+      "range": [100, 500],
+      "source": "DEP 3,500 ft² green roof grant screen, applied to both roof types. docs/COSTS.md"
+    },
+    "surfaceSlope": {
+      "value": 0.03,
+      "unit": "m/m",
+      "range": [0.01, 0.05],
+      "source": "Conservative site filter informed by DEP dry basin bottom limit. docs/COSTS.md"
+    },
+    "pipeDiameter": {
+      "value": 0.6096,
+      "unit": "m",
+      "range": [0.3048, 1.2192],
+      "source": "Conceptual additional 24 in lateral. docs/COSTS.md"
+    },
+    "pipeSlope": {
+      "value": 0.005,
+      "unit": "m/m",
+      "range": [0.001, 0.02],
+      "source": "Scenario assumption with no surveyed invert. docs/COSTS.md"
+    },
+    "pipeN": {
+      "value": 0.013,
+      "unit": "s m^(-1/3)",
+      "range": [0.011, 0.017],
+      "source": "FHWA HEC-22, concrete pipe design value. docs/COSTS.md"
+    },
+    "link": {
+      "value": 100,
+      "unit": "m",
+      "range": [40, 200],
+      "source": "Equivalent length assumed per additional trunk capacity credit. docs/COSTS.md"
+    }
   }
 }

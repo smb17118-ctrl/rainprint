@@ -4,6 +4,7 @@ import json
 from hashlib import sha256
 
 from cache import RAW
+from damage import extract_damage
 from domain import choose
 from mesh import build
 from observations import RESULTS, SITE, fetch, save
@@ -52,3 +53,4 @@ if __name__ == "__main__":
     build(choose(sensors))
     extract()
     manifest()
+    extract_damage()
