@@ -11,9 +11,9 @@ export async function compare(factor: number, independent: boolean) {
   const site: Site = await (await fetch(folder + 'site.json')).json()
   const grid = readGrid(site, await fetchBytes(folder + 'grid.gz'))
   const footprints = readPacked<Footprint[]>(await fetchBytes(folder + 'buildings.gz'))
-  const mesh = prepare(grid, factor),
-    idx = exposureIndex(mesh, footprints)
   const ref: Run = await (await fetch('/reference/cpu.json')).json()
+  const mesh = prepare(grid, factor, ref.candidate),
+    idx = exposureIndex(mesh, footprints)
   const maximum = new Float64Array(await (await fetch('/reference/max.bin')).arrayBuffer())
   const schedule: number[][] = await (await fetch('/reference/schedule.json')).json()
   const storm = designStorms()[1]
@@ -91,6 +91,7 @@ export async function compare(factor: number, independent: boolean) {
     return {
       pass,
       storm: storm.id,
+      drainage: ref.candidate,
       mm: storm.mm,
       minutes: storm.rain.length,
       nx: mesh.nx,

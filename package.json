@@ -26,7 +26,8 @@
     "data": "node scripts/python.ts data-pipeline/build.py",
     "reference": "node scripts/reference.ts",
     "native": "node scripts/build-native.ts",
-    "gpu": "node scripts/cpu-gate.ts 4 && node tests/gpu.ts 4 --adaptive",
+    "gpu": "node scripts/cpu-gate.ts 4 && node tests/gpu.ts 4 --adaptive && npm run gpu:inlets",
+    "gpu:inlets": "node scripts/cpu-gate.ts 4 --inlets && node tests/gpu.ts 4 --inlets --adaptive",
     "gpu:full": "node scripts/cpu-gate.ts 1 && node tests/gpu.ts 1 --record"
   },
   "dependencies": {

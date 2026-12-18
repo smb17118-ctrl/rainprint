@@ -6,7 +6,8 @@ import type { compare } from './gpu-browser.ts'
 const factor = Number(process.argv[2] ?? 4)
 if (![1, 2, 4, 8].includes(factor)) throw new Error('Bad factor')
 const independent = process.argv.includes('--adaptive')
-const path = '.cache/gate/' + factor + '/'
+const inlets = process.argv.includes('--inlets')
+const path = '.cache/gate/' + factor + (inlets ? '-L1' : '') + '/'
 const server = await createServer({
   configFile: false,
   base: '/',
@@ -67,7 +68,10 @@ try {
     assert(result.pass, 'G1 failed')
     if (process.argv.includes('--record'))
       writeFileSync(
-        'results/' + (factor === 4 ? 'gpu' : 'gpu-' + result.dx + 'm') + '.json',
+        'results/' +
+          (factor === 4 ? 'gpu' : 'gpu-' + result.dx + 'm') +
+          (inlets ? '-l1' : '') +
+          '.json',
         JSON.stringify(result, null, 2) + '\n',
       )
   } finally {

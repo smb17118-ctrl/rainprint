@@ -64,7 +64,7 @@ function runGpu(mesh: Mesh, { storm, buildings }: Trial): TrialResult {
 function runTrial(input: Trial): TrialResult {
   const { grid, buildings, storm, candidate, factor, edits } = input
   const mesh = prepare(grid, factor, candidate, edits, storm.id)
-  if (input.gpu && typeof OffscreenCanvas !== 'undefined' && candidate.level === 'L0') {
+  if (input.gpu && typeof OffscreenCanvas !== 'undefined' && candidate.level !== 'L2') {
     try {
       return runGpu(mesh, input)
     } catch {

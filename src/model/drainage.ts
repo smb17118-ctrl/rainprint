@@ -140,8 +140,8 @@ export function catchments(grid: Grid): Catchments {
 const grate = P.inlet
 export const perimeter = grate.length.value + 2 * grate.width.value
 export const opening = grate.length.value * grate.width.value * grate.opening.value
-const weir = grate.cw.value * Math.sqrt(2 * P.gravity.value) * perimeter
-const orifice = grate.co.value * Math.sqrt(2 * P.gravity.value) * opening
+export const weir = grate.cw.value * Math.sqrt(2 * P.gravity.value) * perimeter
+export const orifice = grate.co.value * Math.sqrt(2 * P.gravity.value) * opening
 /** HEC-22 equations 7.14 and 7.15. Use the limiting flow at transition. */
 export function rating(h: number, clog: number) {
   return h <= 0 ? 0 : Math.sqrt(h) * Math.min(weir * h, orifice) * (1 - clog)

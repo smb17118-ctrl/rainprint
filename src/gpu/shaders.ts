@@ -1,9 +1,45 @@
 import { G, DRY } from '../model/flow.ts'
+import { weir, orifice } from '../model/drainage.ts'
 
 export const triangle = `#version 300 es
 void main(){
     vec2 uv=vec2((gl_VertexID<<1)&2, gl_VertexID&2);
     gl_Position=vec4(uv*2.0-1.0,0.0,1.0);
+}`
+
+const sink = `
+uniform float clog;
+float capture(float h,float count){
+    float rating=sqrt(h)*min(${weir}*h,${orifice})*(1.-clog);
+    return min(h,rating*count*dt/(dx*dx));
+}
+`
+
+// One fragment per pool. Its linked list contains only cells with inlets.
+// The second pass applies the same fraction to every active inlet in the pool.
+export const demandShader = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+uniform sampler2D state,material,rates,ranges,addresses;
+uniform float dt,dx,rain;
+out vec4 factor;
+${sink}
+void main(){
+    vec3 info=texelFetch(ranges,ivec2(gl_FragCoord.xy),0).xyz;
+    float demand=0.;
+    int width=textureSize(addresses,0).x;
+    for(int j=0;j<int(info.y);j++){
+        int index=int(info.x)+j;
+        ivec2 p=ivec2(texelFetch(addresses,ivec2(index%width,index/width),0).xy);
+        vec4 a=texelFetch(state,p,0),b=texelFetch(material,p,0),r=texelFetch(rates,p,0);
+        float wet=a.x+dt*rain;
+        float held=max(0.0,a.w-r.y*dt);
+        float take=min(wet,min(max(0.0,b.z-held),r.x*dt));
+        demand+=capture(max(0.,wet-take),r.z);
+    }
+    float limit=info.z*dt;
+    factor=vec4(demand>limit?limit/demand:1.,demand,limit,1.);
 }`
 
 // Depth rather than stage is carried in the R channel. All samples are exact
@@ -17,6 +53,10 @@ uniform sampler2D history;
 uniform sampler2D material; // bed, Manning n, bucket capacity, capacity loss
 uniform sampler2D rates; // intake, percolation
 uniform float dt, dx, rain, slope;
+#ifdef INLETS
+uniform sampler2D factors;
+${sink}
+#endif
 layout(location=0) out vec4 nextState;
 layout(location=1) out vec4 diagnostic;
 const float G=${G};
@@ -26,11 +66,14 @@ struct Cell { float z; float h; vec2 v; vec2 q; float bucket; float rough; };
 Cell source(ivec2 p){
     vec4 a=texelFetch(state,p,0);
     vec4 b=texelFetch(material,p,0);
-    vec2 r=texelFetch(rates,p,0).rg;
+    vec4 r=texelFetch(rates,p,0);
     float wet=a.x+dt*rain;
     float held=max(0.0,a.w-r.y*dt);
     float take=min(wet,min(max(0.0,b.z-held),r.x*dt));
     float h=max(0.0,wet-take-b.w*dt);
+#ifdef INLETS
+    if(r.z>0.)h=max(0.,h-capture(h,r.z)*texelFetch(factors,ivec2(int(r.w),0),0).r);
+#endif
     vec2 q=wet>0.0?a.yz*(h/wet):vec2(0.0);
     return Cell(b.x,h,h>DRY?q/h:vec2(0.0),q,held+take,b.y);
 }

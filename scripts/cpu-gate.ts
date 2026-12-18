@@ -5,7 +5,8 @@ import { simulate } from '../src/model/simulate.ts'
 
 const { grid, footprints } = localSite()
 const factor = Number(process.argv[2] ?? 4)
-const mesh = prepare(grid, factor)
+const inlets = process.argv.includes('--inlets')
+const mesh = prepare(grid, factor, inlets ? { level: 'L1', capacity: 38.1, clog: 0.5 } : undefined)
 const storm = designStorms()[1]
 const schedule: number[][] = []
 const start = performance.now()
@@ -25,7 +26,7 @@ const { run, state } = simulate(mesh, footprints, storm, {
       )
   },
 })
-const path = '.cache/gate/' + factor + '/'
+const path = '.cache/gate/' + factor + (inlets ? '-L1' : '') + '/'
 mkdirSync(path, { recursive: true })
 writeFileSync(path + 'schedule.json', JSON.stringify(schedule))
 writeFileSync(path + 'cpu.json', JSON.stringify(run))

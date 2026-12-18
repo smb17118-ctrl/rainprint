@@ -1,7 +1,8 @@
 import { openEdges } from '../model/flow.ts'
 import type { Mesh } from '../model/hydrology.ts'
 import parameters from '../model/parameters.json' with { type: 'json' }
-import { stepShader, reduceShader, triangle } from './shaders.ts'
+import { stepShader, reduceShader, triangle, demandShader } from './shaders.ts'
+import { Drainage } from '../model/drainage.ts'
 
 type GL = WebGL2RenderingContext
 function link(g: GL, fragment: string) {
@@ -26,7 +27,8 @@ function link(g: GL, fragment: string) {
 type Target = { fb: WebGLFramebuffer; tex: WebGLTexture[]; w: number; h: number }
 
 export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElement) {
-  if (mesh.candidate.level !== 'L0') throw new Error('Pool coupling requires the reference backend')
+  if (mesh.candidate.level === 'L2') throw new Error('Surcharge requires the reference backend')
+  const drainage = mesh.candidate.level === 'L1' ? new Drainage(mesh) : null
   const gl = canvas.getContext('webgl2', {
     antialias: false,
     depth: false,
@@ -73,7 +75,10 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     g.viewport(0, 0, out.w, out.h)
     g.drawArrays(g.TRIANGLES, 0, 3)
   }
-  const advance = link(g, stepShader),
+  const advance = link(
+      g,
+      drainage ? stepShader.replace('#version 300 es', '#version 300 es\n#define INLETS') : stepShader,
+    ),
     reduce = link(g, reduceShader)
   const debug = g.getExtension('WEBGL_debug_renderer_info')
   const renderer = String(g.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : g.RENDERER))
@@ -92,14 +97,61 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     buf[4 * c] = mesh.z[c]
     buf[4 * c + 1] = mesh.n[c]
     buf[4 * c + 2] = mesh.cap[c]
-    buf[4 * c + 3] = mesh.drains[c]
+    buf[4 * c + 3] = drainage ? 0 : mesh.drains[c]
   }
   const material = texture(nx, ny, buf)
   for (let c = 0; c < nx * ny; c++) {
     buf[4 * c] = mesh.intake[c]
     buf[4 * c + 1] = mesh.release[c]
+    buf[4 * c + 2] = mesh.inlets[c]
+    buf[4 * c + 3] = drainage?.group[c] ?? 0
   }
   const rates = texture(nx, ny, buf)
+  const demand = drainage ? link(g, demandShader) : null
+  let collect: ((dt: number, rain: number) => void) | null = null
+  if (demand && drainage) {
+    const width = 256,
+      n = drainage.caps.length
+    const groups = Array.from({ length: n }, () => [] as number[])
+    for (const c of drainage.cells) groups[drainage.group[c]].push(c)
+    const items = new Float32Array(width * Math.max(1, Math.ceil(drainage.cells.length / width)) * 4)
+    const pointers = new Float32Array(n * 4)
+    let off = 0
+    for (let j = 0; j < n; j++) {
+      pointers[4 * j] = off
+      pointers[4 * j + 1] = groups[j].length
+      pointers[4 * j + 2] = drainage.caps[j]
+      for (const c of groups[j]) {
+        items[4 * off] = c % nx
+        items[4 * off + 1] = Math.floor(c / nx)
+        off++
+      }
+    }
+    const factors = target(n, 1)
+    const ranges = texture(n, 1, pointers)
+    const addresses = texture(width, items.length / 4 / width, items)
+    g.useProgram(demand)
+    const here = (name: string) => g.getUniformLocation(demand, name)
+    g.uniform1i(here('state'), 0)
+    g.uniform1i(here('material'), 2)
+    g.uniform1i(here('rates'), 3)
+    g.uniform1i(here('ranges'), 5)
+    g.uniform1i(here('addresses'), 6)
+    bind(5, ranges)
+    bind(6, addresses)
+    g.uniform1f(here('dx'), dx)
+    g.uniform1f(here('clog'), drainage.clog)
+    const ds = here('dt'),
+      rs = here('rain')
+    collect = (dt, rain) => {
+      g.useProgram(demand)
+      g.uniform1f(ds, dt)
+      g.uniform1f(rs, rain)
+      bind(0, src.tex[0])
+      draw(factors)
+      bind(4, factors.tex[0])
+    }
+  }
   g.disable(g.DITHER)
   g.disable(g.BLEND)
   g.useProgram(reduce)
@@ -108,6 +160,10 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
   const loc = (name: string) => g.getUniformLocation(advance, name)
   ;['state', 'history', 'material', 'rates'].forEach((name, slot) => g.uniform1i(loc(name), slot))
   g.uniform1f(loc('dx'), dx)
+  if (drainage) {
+    g.uniform1f(loc('clog'), drainage.clog)
+    g.uniform1i(loc('factors'), 4)
+  }
   g.uniform1f(loc('slope'), openEdges.slope)
   bind(2, material)
   bind(3, rates)
@@ -147,6 +203,7 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     )
   }
   function step(dt: number, rain: number) {
+    collect?.(dt, rain)
     g.useProgram(advance)
     g.uniform1f(timestep, dt)
     g.uniform1f(forcing, rain)
@@ -161,6 +218,7 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     for (const t of textures) g.deleteTexture(t)
     for (const t of targets) g.deleteFramebuffer(t.fb)
     g.deleteProgram(advance)
+    if (demand) g.deleteProgram(demand)
     g.deleteProgram(reduce)
   }
   check()
