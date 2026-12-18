@@ -200,22 +200,32 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
   }
 }
 
+export function startRenderer(canvas: HTMLCanvasElement, forceFlat: boolean) {
+  if (forceFlat) return null
+  const context = canvas.getContext('webgl2', {
+    antialias: true,
+    alpha: false,
+    powerPreference: 'high-performance',
+  })
+  if (!context) return null
+  return {
+    context,
+    float: !!context.getExtension('EXT_color_buffer_float'),
+    module: import('./scene.ts'),
+  }
+}
+
 export async function paintMap(
   canvas: HTMLCanvasElement,
   assets: MapAssets,
   view: View,
-  forceFlat = false,
+  boot: ReturnType<typeof startRenderer>,
 ) {
-  if (!forceFlat) {
-    const probe = document.createElement('canvas').getContext('webgl2')
-    if (probe) {
-      const hasFloat = !!probe.getExtension('EXT_color_buffer_float')
-      probe.getExtension('WEBGL_lose_context')?.loseContext()
-      const { createScene } = await import('./scene.ts')
-      return {
-        painter: createScene(canvas, assets),
-        mode: hasFloat ? ('gpu' as const) : ('worker' as const),
-      }
+  if (boot) {
+    const { createScene } = await boot.module
+    return {
+      painter: createScene(canvas, assets, boot.context),
+      mode: boot.float ? ('gpu' as const) : ('worker' as const),
     }
   }
   view.pitch = Math.PI / 2

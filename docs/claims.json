@@ -427,7 +427,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 45,
+      "line": 48,
       "claims": [
         "levelNames/0"
       ],
@@ -435,7 +435,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 45,
+      "line": 48,
       "claims": [
         "levelNames/1"
       ],
@@ -443,7 +443,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 45,
+      "line": 48,
       "claims": [
         "levelNames/1"
       ],
@@ -451,7 +451,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 45,
+      "line": 48,
       "claims": [
         "levelNames/1"
       ],
@@ -459,7 +459,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 45,
+      "line": 48,
       "claims": [
         "levelNames/0"
       ],
@@ -467,7 +467,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 386,
+      "line": 389,
       "claims": [
         "levelNames/1"
       ],
@@ -475,7 +475,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 386,
+      "line": 389,
       "claims": [
         "levelNames/1"
       ],
@@ -483,7 +483,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 386,
+      "line": 389,
       "claims": [
         "levelNames/0"
       ],
@@ -491,7 +491,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 433,
+      "line": 436,
       "claims": [
         "levelNames/1"
       ],
@@ -499,7 +499,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 638,
+      "line": 641,
       "claims": [
         "levelNames/0"
       ],
@@ -507,7 +507,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 638,
+      "line": 641,
       "claims": [
         "levelNames/1"
       ],
@@ -515,7 +515,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 793,
+      "line": 798,
       "claims": [
         "mapDimensions/0"
       ],

@@ -27,7 +27,18 @@ async function file(name: string) {
   if (!response.ok) throw new Error('Cannot open ' + name)
   return response
 }
-export const getBytes = async (name: string) => new Uint8Array(await (await file(name)).arrayBuffer())
+export const getBytes = async (name: string) => {
+  const response = await file(name)
+  // On a fresh visit the replay alone expands to tens of MB. Let the
+  // browser stream and inflate independent assets as their bytes arrive.
+  // Servers with HTTP Content-Encoding have already removed that layer.
+  const wrapped = response.headers.get('content-encoding')?.toLowerCase()
+  if (name.endsWith('.gz') && response.body && !wrapped && typeof DecompressionStream !== 'undefined') {
+    const output = response.body.pipeThrough(new DecompressionStream('gzip'))
+    return new Uint8Array(await new Response(output).arrayBuffer())
+  }
+  return new Uint8Array(await response.arrayBuffer())
+}
 export const getJSON = async <T>(name: string): Promise<T> => (await file(name)).json()
 export type Replay = { run: Run; frames: Frames }
 export async function getReplay(id: string, plan = 'base', base?: Frames): Promise<Replay> {
@@ -35,7 +46,7 @@ export async function getReplay(id: string, plan = 'base', base?: Frames): Promi
   const [run, bytes] = await Promise.all([getJSON<Run>(key + '.json'), getBytes(key + '.gz')])
   // Sensor peaks match the time support used for the validation hydrograph.
   run.deepest = run.deepest.map((_, k) => Math.max(...run.series.map((v) => v.sensor[k])))
-  return { run, frames: readFrames(bytes, base) }
+  return { run, frames: readFrames(bytes, base, true) }
 }
 export type DesignAssets = { plans: PortfolioFile; placements: ComparisonSet | null; samples: number[] }
 export async function getDesign(): Promise<DesignAssets> {
@@ -68,11 +79,16 @@ export async function getAssets() {
     loader ? loader() : null,
     getList ? getList() : null,
   ])
+  performance.mark('assets')
+  const grid = readGrid(site, gridData)
+  const footprints = readPacked<Footprint[]>(buildings)
+  const labels = readPacked<RoadLabel[]>(streets)
+  performance.mark('geometry')
   return {
     site,
-    grid: readGrid(site, gridData),
-    buildings: readPacked<Footprint[]>(buildings),
-    streets: readPacked<RoadLabel[]>(streets),
+    grid,
+    buildings: footprints,
+    streets: labels,
     storms: [...storms, ...designStorms()],
     replay,
     study,

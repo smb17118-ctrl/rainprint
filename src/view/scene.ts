@@ -262,11 +262,16 @@ function framePair() {
   }
 }
 
-export function createScene(canvas: HTMLCanvasElement, assets: MapAssets): Painter {
+export function createScene(
+  canvas: HTMLCanvasElement,
+  assets: MapAssets,
+  context: WebGL2RenderingContext,
+): Painter {
   const { grid, buildings } = assets
   const { nx, ny, dx } = grid.site
   const renderer = new T.WebGLRenderer({
     canvas,
+    context,
     antialias: true,
     alpha: false,
     powerPreference: 'high-performance',

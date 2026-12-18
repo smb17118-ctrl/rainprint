@@ -13,7 +13,7 @@ import { tracePanel, fixPanel, provePanel, impactHelp, help, scorecard } from '.
 import { markers, readings, overlays } from './view/overlays.ts'
 import { dateName, timeName, Units, modelDepth, depthKey } from './view/format.ts'
 import { timeline, graphCursor } from './view/charts.ts'
-import { View, paintMap, bindCamera, clamp, type Layer, type Point } from './view/map.ts'
+import { View, paintMap, startRenderer, bindCamera, clamp, type Layer, type Point } from './view/map.ts'
 import { displayDepth } from './model/frames.ts'
 import { evaluate, type TrialResult } from './live.ts'
 import { tour, tourText } from './view/tour.ts'
@@ -24,8 +24,10 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const compact = matchMedia('(max-width: 760px)')
 const app = byId('app')
 app.innerHTML = shell()
+performance.mark('shell')
 const assetsPromise = getAssets()
-if (!params.has('flat') && 'WebGL2RenderingContext' in window) void import('./view/scene.ts')
+const earlyRenderer = startRenderer(byId<HTMLCanvasElement>('scene'), params.has('flat'))
+performance.mark('context')
 async function start(assets: Assets) {
   const { grid, site, storms, study } = assets
   const u = new Units()
@@ -34,7 +36,8 @@ async function start(assets: Assets) {
     canvas = byId<HTMLCanvasElement>('scene')
   const detail = byId('detail'),
     dialog = byId<HTMLDialogElement>('dialog')
-  const { painter, mode: capability } = await paintMap(canvas, assets, view, params.has('flat'))
+  const { painter, mode: capability } = await paintMap(canvas, assets, view, earlyRenderer)
+  performance.mark('scene')
   const mode = params.has('worker') ? 'worker' : capability
   let tab: Tab = 'trace',
     k = 0
@@ -780,7 +783,9 @@ async function start(assets: Assets) {
     last = now
     requestAnimationFrame(animate)
   }
+  performance.mark('layout')
   painter.render(view, layer)
+  performance.mark('rendered')
   app.dataset.mode = mode
   app.dataset.ready = 'true'
   setTimeout(() => origins.preload(), 600)

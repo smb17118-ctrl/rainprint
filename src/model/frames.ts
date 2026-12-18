@@ -1,6 +1,6 @@
 import { unpack } from './site.ts'
 export type Frames = { time: number[]; length: number; nx: number; ny: number; values: Uint8Array }
-export function readFrames(data: Uint8Array, base?: Frames): Frames {
+export function readFrames(data: Uint8Array, base?: Frames, takeOwnership = false): Frames {
   const b = unpack(data)
   const header = new DataView(b.buffer, b.byteOffset, b.byteLength)
   const format = header.getUint32(0, true)
@@ -11,7 +11,9 @@ export function readFrames(data: Uint8Array, base?: Frames): Frames {
   const length = header.getUint16(8, true)
   const time = Array.from({ length }, (_, i) => header.getUint16(10 + i * 2, true))
   const values =
-    format !== 0x31504e52 && b === data ? b.slice(10 + length * 2) : b.subarray(10 + length * 2)
+    format !== 0x31504e52 && b === data && !takeOwnership
+      ? b.slice(10 + length * 2)
+      : b.subarray(10 + length * 2)
   if (values.length !== length * nx * ny) throw new Error('Truncated frames')
   // Lossless modulo-256 differences from the previous displayed frame.
   if (format === 0x32504e52 || format === 0x34504e52)
