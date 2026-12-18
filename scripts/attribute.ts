@@ -1,3 +1,4 @@
+import { storeWeights } from './weight-fields.ts'
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { pathToFileURL } from 'node:url'
@@ -76,25 +77,7 @@ export function analyze(
     }
   }
   if (saveWeights) {
-    // Count a tag once per cell it visited, including the cell it rained on.
-    // This field is for ranking. Its sum is not a conserved volume.
-    const via = new Float64Array(n),
-      origin = new Float64Array(n)
-    const seen = new Int32Array(n).fill(-1)
-    for (let k = 0; k < pass.length; k++) {
-      const from = pass[k] % n
-      origin[from] += unit
-      via[from] += unit
-      seen[from] = k
-      for (const row of through) {
-        const c = row[k]
-        if (c < 0 || seen[c] === k) continue
-        via[c] += unit
-        seen[c] = k
-      }
-    }
-    writeFileSync(root + 'origin.bin', new Uint8Array(origin.buffer))
-    writeFileSync(root + 'visited.bin', new Uint8Array(via.buffer))
+    storeWeights(root, pass, through, n, unit)
   }
   const blob = packTracks(mesh.nx, mesh.ny, times, origins, frames)
   const tracks = readTracks(blob)
