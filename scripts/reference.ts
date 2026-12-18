@@ -5,6 +5,7 @@ import { designStorms, prepare, type Candidate, type Treatment } from '../src/mo
 import { simulate, type Run, type Hooks } from '../src/model/simulate.ts'
 import { pathToFileURL } from 'node:url'
 import { batchHooks } from './accelerator.ts'
+import type { Storm } from '../src/model/site.ts'
 
 export function packFrames(nx: number, ny: number, frames: Map<number, Uint8Array>) {
   const times = Array.from(frames.keys()).sort((a, b) => a - b)
@@ -28,9 +29,10 @@ export function record(
   edits: Treatment[] = [],
   name = 'base',
   hooks: Hooks = {},
+  override?: Storm,
 ) {
   const { grid, footprints, storms } = localSite()
-  const storm = [...storms, ...designStorms()].find((r) => r.id === id)
+  const storm = override ?? [...storms, ...designStorms()].find((r) => r.id === id)
   if (!storm) throw new Error('Unknown storm ' + id)
   const mesh = prepare(grid, factor, candidate, edits, id)
   const prefix = name + '-' + id
