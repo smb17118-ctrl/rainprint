@@ -1,0 +1,140 @@
+{
+  "A1": {
+    "pass": true,
+    "steps": 5000,
+    "maxQ": 1.1620242018503825e-14,
+    "maxStage": 4.440892098500626e-16
+  },
+  "A2": {
+    "pass": true,
+    "error": 4.31753398465338e-15,
+    "bad": 0,
+    "clippedM3": 0,
+    "steps": 21906,
+    "peakFinalM": 1.0891657629922094
+  },
+  "A3a": {
+    "pass": true,
+    "normal": 0.9688861611972635,
+    "model": 0.9660794977219231,
+    "error": 0.0028967938523193435,
+    "target": 0.01
+  },
+  "A3b": {
+    "pass": true,
+    "normal": 0.09978235303715693,
+    "model": 0.11116466381367698,
+    "error": 0.11407138066068481,
+    "target": 0.15
+  },
+  "A4": {
+    "pass": true,
+    "rows": [
+      {
+        "slope": 0.005,
+        "dx": 1,
+        "efficiency": 0.9883241244963151,
+        "equilibriumError": -5.569923873689764e-7,
+        "target": 0.9,
+        "pass": true
+      },
+      {
+        "slope": 0.005,
+        "dx": 2,
+        "efficiency": 0.9335489975413183,
+        "equilibriumError": -0.000007195245848665849,
+        "target": 0.9,
+        "pass": true
+      },
+      {
+        "slope": 0.005,
+        "dx": 4,
+        "efficiency": 0.9179672968708749,
+        "equilibriumError": -0.0000504138548591479,
+        "target": 0.9,
+        "pass": true
+      },
+      {
+        "slope": 0.02,
+        "dx": 1,
+        "efficiency": 0.9961484486926526,
+        "equilibriumError": -0.000013636755372102571,
+        "target": 0.97,
+        "pass": true
+      },
+      {
+        "slope": 0.02,
+        "dx": 2,
+        "efficiency": 0.9941378327991748,
+        "equilibriumError": -0.00001364540101942563,
+        "target": 0.97,
+        "pass": true
+      },
+      {
+        "slope": 0.02,
+        "dx": 4,
+        "efficiency": 0.9851699789957697,
+        "equilibriumError": -0.0000466058796998875,
+        "target": 0.97,
+        "pass": true
+      },
+      {
+        "slope": 0.05,
+        "dx": 1,
+        "efficiency": 0.9710820497416119,
+        "equilibriumError": -4.814211529424739e-11,
+        "target": 0.95,
+        "pass": true
+      },
+      {
+        "slope": 0.05,
+        "dx": 2,
+        "efficiency": 0.9205738689703927,
+        "equilibriumError": -3.816184003177514e-7,
+        "target": null,
+        "pass": true
+      },
+      {
+        "slope": 0.05,
+        "dx": 4,
+        "efficiency": 0.8312706813486077,
+        "equilibriumError": -0.00020579159385174933,
+        "target": null,
+        "pass": true
+      },
+      {
+        "slope": 0.1,
+        "dx": 1,
+        "efficiency": 0.9430819264900401,
+        "equilibriumError": -1.0550435525225055e-9,
+        "target": null,
+        "pass": true
+      },
+      {
+        "slope": 0.1,
+        "dx": 2,
+        "efficiency": 0.8249771864330052,
+        "equilibriumError": -0.000004879459435565281,
+        "target": null,
+        "pass": true
+      },
+      {
+        "slope": 0.1,
+        "dx": 4,
+        "efficiency": 0.5882814147751885,
+        "equilibriumError": -0.0014820551091977718,
+        "target": null,
+        "pass": true
+      }
+    ]
+  },
+  "A5": {
+    "pass": true,
+    "wet": 0.004087947993997961,
+    "dry": 0.00401988057937396
+  },
+  "A6": {
+    "pass": true,
+    "error": 2.220446049250313e-16
+  }
+}

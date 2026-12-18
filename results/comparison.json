@@ -1,0 +1,120 @@
+{
+  "A3": [
+    {
+      "slope": 0.001,
+      "method": "HLL+ChenNoelle",
+      "percent": 0.29
+    },
+    {
+      "slope": 0.001,
+      "method": "HLL+Audusse",
+      "percent": 0.29
+    },
+    {
+      "slope": 0.001,
+      "method": "LocalInertial",
+      "percent": 0
+    },
+    {
+      "slope": 0.05,
+      "method": "HLL+ChenNoelle",
+      "percent": 11.41
+    },
+    {
+      "slope": 0.05,
+      "method": "HLL+Audusse",
+      "percent": 38.51
+    },
+    {
+      "slope": 0.05,
+      "method": "LocalInertial",
+      "percent": 109.8
+    }
+  ],
+  "A4": [
+    {
+      "slope": 0.005,
+      "dx": 1,
+      "chen": 0.9883,
+      "audusse": 0.9889,
+      "inertial": 0.9993
+    },
+    {
+      "slope": 0.005,
+      "dx": 2,
+      "chen": 0.9335,
+      "audusse": 0.9416,
+      "inertial": 0.9985
+    },
+    {
+      "slope": 0.005,
+      "dx": 4,
+      "chen": 0.918,
+      "audusse": 0.9439,
+      "inertial": 0.9965
+    },
+    {
+      "slope": 0.02,
+      "dx": 1,
+      "chen": 0.9961,
+      "audusse": 0.9661,
+      "inertial": 0.9993
+    },
+    {
+      "slope": 0.02,
+      "dx": 2,
+      "chen": 0.9941,
+      "audusse": 0.9449,
+      "inertial": 0.9985
+    },
+    {
+      "slope": 0.02,
+      "dx": 4,
+      "chen": 0.9852,
+      "audusse": 0.9218,
+      "inertial": 0.9965
+    },
+    {
+      "slope": 0.05,
+      "dx": 1,
+      "chen": 0.9711,
+      "audusse": 0.702,
+      "inertial": 0.8743
+    },
+    {
+      "slope": 0.05,
+      "dx": 2,
+      "chen": 0.9206,
+      "audusse": 0.6502,
+      "inertial": 0.8721
+    },
+    {
+      "slope": 0.05,
+      "dx": 4,
+      "chen": 0.8313,
+      "audusse": 0.6024,
+      "inertial": 0.8668
+    },
+    {
+      "slope": 0.1,
+      "dx": 1,
+      "chen": 0.9431,
+      "audusse": 0.3314,
+      "inertial": 0.6154
+    },
+    {
+      "slope": 0.1,
+      "dx": 2,
+      "chen": 0.825,
+      "audusse": 0.2574,
+      "inertial": 0.6128
+    },
+    {
+      "slope": 0.1,
+      "dx": 4,
+      "chen": 0.5883,
+      "audusse": 0.1917,
+      "inertial": 0.6069
+    }
+  ]
+}
