@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
 import { folder, localSite } from './local-site.ts'
+import { readFrames, combine, type Frames } from '../src/model/frames.ts'
 import { designStorms, prepare, type Candidate, type Treatment } from '../src/model/hydrology.ts'
 import { simulate, type Run, type Hooks } from '../src/model/simulate.ts'
 import { pathToFileURL } from 'node:url'
@@ -109,9 +110,9 @@ export function deltaCode(frames: Uint8Array) {
   const delta = gzipSync(b, { level: 7 })
   return delta.byteLength < frames.byteLength ? delta : frames
 }
-export function publishReference(run: Run, frames: Uint8Array, name = 'base') {
+export function publishReference(run: Run, frames: Uint8Array, name = 'base', base?: Frames) {
   const prefix = name + '-' + run.storm
-  writeFileSync(folder + prefix + '.gz', deltaCode(frames))
+  writeFileSync(folder + prefix + '.gz', base ? pairCode(frames, base) : deltaCode(frames))
   writeFileSync(
     folder + prefix + '.json',
     JSON.stringify(run, (_, v) => (typeof v === 'number' ? Number(v.toPrecision(9)) : v)),
@@ -120,5 +121,25 @@ export function publishReference(run: Run, frames: Uint8Array, name = 'base') {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const id = process.argv[2] ?? '2026-05-20'
   const { run, data } = record(id, Number(process.argv[3] ?? 1), { level: 'L0', capacity: 12 })
-  publishReference(run, data)
+  // Standalone trials remain private. Only the verified suite publishes
+  // labelled comparisons.
+  console.log('Trial stored in .cache/runs', run.dx, 'm', data.length, 'bytes')
+}
+
+export function pairCode(frames: Uint8Array, base: Frames) {
+  const decoded = readFrames(frames)
+  const { nx, ny, length, time, values } = decoded
+  const n = nx * ny
+  combine(decoded, base, -1)
+  const header = Buffer.alloc(10 + 2 * length)
+  header.writeUInt32LE(0x33504e52, 0)
+  header.writeUInt16LE(nx, 4)
+  header.writeUInt16LE(ny, 6)
+  header.writeUInt16LE(length, 8)
+  time.forEach((v, i) => header.writeUInt16LE(v, 10 + 2 * i))
+  const first = gzipSync(Buffer.concat([header, values]), { level: 7 })
+  for (let i = values.length - 1; i >= n; i--) values[i] -= values[i - n]
+  header.writeUInt32LE(0x34504e52, 0)
+  const next = gzipSync(Buffer.concat([header, values]), { level: 7 })
+  return first.byteLength <= next.byteLength ? first : next
 }

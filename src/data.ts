@@ -27,12 +27,12 @@ async function file(name: string) {
 export const getBytes = async (name: string) => new Uint8Array(await (await file(name)).arrayBuffer())
 export const getJSON = async <T>(name: string): Promise<T> => (await file(name)).json()
 export type Replay = { run: Run; frames: Frames }
-export async function getReplay(id: string, plan = 'base'): Promise<Replay> {
+export async function getReplay(id: string, plan = 'base', base?: Frames): Promise<Replay> {
   const key = plan + '-' + id
   const [run, bytes] = await Promise.all([getJSON<Run>(key + '.json'), getBytes(key + '.gz')])
   // Sensor peaks match the time support used for the validation hydrograph.
   run.deepest = run.deepest.map((_, k) => Math.max(...run.series.map((v) => v.sensor[k])))
-  return { run, frames: readFrames(bytes) }
+  return { run, frames: readFrames(bytes, base) }
 }
 export async function getAssets() {
   const studies = import.meta.glob<Study>('../results/validation.json', { import: 'default' })

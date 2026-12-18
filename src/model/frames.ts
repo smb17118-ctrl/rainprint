@@ -1,21 +1,29 @@
 import { unpack } from './site.ts'
 export type Frames = { time: number[]; length: number; nx: number; ny: number; values: Uint8Array }
-export function readFrames(data: Uint8Array): Frames {
+export function readFrames(data: Uint8Array, base?: Frames): Frames {
   const b = unpack(data)
   const header = new DataView(b.buffer, b.byteOffset, b.byteLength)
   const format = header.getUint32(0, true)
-  if (format !== 0x31504e52 && format !== 0x32504e52) throw new Error('Frame format')
+  if (![0x31504e52, 0x32504e52, 0x33504e52, 0x34504e52].includes(format))
+    throw new Error('Frame format')
   const nx = header.getUint16(4, true),
     ny = header.getUint16(6, true)
   const length = header.getUint16(8, true)
   const time = Array.from({ length }, (_, i) => header.getUint16(10 + i * 2, true))
   const values =
-    format === 0x32504e52 && b === data ? b.slice(10 + length * 2) : b.subarray(10 + length * 2)
+    format !== 0x31504e52 && b === data ? b.slice(10 + length * 2) : b.subarray(10 + length * 2)
   if (values.length !== length * nx * ny) throw new Error('Truncated frames')
   // Lossless modulo-256 differences from the previous displayed frame.
-  if (format === 0x32504e52)
+  if (format === 0x32504e52 || format === 0x34504e52)
     for (let i = nx * ny; i < values.length; i++) values[i] += values[i - nx * ny]
-  return { nx, ny, length, time, values }
+  const frames = { nx, ny, length, time, values }
+  if (!length || !nx || !ny || time.some((t, i) => i > 0 && t <= time[i - 1]))
+    throw new Error('Invalid frame times')
+  if (format === 0x33504e52 || format === 0x34504e52) {
+    if (!base) throw new Error('Missing baseline for paired replay')
+    combine(frames, base, 1)
+  }
+  return frames
 }
 export function brackets(frames: Frames, minute: number) {
   let hi = 0
@@ -31,4 +39,30 @@ export function displayDepth(frames: Frames, minute: number, c: number) {
   const { lo, hi, mix } = brackets(frames, minute)
   const n = frames.nx * frames.ny
   return ((1 - mix) * frames.values[lo * n + c] + mix * frames.values[hi * n + c]) * 0.01
+}
+
+/** Lossless residuals of plan centimetres against a known baseline. The
+ * predictor interpolates only when the two peak minutes do not coincide.
+ * The original plan values are recovered at every encoded time. */
+export function combine(plan: Frames, base: Frames, direction: 1 | -1) {
+  const { nx, ny, time, values } = plan
+  if (nx !== base.nx || ny !== base.ny || time[0] !== base.time[0] || time.at(-1) !== base.time.at(-1))
+    throw new Error('Incompatible paired replays')
+  const n = nx * ny
+  const x = base.values
+  for (const [i, m] of time.entries()) {
+    const { lo, hi } = brackets(base, m)
+    const top = hi * n,
+      low = lo * n,
+      index = i * n
+    if (base.time[hi] === m) {
+      for (let c = 0; c < n; c++) values[index + c] += direction * x[top + c]
+    } else {
+      const a = m - base.time[lo],
+        b = base.time[hi] - m,
+        total = a + b
+      for (let c = 0; c < n; c++)
+        values[index + c] += direction * Math.round((a * x[top + c] + b * x[low + c]) / total)
+    }
+  }
 }

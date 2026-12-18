@@ -7,7 +7,7 @@ import { featured, available } from '../src/data.ts'
 import { timeName, measured, Units } from '../src/view/format.ts'
 import { View } from '../src/view/map.ts'
 import { designStorms } from '../src/model/hydrology.ts'
-import { packFrames, deltaCode } from '../scripts/reference.ts'
+import { packFrames, deltaCode, pairCode } from '../scripts/reference.ts'
 const { grid, storms } = localSite()
 test('temporal difference encoding restores wetting, drying and byte wrap exactly', () => {
   const a = Uint8Array.from({ length: 2000 }, (_, i) => (i * i * i + 7) % 256)
@@ -59,4 +59,33 @@ test('sensor-to-screen projection reverses on registered terrain', () => {
   const p = view.project(anchor.x, anchor.y),
     q = view.screenToWorld(p.x, p.y)
   assert(Math.hypot(anchor.x - q.x, anchor.y - q.y) < 1)
+})
+
+test('Paired centimetre frames round-trip extra peak times and signed differences', () => {
+  const n = 12
+  const base = readFrames(
+    packFrames(
+      4,
+      3,
+      new Map([
+        [0, new Uint8Array(n)],
+        [5, new Uint8Array(n).fill(255)],
+        [17, new Uint8Array(n).fill(9)],
+      ]),
+    ),
+  )
+  const raw = packFrames(
+    4,
+    3,
+    new Map([
+      [0, new Uint8Array(n)],
+      [5, new Uint8Array(n).fill(1)],
+      [7, new Uint8Array(n).map((_, i) => i * 23)],
+      [17, new Uint8Array(n).fill(220)],
+    ]),
+  )
+  const encoded = pairCode(raw, base)
+  assert.throws(() => readFrames(encoded), /Missing baseline/)
+  assert.deepEqual(readFrames(encoded, base), readFrames(raw))
+  assert.throws(() => readFrames(encoded, { ...base, ny: 12 }), /Incompatible/)
 })
