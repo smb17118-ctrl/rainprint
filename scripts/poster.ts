@@ -10,7 +10,8 @@ try {
   await page.goto(server.url + '?still=1')
   await page.waitForSelector('#app[data-ready]')
   await page.addStyleTag({
-    content: '#map-region > :not(canvas){visibility:hidden} #panel{visibility:hidden}',
+    content:
+      '#map-region > :not(canvas){display:none!important} #panel,#panel *{visibility:hidden!important}',
   })
   await page.locator('#scene').screenshot({ type: 'jpeg', quality: 76, path: 'public/poster.jpg' })
 } finally {
