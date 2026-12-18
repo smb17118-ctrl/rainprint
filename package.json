@@ -18,6 +18,7 @@
     "e2e:live": "node tests/e2e.ts --live",
     "snapshots": "node scripts/snapshots.ts",
     "poster": "node scripts/poster.ts",
+    "video": "node scripts/capture.ts",
     "data": "node scripts/python.ts data-pipeline/build.py",
     "reference": "node scripts/reference.ts",
     "native": "node scripts/build-native.ts",

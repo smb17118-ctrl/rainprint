@@ -1,8 +1,35 @@
 import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
+const packages = ['three', 'fflate', '@fontsource-variable/inter', '@fontsource/ibm-plex-mono']
 export default defineConfig({
+  plugins: [
+    {
+      name: 'rainprint-software-notices',
+      apply: 'build',
+      generateBundle() {
+        const source = packages
+          .map((name) => name + '\n\n' + readFileSync('node_modules/' + name + '/LICENSE', 'utf8'))
+          .join('\n\n')
+        this.emitFile({ type: 'asset', fileName: 'THIRD_PARTY.txt', source })
+      },
+    },
+  ],
   base: './',
   server: {
     host: '127.0.0.1',
+    fs: {
+      deny: [
+        '.env',
+        '.env.*',
+        '*.{crt,pem}',
+        '**/.git/**',
+        '**/.cache/**',
+        '**/.agent/**',
+        '**/.venv/**',
+        '**/.tools/**',
+        '**/submission/**',
+      ],
+    },
     watch: {
       ignored: ['**/.venv/**', '**/.tools/**', '**/.agent/**', '**/.cache/**', '**/submission/**'],
     },

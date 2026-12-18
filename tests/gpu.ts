@@ -10,8 +10,11 @@ const path = '.cache/gate/' + factor + '/'
 const server = await createServer({
   configFile: false,
   base: '/',
+  cacheDir: '.cache/gpu-vite',
   server: { host: '127.0.0.1', port: 0, watch: null, hmr: false },
-  optimizeDeps: { include: ['fflate'] },
+  // All dependencies in this browser test are ESM. Avoid replacing an
+  // optimizer cache another verify run or a dev server may still be using.
+  optimizeDeps: { noDiscovery: true, include: [] },
   plugins: [
     {
       name: 'gate-inputs',
