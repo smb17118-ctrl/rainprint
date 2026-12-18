@@ -1,0 +1,95 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
+import { folder, localSite } from './local-site.ts'
+import { designStorms, prepare, type Candidate, type Treatment } from '../src/model/hydrology.ts'
+import { simulate, type Run, type Hooks } from '../src/model/simulate.ts'
+import { pathToFileURL } from 'node:url'
+import { batchHooks } from './accelerator.ts'
+
+export function packFrames(nx: number, ny: number, frames: Map<number, Uint8Array>) {
+  const times = Array.from(frames.keys()).sort((a, b) => a - b)
+  const meta = Buffer.alloc(10 + times.length * 2)
+  meta.writeUInt32LE(0x31504e52)
+  meta.writeUInt16LE(nx, 4)
+  meta.writeUInt16LE(ny, 6)
+  meta.writeUInt16LE(times.length, 8)
+  times.forEach((t, i) => meta.writeUInt16LE(t, 10 + 2 * i))
+  return gzipSync(Buffer.concat([meta, ...times.map((t) => frames.get(t)!)]), { level: 9 })
+}
+function displayFrame(h: Float64Array) {
+  const f = new Uint8Array(h.length)
+  for (let c = 0; c < f.length; c++) if (h[c] >= 0.015) f[c] = Math.min(255, Math.round(h[c] * 100))
+  return f
+}
+export function record(
+  id: string,
+  factor: number,
+  candidate: Candidate,
+  edits: Treatment[] = [],
+  name = 'base',
+  hooks: Hooks = {},
+) {
+  const { grid, footprints, storms } = localSite()
+  const storm = [...storms, ...designStorms()].find((r) => r.id === id)
+  if (!storm) throw new Error('Unknown storm ' + id)
+  const mesh = prepare(grid, factor, candidate, edits, id)
+  const prefix = name + '-' + id
+  const frames = new Map<number, Uint8Array>()
+  const start = performance.now()
+  let max = 0,
+    peak = 0,
+    lastPeak: Uint8Array | undefined
+  const interval = Math.ceil(storm.rain.length / (id === '2026-05-20' ? 60 : 24))
+  const { run, state } = simulate(mesh, footprints, storm, {
+    ...batchHooks(),
+    ...hooks,
+    minute: (st, m, s) => {
+      hooks.minute?.(st, m, s)
+      if (m % interval === 0 || m === storm.rain.length) frames.set(m, displayFrame(st.flow.h))
+      if (s.harmful > max) {
+        peak = m
+        max = s.harmful
+        lastPeak = displayFrame(st.flow.h)
+      }
+      if (m % 10 === 0)
+        console.log(
+          prefix,
+          m,
+          st.flow.steps,
+          Math.round((performance.now() - start) / 1000),
+          'seconds wall',
+        )
+    },
+  })
+  if (lastPeak) frames.set(peak, lastPeak)
+  const directory = '.cache/runs/' + prefix + '-' + mesh.dx + '/'
+  mkdirSync(directory, { recursive: true })
+  writeFileSync(directory + 'peak.bin', new Uint8Array(state.flow.peak.buffer))
+  const data = packFrames(mesh.nx, mesh.ny, frames)
+  writeFileSync(directory + 'frames.gz', data)
+  writeFileSync(directory + 'run.json', JSON.stringify(run))
+  console.log(
+    JSON.stringify({
+      prefix,
+      kpi: run.kpi,
+      deepest: run.deepest,
+      minutes: frames.size,
+      bytes: data.length,
+      budget: run.budget,
+    }),
+  )
+  return { run, data }
+}
+export function publishReference(run: Run, frames: Uint8Array, name = 'base') {
+  const prefix = name + '-' + run.storm
+  writeFileSync(folder + prefix + '.gz', frames)
+  writeFileSync(
+    folder + prefix + '.json',
+    JSON.stringify(run, (_, v) => (typeof v === 'number' ? Number(v.toPrecision(9)) : v)),
+  )
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const id = process.argv[2] ?? '2026-05-20'
+  const { run, data } = record(id, Number(process.argv[3] ?? 1), { level: 'L0', capacity: 12 })
+  publishReference(run, data)
+}

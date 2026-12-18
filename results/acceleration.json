@@ -1,0 +1,11 @@
+{
+  "seconds": 8.7225615,
+  "steps": 2785,
+  "dx": 16,
+  "storm": "moderate",
+  "cells": 43120,
+  "maxDifference": 6.746492253739689e-12,
+  "relativeL1": 3.588134933806665e-14,
+  "relativeVolume": 4.408736285272969e-15,
+  "pass": true
+}

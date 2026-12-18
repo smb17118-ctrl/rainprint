@@ -1,0 +1,33 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { localSite } from './local-site.ts'
+import { designStorms, prepare } from '../src/model/hydrology.ts'
+import { simulate } from '../src/model/simulate.ts'
+
+const { grid, footprints } = localSite()
+const factor = Number(process.argv[2] ?? 4)
+const mesh = prepare(grid, factor)
+const storm = designStorms()[1]
+const schedule: number[][] = []
+const start = performance.now()
+const { run, state } = simulate(mesh, footprints, storm, {
+  before({ flow }, dt, rate) {
+    schedule.push([dt, rate])
+  },
+  minute({ flow }, minute) {
+    if (minute % 10 === 0)
+      console.log(
+        minute +
+          ' min, steps ' +
+          flow.steps +
+          ', wall ' +
+          Math.round((performance.now() - start) / 1000) +
+          ' s',
+      )
+  },
+})
+const path = '.cache/gate/' + factor + '/'
+mkdirSync(path, { recursive: true })
+writeFileSync(path + 'schedule.json', JSON.stringify(schedule))
+writeFileSync(path + 'cpu.json', JSON.stringify(run))
+writeFileSync(path + 'max.bin', new Uint8Array(state.flow.peak.buffer))
+console.log('reference', run.kpi, run.budget)
