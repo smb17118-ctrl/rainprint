@@ -1,0 +1,21 @@
+{
+  "dx": 32,
+  "nx": 110,
+  "ny": 98,
+  "storm": "extreme",
+  "steps": 1339,
+  "errors": {
+    "h": 6.668970931045237e-14,
+    "hu": 1.240327285323417e-14,
+    "hv": 8.056055822436292e-15,
+    "peak": 6.668970931045237e-14,
+    "rainFraction": 0,
+    "outflowFraction": 1.5881980529485232e-15,
+    "sewerFraction": 3.4032815420325496e-16,
+    "surfaceFraction": 1.2478698987452683e-15,
+    "soilFraction": 9.92623783092827e-17,
+    "storedBelowFraction": 0
+  },
+  "budget": 2.1554116432872814e-15,
+  "pass": true
+}

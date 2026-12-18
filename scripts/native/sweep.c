@@ -29,6 +29,20 @@ typedef __m256d V;
 #define le(a,b) _mm256_cmp_pd((a),(b),_CMP_LE_OQ)
 #define pick(mask,yes,no) _mm256_blendv_pd((no),(yes),(mask))
 
+/* The 32 m planning screen is 110 cells wide. Its last vector has only
+ * two real lanes. Mask memory operations, timestep, clip and boundary sums
+ * in this separately compiled variant. No extra column of model terrain. */
+#ifdef SHORT_ROW
+#define LANES(i,n) _mm256_castsi256_pd(_mm256_cmpgt_epi64(_mm256_set1_epi64x(n), _mm256_set_epi64x((i)+3,(i)+2,(i)+1,i)))
+#define active_lanes(v,i,n) _mm256_and_pd((v),LANES(i,n))
+#define get_lanes(p,i,n) _mm256_maskload_pd((p),_mm256_castpd_si256(LANES(i,n)))
+#define put_lanes(p,x,i,n) _mm256_maskstore_pd((p),_mm256_castpd_si256(LANES(i,n)),(x))
+#else
+#define active_lanes(v,i,n) (v)
+#define get_lanes(p,i,n) load(p)
+#define put_lanes(p,x,i,n) store(p,x)
+#endif
+
 static inline double total(V v) {return (v[0]+v[1])+(v[2]+v[3]);}
 static inline double maximum(V v) {
   return fmax(fmax(v[0],v[1]),fmax(v[2],v[3]));
@@ -79,10 +93,10 @@ typedef struct {double mass[MAX_WIDTH+8],transverse[MAX_WIDTH+8],L[MAX_WIDTH+8],
 static inline void row(Row *r,int width,const double *h,const double *hu,const double *hv,
                        const double *z,double edge) {
   for(int i=0;i<width;i+=4){
-    V depth=load(h+i);
+    V depth=get_lanes(h+i,i,width);
     V inv=pick(le(depth,splat(DRY)),zero,one/maxv(depth,splat(DRY)));
-    store(r->h+i+1,depth);store(r->u+i+1,load(hu+i)*inv);store(r->v+i+1,load(hv+i)*inv);
-    store(r->z+i+1,load(z+i));
+    store(r->h+i+1,depth);store(r->u+i+1,get_lanes(hu+i,i,width)*inv);store(r->v+i+1,get_lanes(hv+i,i,width)*inv);
+    store(r->z+i+1,get_lanes(z+i,i,width));
   }
   r->h[0]=r->h[1]; r->u[0]=r->u[1]; r->v[0]=r->v[1];r->z[0]=r->z[1]-edge;
   for(int i=width+1;i<=width+4;i++){
@@ -127,9 +141,15 @@ static inline void put(Faces *dst,int i,Flux f){
 API int sweep(int nx,int ny,double dx,double dt,double edge,
               const double *z,const double *rough,double *h,double *hu,double *hv,double *peak,
               double *result,double *fx,double *fy) {
-  if(nx<4||nx>MAX_WIDTH||nx%4||ny<1)return 1;
+  if(nx<4||nx>MAX_WIDTH||ny<1)return 1;
+  #ifndef SHORT_ROW
+  if(nx%4)return 1;
+  #endif
   Row rows[2];
   Faces x,y;
+  #ifdef SHORT_ROW
+  memset(&x,0,sizeof(x));  /* trailing lane in right-face loads */
+  #endif
   row(&rows[0],nx,h,hu,hv,z,edge);
   double west=0,east=0;
   V speed=zero,clip=zero,out=zero;
@@ -137,7 +157,7 @@ API int sweep(int nx,int ny,double dx,double dt,double edge,
     Flux f=yface(&rows[0],&rows[0],i+1,edge,0);
     f.transverse=pick(le(f.mass,zero),f.transverse,zero);
     f.mass=minv(zero,f.mass);
-    out-=f.mass;put(&y,i,f);
+    out-=active_lanes(f.mass,i,nx);put(&y,i,f);
   }
   if(fy)memcpy(fy,y.mass,nx*sizeof(double));
   for(int j=0;j<ny;j++){
@@ -160,27 +180,28 @@ API int sweep(int nx,int ny,double dx,double dt,double edge,
       if(j==ny-1){
         f.transverse=pick(le(zero,f.mass),f.transverse,zero);
         f.mass=maxv(f.mass,zero);
-        out+=f.mass;
+        out+=active_lanes(f.mass,i,nx);
       }
       V k=splat(dt/dx);
       V raw=load(a->h+i+1)-k*(load(x.mass+i+1)-load(x.mass+i)+f.mass-load(y.mass+i));
+      raw=active_lanes(raw,i,nx);
       V depth=maxv(zero,raw);
       clip+=depth-raw;
       if(_mm256_movemask_pd(_mm256_cmp_pd(raw,raw,_CMP_UNORD_Q)))return 2;
-      store(h+c,depth);
-      store(peak+c,maxv(depth,load(peak+c)));
+      put_lanes(h+c,depth,i,nx);
+      put_lanes(peak+c,maxv(depth,get_lanes(peak+c,i,nx)),i,nx);
       V dry=le(depth,splat(DRY));
       if(_mm256_movemask_pd(dry)==15){
-        store(hu+c,zero);store(hv+c,zero);
+        put_lanes(hu+c,zero,i,nx);put_lanes(hv+c,zero,i,nx);
       }else{
-        V px=load(hu+c)-k*(load(x.L+i+1)-load(x.R+i)+f.transverse-load(y.transverse+i));
-        V py=load(hv+c)-k*(f.L-load(y.R+i)+load(x.transverse+i+1)-load(x.transverse+i));
-        V wet=maxv(depth,splat(DRY)),n=load(rough+c);
+        V px=get_lanes(hu+c,i,nx)-k*(load(x.L+i+1)-load(x.R+i)+f.transverse-load(y.transverse+i));
+        V py=get_lanes(hv+c,i,nx)-k*(f.L-load(y.R+i)+load(x.transverse+i+1)-load(x.transverse+i));
+        V wet=maxv(depth,splat(DRY)),n=get_lanes(rough+c,i,nx);
         V div=one+splat(dt*G)*n*n*root(px*px+py*py)/(wet*wet*cube_root(wet));
         V u=pick(dry,zero,px/div),v=pick(dry,zero,py/div);
         V signal=maxv(magnitude(u),magnitude(v))/wet+root(splat(G)*wet);
         speed=maxv(speed,pick(dry,zero,signal));
-        store(hu+c,u);store(hv+c,v);
+        put_lanes(hu+c,u,i,nx);put_lanes(hv+c,v,i,nx);
       }
       put(&y,i,f);
     }

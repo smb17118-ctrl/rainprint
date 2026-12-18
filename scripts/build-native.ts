@@ -7,7 +7,9 @@ const dir = resolve('.cache/native')
 mkdirSync(dir, { recursive: true })
 const ext = process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so'
 const kernel = process.argv.includes('--tags') ? 'tags' : 'sweep'
+const planning = process.argv.includes('--planning')
 const args = [
+  ...(planning ? ['-DSHORT_ROW=1'] : []),
   '-O3',
   '-mavx2',
   '-fno-math-errno',
@@ -15,7 +17,7 @@ const args = [
   '-shared',
   'scripts/native/' + kernel + '.c',
   '-o',
-  resolve(dir, kernel + '.' + ext),
+  resolve(dir, (planning ? 'planning' : kernel) + '.' + ext),
 ]
 const local = process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python'
 const zig = existsSync(local) && spawnSync(local, ['-c', 'import ziglang']).status === 0

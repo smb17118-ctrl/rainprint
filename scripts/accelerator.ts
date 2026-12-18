@@ -6,11 +6,11 @@ import { openEdges } from '../src/model/flow.ts'
 import { Particles } from '../src/model/particles.ts'
 import type { State, Hooks } from '../src/model/simulate.ts'
 
-export function nativeDriver(): Hooks {
+export function nativeDriver(shortRow = false): Hooks {
   if (process.arch !== 'x64') throw new Error('AVX2 batch accelerator requires x86-64')
   const koffi: typeof import('koffi') = createRequire(import.meta.url)('koffi')
   const ext = process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so'
-  const lib = koffi.load(resolve('.cache/native/sweep.' + ext))
+  const lib = koffi.load(resolve('.cache/native/' + (shortRow ? 'planning' : 'sweep') + '.' + ext))
   const sources = lib.func('sources', 'void', ['int', 'double', 'double', ...Array(11).fill('void *')])
   const sweep = lib.func('sweep', 'int', [
     'int',
@@ -28,7 +28,12 @@ export function nativeDriver(): Hooks {
     const { nx, ny, dx, n, z, h, hu, hv, peak, size } = flow
     const tags =
       flow.observer instanceof Particles && flow.observer === losses.observer ? flow.observer : null
-    if (nx % 4 || nx > 1024 || size % 4 || (!tags && (flow.observer || losses.observer))) {
+    if (
+      (!shortRow && nx % 4) ||
+      nx > 1024 ||
+      size % 4 ||
+      (!tags && (flow.observer || losses.observer))
+    ) {
       flow.step(dt, rate)
       return
     }
