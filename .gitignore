@@ -1,0 +1,17 @@
+/.agent/
+/submission/
+/.venv/
+/.cache/
+/.tools/
+/node_modules/
+/dist/
+/test-results/
+/playwright-report/
+**/__pycache__/
+*.pyc
+*.log
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
+MASTER_PROMPT.md
