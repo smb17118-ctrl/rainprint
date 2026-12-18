@@ -1,0 +1,64 @@
+{
+  "pass": true,
+  "storm": "First 10 min of extreme design rain",
+  "dx": 16,
+  "order": [
+    "surface",
+    "storage",
+    "sewer",
+    "exit"
+  ],
+  "tests": [
+    {
+      "candidate": {
+        "level": "L0",
+        "capacity": 12
+      },
+      "steps": 184,
+      "samples": 344960,
+      "positionsCompared": 36296283,
+      "identicalGivenSameFluxes": true,
+      "reference": [
+        244847,
+        74053,
+        19637,
+        6423
+      ],
+      "native": [
+        244847,
+        74053,
+        19637,
+        6423
+      ],
+      "different": 0,
+      "maxFateFraction": 0,
+      "budget": 1.3783290245231855e-14
+    },
+    {
+      "candidate": {
+        "level": "L1",
+        "capacity": 44.45,
+        "clog": 0.75
+      },
+      "steps": 186,
+      "samples": 344960,
+      "positionsCompared": 36730299,
+      "identicalGivenSameFluxes": true,
+      "reference": [
+        256952,
+        73808,
+        7034,
+        7166
+      ],
+      "native": [
+        256952,
+        73808,
+        7034,
+        7166
+      ],
+      "different": 0,
+      "maxFateFraction": 0,
+      "budget": 6.976727161166735e-15
+    }
+  ]
+}

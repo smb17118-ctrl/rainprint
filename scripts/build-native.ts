@@ -6,15 +6,16 @@ if (process.arch !== 'x64') throw new Error('The optional batch kernel requires 
 const dir = resolve('.cache/native')
 mkdirSync(dir, { recursive: true })
 const ext = process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so'
+const kernel = process.argv.includes('--tags') ? 'tags' : 'sweep'
 const args = [
   '-O3',
   '-mavx2',
   '-fno-math-errno',
   '-ffp-contract=off',
   '-shared',
-  'scripts/native/sweep.c',
+  'scripts/native/' + kernel + '.c',
   '-o',
-  resolve(dir, 'sweep.' + ext),
+  resolve(dir, kernel + '.' + ext),
 ]
 const local = process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python'
 const zig = existsSync(local) && spawnSync(local, ['-c', 'import ziglang']).status === 0
