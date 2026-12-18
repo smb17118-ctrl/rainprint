@@ -72,7 +72,7 @@ export function graph(storm: Storm, run: Run, k: number, u: Units, alternate?: R
   </svg>
   <input aria-label="Inspect depth over time" id="depth-scrub" type="range" min="0" max="${total}" step=".1"/>
   </div>
-  <div class="graph-key"><span class="obs-key">FloodNet</span><span class="model-key">Model</span>${alternate ? '<span class="plan-key">Plan</span>' : ''}<span class="unit-key">Depth (${u.height})</span></div>`
+  <div class="graph-key">${obs ? '<span class="obs-key">FloodNet</span>' : ''}<span class="model-key">Model</span>${alternate ? '<span class="plan-key">Plan</span>' : ''}<span class="unit-key">Depth (${u.height})</span></div>`
 }
 export function graphCursor(storm: Storm, run: Run, k: number, minute: number, u: Units) {
   const cursor = document.getElementById('graph-cursor')

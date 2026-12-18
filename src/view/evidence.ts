@@ -131,8 +131,8 @@ export function evidenceDetails(
       body: `<p>${dateName(storm)} · ${esc(study.sensors[k])} · ${mode}</p>
    <table class="readings"><thead><tr><th>Input</th><th>Rain</th><th>Model peak</th></tr></thead><tbody>
    ${input.map((v) => `<tr><th>${names[v.variant]}</th><td>${u.rain(v.mm)}</td><td>${u.d(v.peak[k], 2)}</td></tr>`).join('')}</tbody></table>
-   <p>All four runs use the same ${study.searchDx} m screening mesh and the same drainage settings. The main curve uses the finer ${study.dx} m mesh.</p>
-   <p>The radar pixel includes the selected block on 183rd Street. The airport gauge can miss a local burst. Their differences describe input sensitivity. They are not confidence limits.</p>
+   <p>All four runs use the same ${study.searchDx} m screening mesh and the same drainage settings. ${study.dx < study.searchDx ? 'The main curve uses the finer ' + study.dx + ' m mesh.' : 'The main curve uses the same mesh.'}</p>
+   <p>We apply the radar pixel at 183rd Street across the site. The airport gauge can miss a local burst. Their differences describe input sensitivity. They are not confidence limits.</p>
    ${foot('Rainfall sources', 'docs/DATA_SOURCES.md')}`,
     }
   }
@@ -160,8 +160,8 @@ export function evidenceDetails(
     title: 'Why leave a storm out?',
     body: `<p>Fitting and testing on the same floods can conceal errors. Each test chooses a drainage setting on the other storms before scoring this one.</p>
   <p>Training events · ${fold.train.join(', ')}<br>Held-out event · ${fold.heldOut}</p>
-  ${row('Held-out setting', modelName(fold.candidate, u))}
-  ${row('All-storm setting', modelName(study.shipped, u))}
+  ${row('Held out', modelName(fold.candidate, u))}
+  ${row('Full fit', modelName(study.shipped, u))}
   <p>L0 removes water over connected pavement and roofs. L1 sends runoff through mapped inlets with a shared drainage limit. We searched ${study.settings} combinations of drainage assumptions using a fixed loss for peak, curve, timing and duration.</p>
   <p>${candidateKey(study.shipped) === candidateKey(fold.candidate) ? 'Both selections gave the same answer here. Identical curves use the same simulation. ' : ''}Calibration reports the fit to all events together. The replay and design use that all-storm model. A missing profile never counts as a dry street.</p>
   ${foot('Read the fixed protocol', 'docs/PROTOCOL.md')}`,
