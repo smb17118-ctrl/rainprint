@@ -1,0 +1,522 @@
+import './style.css'
+import { getAssets, featured, available, getReplay, type Assets, type Replay } from './data.ts'
+import { icon, esc } from './view/icons.ts'
+import { shell, tabs, type Tab } from './view/shell.ts'
+import { tracePanel, fixPanel, provePanel, impactHelp, help, scorecard } from './view/details.ts'
+import { markers, readings, overlays } from './view/overlays.ts'
+import { dateName, timeName, Units } from './view/format.ts'
+import { timeline, graphCursor } from './view/charts.ts'
+import { View, paintMap, bindCamera, clamp, type Layer, type Point } from './view/map.ts'
+import { displayDepth } from './model/frames.ts'
+import { evaluate, type TrialResult } from './live.ts'
+import { tour, tourText } from './view/tour.ts'
+
+const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
+const params = new URLSearchParams(location.search)
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const compact = matchMedia('(max-width: 760px)')
+const app = byId('app')
+app.innerHTML = shell()
+const assetsPromise = getAssets()
+if (!params.has('flat') && 'WebGL2RenderingContext' in window) void import('./view/scene.ts')
+async function start(assets: Assets) {
+  const { grid, site, storms } = assets
+  const u = new Units()
+  const view = new View(grid)
+  const region = byId('map-region'),
+    canvas = byId<HTMLCanvasElement>('scene')
+  const detail = byId('detail'),
+    dialog = byId<HTMLDialogElement>('dialog')
+  const { painter, mode: capability } = await paintMap(canvas, assets, view, params.has('flat'))
+  const mode = params.has('worker') ? 'worker' : capability
+  let tab: Tab = 'trace',
+    k = 0
+  let storm = storms.find((s) => s.id === featured)!
+  let replay = assets.replay
+  let minute = storm.observations[k]!.peakSec / 60 - 4
+  let playing = !reduced.matches && !params.has('still')
+  let speed = 1,
+    split = 0.5,
+    dirty = true
+  let before: TrialResult | null = null,
+    after: TrialResult | null = null,
+    rate = 36
+  let trial: AbortController | undefined
+  const cache = new Map<string, Replay>([[featured, replay]])
+  const layer: Layer = {
+    frames: replay.frames,
+    minute,
+    after: null,
+    split,
+    time: 0,
+    rain: 0,
+    heat: new Uint8Array(grid.ground.length),
+    edits: new Uint8Array(grid.ground.length),
+    revision: 0,
+    paths: [],
+    pathsVisible: false,
+  }
+  const mobile = () => compact.matches
+  const focus = (width = mobile() ? 365 : 620) => {
+    const s = site.sensors[k]
+    view.focus(s.x + (mobile() ? 18 : 38), s.y + 14, width)
+    reposition()
+  }
+  function fit() {
+    const xs = site.sensors.map((a) => a.x),
+      ys = site.sensors.map((a) => a.y)
+    view.focus(
+      (Math.min(...xs) + Math.max(...xs)) / 2,
+      (Math.min(...ys) + Math.max(...ys)) / 2,
+      mobile() ? 1550 : 1800,
+    )
+    reposition()
+  }
+  function reposition() {
+    dirty = true
+    overlays(view, assets, k, mobile(), u)
+    const p = split * view.width
+    byId('comparison').style.width = view.width + 'px'
+    byId('division').style.left = p + 'px'
+    layer.split = p / view.w
+  }
+  function resize() {
+    const w = region.clientWidth,
+      h = region.clientHeight
+    const availableWidth = mobile() ? w : byId('panel').offsetLeft - 6
+    view.layout(w, h, availableWidth * 0.5, h * (mobile() ? 0.477 : 0.46), availableWidth)
+    painter.resize(w, h)
+    reposition()
+  }
+  let hintTimer = 0
+  function hint(message: string) {
+    const box = byId('map-hint')
+    box.hidden = false
+    box.textContent = message
+    clearTimeout(hintTimer)
+    hintTimer = window.setTimeout(() => (box.hidden = true), 4400)
+  }
+  function showDialog(title: string, html: string) {
+    byId('dialog-title').textContent = title
+    byId('dialog-body').innerHTML = html
+    dialog.showModal()
+  }
+  function updatePlayback() {
+    byId('play').innerHTML = icon(playing ? 'pause' : 'play', 22)
+    byId('play').setAttribute('aria-label', playing ? 'Pause replay' : 'Play replay')
+  }
+  function position(t: number) {
+    minute = clamp(t, 0, storm.rain.length)
+    layer.minute = minute
+    layer.rain = (storm.rain[Math.min(Math.floor(minute), storm.rain.length - 1)] ?? 0) * 60
+    const percent = (minute / storm.rain.length) * 100 + '%'
+    byId('time').textContent = timeName(storm, minute)
+    byId('intensity').textContent = u.intensity(layer.rain)
+    byId('axis').style.setProperty('--progress', percent)
+    byId('elapsed').setAttribute('offset', percent)
+    byId('remaining').setAttribute('offset', percent)
+    const bar = byId<HTMLInputElement>('scrub')
+    bar.value = String(minute)
+    bar.setAttribute('aria-valuetext', timeName(storm, minute))
+    graphCursor(storm, replay.run, k, minute, u)
+    readings(storm, replay.run, minute, k, u)
+    dirty = true
+  }
+  function pause() {
+    playing = false
+    updatePlayback()
+  }
+  function go(t: number) {
+    pause()
+    position(t)
+  }
+  function flip() {
+    if (!playing && minute >= storm.rain.length) position(0)
+    playing = !playing
+    updatePlayback()
+  }
+  function legend() {
+    byId('legend').innerHTML =
+      `<div>Water depth <span>(${u.height})</span></div><i></i><div class="legend-ends">${(u.metric ? ['2', '10', '30', '60', '120+'] : ['1', '4', '12', '24', '48+']).map((s) => '<span>' + s + '</span>').join('')}</div>`
+  }
+  function setWeather() {
+    byId('weather').innerHTML = `<button id="storm-button" title="Storm details">${icon('rain', 24)}
+    <span><span class="overline">STORM REPLAY</span><b>${dateName(storm)}</b></span>${icon('down', 16)}</button>`
+    byId('axis').innerHTML = timeline(storm)
+    byId<HTMLInputElement>('scrub').oninput = (e) => go(Number((e.target as HTMLInputElement).value))
+  }
+  function panel(reset = true) {
+    for (const t of tabs) {
+      const btn = byId('tab-' + t)
+      btn.setAttribute('aria-selected', String(t === tab))
+      btn.tabIndex = t === tab ? 0 : -1
+    }
+    detail.setAttribute('aria-labelledby', 'tab-' + tab)
+    const old = detail.scrollTop
+    if (tab === 'trace') detail.innerHTML = tracePanel(site, storm, replay.run, k, u)
+    else if (tab === 'fix')
+      detail.innerHTML = fixPanel(storm, replay.run, k, u, before, after, rate, mode)
+    else detail.innerHTML = provePanel(site, storm, replay.run, k, u)
+    detail.scrollTop = reset ? 0 : old
+    const depth = byId<HTMLInputElement>('depth-scrub')
+    if (depth) depth.oninput = () => go(Number(depth.value))
+    const cap = byId<HTMLInputElement>('capacity')
+    if (cap)
+      cap.oninput = () => {
+        rate = Number(cap.value)
+        byId('trial-rate').textContent = u.intensity(rate)
+      }
+    if (trial && tab === 'fix') byId('solve').textContent = 'Stop comparison'
+    graphCursor(storm, replay.run, k, minute, u)
+  }
+  function change(t: Tab) {
+    tab = t
+    const show = t === 'fix' && after && before
+    layer.frames = show ? before!.frames : replay.frames
+    layer.after = show ? after!.frames : null
+    layer.revision++
+    byId('comparison').hidden = !show
+    byId('sensors').hidden = !!show
+    panel()
+    position(minute)
+    reposition()
+  }
+  function choose(index: number) {
+    k = index
+    if (dialog.open) dialog.close()
+    focus()
+    panel()
+    position(minute)
+  }
+  function switchSensor() {
+    showDialog(
+      'FloodNet sensors',
+      site.sensors
+        .map((s, i) => {
+          const o = storm.observations[i]
+          return `<button class="choice" data-site="${i}" aria-pressed="${k === i}"><b>${esc(s.name)}</b><span>${o ? u.d(o.peakIn * 0.0254, 2) + ' peak' : 'No profile'}</span></button>`
+        })
+        .join('') +
+        '<p>Depth is relative to the pavement under each sensor. The model subtracts the surveyed offset from its estimate at the nearby street low point.</p>',
+    )
+  }
+  function switchStorm() {
+    showDialog(
+      'Choose a storm',
+      storms
+        .filter((s) => available.includes(s.id))
+        .map(
+          (s) =>
+            `<button class="choice" data-storm="${s.id}" aria-pressed="${storm.id === s.id}"><b>${dateName(s)}</b><span>${u.rain(s.mm)}</span></button>`,
+        )
+        .join('') +
+        '<p>Rain is spread over the domain using the local NOAA radar estimate. Rainfall bars use the highest rate in each interval. Times are local to New York.</p>',
+    )
+  }
+  let request = 0
+  async function loadStorm(id: string) {
+    if (dialog.open) dialog.close()
+    const key = ++request
+    try {
+      const result = cache.get(id) ?? (await getReplay(id))
+      if (key !== request) return
+      trial?.abort()
+      trial = undefined
+      before = after = null
+      cache.set(id, result)
+      replay = result
+      storm = storms.find((s) => s.id === id)!
+      minute = storm.observations[k] ? storm.observations[k]!.peakSec / 60 : replay.run.peakMinute
+      setWeather()
+      change(tab)
+    } catch {
+      hint('Replay unavailable. Try again when connected.')
+    }
+  }
+  async function runTrial() {
+    if (trial) {
+      trial.abort()
+      trial = undefined
+      panel(false)
+      return
+    }
+    const ctrl = (trial = new AbortController())
+    pause()
+    const target = rate
+    const progress = (p: number) => {
+      if (tab === 'fix' && trial === ctrl)
+        byId('progress').textContent = 'Solving both grids · ' + Math.round(p) + '%'
+    }
+    panel(false)
+    progress(0)
+    const input = {
+      grid,
+      buildings: assets.buildings,
+      storm,
+      factor: 8,
+      edits: [],
+      gpu: mode === 'gpu',
+    }
+    try {
+      const baseline =
+        before ??
+        (await evaluate(
+          { ...input, candidate: replay.run.candidate },
+          (p) => progress(p / 2),
+          ctrl.signal,
+        ))
+      const other = await evaluate(
+        { ...input, candidate: { level: 'L0', capacity: target } },
+        (p) => progress(50 + p / 2),
+        ctrl.signal,
+      )
+      if (trial !== ctrl) return
+      trial = undefined
+      before = baseline
+      after = other
+      rate = target
+      if (tab === 'fix') {
+        change('fix')
+        position(replay.run.peakMinute)
+        detail.scrollTop = detail.scrollHeight
+      }
+    } catch {
+      if (trial === ctrl) {
+        trial = undefined
+        panel(false)
+        hint('Preview stopped. The reference run is still available.')
+      }
+    }
+  }
+  function inspect(p: Point) {
+    if (p.x < 0 || p.y < 0 || p.x >= site.nx * site.dx || p.y >= site.ny * site.dx)
+      return hint('Outside the Hollis model')
+    const f =
+      layer.after && view.project(p.x, p.y).x > layer.split * view.w ? layer.after : layer.frames
+    const width = (site.nx * site.dx) / f.nx
+    const cell = Math.floor(p.x / width) + Math.floor(p.y / width) * f.nx
+    const depth = displayDepth(f, minute, cell)
+    hint(
+      'Surface water · ' + (depth ? u.d(depth) : 'Below display threshold') + ' · ' + width + ' m grid',
+    )
+  }
+  function drawer(expanded: boolean) {
+    byId('panel').classList.toggle('expanded', expanded)
+    byId('drawer').setAttribute('aria-expanded', String(expanded))
+  }
+  let tourStart = 0,
+    stage = -1
+  function endTour() {
+    stage = -1
+    byId('tour-card').hidden = true
+    byId('tour').setAttribute('aria-pressed', 'false')
+    app.classList.remove('touring')
+  }
+  function tourStage(index: number, now = performance.now()) {
+    if (index < 0 || index >= tour.length) {
+      endTour()
+      return
+    }
+    if (dialog.open) dialog.close()
+    stage = index
+    tourStart = now - tour[index].start * 1000
+    drawer(false)
+    byId('tour-card').hidden = false
+    byId('tour-card').innerHTML = tourText(index)
+    byId('tour').setAttribute('aria-pressed', 'true')
+    app.classList.add('touring')
+    pause()
+    if (index === 0) {
+      k = 0
+      change('trace')
+      focus()
+      position(71)
+    }
+    if (index === 1) {
+      choose(0)
+      change('trace')
+      position(storm.observations[0]!.peakSec / 60)
+    }
+    if (index === 2) {
+      choose(1)
+      change('trace')
+      fit()
+    }
+    if (index === 3) {
+      choose(0)
+      change('fix')
+      if (!after) void runTrial()
+    }
+    if (index === 4) {
+      change('prove')
+      focus()
+    }
+    if (index === 5) {
+      change('trace')
+      focus()
+    }
+  }
+  function tickTour(now: number) {
+    const t = (now - tourStart) / 1000
+    if (t >= tour[stage].end) {
+      tourStage(stage + 1, now)
+      return
+    }
+    byId('tour-card').querySelector('progress')!.value = t
+    if (stage === 0) position(71 + t * 3.45)
+    if (stage === 3 && after) {
+      split = 0.48 + 0.33 * Math.sin(t)
+      reposition()
+    }
+  }
+  const moveSplit = (x: number) => {
+    split = clamp(x / view.width, 0.08, 0.92)
+    reposition()
+  }
+  const handle = byId('split-handle')
+  handle.onpointerdown = (e) => handle.setPointerCapture(e.pointerId)
+  handle.onpointermove = (e) => {
+    if (handle.hasPointerCapture(e.pointerId))
+      moveSplit(e.clientX - region.getBoundingClientRect().left)
+  }
+  handle.onkeydown = (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      moveSplit((split + (e.key === 'ArrowRight' ? 0.05 : -0.05)) * view.width)
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element).closest('button')
+    if (!el) return
+    const { camera, tab: openTab, open, site, storm: id, help: topic } = el.dataset
+    if (camera === 'focus') focus()
+    if (camera === 'expand') fit()
+    if (camera === 'plus' || camera === 'minus') {
+      view.magnify(camera === 'plus' ? 0.72 : 1 / 0.72)
+      reposition()
+    }
+    if (openTab || open) {
+      endTour()
+      change((openTab ?? open) as Tab)
+    }
+    if (site !== undefined) choose(Number(site))
+    if (id) void loadStorm(id)
+    if (topic === 'impact') showDialog('How exposure is counted', impactHelp)
+    switch (el.id) {
+      case 'play':
+        endTour()
+        flip()
+        break
+      case 'speed':
+        speed = speed === 4 ? 0.5 : speed * 2
+        el.textContent = speed + '×'
+        break
+      case 'units':
+        u.metric = !u.metric
+        app.classList.toggle('metric', u.metric)
+        legend()
+        panel(false)
+        position(minute)
+        reposition()
+        break
+      case 'compass':
+        view.angle = 0
+        reposition()
+        break
+      case 'switch-sensor':
+        switchSensor()
+        break
+      case 'storm-button':
+        switchStorm()
+        break
+      case 'close':
+        dialog.close()
+        break
+      case 'info':
+        showDialog('Reading the twin', help(mode))
+        break
+      case 'evidence':
+        endTour()
+        change('prove')
+        if (mobile()) drawer(true)
+        break
+      case 'scorecard':
+        showDialog('Benchmark scorecard', scorecard())
+        break
+      case 'drawer':
+        drawer(!byId('panel').classList.contains('expanded'))
+        break
+      case 'solve':
+        void runTrial()
+        break
+      case 'clear':
+        before = after = null
+        change('fix')
+        break
+      case 'tour':
+        if (stage === -1) tourStage(0)
+        else endTour()
+        break
+      case 'skip':
+        endTour()
+        break
+      case 'next':
+        tourStage(stage + 1)
+        break
+      case 'prev':
+        tourStage(stage - 1)
+        break
+    }
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && stage !== -1) endTour()
+    if (e.key === 'Escape' && mobile() && !dialog.open) drawer(false)
+    if ((e.target as HTMLElement)?.role === 'tab' && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault()
+      change(tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : 2)) % 3])
+      byId('tab-' + tab).focus()
+    }
+  })
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close()
+  }
+  byId('sensors').innerHTML = markers(assets)
+  setWeather()
+  legend()
+  updatePlayback()
+  bindCamera(canvas, view, reposition, inspect)
+  resize()
+  focus()
+  panel()
+  position(minute)
+  new ResizeObserver(resize).observe(region)
+  let last = performance.now(),
+    lastPaint = 0
+  function animate(now: number) {
+    if (!document.hidden && !dialog.open && now - lastPaint >= (view.flat ? 150 : 32)) {
+      if (stage !== -1) tickTour(now)
+      else if (playing) {
+        const m = minute + Math.min(250, now - lastPaint) * 0.00155 * speed
+        position(m > storm.rain.length ? 0 : m)
+      }
+      if (dirty || (!view.flat && playing && !reduced.matches)) {
+        layer.time = reduced.matches || params.has('still') ? 0 : now / 1000
+        painter.render(view, layer)
+        dirty = false
+      }
+      lastPaint = now
+    } else if ((document.hidden || dialog.open) && stage !== -1) tourStart += now - last
+    last = now
+    requestAnimationFrame(animate)
+  }
+  painter.render(view, layer)
+  app.dataset.mode = mode
+  app.dataset.ready = 'true'
+  byId('info').setAttribute('title', 'How to read the map · ' + mode)
+  requestAnimationFrame(animate)
+}
+assetsPromise.then(start).catch((error) => {
+  app.innerHTML =
+    '<div id="boot" role="alert"><div>Could not open Hollis. <a href="?flat=1">Try the 2D replay</a></div></div>'
+  console.error(error)
+})
