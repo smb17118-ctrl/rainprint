@@ -110,12 +110,14 @@ export function scorecard() {
     A5: 'Wet and dry dam breaks',
     A6: 'Axis symmetry',
     B1: 'Water balance with inlets',
+    P1: 'Raindrop source tracking',
     G1: 'GPU and reference agreement',
   }
   return `<p>These tests check the solver against known solutions, conservation laws and an independent floating-point backend.</p>
    ${Object.entries(gates)
      .map(([id, g]) => row(id + ' · ' + names[id], g.pass ? '<span class="good">Pass</span>' : 'Fail'))
      .join('')}
+   <p>Tag volumes vs. water volume · R² ${gates.P1.r2.toFixed(5)} in ${gates.P1.zoneWidth} m zones. Error in the deepest zones · ${percent(Math.abs(gates.P1.pondedError), 3)}.</p>
    <p>GPU depth-map error ${percent(gates.G1.mapError, 5)} over wet cells in the ${gates.G1.dx} m design test. Thin, fast water on steep ground concentrates too slowly at coarse resolution.</p>
    ${foot('Analytical results', 'results/analytical.json')} ${foot('GPU test', 'results/gpu.json')}`
 }

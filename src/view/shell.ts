@@ -3,7 +3,15 @@ import { repo } from '../data.ts'
 import bench from '../../results/analytical.json' with { type: 'json' }
 import gpu from '../../results/gpu.json' with { type: 'json' }
 import budget from '../../results/budget.json' with { type: 'json' }
-export const gates = { ...bench, B1: budget, G1: gpu }
+import particle from '../../results/tagging.json' with { type: 'json' }
+import inletGpu from '../../results/gpu-l1.json' with { type: 'json' }
+import fullGpu from '../../results/gpu-4m.json' with { type: 'json' }
+export const gates = {
+  ...bench,
+  B1: budget,
+  P1: particle,
+  G1: { ...gpu, pass: gpu.pass && inletGpu.pass && fullGpu.pass },
+}
 export const gateLine =
   Object.values(gates).filter((g) => g.pass).length + '/' + Object.keys(gates).length + ' tests passed'
 export const tabs = ['trace', 'fix', 'prove'] as const
