@@ -3,6 +3,7 @@ import type { Candidate, Treatment } from './model/hydrology.ts'
 import type { Frames } from './model/frames.ts'
 import type { Score } from './model/metrics.ts'
 import type { Minute } from './model/simulate.ts'
+import type { Impact } from './model/impact.ts'
 
 export type Trial = {
   grid: Grid
@@ -18,6 +19,7 @@ export type TrialResult = {
   dx: number
   steps: number
   kpi: Score
+  impact: Impact
   deepest: number[]
   frames: Frames
   series: Minute[]

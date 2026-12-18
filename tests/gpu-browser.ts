@@ -4,6 +4,8 @@ import { prepare, designStorms, exposureIndex, readSensors } from '../src/model/
 import { frameMetrics, score } from '../src/model/metrics.ts'
 import type { Run } from '../src/model/simulate.ts'
 import { sum } from '../src/model/statistics.ts'
+import { sampleRGBAHazard } from '../src/model/hazard.ts'
+import { impacts } from '../src/model/impact.ts'
 
 const fetchBytes = async (path: string) => new Uint8Array(await (await fetch(path)).arrayBuffer())
 export async function compare(factor: number, independent: boolean) {
@@ -18,6 +20,9 @@ export async function compare(factor: number, independent: boolean) {
   const schedule: number[][] = await (await fetch('/reference/schedule.json')).json()
   const storm = designStorms()[1]
   const gpu = createGPU(mesh, document.createElement('canvas'))
+  const hazard = new Float32Array(mesh.nx * mesh.ny)
+  const reference = ref.impact
+  if (!reference) throw new Error('Re-run the CPU gate to generate the hazard and damage baselines')
   const start = performance.now()
   try {
     let time = 0,
@@ -39,7 +44,11 @@ export async function compare(factor: number, independent: boolean) {
         time += dt
         steps++
       }
-      const metrics = frameMetrics(mesh, idx, gpu.depth())
+      const metrics = frameMetrics(
+        mesh,
+        idx,
+        gpu.depth((rgba) => sampleRGBAHazard(hazard, rgba)),
+      )
       peakArea = Math.max(peakArea, metrics.area)
       peakRoad = Math.max(peakRoad, metrics.street)
       peakHarm = Math.max(peakHarm, metrics.harmful)
@@ -71,7 +80,14 @@ export async function compare(factor: number, independent: boolean) {
     const sensor = readSensors(mesh, model)
     const relative = (v: number, x: number) =>
       x === 0 ? (v === 0 ? 0 : Infinity) : Math.abs(v - x) / Math.abs(x)
+    const impact = impacts(idx, model, hazard, mesh.openArea)
     const errors = {
+      ...Object.fromEntries(
+        impact.damage.map((v, i) => ['damage' + i, relative(v, reference.damage[i])]),
+      ),
+      ...Object.fromEntries(
+        impact.hazard.map((v, i) => ['hazard' + i, relative(v, reference.hazard[i])]),
+      ),
       ...Object.fromEntries(sensor.map((v, k) => ['sensor' + k, relative(v, ref.deepest[k])])),
       ...Object.fromEntries(
         kpi.affected.map((v, k) => ['buildings' + k, relative(v, ref.kpi.affected[k])]),
@@ -108,6 +124,8 @@ export async function compare(factor: number, independent: boolean) {
       volumeError,
       maxKpi,
       errors,
+      impact,
+      referenceImpact: reference,
       cpu: ref.kpi,
       gpu: kpi,
       sensor,

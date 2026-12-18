@@ -181,8 +181,9 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     check()
     return buf
   }
-  function channel(attachment: number, component: number) {
+  function channel(attachment: number, component: number, inspect?: (rgba: Float32Array) => void) {
     const rgba = read(attachment)
+    inspect?.(rgba)
     const data = new Float32Array(nx * ny)
     for (let c = 0; c < data.length; c++) data[c] = rgba[4 * c + component]
     return data
@@ -226,7 +227,7 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     renderer,
     step,
     stableDt,
-    depth: () => channel(0, 0),
+    depth: (inspect?: (rgba: Float32Array) => void) => channel(0, 0, inspect),
     peak: () => channel(1, 0),
     clip: () => channel(1, 2),
     dispose,

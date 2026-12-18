@@ -7,11 +7,13 @@ import {
   type Buckets,
 } from './hydrology.ts'
 import type { Flow } from './flow.ts'
+import type { Impact } from './impact.ts'
 import type { Storm, Footprint } from './site.ts'
 import { frameMetrics, score, type Score } from './metrics.ts'
 
 export type Minute = ReturnType<typeof frameMetrics> & { sensor: number[] }
 export type Run = {
+  impact?: Impact
   storm: string
   candidate: Mesh['candidate']
   dx: number

@@ -1,4 +1,6 @@
 import { createGPU } from './gpu/solver.ts'
+import { impacts } from './model/impact.ts'
+import { sampleHazard, sampleRGBAHazard } from './model/hazard.ts'
 import { exposureIndex, prepare, readSensors, type Mesh } from './model/hydrology.ts'
 import { frameMetrics, score } from './model/metrics.ts'
 import { simulate, type Minute } from './model/simulate.ts'
@@ -26,6 +28,7 @@ function runGpu(mesh: Mesh, { storm, buildings }: Trial): TrialResult {
   const gpu = createGPU(mesh, new OffscreenCanvas(1, 1))
   try {
     const idx = exposureIndex(mesh, buildings)
+    const hazard = new Float32Array(mesh.nx * mesh.ny)
     const series: Minute[] = []
     const { sample, result } = frames(mesh, storm)
     let time = 0,
@@ -38,7 +41,7 @@ function runGpu(mesh: Mesh, { storm, buildings }: Trial): TrialResult {
         time += dt
         steps++
       }
-      const h = gpu.depth()
+      const h = gpu.depth((rgba) => sampleRGBAHazard(hazard, rgba))
       series.push({ sensor: readSensors(mesh, h), ...frameMetrics(mesh, idx, h) })
       sample(h, i)
     }
@@ -54,6 +57,7 @@ function runGpu(mesh: Mesh, { storm, buildings }: Trial): TrialResult {
       steps,
       kpi,
       deepest: readSensors(mesh, peak),
+      impact: impacts(idx, peak, hazard, mesh.openArea),
       series,
       frames: result,
     }
@@ -73,12 +77,19 @@ function runTrial(input: Trial): TrialResult {
     }
   }
   const { sample, result } = frames(mesh, storm)
-  const { run } = simulate(mesh, buildings, storm, { minute: ({ flow }, i) => sample(flow.h, i) })
+  const hazard = new Float32Array(mesh.nx * mesh.ny)
+  const { run, state } = simulate(mesh, buildings, storm, {
+    minute: ({ flow }, i) => {
+      sample(flow.h, i)
+      sampleHazard(hazard, flow.h, flow.hu, flow.hv)
+    },
+  })
   return {
     mode: 'Worker',
     dx: mesh.dx,
     steps: run.steps,
     kpi: run.kpi,
+    impact: impacts(state.idx, state.flow.peak, hazard, mesh.openArea),
     deepest: run.deepest,
     series: run.series,
     frames: result,
