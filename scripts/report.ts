@@ -200,7 +200,7 @@ function group(title: string, g: Group, names: string[]) {
   const matrix = (row: Pair) => [
     row.storm,
     row.sensor + 1,
-    nameText(row.setting),
+    row.setting,
     d(row.measured, 3),
     d(row.model, 3),
     d(row.difference, 3),
@@ -209,7 +209,6 @@ function group(title: string, g: Group, names: string[]) {
     d(row.nse, 3),
     row.samples,
   ]
-  const nameText = (name: string) => name
   const both = (a: number, b: number) => d(a, 1) + ' / ' + d(b, 1)
   return `### ${title}
 
@@ -262,7 +261,13 @@ ${table(
 }
 export function validationReport() {
   const v = json<Study>('results/validation.json')
-  const search = json<{ byLevel: { level: string; heldOut: Metrics }[] }>('results/search.json')
+  const search = json<{
+    byLevel: { level: string; heldOut: Metrics }[]
+    grid: { candidate: Candidate; losses: Record<string, number> }[]
+    diagnostics: { held: Group }
+  }>('results/search.json')
+  const equal = v.folds.filter((f) => name(v.shipped) === name(f.candidate)).length
+  const boundary = v.shipped.capacity === Math.max(...search.grid.map((g) => g.candidate.capacity))
   const held = v.held.pooled,
     fit = v.calibration.pooled
   const drivers = v.folds.map((f) => [
@@ -282,11 +287,13 @@ export function validationReport() {
 
 Generated from [recorded experiments](../results/validation-inputs.json), [search scores](../results/search.json) and [final comparisons](../results/validation.json). Run \`npm run validate\` for the full experiment, or \`npm run report\` to rebuild these tables from committed results.
 
-**Held-out result.** ${fraction(held.depthHits, held.count)} of street peaks fall within ±30%. ${fraction(held.timeHits, held.count)} peak times fall within ±15 minutes. ${held.depthPass ? 'The pooled depth target was met.' : 'The depth target of at least 60% was missed.'} ${held.timePass ? 'All available peaks met the timing target.' : 'The timing target was missed on some pairs.'} ${held.depthPass && held.timePass ? 'This is a site-specific test on a small archive.' : 'These results do not support reliable street-level prediction.'}
+**Held-out street peaks**
+
+${fraction(held.depthHits, held.count)} of street peaks fall within ±30%. ${fraction(held.timeHits, held.count)} peak times fall within ±15 minutes. ${held.depthPass ? 'The pooled depth target was met.' : 'The depth target of at least 60% was missed.'} ${held.timePass ? 'All available peaks met the timing target.' : 'The timing target was missed on some pairs.'} ${held.depthPass && held.timePass ? 'This is a site-specific test on a small archive.' : 'These results do not support reliable street-level prediction.'}
 
 ${table(summaryHead, [scoreRow('Held out', held), scoreRow('Calibration', fit)])}
 
-The published replay uses **${name(v.shipped)}**, selected on all four events. Its measured performance is **calibration**. In each held-out fold, the excluded event supplied no fitting loss. The setting can coincide with the all-storm selection. The four events are from one neighborhood and do not establish geographic transfer.
+The published replay uses **${name(v.shipped)}**, selected on all four events. Its measured performance is **calibration**. In each held-out fold, the excluded event supplied no fitting loss. The omitted-storm setting matched the all-storm setting in ${equal} of ${v.folds.length} folds. ${equal === v.folds.length ? 'That is why both rows are identical. The selections are separate, but they reuse the same model runs.' : ''} The four events are from one neighborhood and do not establish geographic transfer.
 
 ## Experiment
 
@@ -304,6 +311,19 @@ ${table(
   ]),
 )}
 
+### Why this setting?
+
+The numbers below are dimensionless losses on the ${v.searchDx} m search grid. Each column carries equal weight when that storm is in the training set. Lower is better. ${boundary ? 'The effective drainage rate sits at the top of the declared grid. The study cannot identify a precise hydraulic limit.' : ''} Obstruction here scales a nominal opening. A selected value does not measure how many drains were blocked in Hollis.
+
+${table(
+  ['Setting', ...v.folds.map((f) => f.heldOut), 'All-event mean'],
+  search.grid.map((r) => [
+    name(r.candidate),
+    ...v.folds.map((f) => d(r.losses[f.heldOut], 4)),
+    d(Object.values(r.losses).reduce((s, v) => s + v, 0) / v.folds.length, 4),
+  ]),
+)}
+
 ### Drainage-level diagnostics at ${v.searchDx} m
 
 ${table(
@@ -312,6 +332,12 @@ ${table(
 )}
 
 ${search.byLevel.some((r) => r.heldOut.depthPass && r.heldOut.timePass) ? 'The simplest level passing both targets on the screening mesh is ' + search.byLevel.find((r) => r.heldOut.depthPass && r.heldOut.timePass)!.level + '.' : 'Neither level met both targets on the screening mesh.'} A uniform drain or a one-way inlet cannot reproduce sewer water returning under pressure. A spatially uniform radar estimate, coarse routing, inlet placement and the elevation reference can each change the peak. Neither a negative nor a positive NSE identifies which mechanism caused the discrepancy.
+
+### Effect of refining the mesh
+
+${table(summaryHead, [scoreRow(v.searchDx + ' m screening mesh', search.diagnostics.held.pooled), scoreRow(v.dx + ' m final mesh', held)])}
+
+Both rows evaluate the settings selected on the screening mesh against the same observations. Street minima, roof coverage and the dilution of local intake change with resolution. Use the second row for reported skill. This pair of meshes cannot establish numerical convergence.
 
 ## Street measurements
 
