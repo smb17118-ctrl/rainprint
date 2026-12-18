@@ -82,15 +82,15 @@ export function record(
   )
   return { run, data }
 }
-export function deltaCode(frames:Uint8Array){
-  const b=gunzipSync(frames)
-  if (b.readUInt32LE(0)!==0x31504e52) throw new Error('Expected absolute frames')
-  const n=b.readUInt16LE(4)*b.readUInt16LE(6)
-  const offset=10+2*b.readUInt16LE(8)
+export function deltaCode(frames: Uint8Array) {
+  const b = gunzipSync(frames)
+  if (b.readUInt32LE(0) !== 0x31504e52) throw new Error('Expected absolute frames')
+  const n = b.readUInt16LE(4) * b.readUInt16LE(6)
+  const offset = 10 + 2 * b.readUInt16LE(8)
   b.writeUInt32LE(0x32504e52)
-  for(let i=b.length-1;i>=offset+n;i--)b[i]-=b[i-n]
-  const delta=gzipSync(b,{level:7})
-  return delta.byteLength<frames.byteLength?delta:frames
+  for (let i = b.length - 1; i >= offset + n; i--) b[i] -= b[i - n]
+  const delta = gzipSync(b, { level: 7 })
+  return delta.byteLength < frames.byteLength ? delta : frames
 }
 export function publishReference(run: Run, frames: Uint8Array, name = 'base') {
   const prefix = name + '-' + run.storm

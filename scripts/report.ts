@@ -52,6 +52,7 @@ function gateReport() {
   const c = json<typeof comparison>('results/comparison.json')
   const b = json<typeof budget>('results/budget.json')
   const g = json<typeof gpu>('results/gpu.json')
+  const g1 = json<typeof gpu & { drainage: Candidate }>('results/gpu-l1.json')
   const g4 = existsSync('results/gpu-4m.json') ? json<typeof gpu>('results/gpu-4m.json') : null
   const trace = existsSync('results/tagging.json')
     ? json<{ pass: boolean; relative: number; r2: number; pondedError: number }>('results/tagging.json')
@@ -114,10 +115,17 @@ function gateReport() {
       : []),
     [
       'G1',
-      'Independent GPU time steps',
+      'Adaptive GPU, L0',
       'Map ≤ 2%, each KPI ≤ 2%, volume ≤ 0.5%',
       pct(g.mapError, 6) + ', ' + pct(g.maxKpi, 6) + ', ' + pct(g.volumeError, 6),
       decision(g.pass),
+    ],
+    [
+      'G1',
+      'Adaptive GPU, L1',
+      'Map ≤ 2%, each KPI ≤ 2%, volume ≤ 0.5%',
+      pct(g1.mapError, 6) + ', ' + pct(g1.maxKpi, 6) + ', ' + pct(g1.volumeError, 6),
+      decision(g1.pass),
     ],
   ]
   const scheme = [0.005, 0.02, 0.05, 0.1].map((s) => {
@@ -127,7 +135,8 @@ function gateReport() {
       ...(['chen', 'audusse', 'inertial'] as const).map((f) => rows.map((r) => d(r[f], 4)).join(' / ')),
     ]
   })
-  const gpuRow = (g: typeof gpu) => [
+  const gpuRow = (g: typeof gpu, level: string) => [
+    level,
     g.dx,
     g.independent ? 'adaptive' : 'Float64 schedule',
     g.steps,
@@ -178,13 +187,13 @@ ${table(['Slope', 'HLL + Chen–Noelle', 'HLL + Audusse', 'Local inertia, Fr ≤
 
 ### G1 on the full Hollis extent
 
-The hour uses ${d(g.mm / 25.4)} in/h and L0 at its default capacity. Relative map L1 divides absolute peak differences by the sum of reference peaks, over the union of cells exceeding 5 cm. Volume compares the final surface volume. KPIs include all threshold counts, residential and basement counts, peak area, road length, harmful volume, peak surface volume and all four sensor peaks.
+The hour uses ${d(g.mm / 25.4)} in/h. L0 uses its default capacity. The L1 test uses ${g1.drainage.capacity} mm/h with ${pct(g1.drainage.clog!, 0)} obstruction. The map error divides the sum of absolute peak differences by the sum of reference peaks over the union of cells exceeding 5 cm. Volume compares the final surface volume. KPIs include all threshold counts, residential and basement counts, peak area, road length, harmful volume, peak surface volume and all four sensor peaks.
 
-${table(['Cell m', 'Time steps', 'Steps', 'Wet cells', 'GPU seconds', 'Wet map', 'Worst KPI', 'Volume', 'Gate'], [gpuRow(g), ...(g4 ? [gpuRow(g4)] : [])])}
+${table(['Drain', 'Cell m', 'Time steps', 'Steps', 'Wet cells', 'GPU seconds', 'Wet map', 'Worst KPI', 'Volume', 'Gate'], [gpuRow(g, 'L0'), gpuRow(g1, 'L1'), ...(g4 ? [gpuRow(g4, 'L0')] : [])])}
 
 The hardware string reported by WebGL is ${g.renderer}. The timings include readbacks and metric computation. The quick gate runs with adaptive reductions on the search mesh. ${g4 ? 'The supplemental 4 m run replays the CPU step sequence and samples stability. It does not time a fresh reduction at every step. ' + (g4.seconds < 60 ? 'Its measured run time is below one minute.' : 'It exceeds the one-minute performance target.') : ''}
 
-[Analytical values](../results/analytical.json) · [B1 ledger](../results/budget.json) · [GPU details](../results/gpu.json)${g4 ? ' · [Full resolution](../results/gpu-4m.json)' : ''}${trace ? ' · [Tagging](../results/tagging.json)' : ''}`
+[Analytical values](../results/analytical.json) · [B1 ledger](../results/budget.json) · [L0 GPU](../results/gpu.json) · [L1 GPU](../results/gpu-l1.json)${g4 ? ' · [Full resolution](../results/gpu-4m.json)' : ''}${trace ? ' · [Tagging](../results/tagging.json)' : ''}`
 }
 function group(title: string, g: Group, names: string[]) {
   const p = g.pooled

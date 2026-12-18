@@ -36,3 +36,31 @@ The semi-implicit friction divisor is $1+\Delta t\,gn^2|q^{new}|/h^{7/3}$, using
 The supplied [C prototype](../reference/rainprint_ref.c) predates this implementation. Compile it with a C compiler at high optimization, run it and save its standard output as a text file. Run `node scripts/parse-comparison.ts path-to-output.txt` to extract the comparison with classic hydrostatic reconstruction and the Froude-limited local-inertial scheme. The parser requires a successful run. The TypeScript gates run independently with `npm run bench`. The rough basin uses a deterministic pseudo-random placement of raised blocks. It is an analytical test fixture, separate from all NYC runs.
 
 The [parameter register](../src/model/parameters.json) records units, values, sensitivity ranges and sources. A sensitivity range describes a possible perturbation, not a statistical confidence interval.
+
+## Rain, cover and storage
+
+The [data pipeline](DATA_SOURCES.md) converts rainfall to mm per minute. Within each minute the flux is uniform over space and time. A replay uses the hourly MRMS gauge-adjusted radar pixel at 183rd Street, with sub-hourly proportions from radar. Blank observations stay blank. An airport series and two scaled radar series probe the forcing separately. The design cases are uniform one-hour inputs. The Ida-like case uses the Central Park hourly depth as a stress test in Queens.
+
+The [mesh builder](../src/model/hydrology.ts) assigns a material to each cell. Roofs are raised by a common routing height. The application draws the buildings with their mapped heights where available. On a coarsened grid, street cells retain the lowest street elevation. Otherwise mean ground is used and a roof is raised for at least half-cover in the absence of a drain. Roughness, storage and rates are area-weighted, with an intake ceiling of 360 mm/h in aggregation to prevent fast hard-surface depression filling from conferring unlimited intake on the soil fraction. A coarser simulation can change the connected flow paths.
+
+Each step first supplies rain, then empties the subsurface bucket by up to $f_{out}\Delta t$. From the surface it takes the least of the water available, remaining storage and $f_{max}\Delta t$. Stored water includes depression storage. A roof or street without a practice has a small, rapidly filled bucket with zero percolation. A practice adds storage and drainage where specified. A constructed DEP asset contributes its reported practice area at the recorded point from its construction date. Drain-down is a local subsurface loss. The data do not identify a receiving pipe. The event starts with empty buckets. This can overstate intake in wet antecedent conditions.
+
+## Two drainage models
+
+**L0** removes up to the specified rate on roofs, streets and other hardscape after intake. The connected fraction is the area share of these surfaces. Effective loss is a calibration parameter. A nominal design intensity says little about the spare capacity of a specific street.
+
+**L1** removes water only at mapped inlet cells. For depth $h$ at a nominal grate, clear perimeter $P$, open area $A$ and blocked fraction $b$, we implement the lesser of the two [FHWA sag-inlet ratings](https://highways.dot.gov/media/211721#page=138).
+
+$$Q=(1-b)\sqrt{2gh}\min(0.37 P h,\ 0.67 A).$$
+
+The perimeter excludes the curb side. The model multiplies by the number of basins mapped to a cell and limits capture to the water there. Requests are grouped by [estimated drainage basin](../src/model/drainage.ts). If their sum exceeds the product of connected catchment area and the capacity rate, each request is scaled by the same proportion to stay within the limit. There is no reverse flow in this level. A priority flood of the bare terrain defines the basin groups before fitting. The depth and area rules and all candidate settings are in the [frozen protocol](PROTOCOL.md).
+
+The [B1 ledger](../results/budget.json) closes the volume of rainfall against final surface water, remaining bucket water, deep percolation, sewer capture and edge outflow. No water is counted twice. Depth removed by either process carries its share of the cell momentum. Clipping any negative depth fails a reference run.
+
+## Calibration and prediction
+
+For each of the four main storms, the setting chosen on the other three is applied to the omitted storm. Each storm has equal weight during selection regardless of its number of usable sensors. A separate selection on all events drives the map and proposed designs. The [protocol](PROTOCOL.md) lists the predeclared loss, tie breaks, minute sampling, spatial offset, handling of empty cells, duration integration and pooled statistics. The [experiment code](../scripts/observational.ts) uses one record for each distinct combination of setting, storm, forcing and mesh. The data include two small checks outside the search. Events in the archive are not an unbiased sample of dry and wet days.
+
+The [WebGL2 solver](../src/gpu/solver.ts) keeps bed and depth separate. It writes single-precision render targets in a worker. A spatial reduction of characteristic speed sets the step. For L1 a compact list of inlet addresses lets each drainage region reduce its own demand. Separate CPU and GPU time steps test sensitivity to rounding and timing. Interactive comparisons label the coarser mesh and use the same grid for their two cases.
+
+Long offline studies can use the [optional AVX2 kernel](../scripts/native/sweep.c) with the TypeScript driver, Float64 state and the same numerical scheme. The [L0](../results/acceleration.json) and [L1](../results/acceleration-l1.json) differential checks compare the results to the pure TypeScript path. The scalar path needs no native compiler. Published map files are compressed temporal differences of byte-valued centimetre frames where that reduces size. Peak and validation statistics come from the full-precision runs before display quantization.
