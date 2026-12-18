@@ -37,14 +37,21 @@ export async function getReplay(id: string, plan = 'base', base?: Frames): Promi
   run.deepest = run.deepest.map((_, k) => Math.max(...run.series.map((v) => v.sensor[k])))
   return { run, frames: readFrames(bytes, base) }
 }
-export type DesignAssets = { plans: PortfolioFile; placements: ComparisonSet | null }
+export type DesignAssets = { plans: PortfolioFile; placements: ComparisonSet | null; samples: number[] }
 export async function getDesign(): Promise<DesignAssets> {
-  const controls = import.meta.glob<{ result: ComparisonSet }>('../results/placements.json', {
-    import: 'default',
-  })
+  const controls = import.meta.glob<{ result: ComparisonSet; samples: { avoided: number }[] }>(
+    '../results/placements.json',
+    {
+      import: 'default',
+    },
+  )
   const loader = Object.values(controls)[0]
   const [bytes, control] = await Promise.all([getBytes('plans.gz'), loader ? loader() : null])
-  return { plans: readPacked<PortfolioFile>(bytes), placements: control?.result ?? null }
+  return {
+    plans: readPacked<PortfolioFile>(bytes),
+    placements: control?.result ?? null,
+    samples: control?.samples.map((t) => t.avoided) ?? [],
+  }
 }
 export async function getAssets() {
   const studies = import.meta.glob<Study>('../results/validation.json', { import: 'default' })

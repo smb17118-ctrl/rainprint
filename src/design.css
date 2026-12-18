@@ -421,3 +421,12 @@
     margin: 8px 0 12px;
   }
 }
+
+.placement-plot {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 18px auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}

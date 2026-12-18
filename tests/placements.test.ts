@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { controlFigure, designReport } from '../scripts/design-report.ts'
+import type { Suite } from '../src/model/summary.ts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import test from 'node:test'
@@ -103,4 +106,16 @@ test('The reported optimum includes every affordable subset of the disjoint bloc
   )
   assert.deepEqual(recovered, p.small)
   assert.equal(p.result.fraction, optimum.gain > 0 ? greedy.gain / optimum.gain : null)
+})
+
+test('The public placement figure and design report use exactly the tested results', () => {
+  const svg = controlFigure()
+  assert.equal(svg.match(/<circle /g)?.length, p.result.count)
+  assert.equal(svg.match(/<path fill="none" d="M/g)?.length, 2)
+  assert.equal(readFileSync('docs/media/placement.svg', 'utf8').replaceAll('\r\n', '\n'), svg)
+  const suite = existsSync('results/suite.json') ? json<Suite>('results/suite.json') : undefined
+  assert.equal(
+    readFileSync('docs/DESIGN_RESULTS.md', 'utf8').replaceAll('\r\n', '\n'),
+    designReport(suite),
+  )
 })

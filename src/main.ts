@@ -11,7 +11,7 @@ import { icon, esc } from './view/icons.ts'
 import { shell, tabs, type Tab } from './view/shell.ts'
 import { tracePanel, fixPanel, provePanel, impactHelp, help, scorecard } from './view/details.ts'
 import { markers, readings, overlays } from './view/overlays.ts'
-import { dateName, timeName, Units, modelDepth } from './view/format.ts'
+import { dateName, timeName, Units, modelDepth, depthKey } from './view/format.ts'
 import { timeline, graphCursor } from './view/charts.ts'
 import { View, paintMap, bindCamera, clamp, type Layer, type Point } from './view/map.ts'
 import { displayDepth } from './model/frames.ts'
@@ -248,7 +248,7 @@ async function start(assets: Assets) {
       return
     }
     byId('legend').innerHTML =
-      `<div>Water depth <span>(${u.height})</span></div><i></i><div class="legend-ends">${(u.metric ? ['2', '10', '30', '60', '120+'] : ['1', '4', '12', '24', '48+']).map((s) => '<span>' + s + '</span>').join('')}</div>`
+      `<div>Water depth <span>(${u.height})</span></div><i></i><div class="legend-ends">${(u.metric ? depthKey.metric : depthKey.us).map((s) => '<span>' + s + '</span>').join('')}</div>`
   }
   function setWeather() {
     byId('weather').innerHTML = `<button id="storm-button" title="Storm details">${icon('rain', 24)}

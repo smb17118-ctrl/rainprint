@@ -1,3 +1,4 @@
+import { distribution } from './distribution.ts'
 import { icon, esc } from './icons.ts'
 import { count, percent, shortMoney, signedMoney, money, type Units } from './format.ts'
 import { foot, row } from './details.ts'
@@ -225,7 +226,8 @@ export function designComparison(
  ${
    r
      ? `<h3>Does placement matter?</h3>
- <p>We moved the same quantities to random eligible sites and ran the storm for every layout on the search grid.</p>
+ <p>Each blue dot represents a full storm run with the same quantities placed at random eligible sites. Farther right means a larger reduction on the ${plans.dx} m search grid.</p>
+ ${distribution(data.samples, r, u.metric)}
  ${row('Random plans beaten', r.beaten + ' / ' + r.count)}
  ${row('Designed reduction', volume(r.target))}
  ${row('Random median', volume(r.median))}

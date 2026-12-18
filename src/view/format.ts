@@ -31,6 +31,9 @@ export const money = (x: number) => '$' + count(x)
 export const shortMoney = (x: number) =>
   x >= 1e6 ? '$' + (x / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : money(x)
 export const signedMoney = (v: number) => (v < 0 ? '−' + shortMoney(-v) : shortMoney(v))
+// Rounded tick labels for the common continuous depth ramp.
+export const depthKey = { metric: ['2', '10', '30', '60', '120+'], us: ['1', '4', '12', '24', '48+'] }
+export const usGallonsPerM3 = 264.172052
 export class Units {
   metric = false
   get height() {
@@ -55,7 +58,7 @@ export class Units {
     return this.depth(m).toFixed(dp) + ' ' + this.height
   }
   v(m3: number) {
-    return count(this.metric ? m3 : m3 * 264.172052) + ' ' + this.volume
+    return count(this.metric ? m3 : m3 * usGallonsPerM3) + ' ' + this.volume
   }
   surface(m2: number) {
     return count(this.metric ? m2 : m2 / 0.3048 ** 2) + (this.metric ? ' m²' : ' ft²')

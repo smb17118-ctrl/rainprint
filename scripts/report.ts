@@ -1,6 +1,8 @@
 import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { json } from './local-site.ts'
+import { writeDesignReport } from './design-report.ts'
+import type { Suite } from '../src/model/summary.ts'
 import type { Study } from './observational.ts'
 import type { Pair, pool, summarize } from '../src/model/validation.ts'
 import { candidateKey } from '../src/model/protocol.ts'
@@ -368,5 +370,7 @@ The result is for screening. See [limitations](LIMITATIONS.md) before using any 
 }
 export function writeValidationReport() {
   writeFileSync('docs/VALIDATION.md', validationReport())
+  if (existsSync('results/placements.json'))
+    writeDesignReport(existsSync('results/suite.json') ? json<Suite>('results/suite.json') : undefined)
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) writeValidationReport()

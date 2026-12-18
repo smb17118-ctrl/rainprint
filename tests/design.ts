@@ -85,6 +85,12 @@ try {
         await expand(true)
         await click('#compare-design')
         await shot('curve')
+        const plot = page.locator('.placement-plot')
+        if (await plot.count()) {
+          await plot.scrollIntoViewIfNeeded()
+          assert.equal(await plot.locator('circle').count(), 200)
+          await shot('placements')
+        }
         await click('.step-table summary')
         assert((await page.locator('.step-table tbody tr').count()) > 0)
         await click('#close')
