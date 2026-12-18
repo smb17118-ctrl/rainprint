@@ -2,6 +2,7 @@ import type { Run } from '../model/simulate.ts'
 import type { Storm, Site } from '../model/site.ts'
 import { INCH, thresholds } from '../model/hydrology.ts'
 import { icon, esc } from './icons.ts'
+import { term, readingGuide } from './terms.ts'
 import { dateName, count, Units, percent } from './format.ts'
 import { graph } from './charts.ts'
 import { gates, gateLine } from './shell.ts'
@@ -9,7 +10,7 @@ import { repo } from '../data.ts'
 import type { TrialResult } from '../live.ts'
 
 export const row = (name: string, value: string, hint = '') =>
-  `<div class="pair"><span${hint ? ' title="' + esc(hint) + '"' : ''}>${name}</span><strong>${value}</strong></div>`
+  `<div class="pair">${term(name, hint)}<strong>${value}</strong></div>`
 export const foot = (name: string, path: string) =>
   `<a class="link" target="_blank" rel="noopener" href="${repo}/blob/main/${path}">${name}${icon('external', 14)}</a>`
 export function peakDisplay(storm: Storm, run: Run, k: number, u: Units) {
@@ -28,13 +29,21 @@ export function stormStats(run: Run, u: Units) {
   const { kpi } = run
   return `<div class="section-heading"><h3>Storm footprint</h3><button class="icon-btn" data-help="impact" title="How exposure is counted" aria-label="How exposure is counted">${icon('info', 16)}</button></div>
    ${row('Buildings at ' + u.d(thresholds[1], u.metric ? 1 : 0) + '+', count(kpi.affected[1]), 'Exterior water reaches this depth on at least one adjacent cell.')}
-   ${row('Below-grade homes at risk', count(kpi.basements), 'Residential buildings with basement codes indicating below-grade space and at least a foot of water outside.')}
+   ${row('Basement risk proxy', count(kpi.basements), 'Residential buildings with basement codes indicating below-grade space and at least a foot of water outside.')}
    ${row('Peak flood area', u.a(kpi.area), 'Largest simultaneous footprint that reached four inches.')}
    ${row('Roads at ' + u.d(thresholds[1], u.metric ? 1 : 0) + '+', u.l(kpi.street), 'Maximum simultaneous street length at this depth or deeper.')}`
 }
-export function tracePanel(site: Site, storm: Storm, run: Run, k: number, u: Units, canTrace = false) {
+export function tracePanel(
+  site: Site,
+  storm: Storm,
+  run: Run,
+  k: number,
+  u: Units,
+  canTrace = false,
+  indexed = false,
+) {
   const cta = canTrace
-    ? `<button class="primary amber-btn" id="start-trace">${icon('trace', 19)}Trace this flood${icon('arrow', 17)}</button>`
+    ? `<button class="primary amber-btn" id="start-trace">${icon('trace', 19)}${indexed ? 'Trace this flood' : 'Trace in this browser'}${icon('arrow', 17)}</button>${indexed ? '' : '<p class="note">This storm uses a live, coarser grid for tracing. Timing depends on your device.</p>'}`
     : ''
   return `<div class="section focus-section">
     ${sensorHeading(site, k)}
@@ -77,7 +86,7 @@ export function fixPanel(
         ? `<div class="section">${row('Preview engine', after.mode)}
       <h3>Baseline → Trial</h3>
       ${compare('Sensor peak', u.d(before.deepest[k]), u.d(after.deepest[k]))}
-      ${compare('Homes exposed', count(before.kpi.residential), count(after.kpi.residential))}
+      ${compare('Residential buildings', count(before.kpi.residential), count(after.kpi.residential))}
       ${compare('Below-grade risk', count(before.kpi.basements), count(after.kpi.basements))}
       ${compare('Peak area', u.a(before.kpi.area), u.a(after.kpi.area))}
       ${compare('Roads', u.l(before.kpi.street), u.l(after.kpi.street))}
@@ -133,6 +142,7 @@ export function help(mode: string) {
  <p>Pick a sensor on the map or use the street name in the panel. Drag either chart to change time. Times are local to New York.</p>
  <p>Map mode · ${mode === 'flat' ? '2D replay without WebGL' : mode === 'gpu' ? 'WebGL 3D with GPU previews' : 'WebGL 3D with Worker previews'}.</p>
  <p>Research prototype for screening only. Never use it for emergency decisions or construction.</p>
+ ${readingGuide()}
  ${foot('Data and licences', 'docs/DATA_SOURCES.md')}`
 }
 export const impactHelp = `<p>We count each main building once if the water outside it reaches the threshold during the storm. The basement proxy uses municipal codes for below-grade space. The model cannot determine whether water entered a home or whether anyone occupied that space.</p>

@@ -84,7 +84,7 @@ export function evidencePanel(
         row(
           'Curve fit · NSE',
           number(pair.nse),
-          'One means exact agreement. Below zero is worse than predicting the observed mean at every paired instant.',
+          'Nash–Sutcliffe efficiency is one for an exact match. A negative score is worse than using the measured mean.',
         )
       : '<p>No quality-controlled flood profile here. Missing readings are excluded.</p>'
   }

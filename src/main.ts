@@ -5,6 +5,7 @@ import './trace.css'
 import './design.css'
 import './view/workbook.css'
 import { Designer } from './designer.ts'
+import { installTips } from './view/terms.ts'
 import { Explorer } from './explorer.ts'
 import { chartRun, evidencePanel, evidenceDetails, type Comparison } from './view/evidence.ts'
 import { getAssets, featured, available, getReplay, type Assets, type Replay } from './data.ts'
@@ -37,6 +38,7 @@ async function start(assets: Assets) {
     canvas = byId<HTMLCanvasElement>('scene')
   const detail = byId('detail'),
     dialog = byId<HTMLDialogElement>('dialog')
+  installTips(dialog)
   const { painter, mode: capability } = await paintMap(canvas, assets, view, earlyRenderer)
   performance.mark('scene')
   const mode = params.has('worker') ? 'worker' : capability
@@ -157,6 +159,9 @@ async function start(assets: Assets) {
       h = region.clientHeight
     const availableWidth = mobile() ? w : byId('panel').offsetLeft - 6
     view.layout(w, h, availableWidth * 0.5, h * (mobile() ? 0.477 : 0.46), availableWidth)
+    const marker = byId('keyboard-target')
+    marker.style.left = view.cx + 'px'
+    marker.style.top = view.cy + 'px'
     painter.resize(w, h)
     reposition()
   }
@@ -171,6 +176,7 @@ async function start(assets: Assets) {
   function showDialog(title: string, html: string) {
     byId('dialog-title').textContent = title
     byId('dialog-body').innerHTML = html
+    dialog.scrollTop = 0
     dialog.showModal()
   }
   async function openReport() {
@@ -272,7 +278,7 @@ async function start(assets: Assets) {
     if (tab === 'trace')
       detail.innerHTML = origins.active
         ? origins.html()
-        : tracePanel(site, storm, replay.run, k, u, origins.enabled)
+        : tracePanel(site, storm, replay.run, k, u, origins.enabled, origins.indexed)
     else if (tab === 'fix')
       detail.innerHTML = designer.html(() =>
         fixPanel(storm, replay.run, k, u, before, after, rate, mode, trialLevel),
@@ -510,7 +516,7 @@ async function start(assets: Assets) {
     byId('tour-card').innerHTML = tourText(index, {
       observed: u.d(storm.observations[0]!.peakIn * 0.0254, 2),
       modeled: u.d(replay.run.deepest[0], 2),
-      trace: origins.enabled,
+      trace: origins.indexed,
       plans: designer.available.includes('showcase'),
       evidence: study?.held.pooled,
     })
@@ -533,7 +539,7 @@ async function start(assets: Assets) {
     if (index === 2) {
       change('trace')
       choose(0)
-      if (origins.enabled) void origins.select()
+      if (origins.indexed) void origins.select()
       else fit()
     }
     if (index === 3) {
@@ -608,9 +614,17 @@ async function start(assets: Assets) {
       moveSplit(e.clientX - region.getBoundingClientRect().left)
   }
   handle.onkeydown = (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const value: Record<string, number> = {
+      ArrowRight: split + 0.05,
+      ArrowUp: split + 0.05,
+      ArrowLeft: split - 0.05,
+      ArrowDown: split - 0.05,
+      Home: 0,
+      End: 1,
+    }
+    if (Object.hasOwn(value, e.key)) {
       e.preventDefault()
-      moveSplit((split + (e.key === 'ArrowRight' ? 0.05 : -0.05)) * view.width)
+      moveSplit(value[e.key] * view.width)
     }
   }
   document.addEventListener('click', (e) => {
@@ -745,9 +759,14 @@ async function start(assets: Assets) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && stage !== -1) endTour()
     if (e.key === 'Escape' && mobile() && !dialog.open) drawer(false)
-    if ((e.target as HTMLElement)?.role === 'tab' && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+    if (
+      (e.target as HTMLElement)?.role === 'tab' &&
+      ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)
+    ) {
       e.preventDefault()
-      change(tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : 2)) % 3])
+      endTour()
+      const next = (tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length
+      change(tabs[e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : next])
       byId('tab-' + tab).focus()
     }
   })

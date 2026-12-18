@@ -901,7 +901,14 @@ h3 {
   text-align: right;
   white-space: nowrap;
 }
-.pair > span[title] {
+.pair > .term {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  min-height: 29px;
+  letter-spacing: inherit;
+  line-height: 1.45;
+  border-radius: 3px;
   cursor: help;
   text-decoration: underline dotted #647e91;
   text-underline-offset: 4px;
@@ -1078,6 +1085,7 @@ dialog {
   width: min(460px, 92%);
   padding: 0;
   max-height: 84dvh;
+  scroll-padding-top: 82px;
   box-shadow: 0 14px 76px #0005;
 }
 dialog::backdrop {
@@ -1085,6 +1093,10 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 .dialog-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
   padding: 17px 19px 17px 23px;
   border-bottom: 1px solid var(--line);
 }
@@ -1300,9 +1312,13 @@ dialog::backdrop {
   .place {
     display: none;
   }
-  .tour-long,
-  #info {
+  .tour-long {
     display: none;
+  }
+  #info {
+    width: 32px;
+    min-height: 34px;
+    padding: 0;
   }
   .tour-short {
     display: inline;
@@ -1409,6 +1425,9 @@ dialog::backdrop {
   #storm-button > svg:last-child {
     margin-left: 0;
     width: 13px;
+  }
+  #split-handle {
+    top: 55%;
   }
   .map-tools {
     gap: 8px;
@@ -1558,6 +1577,25 @@ dialog::backdrop {
     display: none;
   }
 }
+@media (max-width: 370px) {
+  header {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .header-end {
+    gap: 5px;
+  }
+  .wordmark {
+    font-size: 17px;
+  }
+  .wordmark img {
+    width: 21px;
+  }
+  #app:not(.metric) #metric,
+  #app.metric #us {
+    display: none;
+  }
+}
 @media (max-width: 760px) and (max-height: 700px) {
   :root {
     --fold: 40%;
@@ -1671,4 +1709,85 @@ dialog::backdrop {
   .touring[data-stage='2'] .trace-top .section-heading {
     display: none;
   }
+}
+
+.pair .term:focus-visible,
+.pair .term:hover {
+  color: var(--cyan);
+}
+#key-note {
+  position: fixed;
+  z-index: 1000;
+  width: min(310px, calc(100vw - 24px));
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: #e3f6ff;
+  box-shadow: 0 4px 23px #020e1bc7;
+  color: #102334;
+  font-size: 14px;
+  font-weight: 510;
+  line-height: 1.45;
+  text-align: left;
+}
+.guide-title {
+  margin: 25px 0 14px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.terms {
+  border-top: 1px solid var(--line);
+}
+.terms:last-of-type {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.terms summary {
+  cursor: pointer;
+  padding: 13px 0;
+  font-size: 14px;
+  color: var(--cyan);
+  font-weight: 610;
+}
+.terms summary:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.terms dl {
+  font-size: 14px;
+  line-height: 1.46;
+  margin: 2px 0 18px;
+}
+.terms dt {
+  font-weight: 620;
+  color: var(--ink);
+}
+.terms dd {
+  margin: 3px 5px 14px 0;
+  color: #bfd1dd;
+}
+#keyboard-target {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 2px #0c1726,
+    0 0 8px #0b1c31;
+}
+#keyboard-target:after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px #0b1b2f;
+}
+#scene:focus-visible ~ #keyboard-target {
+  display: grid;
+  place-items: center;
 }

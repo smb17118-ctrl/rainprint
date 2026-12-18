@@ -81,12 +81,6 @@
 dialog:has(.profile-grid) {
   width: min(1060px, 94vw);
 }
-dialog:has(.profile-grid) .dialog-bar {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--paper);
-}
 .profile-head,
 .profile-row {
   display: grid;

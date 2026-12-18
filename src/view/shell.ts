@@ -32,6 +32,7 @@ export function shell() {
    <div id="map-region">
     <canvas id="scene" tabindex="0" aria-label="Interactive flood map of Hollis. Drag to pan. Shift and drag to rotate. Use arrows or plus and minus to navigate. Enter selects the center."></canvas>
     <div class="vignette"></div>
+    <span id="keyboard-target" aria-hidden="true"></span>
     <canvas id="origins" aria-hidden="true" hidden></canvas>
     <div id="labels" aria-hidden="true"></div>
     <div id="sensors"></div>
@@ -71,5 +72,5 @@ export function shell() {
    <span class="credit">FloodNet · NYC Open Data · USGS · NOAA</span>
    <a href="${repo}" target="_blank" rel="noopener">${icon('code', 16)} <span>Source</span>${icon('external', 13)}</a>
   </footer>
-  <dialog id="dialog"><div class="dialog-bar"><h2 id="dialog-title"></h2><button class="icon-btn" id="close" aria-label="Close dialog">${icon('close', 21)}</button></div><div id="dialog-body"></div></dialog>`
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><h2 id="dialog-title"></h2><button class="icon-btn" id="close" aria-label="Close dialog">${icon('close', 21)}</button></div><div id="dialog-body"></div></dialog>`
 }

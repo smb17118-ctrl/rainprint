@@ -42,8 +42,11 @@ export class Explorer {
     this.api = api
     this.screen = new PathOverlay(document.getElementById('origins') as HTMLCanvasElement)
   }
+  get indexed() {
+    return traceIds().includes(this.api.state().storm.id)
+  }
   get enabled() {
-    return this.api.state().storm.kind === 'check' || traceIds().includes(this.api.state().storm.id)
+    return this.indexed || typeof Worker !== 'undefined'
   }
   get active() {
     return !!this.q || this.progress !== undefined
@@ -156,10 +159,13 @@ export class Explorer {
       if (this.handle === which) this.api.hint('Opening rain paths…')
     }, 250)
     try {
-      const a = await this.warm()
+      const a = await this.warm().catch(() => undefined)
       if (which !== this.handle) return
       this.mark = point ? 'Map selection' : this.view.grid.site.sensors[k].name
+      clearTimeout(message)
       if (!a) {
+        this.refs = undefined
+        if (this.q) this.leave()
         await this.live(target, t)
         return
       }
@@ -175,9 +181,13 @@ export class Explorer {
   // Scrubbing updates the same search area. A new selection is required for
   // a fresh Worker replay once time changes.
   seek(t: number) {
+    const pending = this.progress !== undefined
     this.stop()
     this.handle++
-    if (!this.q) return
+    if (!this.q) {
+      if (pending) this.api.refresh(true)
+      return
+    }
     if (!this.refs) {
       this.leave()
       this.api.refresh(true)
@@ -187,7 +197,8 @@ export class Explorer {
     if (
       this.lens === 'point' &&
       this.q.minute === tracks.times[nearest(tracks.times, t)] &&
-      !this.fresh
+      !this.fresh &&
+      !pending
     )
       return
     this.fresh = undefined
@@ -202,6 +213,7 @@ export class Explorer {
       const result = await calculateTrace(
         { grid: this.view.grid, storm, candidate: run.candidate, minute, point },
         (pct) => {
+          if (ctrl !== this.controller) return
           this.progress = pct
           const status = document.getElementById('trace-status')
           if (status) status.textContent = 'Tracing · ' + pct + '%'
