@@ -2,7 +2,8 @@ import { icon } from './icons.ts'
 import { repo } from '../data.ts'
 import bench from '../../results/analytical.json' with { type: 'json' }
 import gpu from '../../results/gpu.json' with { type: 'json' }
-export const gates = { ...bench, G1: gpu }
+import budget from '../../results/budget.json' with { type: 'json' }
+export const gates = { ...bench, B1: budget, G1: gpu }
 export const gateLine =
   Object.values(gates).filter((g) => g.pass).length + '/' + Object.keys(gates).length + ' tests passed'
 export const tabs = ['trace', 'fix', 'prove'] as const

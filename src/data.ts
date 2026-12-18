@@ -8,6 +8,7 @@ import {
 } from './model/site.ts'
 import { readFrames, type Frames } from './model/frames.ts'
 import type { Run } from './model/simulate.ts'
+import type { Study } from '../scripts/observational.ts'
 
 export const path = './scenarios/hollis/'
 export const repo = 'https://github.com/smb17118-ctrl/rainprint'
@@ -25,16 +26,21 @@ export type Replay = { run: Run; frames: Frames }
 export async function getReplay(id: string, plan = 'base'): Promise<Replay> {
   const key = plan + '-' + id
   const [run, bytes] = await Promise.all([getJSON<Run>(key + '.json'), getBytes(key + '.gz')])
+  // Sensor peaks match the time support used for the validation hydrograph.
+  run.deepest = run.deepest.map((_, k) => Math.max(...run.series.map((v) => v.sensor[k])))
   return { run, frames: readFrames(bytes) }
 }
 export async function getAssets() {
-  const [site, gridData, buildings, streets, storms, replay] = await Promise.all([
+  const studies = import.meta.glob<Study>('../results/validation.json', { import: 'default' })
+  const loader = Object.values(studies)[0]
+  const [site, gridData, buildings, streets, storms, replay, study] = await Promise.all([
     getJSON<Site>('site.json'),
     getBytes('grid.gz'),
     getBytes('buildings.gz'),
     getBytes('streets.gz'),
     getJSON<Storm[]>('storms.json'),
     getReplay(featured),
+    loader ? loader() : null,
   ])
   return {
     site,
@@ -43,6 +49,7 @@ export async function getAssets() {
     streets: readPacked<RoadLabel[]>(streets),
     storms,
     replay,
+    study,
   }
 }
 export type Assets = Awaited<ReturnType<typeof getAssets>>

@@ -51,14 +51,17 @@ export function fixPanel(
   after: TrialResult | null,
   rate: number,
   mode: string,
+  trialLevel: 'L0' | 'L1',
 ) {
   const at = (v: number) => u.intensity(v)
   const compare = (name: string, a: string, b: string) =>
     row(name, `<span class="old">${a} → </span><span class="good">${b}</span>`)
   return `<div class="section"><div class="overline green">${icon('fix', 15)} DRAINAGE TEST</div>
-    <h2>What if drains took more?</h2>
+    <h2>How much can drains take?</h2>
     <p>Change how fast connected roofs and streets can drain during the ${dateName(storm)} storm.</p>
     ${row('Reference capacity', at(run.candidate.capacity))}
+    <div class="picker" aria-label="Trial drainage model"><button data-level="L0" aria-pressed="${trialLevel === 'L0'}">Uniform loss</button><button data-level="L1" aria-pressed="${trialLevel === 'L1'}">Street inlets</button></div>
+    <p class="note">${trialLevel === 'L0' ? 'L0 spreads losses across hard surfaces.' : 'L1 limits flow at mapped inlets · ' + percent(run.candidate.clog ?? 0.5) + ' blocked.'} The baseline uses ${run.candidate.level}.</p>
     <label for="capacity" class="pair">Trial capacity <strong id="trial-rate">${at(rate)}</strong></label>
     <input id="capacity" type="range" min="0" max="60" step="1" value="${rate}">
     <div class="ends"><span>${at(0)}</span><span>${at(60)}</span></div>
@@ -106,6 +109,7 @@ export function scorecard() {
     A4: 'Rain on a plane',
     A5: 'Wet and dry dam breaks',
     A6: 'Axis symmetry',
+    B1: 'Water balance with inlets',
     G1: 'GPU and reference agreement',
   }
   return `<p>These tests check the solver against known solutions, conservation laws and an independent floating-point backend.</p>

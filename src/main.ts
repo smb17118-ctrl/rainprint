@@ -1,4 +1,6 @@
 import './style.css'
+import './evidence.css'
+import { chartRun, evidencePanel, evidenceDetails, type Comparison } from './view/evidence.ts'
 import { getAssets, featured, available, getReplay, type Assets, type Replay } from './data.ts'
 import { icon, esc } from './view/icons.ts'
 import { shell, tabs, type Tab } from './view/shell.ts'
@@ -20,7 +22,7 @@ app.innerHTML = shell()
 const assetsPromise = getAssets()
 if (!params.has('flat') && 'WebGL2RenderingContext' in window) void import('./view/scene.ts')
 async function start(assets: Assets) {
-  const { grid, site, storms } = assets
+  const { grid, site, storms, study } = assets
   const u = new Units()
   const view = new View(grid)
   const region = byId('map-region'),
@@ -33,6 +35,10 @@ async function start(assets: Assets) {
     k = 0
   let storm = storms.find((s) => s.id === featured)!
   let replay = assets.replay
+  let graphSource = replay.run
+  let comparison: Comparison = 'withheld'
+  let trialLevel: 'L0' | 'L1' = replay.run.candidate.level === 'L1' ? 'L1' : 'L0'
+  const hasStudy = () => study?.folds.some((f) => f.heldOut === storm.id) ?? false
   let minute = storm.observations[k]!.peakSec / 60 - 4
   let playing = !reduced.matches && !params.has('still')
   let speed = 1,
@@ -118,7 +124,7 @@ async function start(assets: Assets) {
     const bar = byId<HTMLInputElement>('scrub')
     bar.value = String(minute)
     bar.setAttribute('aria-valuetext', timeName(storm, minute))
-    graphCursor(storm, replay.run, k, minute, u)
+    graphCursor(storm, graphSource, k, minute, u)
     readings(storm, replay.run, minute, k, u)
     dirty = true
   }
@@ -153,10 +159,14 @@ async function start(assets: Assets) {
     }
     detail.setAttribute('aria-labelledby', 'tab-' + tab)
     const old = detail.scrollTop
+    graphSource = replay.run
     if (tab === 'trace') detail.innerHTML = tracePanel(site, storm, replay.run, k, u)
     else if (tab === 'fix')
-      detail.innerHTML = fixPanel(storm, replay.run, k, u, before, after, rate, mode)
-    else detail.innerHTML = provePanel(site, storm, replay.run, k, u)
+      detail.innerHTML = fixPanel(storm, replay.run, k, u, before, after, rate, mode, trialLevel)
+    else if (study && hasStudy()) {
+      graphSource = chartRun(study, storm, replay.run, comparison)
+      detail.innerHTML = evidencePanel(study, site, storm, graphSource, k, u, comparison)
+    } else detail.innerHTML = provePanel(site, storm, replay.run, k, u)
     detail.scrollTop = reset ? 0 : old
     const depth = byId<HTMLInputElement>('depth-scrub')
     if (depth) depth.oninput = () => go(Number(depth.value))
@@ -167,7 +177,7 @@ async function start(assets: Assets) {
         byId('trial-rate').textContent = u.intensity(rate)
       }
     if (trial && tab === 'fix') byId('solve').textContent = 'Stop comparison'
-    graphCursor(storm, replay.run, k, minute, u)
+    graphCursor(storm, graphSource, k, minute, u)
   }
   function change(t: Tab) {
     tab = t
@@ -204,7 +214,7 @@ async function start(assets: Assets) {
     showDialog(
       'Choose a storm',
       storms
-        .filter((s) => available.includes(s.id))
+        .filter((s) => available.includes(s.id) || study?.folds.some((f) => f.heldOut === s.id))
         .map(
           (s) =>
             `<button class="choice" data-storm="${s.id}" aria-pressed="${storm.id === s.id}"><b>${dateName(s)}</b><span>${u.rain(s.mm)}</span></button>`,
@@ -217,6 +227,8 @@ async function start(assets: Assets) {
   async function loadStorm(id: string) {
     if (dialog.open) dialog.close()
     const key = ++request
+    pause()
+    if (!cache.has(id)) hint('Opening the storm replay…')
     try {
       const result = cache.get(id) ?? (await getReplay(id))
       if (key !== request) return
@@ -225,6 +237,14 @@ async function start(assets: Assets) {
       before = after = null
       cache.set(id, result)
       replay = result
+      if (cache.size > 3)
+        for (const old of cache.keys()) {
+          if (old !== featured && old !== id) {
+            cache.delete(old)
+            break
+          }
+        }
+      byId('map-hint').hidden = true
       storm = storms.find((s) => s.id === id)!
       minute = storm.observations[k] ? storm.observations[k]!.peakSec / 60 : replay.run.peakMinute
       setWeather()
@@ -266,7 +286,14 @@ async function start(assets: Assets) {
           ctrl.signal,
         ))
       const other = await evaluate(
-        { ...input, candidate: { level: 'L0', capacity: target } },
+        {
+          ...input,
+          candidate: {
+            level: trialLevel,
+            capacity: target,
+            clog: trialLevel === 'L1' ? (replay.run.candidate.clog ?? 0.5) : undefined,
+          },
+        },
         (p) => progress(50 + p / 2),
         ctrl.signal,
       )
@@ -389,6 +416,24 @@ async function start(assets: Assets) {
     const el = (e.target as Element).closest('button')
     if (!el) return
     const { camera, tab: openTab, open, site, storm: id, help: topic } = el.dataset
+    if (el.dataset.score) {
+      comparison = el.dataset.score as Comparison
+      panel(false)
+      detail
+        .querySelector<HTMLElement>('[data-score="' + comparison + '"]')
+        ?.focus({ preventScroll: true })
+    }
+    if (study && el.dataset.evidence) {
+      const info = evidenceDetails(study, storm, k, u, comparison, el.dataset.evidence)
+      showDialog(info.title, info.body)
+    }
+    if (el.dataset.level) {
+      trial?.abort()
+      trial = undefined
+      trialLevel = el.dataset.level as 'L0' | 'L1'
+      after = null
+      change('fix')
+    }
     if (camera === 'focus') focus()
     if (camera === 'expand') fit()
     if (camera === 'plus' || camera === 'minus') {
@@ -481,6 +526,7 @@ async function start(assets: Assets) {
     if (e.target === dialog) dialog.close()
   }
   byId('sensors').innerHTML = markers(assets)
+  if (study) byId('evidence-summary').textContent = 'Tested on ' + study.folds.length + ' storms'
   setWeather()
   legend()
   updatePlayback()

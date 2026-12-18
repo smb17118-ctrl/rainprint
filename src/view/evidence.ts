@@ -1,0 +1,169 @@
+import type { Study } from '../../scripts/observational.ts'
+import type { Run } from '../model/simulate.ts'
+import type { Site, Storm } from '../model/site.ts'
+import type { Candidate } from '../model/hydrology.ts'
+import { candidateKey } from '../model/protocol.ts'
+import { esc, icon } from './icons.ts'
+import { graph } from './charts.ts'
+import { peakDisplay, row, foot, sensorHeading } from './details.ts'
+import { dateName, percent, Units } from './format.ts'
+import { gateLine } from './shell.ts'
+
+export type Comparison = 'withheld' | 'calibrated'
+const number = (v: number | null) => (v === null ? '—' : v.toFixed(2))
+const pm = (v: number) => (v >= 0 ? '+' : '')
+const modelName = (c: Candidate, u: Units) =>
+  c.level +
+  ' · ' +
+  u.intensity(c.capacity) +
+  (c.clog !== undefined ? ' · ' + percent(c.clog) + ' blocked' : '')
+export function chartRun(study: Study, s: Storm, run: Run, which: Comparison): Run {
+  const f = study.folds.find((v) => v.heldOut === s.id)
+  if (!f) return run
+  const source = f[which]
+  return {
+    ...run,
+    candidate: which === 'withheld' ? f.candidate : study.shipped,
+    deepest: source.depth.map((h) => Math.max(...h)),
+    series: run.series.map((v, i) => ({ ...v, sensor: source.depth.map((h) => h[i]) })),
+  }
+}
+export function evidencePanel(
+  study: Study,
+  site: Site,
+  storm: Storm,
+  run: Run,
+  k: number,
+  u: Units,
+  which: Comparison,
+) {
+  const held = which === 'withheld'
+  const fold = study.folds.find((r) => r.heldOut === storm.id)!
+  const totals = held ? study.held : study.calibration
+  const pair = totals.pairs.find((p) => p.storm === storm.id && p.sensor === k)
+  const input = fold[which].ensemble
+  const variant = input.map((x) => x.peak[k])
+  const airport = input.find((x) => x.variant === 'gauge')!
+  const pooled = totals.pooled
+  const different = candidateKey(study.shipped) !== candidateKey(fold.candidate)
+  const description = held
+    ? 'This storm was left out when choosing drainage settings.'
+    : 'All four storms helped choose this model, including the one shown.'
+  const altLabel = !held
+    ? ''
+    : different
+      ? ' The map stays on the calibrated replay.'
+      : ' The other storms picked the same setting as the full fit.'
+  return `<div class="section study">
+  <div class="picker assessment" role="group" aria-label="Comparison protocol">
+   <button data-score="withheld" aria-pressed="${held}">Held out</button>
+   <button data-score="calibrated" aria-pressed="${!held}">Calibration</button>
+  </div>
+  <div class="storm-list" aria-label="Select a measured storm">${study.folds.map((f) => `<button data-storm="${f.heldOut}" aria-pressed="${f.heldOut === storm.id}">${new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(f.heldOut))}</button>`).join('')}</div>
+  ${sensorHeading(site, k)}
+  ${peakDisplay(storm, run, k, u)}
+  ${graph(storm, run, k, u)}
+  <p class="note">${description}${altLabel}</p>
+  ${
+    pair
+      ? row(
+          'Peak error',
+          pm(pair.difference) +
+            u.d(pair.difference, 2) +
+            ' · ' +
+            pm(pair.relative) +
+            percent(pair.relative),
+          'Model minus sensor. Negative means the model was too low.',
+        ) +
+        row(
+          'Peak time',
+          pair.timing === null ? 'No model peak' : pm(pair.timing) + pair.timing.toFixed(1) + ' min',
+          'Positive means the model peaked later than FloodNet.',
+        ) +
+        row(
+          'Curve fit · NSE',
+          number(pair.nse),
+          'One means exact agreement. Below zero is worse than predicting the observed mean at every paired instant.',
+        )
+      : '<p>No quality-controlled flood profile here. Missing readings are excluded.</p>'
+  }
+  <button class="secondary compact-button" data-evidence="rain">${icon('rain', 17)} Rainfall sensitivity${icon('right', 15)}</button>
+  <p class="note">${fold.gauge} ${u.rain(airport.mm)} · Radar ${u.rain(fold.radarMm)}<br>Peak range at ${study.searchDx} m · ${u.d(Math.min(...variant))} to ${u.d(Math.max(...variant))}</p>
+ </div>
+ <div class="section">
+   <div class="section-heading"><h3>${held ? 'Held-out storms' : 'Calibration set'}</h3><button class="icon-btn" data-evidence="method" aria-label="Explain the validation protocol">${icon('info', 16)}</button></div>
+   ${row('Peaks within ±30%', pooled.depthHits + ' / ' + pooled.count)}
+   ${row('Times within ±15 min', pooled.timeHits + ' / ' + pooled.count)}
+   ${row('Mean absolute peak error', u.d(pooled.mae))}
+   <button class="secondary" data-evidence="folds">Compare storms ${icon('right', 16)}</button>
+   <p class="note">${esc(modelName(run.candidate, u))}<br>Full replay · ${study.dx} m grid · ${dateName(storm)}</p>
+ </div>
+ <div class="section">
+   <div class="section-heading"><h3>Solver checks</h3><span class="good">${gateLine}</span></div>
+   <button id="scorecard" class="secondary">${icon('verified', 18)} Benchmark scorecard</button>
+   <p class="note">Mass balance error · ${fold[which].budget.relative.toExponential(2)}. Passing physics tests cannot guarantee an accurate flood depth.</p>
+   <div class="links">${foot('Full study', 'docs/VALIDATION.md')}${foot('Data', 'docs/DATA_SOURCES.md')}${foot('Limits', 'docs/LIMITATIONS.md')}</div>
+ </div>`
+}
+export function evidenceDetails(
+  study: Study,
+  storm: Storm,
+  k: number,
+  u: Units,
+  which: Comparison,
+  topic: string,
+) {
+  const fold = study.folds.find((f) => f.heldOut === storm.id)!
+  const held = which === 'withheld'
+  const totals = held ? study.held : study.calibration
+  const p = totals.pooled
+  const mode = held ? 'Held out' : 'Calibration'
+  if (topic === 'rain') {
+    const input = fold[which].ensemble
+    const names = {
+      radar: 'Site radar',
+      low: 'Radar −20%',
+      high: 'Radar +20%',
+      gauge: fold.gauge + ' gauge',
+    }
+    return {
+      title: 'How much does rain matter?',
+      body: `<p>${dateName(storm)} · ${esc(study.sensors[k])} · ${mode}</p>
+   <table class="readings"><thead><tr><th>Input</th><th>Rain</th><th>Model peak</th></tr></thead><tbody>
+   ${input.map((v) => `<tr><th>${names[v.variant]}</th><td>${u.rain(v.mm)}</td><td>${u.d(v.peak[k], 2)}</td></tr>`).join('')}</tbody></table>
+   <p>All four runs use the same ${study.searchDx} m screening mesh and the same drainage settings. The main curve uses the finer ${study.dx} m mesh.</p>
+   <p>The radar pixel includes the selected block on 183rd Street. The airport gauge can miss a local burst. Their differences describe input sensitivity. They are not confidence limits.</p>
+   ${foot('Rainfall sources', 'docs/DATA_SOURCES.md')}`,
+    }
+  }
+  if (topic === 'folds') {
+    const test = held ? 'withheld' : 'calibrated'
+    return {
+      title: mode + ' across storms',
+      body: `<p>${held ? 'Each event below was excluded from its own fit.' : 'All main storms were used together for this fit.'} ${p.count} available sensor profiles enter the score.</p>
+   <table class="readings"><thead><tr><th>Storm</th><th>Within ±30%</th><th>MAE</th></tr></thead><tbody>
+   ${study.folds
+     .map((f) => {
+       const m = f[test].summary
+       return `<tr><th><button class="link" data-storm="${f.heldOut}">${f.heldOut}</button></th><td>${m.depthHits} / ${m.count}</td><td>${u.d(m.mae)}</td></tr>`
+     })
+     .join('')}</tbody></table>
+   <p>MAE is mean absolute peak error. A missing November profile at Liberty Avenue contributes no score.</p>
+   ${row('Peaks within ±30%', percent(p.depthFraction, 1))}
+   ${row('Timing within ±15 min', percent(p.timeFraction, 1))}
+   ${row('Pooled curve fit', number(p.nse))}
+   <p>${p.depthPass ? 'The peak target was met.' : 'The peak target was missed.'} A spatially uniform rain estimate and simplified drainage can miss the timing and recession. Use this for screening only.</p>
+   ${foot('All pairs and tests', 'docs/VALIDATION.md')}`,
+    }
+  }
+  return {
+    title: 'Why leave a storm out?',
+    body: `<p>Fitting and testing on the same floods can conceal errors. Each test chooses a drainage setting on the other storms before scoring this one.</p>
+  <p>Training events · ${fold.train.join(', ')}<br>Held-out event · ${fold.heldOut}</p>
+  ${row('Held-out setting', modelName(fold.candidate, u))}
+  ${row('All-storm setting', modelName(study.shipped, u))}
+  <p>L0 removes water over connected pavement and roofs. L1 sends runoff through mapped inlets with a shared drainage limit. We searched ${study.settings} combinations of drainage assumptions using a fixed loss for peak, curve, timing and duration.</p>
+  <p>${candidateKey(study.shipped) === candidateKey(fold.candidate) ? 'Both selections gave the same answer here. Identical curves use the same simulation. ' : ''}Calibration reports the fit to all events together. The replay and design use that all-storm model. A missing profile never counts as a dry street.</p>
+  ${foot('Read the fixed protocol', 'docs/PROTOCOL.md')}`,
+  }
+}
