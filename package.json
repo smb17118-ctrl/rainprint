@@ -21,6 +21,7 @@
     "report": "node scripts/report.ts",
     "e2e": "node tests/e2e.ts",
     "e2e:design": "node tests/design.ts --solve --full",
+    "check:cad": "node scripts/check-cad.ts && node scripts/python.ts data-pipeline/check_plan.py",
     "browsers": "node tests/browsers.ts",
     "e2e:live": "node tests/e2e.ts --live",
     "snapshots": "node scripts/snapshots.ts",

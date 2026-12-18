@@ -9,6 +9,7 @@ from domain import choose
 from mesh import build
 from observations import RESULTS, SITE, fetch, save
 from rain import HOURLY, QUARTER, WINDOWS, extract
+from registration import control_points
 
 
 def manifest():
@@ -54,3 +55,4 @@ if __name__ == "__main__":
     extract()
     manifest()
     extract_damage()
+    control_points()
