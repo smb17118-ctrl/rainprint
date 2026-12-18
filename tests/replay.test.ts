@@ -7,7 +7,16 @@ import { featured, available } from '../src/data.ts'
 import { timeName, measured, Units } from '../src/view/format.ts'
 import { View } from '../src/view/map.ts'
 import { designStorms } from '../src/model/hydrology.ts'
+import {packFrames,deltaCode} from '../scripts/reference.ts'
 const { grid, storms } = localSite()
+test('temporal difference encoding restores wetting, drying and byte wrap exactly',()=>{
+ const a=Uint8Array.from({length:2000},(_,i)=>(i*i*i+7)%256)
+ const frames=new Map([[0,new Uint8Array(a.length)],[7,a],[12,a.map(v=>v+250)],[25,new Uint8Array(a.length)]])
+ const absolute=packFrames(100,20,frames)
+ const coded=deltaCode(absolute)
+ assert(coded.length<absolute.length)
+ assert.deepEqual(readFrames(coded),readFrames(absolute))
+})
 for (const id of available)
   test('replay and model agree on support and dimensions for ' + id, () => {
     const storm = [...storms, ...designStorms()].find((s) => s.id === id)!

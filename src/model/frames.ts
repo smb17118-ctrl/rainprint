@@ -3,13 +3,16 @@ export type Frames = { time: number[]; length: number; nx: number; ny: number; v
 export function readFrames(data: Uint8Array): Frames {
   const b = unpack(data)
   const header = new DataView(b.buffer, b.byteOffset, b.byteLength)
-  if (header.getUint32(0, true) !== 0x31504e52) throw new Error('Frame format')
+  const format=header.getUint32(0,true)
+  if (format !== 0x31504e52 && format!==0x32504e52) throw new Error('Frame format')
   const nx = header.getUint16(4, true),
     ny = header.getUint16(6, true)
   const length = header.getUint16(8, true)
   const time = Array.from({ length }, (_, i) => header.getUint16(10 + i * 2, true))
-  const values = b.subarray(10 + length * 2)
+  const values = (format===0x32504e52 && b===data ? b.slice(10+length*2):b.subarray(10 + length * 2))
   if (values.length !== length * nx * ny) throw new Error('Truncated frames')
+  // Lossless modulo-256 differences from the previous displayed frame.
+  if(format===0x32504e52)for(let i=nx*ny;i<values.length;i++)values[i]+=values[i-nx*ny]
   return { nx, ny, length, time, values }
 }
 export function brackets(frames: Frames, minute: number) {
