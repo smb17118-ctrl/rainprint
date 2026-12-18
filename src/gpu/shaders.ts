@@ -120,14 +120,12 @@ void main(){
     float rawDepth=c.h-k*(e.x-w.x+s.x-n.x);
     float h=max(0.0,rawDepth);
     vec2 q=c.q-k*vec2(e.z-w.w+s.y-n.y,s.z-n.w+e.y-w.y);
-    float speed=0.0;
     if(h>DRY){
         q/=1.0+dt*G*c.rough*c.rough*length(q)/(h*h*pow(h,1.0/3.0));
-        speed=max(abs(q.x),abs(q.y))/h+sqrt(G*h);
     }else q=vec2(0.0);
     vec4 previous=texelFetch(history,p,0);
     nextState=vec4(h,q,c.bucket);
-    diagnostic=vec4(max(h,previous.x),speed,previous.z+max(0.0,-rawDepth),max(previous.w,length(q)));
+    diagnostic=vec4(max(h,previous.x),previous.y+max(0.0,-rawDepth),0.0,0.0);
 }`
 
 export const reduceShader = `#version 300 es
@@ -135,14 +133,20 @@ precision highp float;
 precision highp int;
 precision highp sampler2D;
 uniform sampler2D image;
+uniform bool fromState;
 out vec4 highest;
+float characteristic(ivec2 p){
+    vec4 a=texelFetch(image,p,0);
+    if(!fromState)return a.y;
+    return a.x>${DRY}?max(abs(a.y),abs(a.z))/a.x+sqrt(${G}*a.x):0.;
+}
 void main(){
     ivec2 begin=ivec2(gl_FragCoord.xy)*4;
     ivec2 limit=textureSize(image,0);
     float speed=0.0;
     for(int j=0;j<4;j++)for(int i=0;i<4;i++){
         ivec2 p=begin+ivec2(i,j);
-        if(all(lessThan(p,limit)))speed=max(speed,texelFetch(image,p,0).g);
+        if(all(lessThan(p,limit)))speed=max(speed,characteristic(p));
     }
     highest=vec4(0.0,speed,0.0,0.0);
 }`

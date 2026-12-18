@@ -39,6 +39,7 @@
     "native:tags": "node scripts/build-native.ts --tags",
     "gpu": "node scripts/cpu-gate.ts 4 && node tests/gpu.ts 4 --adaptive && npm run gpu:inlets",
     "gpu:inlets": "node scripts/cpu-gate.ts 4 --inlets && node tests/gpu.ts 4 --inlets --adaptive",
+    "gpu:shipped": "node scripts/gpu-reference.ts && node tests/gpu.ts 1 --inlets --record",
     "gpu:full": "node scripts/cpu-gate.ts 1 && node tests/gpu.ts 1 --record"
   },
   "dependencies": {

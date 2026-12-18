@@ -41,21 +41,23 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
   const { nx, ny, dx } = mesh
   const textures: WebGLTexture[] = [],
     targets: Target[] = []
-  function texture(w: number, h: number, data: Float32Array | null = null) {
+  function texture(w: number, h: number, data: Float32Array | null = null, rg = false) {
     const t = g.createTexture()!
     g.bindTexture(g.TEXTURE_2D, t)
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST)
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.NEAREST)
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE)
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE)
-    g.texImage2D(g.TEXTURE_2D, 0, g.RGBA32F, w, h, 0, g.RGBA, g.FLOAT, data)
+    g.texImage2D(g.TEXTURE_2D, 0, rg ? g.RG32F : g.RGBA32F, w, h, 0, rg ? g.RG : g.RGBA, g.FLOAT, data)
     textures.push(t)
     return t
   }
   function target(w: number, h: number, channels = 1) {
     const fb = g.createFramebuffer()!
     g.bindFramebuffer(g.FRAMEBUFFER, fb)
-    const tex = Array.from({ length: channels }, () => texture(w, h))
+    // The second attachment only holds maximum depth and accumulated
+    // depth corrections. Wave speed is computed in the CFL reduction.
+    const tex = Array.from({ length: channels }, (_, i) => texture(w, h, null, i === 1))
     tex.forEach((t, i) =>
       g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0 + i, g.TEXTURE_2D, t, 0),
     )
@@ -100,13 +102,16 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     buf[4 * c + 3] = drainage ? 0 : mesh.drains[c]
   }
   const material = texture(nx, ny, buf)
+  const stride = drainage ? 4 : 2
   for (let c = 0; c < nx * ny; c++) {
-    buf[4 * c] = mesh.intake[c]
-    buf[4 * c + 1] = mesh.release[c]
-    buf[4 * c + 2] = mesh.inlets[c]
-    buf[4 * c + 3] = drainage?.group[c] ?? 0
+    buf[stride * c] = mesh.intake[c]
+    buf[stride * c + 1] = mesh.release[c]
+    if (drainage) {
+      buf[stride * c + 2] = mesh.inlets[c]
+      buf[stride * c + 3] = drainage.group[c]
+    }
   }
-  const rates = texture(nx, ny, buf)
+  const rates = texture(nx, ny, buf, !drainage)
   const demand = drainage ? link(g, demandShader) : null
   let collect: ((dt: number, rain: number) => void) | null = null
   if (demand && drainage) {
@@ -155,6 +160,7 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
   g.disable(g.DITHER)
   g.disable(g.BLEND)
   g.useProgram(reduce)
+  const first = g.getUniformLocation(reduce, 'fromState')
   g.uniform1i(g.getUniformLocation(reduce, 'image'), 0)
   g.useProgram(advance)
   const loc = (name: string) => g.getUniformLocation(advance, name)
@@ -190,8 +196,9 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
   }
   function stableDt() {
     g.useProgram(reduce)
-    let prev = src.tex[1]
+    let prev = src.tex[0]
     for (const level of pyramid) {
+      g.uniform1i(first, prev === src.tex[0] ? 1 : 0)
       bind(0, prev)
       draw(level)
       prev = level.tex[0]
@@ -229,7 +236,7 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     stableDt,
     depth: (inspect?: (rgba: Float32Array) => void) => channel(0, 0, inspect),
     peak: () => channel(1, 0),
-    clip: () => channel(1, 2),
+    clip: () => channel(1, 1),
     dispose,
   }
 }
