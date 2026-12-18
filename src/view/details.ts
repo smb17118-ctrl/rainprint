@@ -95,9 +95,9 @@ export function provePanel(site: Site, storm: Storm, run: Run, k: number, u: Uni
  ${peakDisplay(storm, run, k, u)}
  ${graph(storm, run, k, u)}
  ${obs ? row('Peak difference', (run.deepest[k] >= obs.peakIn * INCH ? '+' : '') + u.d(run.deepest[k] - obs.peakIn * INCH, 2)) : '<p>No recorded event profile at this sensor.</p>'}
- ${row('Radar rainfall', u.rain(storm.mm))}
+ ${row(storm.kind === 'design' ? 'Design rainfall' : 'Radar rainfall', u.rain(storm.mm))}
  ${row('Water balance error', run.budget.relative.toExponential(1))}
- <p class="note">Preliminary L0 replay. Gaps in sensor readings are left open. This storm has no held-out score yet.</p>
+ <p class="note">${storm.kind === 'design' ? 'Uniform one-hour design rain. No sensor readings apply.' : storm.kind === 'check' ? 'Smaller event outside calibration. Gaps in sensor readings stay open.' : 'Screening run. Gaps in sensor readings stay open.'}</p>
  </div><div class="section">
   <div class="section-heading"><h3>Verification</h3><span class="good">${gateLine}</span></div>
   <button id="scorecard" class="secondary">${icon('verified', 18)} See benchmark results</button>

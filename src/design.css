@@ -1,0 +1,336 @@
+.mode-bar.section {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  position: sticky;
+  top: 0;
+  background: #0d1824fa;
+  z-index: 4;
+}
+.tool-picker button[aria-pressed='true'],
+.comparison-picker button[aria-pressed='true'],
+.sizes button[aria-pressed='true'],
+.paint-actions button[aria-pressed='true'] {
+  color: var(--green);
+  background: #143830;
+}
+#paint-brush {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid #beffdc;
+  background: #7afbb21a;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #07170d9e,
+    inset 0 0 0 1px #07170d66;
+  transform: translate(-50%, -50%);
+}
+#app.painting #paint-brush:not([hidden]) {
+  display: block;
+}
+#app.painting #paint-brush.erase {
+  border-color: #ffbd7d;
+  background: #f1a34822;
+}
+.paint-tools .pair,
+.design-summary .pair {
+  min-height: 30px;
+}
+#detail .section.paint-tools,
+#detail .section.design-summary {
+  padding-top: 16px;
+  padding-bottom: 15px;
+}
+.design-summary .text-cta,
+.pair-summary .text-cta,
+.design-top .text-cta {
+  display: flex;
+}
+#app.painting #scene {
+  cursor: crosshair;
+}
+#app.painting #labels {
+  opacity: 0.6;
+}
+.design-top h2,
+.pair-summary h2,
+.calculating h2 {
+  margin: 7px 0 13px;
+  font-size: 22px;
+  letter-spacing: -0.035em;
+}
+.design-top p:not(.note, .basis),
+.calculating p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c6d7e3;
+}
+.design-top p:not(.note, .basis) {
+  margin-bottom: 20px;
+}
+.design-top .section-heading,
+.paint-tools .section-heading,
+.quick-search .section-heading,
+.design-summary .section-heading {
+  margin-bottom: 10px;
+}
+.design-summary strong,
+.quick-search strong {
+  font: 500 14px var(--mono);
+}
+.design-summary .section-heading strong,
+.quick-search strong {
+  color: var(--green);
+  font-size: 17px;
+}
+.design-top .primary,
+.design-summary .primary {
+  margin-top: 16px;
+}
+.side-actions,
+.sizes {
+  display: flex;
+  gap: 8px;
+}
+.side-actions {
+  margin: 10px 0;
+  align-items: stretch;
+}
+.side-actions button,
+.paint-actions button,
+.sizes button {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 580;
+  border: 1px solid var(--border);
+  padding: 10px 3px;
+  color: var(--ink);
+  margin: 0;
+}
+.side-actions button:enabled:hover,
+.sizes button:hover,
+.calculating .secondary:hover,
+.quick-search .secondary:hover {
+  background: #243848;
+}
+.calculating .secondary,
+.quick-search .secondary,
+.design-top .secondary {
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 39px;
+  border: 1px solid var(--border);
+}
+.calculating .secondary,
+.quick-search .secondary {
+  width: 100%;
+}
+.quick-search input {
+  width: 100%;
+  margin: 5px 0 16px;
+  accent-color: var(--green);
+}
+.basis {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 9px 0 0;
+}
+.draft-price {
+  font: 500 13px var(--mono);
+  margin-left: auto;
+  color: var(--green);
+}
+.paint-tools select {
+  width: 100%;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 600;
+  color: #cafaeb;
+  background: #0e2328;
+  border: 1px solid #326358;
+  border-radius: 7px;
+  min-height: 42px;
+  padding: 0 9px;
+}
+.paint-tools select:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+.paint-actions {
+  gap: 4px;
+}
+.paint-actions button {
+  padding: 8px 2px;
+}
+.paint-tip {
+  font-size: 12px;
+  color: var(--green);
+  line-height: 1.45;
+}
+.paint-tools .section-heading:last-child {
+  margin: 18px 0 0;
+}
+.sizes {
+  gap: 3px;
+}
+.sizes button {
+  font-size: 11px;
+  min-width: 46px;
+  padding: 8px 3px;
+  font-family: var(--mono);
+}
+.money-group {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin: 14px 0;
+}
+.money-group h3 {
+  color: var(--green);
+}
+.comparison-picker button {
+  font-size: 11px;
+  padding: 7px 2px;
+}
+.headline-benefit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 14px 0;
+}
+.headline-benefit strong {
+  font-size: 34px;
+  line-height: 1.1;
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+.headline-benefit span {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #d3e2eb;
+}
+.compare-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+  min-height: 30px;
+  font: 500 12px var(--mono);
+  text-align: right;
+  color: #dce7ed;
+}
+.compare-line > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.compare-line > :first-child {
+  font:
+    500 12px Inter,
+    sans-serif;
+  text-align: left;
+  color: var(--muted);
+}
+.compare-line strong {
+  font-weight: 500;
+}
+.compare-head {
+  color: var(--faint);
+  font:
+    550 11px Inter,
+    sans-serif;
+  border-bottom: 1px solid var(--line);
+  margin: 9px 0 5px;
+  padding-bottom: 4px;
+}
+.compare-head button {
+  color: var(--ink);
+  justify-content: flex-start;
+  gap: 4px;
+}
+.compare-head button:hover {
+  color: var(--cyan);
+}
+.compare-line .good,
+.headline-benefit .good,
+.design-top .green,
+.pair-summary .green,
+.calculating .green {
+  color: var(--green);
+}
+.compare-line .warn,
+.headline-benefit .warn {
+  color: var(--amber);
+}
+#dialog-body .compare-line {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+}
+#dialog-body .invest-curve {
+  font: 500 12px var(--mono);
+  color: var(--muted);
+  margin: 18px 0;
+}
+.invest-curve strong {
+  color: var(--green);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.invest-curve div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.invest-curve svg {
+  width: 100%;
+}
+.step-table summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--cyan);
+  margin: 12px 0;
+}
+.calculating progress {
+  width: 100%;
+  accent-color: var(--green);
+  margin: 6px 0 12px;
+  height: 8px;
+}
+@media (max-width: 760px) {
+  .mode-bar.section {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+  .design-top h2,
+  .pair-summary h2 {
+    font-size: 20px;
+  }
+  .headline-benefit {
+    padding: 9px 0;
+    margin: 10px 0;
+  }
+  .headline-benefit strong {
+    font-size: 30px;
+  }
+  .compare-line {
+    min-height: 27px;
+  }
+  #dialog-body .compare-line {
+    font-size: 11px;
+  }
+  .paint-tools .section-heading:last-child {
+    margin: 10px 0 0;
+  }
+  .draft-price {
+    font: 500 13px var(--mono);
+    margin-left: auto;
+    color: var(--green);
+  }
+  .paint-tools select {
+    font-size: 16px;
+  }
+}

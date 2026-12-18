@@ -56,7 +56,7 @@ function runGpu(mesh: Mesh, { storm, buildings }: Trial): TrialResult {
       dx: mesh.dx,
       steps,
       kpi,
-      deepest: readSensors(mesh, peak),
+      deepest: readSensors(mesh, peak).map((_, k) => Math.max(...series.map((s) => s.sensor[k]))),
       impact: impacts(idx, peak, hazard, mesh.openArea),
       series,
       frames: result,
@@ -90,7 +90,7 @@ function runTrial(input: Trial): TrialResult {
     steps: run.steps,
     kpi: run.kpi,
     impact: impacts(state.idx, state.flow.peak, hazard, mesh.openArea),
-    deepest: run.deepest,
+    deepest: run.deepest.map((_, k) => Math.max(...run.series.map((s) => s.sensor[k]))),
     series: run.series,
     frames: result,
   }

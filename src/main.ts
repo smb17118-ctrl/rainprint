@@ -1,6 +1,8 @@
 import './style.css'
 import './evidence.css'
 import './trace.css'
+import './design.css'
+import { Designer } from './designer.ts'
 import { Explorer } from './explorer.ts'
 import { chartRun, evidencePanel, evidenceDetails, type Comparison } from './view/evidence.ts'
 import { getAssets, featured, available, getReplay, type Assets, type Replay } from './data.ts'
@@ -80,6 +82,23 @@ async function start(assets: Assets) {
     position: reposition,
     playStop: pause,
   })
+  const designer = new Designer(assets, view, layer, u, {
+    state: () => ({ storm, replay, k, visible: tab === 'fix' }),
+    gpu: mode === 'gpu',
+    refresh: (reset = true) => {
+      if (tab === 'fix') syncDesign(reset)
+    },
+    position,
+    redraw: reposition,
+    hint,
+    dialog: showDialog,
+    pause,
+    closeDrawer: () => drawer(false),
+    stopDrainage: () => {
+      trial?.abort()
+      trial = undefined
+    },
+  })
   const focus = (width = mobile() ? 365 : 620) => {
     const s = site.sensors[k]
     view.focus(s.x + (mobile() ? 18 : 38), s.y + 14, width)
@@ -95,13 +114,38 @@ async function start(assets: Assets) {
     )
     reposition()
   }
+  const cursor = byId('paint-brush')
+  let pointer: Point | undefined
+  function showBrush() {
+    const point = pointer ?? (document.activeElement === canvas ? { x: view.cx, y: view.cy } : null)
+    cursor.hidden = !designer.painting || !point
+    if (!point || cursor.hidden) return
+    const d = designer.drawing.radius * 2 * view.scale
+    cursor.style.left = point.x + 'px'
+    cursor.style.top = point.y + 'px'
+    cursor.style.width = d + 'px'
+    cursor.style.height = d * Math.sin(view.pitch) + 'px'
+    cursor.classList.toggle('erase', designer.drawing.brush === 'erase')
+  }
+  canvas.addEventListener('pointermove', (e) => {
+    const box = canvas.getBoundingClientRect()
+    pointer = { x: e.clientX - box.left, y: e.clientY - box.top }
+    showBrush()
+  })
+  for (const event of ['pointerleave', 'pointercancel', 'keydown', 'blur', 'focus'])
+    canvas.addEventListener(event, () => {
+      pointer = undefined
+      showBrush()
+    })
   function reposition() {
+    showBrush()
     dirty = true
     overlays(view, assets, k, mobile(), u)
     const p = split * view.width
     byId('comparison').style.width = view.width + 'px'
     byId('division').style.left = p + 'px'
     layer.split = p / view.w
+    byId('split-handle').setAttribute('aria-valuenow', String(Math.round(split * 100)))
   }
   function resize() {
     const w = region.clientWidth,
@@ -192,7 +236,9 @@ async function start(assets: Assets) {
         ? origins.html()
         : tracePanel(site, storm, replay.run, k, u, origins.enabled)
     else if (tab === 'fix')
-      detail.innerHTML = fixPanel(storm, replay.run, k, u, before, after, rate, mode, trialLevel)
+      detail.innerHTML = designer.html(() =>
+        fixPanel(storm, replay.run, k, u, before, after, rate, mode, trialLevel),
+      )
     else if (study && hasStudy()) {
       graphSource = chartRun(study, storm, replay.run, comparison)
       detail.innerHTML = evidencePanel(study, site, storm, graphSource, k, u, comparison)
@@ -206,7 +252,8 @@ async function start(assets: Assets) {
         rate = Number(cap.value)
         byId('trial-rate').textContent = u.intensity(rate)
       }
-    if (trial && tab === 'fix') byId('solve').textContent = 'Stop comparison'
+    if (tab === 'fix') designer.bind()
+    if (trial && tab === 'fix' && byId('solve')) byId('solve').textContent = 'Stop comparison'
     graphCursor(storm, graphSource, k, minute, u)
   }
   function change(t: Tab) {
@@ -214,13 +261,21 @@ async function start(assets: Assets) {
     app.classList.remove('tracing')
     legend()
     tab = t
-    const show = t === 'fix' && after && before
-    layer.frames = show ? before!.frames : replay.frames
-    layer.after = show ? after!.frames : null
-    layer.revision++
-    byId('comparison').hidden = !show
-    byId('sensors').hidden = !!show
-    panel()
+    syncDesign(true)
+  }
+  function syncDesign(reset: boolean) {
+    const show = tab === 'fix'
+    const pair = show ? designer.pair : undefined
+    const capacity = show && designer.page === 'drains' && before && after
+    layer.frames = pair?.frameA ?? (capacity ? before!.frames : replay.frames)
+    layer.after = pair?.frameB ?? (capacity ? after!.frames : null)
+    designer.overlay()
+    const painting = designer.painting
+    byId('comparison').hidden = !layer.after
+    byId('sensors').hidden = !!layer.after || painting
+    app.classList.toggle('painting', painting)
+    app.classList.toggle('comparing', !!layer.after)
+    panel(reset)
     position(minute)
     reposition()
   }
@@ -248,13 +303,18 @@ async function start(assets: Assets) {
     showDialog(
       'Choose a storm',
       storms
-        .filter((s) => available.includes(s.id) || study?.folds.some((f) => f.heldOut === s.id))
+        .filter(
+          (s) =>
+            available.includes(s.id) ||
+            assets.suite?.stormIds.includes(s.id) ||
+            study?.folds.some((f) => f.heldOut === s.id),
+        )
         .map(
           (s) =>
-            `<button class="choice" data-storm="${s.id}" aria-pressed="${storm.id === s.id}"><b>${dateName(s)}</b><span>${u.rain(s.mm)}</span></button>`,
+            `<button class="choice" data-storm="${s.id}" aria-pressed="${storm.id === s.id}"><b>${dateName(s)}${s.kind === 'check' ? ' · check' : ''}</b><span>${s.kind === 'design' ? u.intensity(s.mm) : u.rain(s.mm)}</span></button>`,
         )
         .join('') +
-        '<p>Rain is spread over the domain using the local NOAA radar estimate. Rainfall bars use the highest rate in each interval. Times are local to New York.</p>',
+        '<p>Recorded storms use a local NOAA radar estimate spread uniformly over Hollis. Times are local to New York. Design storms use a constant rate for one hour.</p>',
     )
   }
   let request = 0
@@ -281,7 +341,9 @@ async function start(assets: Assets) {
       byId('map-hint').hidden = true
       storm = storms.find((s) => s.id === id)!
       minute = storm.observations[k] ? storm.observations[k]!.peakSec / 60 : replay.run.peakMinute
+      trialLevel = replay.run.candidate.level === 'L1' ? 'L1' : 'L0'
       setWeather()
+      designer.changedStorm()
       change(tab)
       origins.preload()
     } catch {
@@ -353,6 +415,10 @@ async function start(assets: Assets) {
   function inspect(p: Point) {
     if (p.x < 0 || p.y < 0 || p.x >= site.nx * site.dx || p.y >= site.ny * site.dx)
       return hint('Outside the Hollis model')
+    if (designer.begin(p)) {
+      designer.end()
+      return
+    }
     if (tab === 'trace' && origins.enabled) {
       endTour()
       drawer(false)
@@ -413,7 +479,11 @@ async function start(assets: Assets) {
     if (index === 3) {
       choose(0)
       change('fix')
-      if (!after) void runTrial()
+      if (designer.available.includes('showcase')) void designer.open('showcase')
+      else {
+        designer.select('drains')
+        if (!after) void runTrial()
+      }
     }
     if (index === 4) {
       change('prove')
@@ -432,7 +502,7 @@ async function start(assets: Assets) {
     }
     byId('tour-card').querySelector('progress')!.value = t
     if (stage === 0) position(71 + t * 3.45)
-    if (stage === 3 && after) {
+    if (stage === 3 && layer.after) {
       split = 0.48 + 0.33 * Math.sin(t)
       reposition()
     }
@@ -464,6 +534,7 @@ async function start(assets: Assets) {
       }
       origins.click(el)
     }
+    if (tab === 'fix') designer.click(el)
     if (el.dataset.score) {
       comparison = el.dataset.score as Comparison
       panel(false)
@@ -493,7 +564,10 @@ async function start(assets: Assets) {
       change((openTab ?? open) as Tab)
     }
     if (site !== undefined) choose(Number(site))
-    if (id) void loadStorm(id)
+    if (id) {
+      endTour()
+      void loadStorm(id)
+    }
     if (topic === 'impact') showDialog('How exposure is counted', impactHelp)
     switch (el.id) {
       case 'play':
@@ -583,7 +657,7 @@ async function start(assets: Assets) {
   setWeather()
   legend()
   updatePlayback()
-  bindCamera(canvas, view, reposition, inspect)
+  bindCamera(canvas, view, reposition, inspect, designer)
   resize()
   focus()
   panel()
@@ -614,6 +688,7 @@ async function start(assets: Assets) {
   app.dataset.mode = mode
   app.dataset.ready = 'true'
   setTimeout(() => origins.preload(), 600)
+  setTimeout(() => void designer.preload(), 1600)
   byId('info').setAttribute('title', 'How to read the map · ' + mode)
   requestAnimationFrame(animate)
 }

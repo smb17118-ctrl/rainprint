@@ -35,8 +35,9 @@ export function shell() {
     <canvas id="origins" aria-hidden="true" hidden></canvas>
     <div id="labels" aria-hidden="true"></div>
     <div id="sensors"></div>
+    <div id="paint-brush" aria-hidden="true" hidden></div>
     <div id="comparison" hidden>
-     <div id="division"><button id="split-handle" aria-label="Move the before and after divider">${icon('right', 16)}${icon('right', 16)}</button></div>
+     <div id="division"><button id="split-handle" role="slider" aria-valuemin="8" aria-valuemax="92" aria-label="Move the before and after divider">${icon('right', 16)}${icon('right', 16)}</button></div>
      <span class="tag-before">Before</span><span class="tag-after">With plan</span>
     </div>
     <div class="weather" id="weather"></div>

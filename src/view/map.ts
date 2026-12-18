@@ -160,7 +160,7 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
             Math.round(((col >> shift) & 255) * (1 - t) + color * t)
           col = (blend(16, 255) << 16) + (blend(8, 149) << 8) + blend(0, 35)
         }
-        if (l.edits[c]) col = 0x46e9a0
+        if (l.edits[c] && (!l.after || useAfter)) col = l.edits[c] > 128 ? 0x49f396 : 0x478978
         image.data[4 * c] = col >> 16
         image.data[4 * c + 1] = (col >> 8) & 255
         image.data[4 * c + 2] = col & 255
@@ -182,7 +182,8 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
         const top = v.project(p[0] / 4, p[1] / 4)
         if (top.x < -70 || top.y < -70 || top.x > v.w + 70 || top.y > v.h + 70) continue
         if (
-          l.edits[cellAt(grid, { x: p[0] / 4, y: p[1] / 4 })] ||
+          ((!l.after || top.x > l.split * v.w) &&
+            l.edits[cellAt(grid, { x: p[0] / 4, y: p[1] / 4 })]) ||
           l.heat[cellAt(grid, { x: p[0] / 4, y: p[1] / 4 })]
         )
           continue
@@ -227,7 +228,9 @@ export function bindCamera(
   view: View,
   update: () => void,
   select: (p: Point) => void,
+  brush?: { begin: (p: Point) => boolean; move: (p: Point) => void; end: () => void },
 ) {
+  let stroke: number | undefined
   const pts = new Map<number, Point>()
   let moved = 0,
     dist = 0
@@ -248,7 +251,15 @@ export function bindCamera(
   canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture(e.pointerId)
     pts.set(e.pointerId, point(e))
-    if (pts.size === 1) moved = 0
+    if (pts.size === 1) {
+      moved = 0
+      const p = point(e)
+      if (e.button === 0 && !e.shiftKey && brush?.begin(view.screenToWorld(p.x, p.y)))
+        stroke = e.pointerId
+    } else if (stroke !== undefined) {
+      brush!.end()
+      stroke = undefined
+    }
     if (pts.size === 2) {
       const [a, b] = pts.values()
       dist = Math.hypot(a.x - b.x, a.y - b.y)
@@ -259,6 +270,10 @@ export function bindCamera(
     const old = pts.get(e.pointerId)
     if (!old) return
     const p = point(e)
+    if (stroke === e.pointerId) {
+      brush!.move(view.screenToWorld(p.x, p.y))
+      return
+    }
     const x = p.x - old.x,
       y = p.y - old.y
     moved += Math.hypot(x, y)
@@ -275,13 +290,24 @@ export function bindCamera(
     update()
   })
   canvas.addEventListener('pointerup', (e) => {
-    if (pts.size === 1 && moved < 6 && e.button === 0) {
+    if (e.pointerId === stroke) {
+      brush!.end()
+      stroke = undefined
+    } else if (pts.size === 1 && moved < 6 && e.button === 0) {
       const p = point(e)
       select(view.screenToWorld(p.x, p.y))
     }
     pts.delete(e.pointerId)
   })
-  canvas.addEventListener('pointercancel', (e) => pts.delete(e.pointerId))
+  const cancel = (e: PointerEvent) => {
+    if (stroke === e.pointerId) {
+      brush!.end()
+      stroke = undefined
+    }
+    pts.delete(e.pointerId)
+  }
+  canvas.addEventListener('pointercancel', cancel)
+  canvas.addEventListener('lostpointercapture', cancel)
   canvas.addEventListener('contextmenu', (e) => e.preventDefault())
   canvas.onkeydown = (e) => {
     switch (e.key) {

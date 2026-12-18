@@ -84,7 +84,7 @@ const fragment = `
       col+=vec3(0.,.042,.09)*smoothstep(0.,.16,depth);
     #endif
     if(edits.r>0.)col=mix(col,vec3(1.,.55,.115),edits.r*.88);
-    if(edits.g>0.&&(!hasPlan||sceneX>split)) col=mix(col,vec3(.16,.95,.58),edits.g*.90);
+    if(edits.g>0.&&(!hasPlan||sceneX>split)) col=edits.g>.7?mix(col,vec3(.04,1.,.40),.94):mix(col,vec3(.22,.87,.66),.48);
     float r=length((world.xz-focus)*scale);
     float distanceFog=smoothstep(.18,.88,r);
     float upper=smoothstep(.28,1.15,viewport.y);

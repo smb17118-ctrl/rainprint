@@ -6,7 +6,7 @@ import { timeName, Units, measured, modelDepth } from './format.ts'
 export function timeline(storm: Storm) {
   const length = storm.rain.length
   const bins = Math.min(144, length)
-  const max = Math.max(...storm.rain)
+  const max = Math.max(1e-10, ...storm.rain)
   const bars = Array.from({ length: bins }, (_, i) => {
     const v = Math.max(
       ...storm.rain.slice(Math.floor((i * length) / bins), Math.floor(((i + 1) * length) / bins)),

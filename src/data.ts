@@ -9,6 +9,9 @@ import {
 import { readFrames, type Frames } from './model/frames.ts'
 import type { Run } from './model/simulate.ts'
 import type { Study } from '../scripts/observational.ts'
+import { designStorms } from './model/hydrology.ts'
+import type { Suite } from './model/summary.ts'
+import type { PortfolioFile, ComparisonSet } from './model/portfolios.ts'
 
 export const path = './scenarios/hollis/'
 export const repo = 'https://github.com/smb17118-ctrl/rainprint'
@@ -34,10 +37,21 @@ export async function getReplay(id: string, plan = 'base', base?: Frames): Promi
   run.deepest = run.deepest.map((_, k) => Math.max(...run.series.map((v) => v.sensor[k])))
   return { run, frames: readFrames(bytes, base) }
 }
+export type DesignAssets = { plans: PortfolioFile; placements: ComparisonSet | null }
+export async function getDesign(): Promise<DesignAssets> {
+  const controls = import.meta.glob<{ result: ComparisonSet }>('../results/placements.json', {
+    import: 'default',
+  })
+  const loader = Object.values(controls)[0]
+  const [bytes, control] = await Promise.all([getBytes('plans.gz'), loader ? loader() : null])
+  return { plans: readPacked<PortfolioFile>(bytes), placements: control?.result ?? null }
+}
 export async function getAssets() {
   const studies = import.meta.glob<Study>('../results/validation.json', { import: 'default' })
   const loader = Object.values(studies)[0]
-  const [site, gridData, buildings, streets, storms, replay, study] = await Promise.all([
+  const catalogs = import.meta.glob<Suite>('../results/suite.json', { import: 'default' })
+  const getList = Object.values(catalogs)[0]
+  const [site, gridData, buildings, streets, storms, replay, study, suite] = await Promise.all([
     getJSON<Site>('site.json'),
     getBytes('grid.gz'),
     getBytes('buildings.gz'),
@@ -45,15 +59,17 @@ export async function getAssets() {
     getJSON<Storm[]>('storms.json'),
     getReplay(featured),
     loader ? loader() : null,
+    getList ? getList() : null,
   ])
   return {
     site,
     grid: readGrid(site, gridData),
     buildings: readPacked<Footprint[]>(buildings),
     streets: readPacked<RoadLabel[]>(streets),
-    storms,
+    storms: [...storms, ...designStorms()],
     replay,
     study,
+    suite,
   }
 }
 export type Assets = Awaited<ReturnType<typeof getAssets>>

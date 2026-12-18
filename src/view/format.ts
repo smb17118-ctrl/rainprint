@@ -15,7 +15,14 @@ const clock = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York',
 })
 export const stamp = (s: Storm, m: number) => new Date(Date.parse(s.start) + m * 60000)
-export const dateName = (s: Storm) => (s.kind === 'design' ? s.id : date.format(stamp(s, 0)))
+export const designNames: Record<string, string> = {
+  limited: 'Limited',
+  moderate: 'Moderate',
+  extreme: 'Extreme',
+  ida: 'Ida-like',
+}
+export const dateName = (s: Storm) =>
+  s.kind === 'design' ? designNames[s.id] + ' design' : date.format(stamp(s, 0))
 export const timeName = (s: Storm, m: number) =>
   s.kind === 'design' ? Math.round(m) + ' min' : clock.format(stamp(s, Math.round(m)))
 export const count = (x: number) => Math.round(x).toLocaleString('en-US')
@@ -23,6 +30,7 @@ export const percent = (f: number, dp = 0) => (f * 100).toFixed(dp) + '%'
 export const money = (x: number) => '$' + count(x)
 export const shortMoney = (x: number) =>
   x >= 1e6 ? '$' + (x / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : money(x)
+export const signedMoney = (v: number) => (v < 0 ? '−' + shortMoney(-v) : shortMoney(v))
 export class Units {
   metric = false
   get height() {
@@ -48,6 +56,12 @@ export class Units {
   }
   v(m3: number) {
     return count(this.metric ? m3 : m3 * 264.172052) + ' ' + this.volume
+  }
+  surface(m2: number) {
+    return count(this.metric ? m2 : m2 / 0.3048 ** 2) + (this.metric ? ' m²' : ' ft²')
+  }
+  lengthSmall(m: number) {
+    return count(this.metric ? m : m / 0.3048) + (this.metric ? ' m' : ' ft')
   }
   a(m2: number) {
     return (this.metric ? m2 / 10000 : m2 / 4046.8564224).toFixed(1) + ' ' + this.area

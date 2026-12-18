@@ -70,6 +70,7 @@ async function interact(page: Page) {
 }
 async function trySolve(page: Page, name: string) {
   await page.locator('#tab-fix').click()
+  await page.locator('[data-tool="drains"]').click()
   const t = performance.now()
   await page.locator('#solve').click()
   await page.waitForSelector('#comparison:visible', { timeout: 150000 })
