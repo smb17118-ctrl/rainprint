@@ -2,6 +2,7 @@
  * the clock entirely. All interactions go through the visible application. */
 export type FrameCommand = {
   ms: number
+  waterMs?: number
   minute?: number
   angle?: number
   pitch?: number

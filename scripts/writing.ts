@@ -118,6 +118,8 @@ export const copyFacts: Record<string, Spec> = {
   mayHeld: ui('study/mayHeldIn', 'fixed 2'),
   mayPeak: ui('may/sensorIn/0', 'fixed 2'),
   afterPeak: ui('may/sensorIn/1', 'fixed 2'),
+  greyPeak: ui('may/sewerSensorIn', 'fixed 2'),
+  greyExposed: ui('may/sewer', 'grouped'),
   exposed: ui('may/initial', 'grouped'),
   reduced: ui('may/after', 'grouped'),
   saved: ui('may/avoided', 'grouped'),

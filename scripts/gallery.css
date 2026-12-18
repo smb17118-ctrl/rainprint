@@ -1,0 +1,250 @@
+/* The website remains the source for every map, plot and plan sheet.
+   This separate contact sheet only adds captions and arranges the captures. */
+#still,
+#take {
+  color: #f4f9fd;
+  position: fixed;
+  z-index: 100;
+  font-family: Inter, sans-serif;
+  overflow: hidden;
+  margin: 0;
+  text-align: left;
+  pointer-events: none;
+  isolation: isolate;
+}
+#still {
+  inset: 0;
+  background: #09131b;
+  display: block;
+  --accent: #69dbff;
+}
+#still .capture {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: 1920px;
+  height: 1080px;
+}
+#still .caption {
+  position: absolute;
+  bottom: 0;
+  height: 200px;
+  width: 100%;
+  padding: 29px 52px 30px;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  background: linear-gradient(110deg, #0d1c27, #0b141e);
+  box-shadow: 0 -1px #314459;
+}
+#still .label {
+  flex: none;
+  width: 254px;
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+}
+#still .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 720;
+  font-size: 39px;
+  letter-spacing: -1.6px;
+}
+#still .brand img {
+  width: 42px;
+  height: 49px;
+}
+#still .chapter {
+  color: var(--accent);
+  font-size: 23px;
+  font-weight: 690;
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+  padding-left: 4px;
+}
+#still .body {
+  border-left: 2px solid #344857;
+  padding: 5px 0 5px 47px;
+}
+#still .headline {
+  font-size: 48px;
+  letter-spacing: -1.45px;
+  line-height: 1.15;
+  font-weight: 665;
+  margin-bottom: 11px;
+}
+#still .description {
+  font-size: 29px;
+  font-weight: 465;
+  line-height: 1.32;
+  letter-spacing: -0.2px;
+  color: #c7d9e6;
+}
+#still .sheet-area {
+  position: absolute;
+  inset: 0 0 200px;
+  display: flex;
+  padding: 43px 74px;
+  gap: 60px;
+  align-items: center;
+  background: radial-gradient(ellipse 67% 142% at 17% 45%, #315062, #102433 55%, #07121a 100%);
+}
+#still .sheet-area img {
+  display: block;
+  object-fit: contain;
+  background: white;
+  padding: 22px;
+  box-shadow: 0 12px 35px #00101988;
+}
+#still .drawing {
+  height: 100%;
+}
+#still .detail-box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  padding-top: 12px;
+}
+#still .detail-box img {
+  width: 800px;
+  height: auto;
+  padding: 18px;
+  max-width: 100%;
+}
+#still.cover .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#still.cover .photo.warm {
+  clip-path: polygon(0 0, 72% 0, 43% 100%, 0 100%);
+}
+#still.cover .seam {
+  background: #f0f5efbf;
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(71.8% 0, 72.04% 0, 43.04% 100%, 42.8% 100%);
+}
+#still.cover .veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, #05101bfc 0%, #071320e8 13%, #05121e35 42%, #07142103 62%, #04121b30 90%),
+    linear-gradient(156deg, #05111bd6 0%, #05142000 27%);
+}
+#still.cover .lockup {
+  position: absolute;
+  left: 74px;
+  bottom: 68px;
+}
+#still.cover .name {
+  font-size: 186px;
+  line-height: 1.04;
+  font-weight: 748;
+  letter-spacing: -10px;
+  text-shadow: 0 4px 30px #040e19c9;
+  display: flex;
+  align-items: center;
+  gap: 33px;
+}
+#still.cover .name img {
+  height: 185px;
+  width: 164px;
+}
+#still.cover .strap {
+  margin: 28px 0 0 8px;
+  color: #d9e7f0;
+  font-weight: 615;
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: -1.7px;
+  display: flex;
+  gap: 28px;
+}
+#still.cover .address {
+  position: absolute;
+  top: 62px;
+  left: 78px;
+  font-weight: 680;
+  font-size: 39px;
+  letter-spacing: 5px;
+  color: #f6fbff;
+  text-shadow: 0 3px 12px #041423;
+}
+#still.cover .strap span:first-child {
+  color: #ffca79;
+}
+#still.cover .strap span:nth-child(2) {
+  color: #80edb6;
+}
+#still.cover .strap span:nth-child(3) {
+  color: #77ddff;
+}
+#take {
+  background: linear-gradient(
+    180deg,
+    #06101cf2,
+    transparent 19%,
+    transparent 68%,
+    #04122150 76%,
+    #06131ffc 100%
+  );
+}
+#take .mini {
+  position: absolute;
+  top: 21px;
+  left: 27px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 26px;
+  letter-spacing: -1px;
+  font-weight: 730;
+  text-shadow: 0 2px 7px #000;
+}
+#take .mini img {
+  height: 32px;
+  width: 27px;
+}
+#take .place-name {
+  position: absolute;
+  right: 29px;
+  top: 28px;
+  font-size: 16px;
+  letter-spacing: 1.65px;
+  font-weight: 620;
+  text-shadow: 0 1px 8px #00101b;
+}
+#take .main-line {
+  position: absolute;
+  bottom: 24px;
+  left: 28px;
+  font-weight: 685;
+  line-height: 1.2;
+  font-size: 35px;
+  letter-spacing: -1px;
+  text-shadow: 0 2px 9px #00121c;
+}
+#take .lead {
+  font-size: 15px;
+  font-weight: 730;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #7ee0ff;
+  margin-bottom: 7px;
+}
+#take .pointer,
+#take .pulse {
+  position: absolute;
+  filter: drop-shadow(0 1px 4px #000a);
+}
+#take .pulse {
+  border-radius: 50%;
+  border: 3px solid #ffe8b2;
+}

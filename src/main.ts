@@ -836,7 +836,7 @@ async function start(assets: Assets) {
       if (cmd.split !== undefined) moveSplit(view.width * cmd.split)
       reposition()
       if (origins.active) origins.draw(cmd.ms)
-      layer.time = cmd.ms / 1000
+      layer.time = (cmd.waterMs ?? cmd.ms) / 1000
       painter.render(view, layer)
       dirty = false
       const { left, top } = region.getBoundingClientRect()

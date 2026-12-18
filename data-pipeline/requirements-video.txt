@@ -1,5 +1,6 @@
 # Optional local tools for regenerating the narrated cut.
 # Install after requirements.txt. No runtime or website dependency.
 imageio-ffmpeg==0.8.2
+Pillow==13.0.0
 piper-tts==1.9.2
 onnxruntime==1.32.0

@@ -60,10 +60,12 @@ export function interfaceRecord() {
   const mayHeld = study?.held.pairs.find((p) => p.storm === featured && p.sensor === 0)
   const sample = suite?.models.find((r) => r.storm === featured && r.plan === 'base')
   const plan = suite?.models.find((r) => r.storm === featured && r.plan === 'showcase')
+  const grey = suite?.models.find((r) => r.storm === featured && r.plan === 'grey')
   const published =
     sample && plan
       ? {
           initial: sample.kpi.harmful,
+          ...(grey ? { sewer: grey.kpi.harmful, sewerSensorIn: grey.deepest[0] / INCH } : {}),
           after: plan.kpi.harmful,
           avoided: sample.kpi.harmful - plan.kpi.harmful,
           percent: 100 * (1 - plan.kpi.harmful / sample.kpi.harmful),

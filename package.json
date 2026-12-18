@@ -27,6 +27,7 @@
     "e2e:live": "node tests/e2e.ts --live",
     "snapshots": "node scripts/snapshots.ts",
     "poster": "node scripts/poster.ts",
+    "gallery": "node scripts/gallery.ts",
     "video": "node scripts/video.ts",
     "data": "node scripts/python.ts data-pipeline/build.py",
     "reference": "node scripts/reference-suite.ts",
