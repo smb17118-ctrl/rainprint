@@ -1,0 +1,76 @@
+{
+  "pass": true,
+  "storm": "moderate",
+  "drainage": {
+    "level": "L0",
+    "capacity": 12
+  },
+  "mm": 54.102,
+  "minutes": 60,
+  "nx": 880,
+  "ny": 784,
+  "dx": 4,
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "independent": false,
+  "steps": 17522,
+  "seconds": 65.3515,
+  "worstCFL": 1.0000015688319492,
+  "clipped": 0,
+  "cells": 103819,
+  "mapError": 0.00005508517935844468,
+  "volumeError": 0.0000420734916293419,
+  "maxKpi": 0.00007495128166691651,
+  "errors": {
+    "sensor0": 0.00003611931354771202,
+    "sensor1": 0.00006547454567144036,
+    "sensor2": 0.00006747941176099289,
+    "sensor3": 0.000043766269074467386,
+    "buildings0": 0,
+    "buildings1": 0,
+    "buildings2": 0,
+    "residential": 0,
+    "basements": 0,
+    "area": 0.00007495128166691651,
+    "street": 0,
+    "harmful": 0.000024255146619745056,
+    "volume": 0.0000420734916293419
+  },
+  "cpu": {
+    "affected": [
+      9165,
+      2207,
+      588
+    ],
+    "residential": 1997,
+    "basements": 1533,
+    "area": 1067360,
+    "street": 13581.759999999433,
+    "harmful": 36329.96633174936,
+    "volume": 402923.40871880454
+  },
+  "gpu": {
+    "affected": [
+      9165,
+      2207,
+      588
+    ],
+    "residential": 1997,
+    "basements": 1533,
+    "area": 1067280,
+    "street": 13581.759999999433,
+    "harmful": 36329.085143089294,
+    "volume": 402906.45632414054
+  },
+  "sensor": [
+    1.2635009999313356,
+    1.4691450433425903,
+    0.7932968559265137,
+    1.3085329258804321
+  ],
+  "refSensor": [
+    1.263546638368549,
+    1.4692412412453426,
+    0.7933503907442014,
+    1.3085901979911456
+  ]
+}
