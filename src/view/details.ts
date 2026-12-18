@@ -32,14 +32,18 @@ export function stormStats(run: Run, u: Units) {
    ${row('Peak flood area', u.a(kpi.area), 'Largest simultaneous footprint that reached four inches.')}
    ${row('Roads at ' + u.d(thresholds[1], u.metric ? 1 : 0) + '+', u.l(kpi.street), 'Maximum simultaneous street length at this depth or deeper.')}`
 }
-export function tracePanel(site: Site, storm: Storm, run: Run, k: number, u: Units) {
+export function tracePanel(site: Site, storm: Storm, run: Run, k: number, u: Units, canTrace = false) {
+  const cta = canTrace
+    ? `<button class="primary amber-btn" id="start-trace">${icon('trace', 19)}Trace this flood${icon('arrow', 17)}</button>`
+    : ''
   return `<div class="section focus-section">
     ${sensorHeading(site, k)}
     ${peakDisplay(storm, run, k, u)}
     ${graph(storm, run, k, u)}
+    ${cta}
    </div>
    <div class="section impact">${stormStats(run, u)}</div>
-   <div class="section action"><button class="primary" data-open="fix">Test a fix${icon('arrow', 18)}</button>
+   <div class="section action">${canTrace ? '' : '<button class="primary" data-open="fix">Test a fix' + icon('arrow', 18) + '</button>'}
    <p class="note">Screening model · ${run.dx} m grid · ${run.candidate.level} drainage</p></div>`
 }
 export function fixPanel(
@@ -125,6 +129,7 @@ export function help(mode: string) {
   return `<p><strong>Every flood has a rainprint. Trace it. Fix it. Prove it.</strong></p>
  <p>Blue shows simulated surface depth. Brighter blue means deeper water. White traces on the chart are street measurements from FloodNet. Cyan follows the model at the sensor height.</p>
  <p>Drag to pan. Pinch or scroll to zoom. Shift-drag rotates the scene. On the keyboard, use the arrow and +/− keys with the map focused. Enter inspects the center.</p>
+ <p>In Trace, click a wet patch to follow sampled water back to its source. The amber button targets the measured peak at the selected sensor.</p>
  <p>Pick a sensor on the map or use the street name in the panel. Drag either chart to change time. Times are local to New York.</p>
  <p>Map mode · ${mode === 'flat' ? '2D replay without WebGL' : mode === 'gpu' ? 'WebGL 3D with GPU previews' : 'WebGL 3D with Worker previews'}.</p>
  <p>Research prototype for screening only. Never use it for emergency decisions or construction.</p>

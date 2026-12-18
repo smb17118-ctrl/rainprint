@@ -32,6 +32,7 @@ export function shell() {
    <div id="map-region">
     <canvas id="scene" tabindex="0" aria-label="Interactive flood map of Hollis. Drag to pan. Shift and drag to rotate. Use arrows or plus and minus to navigate. Enter selects the center."></canvas>
     <div class="vignette"></div>
+    <canvas id="origins" aria-hidden="true" hidden></canvas>
     <div id="labels" aria-hidden="true"></div>
     <div id="sensors"></div>
     <div id="comparison" hidden>

@@ -15,6 +15,10 @@ export const repo = 'https://github.com/smb17118-ctrl/rainprint'
 export const live = 'https://smb17118-ctrl.github.io/rainprint/'
 export const featured = '2026-05-20'
 export const available = [featured]
+export function traceIds(): string[] {
+  const results = import.meta.glob('../results/trace-*.json')
+  return Object.keys(results).map((name) => name.slice(name.lastIndexOf('/trace-') + 7, -5))
+}
 async function file(name: string) {
   const response = await fetch(path + name)
   if (!response.ok) throw new Error('Cannot open ' + name)

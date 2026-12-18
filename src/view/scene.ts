@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { brackets, type Frames } from '../model/frames.ts'
 import type { Footprint, Grid } from '../model/site.ts'
-import { clamp, elevation, type Painter, type MapAssets, type Path, type View } from './map.ts'
+import { elevation, type Painter, type MapAssets, type View } from './map.ts'
 
 const tileMeters = 256
 const vertex = `
@@ -316,30 +316,6 @@ export function createScene(canvas: HTMLCanvasElement, assets: MapAssets): Paint
   const before = framePair(),
     after = framePair()
   let revision = -1
-  const trails = new T.Group()
-  scene.add(trails)
-  function updateTrails(paths: Path[]) {
-    for (const p of trails.children) {
-      const line = p as T.Line
-      line.geometry.dispose()
-      ;(line.material as T.Material).dispose()
-    }
-    trails.clear()
-    for (const path of paths) {
-      if (path.points.length < 2) continue
-      const points = path.points.map((p) => new T.Vector3(p.x, elevation(grid, p.x, p.y) + 2, p.y))
-      const geometry = new T.BufferGeometry().setFromPoints(points)
-      const material = new T.LineBasicMaterial({
-        color: 0xffaf3d,
-        depthTest: false,
-        transparent: true,
-        opacity: clamp(0.4 + path.weight * 0.6, 0.4, 1),
-      })
-      const line = new T.Line(geometry, material)
-      line.renderOrder = 4
-      trails.add(line)
-    }
-  }
   function setView(v: View) {
     const scale = v.scale
     camera.left = -v.cx / scale
@@ -398,17 +374,14 @@ export function createScene(canvas: HTMLCanvasElement, assets: MapAssets): Paint
           overlays[2 * i + 1] = l.edits[i]
         }
         overlay.needsUpdate = true
-        updateTrails(l.paths)
         revision = l.revision
       }
-      trails.visible = l.pathsVisible
       renderer.render(scene, camera)
     },
     dispose() {
       scene.traverse((object) => {
         if (object instanceof T.Mesh) object.geometry.dispose()
       })
-      updateTrails([])
       groundMat.dispose()
       blockMat.dispose()
       surface.dispose()

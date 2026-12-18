@@ -3,7 +3,6 @@ import type { Frames } from '../model/frames.ts'
 import { brackets } from '../model/frames.ts'
 
 export type Point = { x: number; y: number }
-export type Path = { points: Point[]; weight: number }
 export type Layer = {
   frames: Frames
   minute: number
@@ -13,9 +12,7 @@ export type Layer = {
   rain: number
   heat: Uint8Array
   edits: Uint8Array
-  paths: Path[]
   revision: number
-  pathsVisible: boolean
 }
 export type MapAssets = { grid: Grid; buildings: Footprint[]; streets: RoadLabel[] }
 export type Painter = {
@@ -110,7 +107,7 @@ export class View {
     )
   }
   magnify(ratio: number, x = this.cx, y = this.cy) {
-    const z = clamp(this.zoom * ratio, 185, 2400)
+    const z = clamp(this.zoom * ratio, 185, 5600)
     const k = 1 - z / this.zoom
     this.pan((this.cx - x) * k, (this.cy - y) * k)
     this.zoom = z
@@ -157,7 +154,12 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
         let col = palette[grid.cover[c]]
         if (h >= 2 && grid.cover[c] !== 1)
           col = h < 10 ? 0x1669b2 : h < 30 ? 0x08a4fa : h < 60 ? 0x41d8ff : 0x9debff
-        if (l.heat[c]) col = 0xf5b14a
+        if (l.heat[c]) {
+          const t = l.heat[c] / 290
+          const blend = (shift: number, color: number) =>
+            Math.round(((col >> shift) & 255) * (1 - t) + color * t)
+          col = (blend(16, 255) << 16) + (blend(8, 149) << 8) + blend(0, 35)
+        }
         if (l.edits[c]) col = 0x46e9a0
         image.data[4 * c] = col >> 16
         image.data[4 * c + 1] = (col >> 8) & 255
@@ -189,14 +191,6 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
         g.closePath()
         g.fill()
       }
-      if (l.pathsVisible)
-        for (const line of l.paths) {
-          g.strokeStyle = '#ffb546'
-          g.lineWidth = 1.3 / v.scale
-          g.beginPath()
-          for (const p of line.points) g.lineTo(p.x, p.y)
-          g.stroke()
-        }
       g.restore()
     },
     dispose() {

@@ -1,5 +1,7 @@
 import './style.css'
 import './evidence.css'
+import './trace.css'
+import { Explorer } from './explorer.ts'
 import { chartRun, evidencePanel, evidenceDetails, type Comparison } from './view/evidence.ts'
 import { getAssets, featured, available, getReplay, type Assets, type Replay } from './data.ts'
 import { icon, esc } from './view/icons.ts'
@@ -59,10 +61,25 @@ async function start(assets: Assets) {
     heat: new Uint8Array(grid.ground.length),
     edits: new Uint8Array(grid.ground.length),
     revision: 0,
-    paths: [],
-    pathsVisible: false,
   }
   const mobile = () => compact.matches
+  const origins = new Explorer(view, layer, u, {
+    state: () => ({ storm, run: replay.run, minute, k }),
+    refresh: (reset) => {
+      const visible = origins.active && tab === 'trace'
+      app.classList.toggle('tracing', visible)
+      byId('sensors').hidden = visible || !!layer.after
+      byId('map-hint').hidden = true
+      panel(reset)
+      reposition()
+      legend()
+    },
+    setTime: position,
+    hint,
+    dialog: showDialog,
+    position: reposition,
+    playStop: pause,
+  })
   const focus = (width = mobile() ? 365 : 620) => {
     const s = site.sensors[k]
     view.focus(s.x + (mobile() ? 18 : 38), s.y + 14, width)
@@ -133,15 +150,25 @@ async function start(assets: Assets) {
     updatePlayback()
   }
   function go(t: number) {
+    if (stage !== -1) endTour()
     pause()
+    origins.seek(t)
     position(t)
   }
   function flip() {
+    if (origins.active) change('trace')
     if (!playing && minute >= storm.rain.length) position(0)
     playing = !playing
     updatePlayback()
   }
   function legend() {
+    if (origins.active && origins.lens !== 'flow') {
+      byId('legend').innerHTML =
+        '<div>' +
+        origins.label +
+        '</div><i class="heat-key"></i><div class="legend-ends"><span>Low</span><span>High</span></div>'
+      return
+    }
     byId('legend').innerHTML =
       `<div>Water depth <span>(${u.height})</span></div><i></i><div class="legend-ends">${(u.metric ? ['2', '10', '30', '60', '120+'] : ['1', '4', '12', '24', '48+']).map((s) => '<span>' + s + '</span>').join('')}</div>`
   }
@@ -160,7 +187,10 @@ async function start(assets: Assets) {
     detail.setAttribute('aria-labelledby', 'tab-' + tab)
     const old = detail.scrollTop
     graphSource = replay.run
-    if (tab === 'trace') detail.innerHTML = tracePanel(site, storm, replay.run, k, u)
+    if (tab === 'trace')
+      detail.innerHTML = origins.active
+        ? origins.html()
+        : tracePanel(site, storm, replay.run, k, u, origins.enabled)
     else if (tab === 'fix')
       detail.innerHTML = fixPanel(storm, replay.run, k, u, before, after, rate, mode, trialLevel)
     else if (study && hasStudy()) {
@@ -180,6 +210,9 @@ async function start(assets: Assets) {
     graphCursor(storm, graphSource, k, minute, u)
   }
   function change(t: Tab) {
+    origins.leave()
+    app.classList.remove('tracing')
+    legend()
     tab = t
     const show = t === 'fix' && after && before
     layer.frames = show ? before!.frames : replay.frames
@@ -193,6 +226,7 @@ async function start(assets: Assets) {
   }
   function choose(index: number) {
     k = index
+    if (origins.active) change(tab)
     if (dialog.open) dialog.close()
     focus()
     panel()
@@ -249,6 +283,7 @@ async function start(assets: Assets) {
       minute = storm.observations[k] ? storm.observations[k]!.peakSec / 60 : replay.run.peakMinute
       setWeather()
       change(tab)
+      origins.preload()
     } catch {
       hint('Replay unavailable. Try again when connected.')
     }
@@ -318,6 +353,12 @@ async function start(assets: Assets) {
   function inspect(p: Point) {
     if (p.x < 0 || p.y < 0 || p.x >= site.nx * site.dx || p.y >= site.ny * site.dx)
       return hint('Outside the Hollis model')
+    if (tab === 'trace' && origins.enabled) {
+      endTour()
+      drawer(false)
+      void origins.select(p)
+      return
+    }
     const f =
       layer.after && view.project(p.x, p.y).x > layer.split * view.w ? layer.after : layer.frames
     const width = (site.nx * site.dx) / f.nx
@@ -416,6 +457,13 @@ async function start(assets: Assets) {
     const el = (e.target as Element).closest('button')
     if (!el) return
     const { camera, tab: openTab, open, site, storm: id, help: topic } = el.dataset
+    if (tab === 'trace') {
+      if (el.id === 'start-trace' || el.id === 'leave-trace') {
+        endTour()
+        drawer(false)
+      }
+      origins.click(el)
+    }
     if (el.dataset.score) {
       comparison = el.dataset.score as Comparison
       panel(false)
@@ -499,8 +547,13 @@ async function start(assets: Assets) {
         change('fix')
         break
       case 'tour':
-        if (stage === -1) tourStage(0)
-        else endTour()
+        if (stage === -1) {
+          if (storm.id === featured) tourStage(0)
+          else
+            void loadStorm(featured).then(() => {
+              if (storm.id === featured) tourStage(0)
+            })
+        } else endTour()
         break
       case 'skip':
         endTour()
@@ -545,6 +598,8 @@ async function start(assets: Assets) {
         const m = minute + Math.min(250, now - lastPaint) * 0.00155 * speed
         position(m > storm.rain.length ? 0 : m)
       }
+      if (origins.active && (dirty || (!reduced.matches && !params.has('still'))))
+        origins.draw(reduced.matches || params.has('still') ? 0 : now)
       if (dirty || (!view.flat && playing && !reduced.matches)) {
         layer.time = reduced.matches || params.has('still') ? 0 : now / 1000
         painter.render(view, layer)
@@ -558,6 +613,7 @@ async function start(assets: Assets) {
   painter.render(view, layer)
   app.dataset.mode = mode
   app.dataset.ready = 'true'
+  setTimeout(() => origins.preload(), 600)
   byId('info').setAttribute('title', 'How to read the map · ' + mode)
   requestAnimationFrame(animate)
 }
