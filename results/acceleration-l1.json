@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "steps": 372,
+  "dx": 16,
+  "maxDifference": 1.2513601266306296e-11,
+  "sewerDifferenceM3": 7.639755494892597e-10,
+  "relative": 6.522956288895727e-15
+}

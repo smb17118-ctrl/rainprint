@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "storm": "Extreme intensity for 12 min followed by 3 min dry",
+  "dx": 16,
+  "minutes": 15,
+  "steps": 372,
+  "settings": {
+    "level": "L1",
+    "capacity": 12,
+    "clog": 0.5
+  },
+  "inlets": 2926,
+  "pools": 47,
+  "limitedSteps": 290,
+  "peakUtilization": 1.0000000000000002,
+  "cumulativeInletM3": 10081.560802637794,
+  "budget": {
+    "rain": 205240.71321599963,
+    "soil": 6098.664897256642,
+    "storedBelow": 34089.546030018835,
+    "outflow": 7869.419136518176,
+    "sewer": 10081.560802637785,
+    "surface": 147101.5223495673,
+    "relative": 4.395905325125386e-15,
+    "clip": 0
+  }
+}

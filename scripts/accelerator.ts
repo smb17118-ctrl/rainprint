@@ -40,7 +40,7 @@ export function nativeDriver(): Hooks {
       mesh.cap,
       mesh.intake,
       mesh.release,
-      mesh.drains,
+      losses.direct,
       ledger,
       null,
       null,
@@ -48,6 +48,7 @@ export function nativeDriver(): Hooks {
     losses.infiltrated += ledger[0] * area
     losses.percolated += ledger[1] * area
     losses.sewer += ledger[2] * area
+    if (losses.drainage) losses.sewer += losses.drainage.remove(flow, dt)
     const status = sweep(
       nx,
       ny,

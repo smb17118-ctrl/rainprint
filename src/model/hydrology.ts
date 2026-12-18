@@ -1,4 +1,5 @@
 import { Flow, openEdges, type LossModel } from './flow.ts'
+import { Drainage } from './drainage.ts'
 import type { Grid, Storm, Footprint } from './site.ts'
 import { Surface } from './site.ts'
 import P from './parameters.json' with { type: 'json' }
@@ -176,6 +177,8 @@ export interface LossObserver {
 
 export class Buckets implements LossModel {
   mesh: Mesh
+  drainage: Drainage | null
+  direct: Float64Array
   water: Float64Array
   infiltrated = 0
   percolated = 0
@@ -184,10 +187,14 @@ export class Buckets implements LossModel {
   constructor(mesh: Mesh) {
     this.mesh = mesh
     this.water = new Float64Array(mesh.nx * mesh.ny)
+    if (mesh.candidate.level === 'L2') throw new Error('Surcharge storage unavailable')
+    this.drainage = mesh.candidate.level === 'L1' ? new Drainage(mesh) : null
+    this.direct = this.drainage ? new Float64Array(this.water.length) : mesh.drains
   }
   remove(flow: Flow, dt: number) {
     const { h, hu, hv, size, dx } = flow
-    const { cap, intake, release, drains } = this.mesh
+    const { cap, intake, release } = this.mesh
+    const drains = this.direct
     const { water, observer } = this
     let infiltrated = 0,
       percolated = 0,
@@ -214,6 +221,7 @@ export class Buckets implements LossModel {
     this.infiltrated += infiltrated * dx * dx
     this.percolated += percolated * dx * dx
     this.sewer += sewer * dx * dx
+    if (this.drainage) this.sewer += this.drainage.remove(flow, dt, observer)
   }
 }
 
