@@ -55,8 +55,24 @@ try {
       await page.locator('[data-evidence="' + name + '"]').click()
       await mark(name)
       if (name === 'rain') assert.equal(await page.locator('dialog tbody tr').count(), 4)
-      if (name === 'folds')
+      if (name === 'folds') {
         assert.equal(await page.locator('dialog [data-storm]').count(), mainIds.length)
+        assert.equal(await page.locator('dialog [data-profile]').count(), mainIds.length * 4)
+        const pick = page.locator('dialog [data-profile="2026-11-12"][data-station="2"]')
+        assert((await pick.getAttribute('aria-label'))?.includes('Excluded'))
+        await pick.click()
+        await page.waitForSelector('#detail [data-storm="2026-11-12"][aria-pressed=true]', {
+          state: 'attached',
+        })
+        assert((await page.locator('#detail').innerText()).includes('Missing readings'))
+        await page.locator('#switch-sensor').click()
+        await page.locator('dialog [data-site="0"]').click()
+        await page.locator('#detail [data-storm="' + featured + '"]').click()
+        await page.waitForSelector('#detail [data-storm="' + featured + '"][aria-pressed=true]', {
+          state: 'attached',
+        })
+        continue
+      }
       await page.locator('#close').click()
     }
     for (const date of [...mainIds, featured]) {

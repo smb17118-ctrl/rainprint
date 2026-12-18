@@ -515,7 +515,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 798,
+      "line": 804,
       "claims": [
         "mapDimensions/0"
       ],
@@ -747,7 +747,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 95,
+      "line": 96,
       "claims": [
         "depthPct"
       ],
@@ -755,7 +755,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 96,
+      "line": 97,
       "claims": [
         "timeMin"
       ],
@@ -763,7 +763,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 125,
+      "line": 127,
       "claims": [
         "forcing0"
       ],
@@ -771,7 +771,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 126,
+      "line": 128,
       "claims": [
         "forcing2"
       ],
@@ -779,7 +779,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 131,
+      "line": 133,
       "claims": [
         "streetName"
       ],
@@ -787,15 +787,15 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 143,
+      "line": 145,
       "claims": [
         "depthPct"
       ],
-      "fingerprint": "39babf7cca09b126d54b15b38d607e39772f4b2e11dfd2b5057e1a1388c2b75c"
+      "fingerprint": "22e11bee29f288de0319d4a8b91f6e95289e356a2ab88bf1e03fdda85a21b4f9"
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 152,
+      "line": 155,
       "claims": [
         "depthPct"
       ],
@@ -803,7 +803,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 153,
+      "line": 156,
       "claims": [
         "timeMin"
       ],
@@ -811,7 +811,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 161,
+      "line": 164,
       "claims": [
         "levelNames/0",
         "levelNames/1"

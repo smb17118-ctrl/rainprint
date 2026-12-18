@@ -77,3 +77,121 @@
     padding: 7px 4px;
   }
 }
+
+dialog:has(.profile-grid) {
+  width: min(1060px, 94vw);
+}
+dialog:has(.profile-grid) .dialog-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+}
+.profile-head,
+.profile-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 106px repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 6px 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+.profile-head {
+  text-align: center;
+  margin: 16px 0 9px;
+}
+.profile-key {
+  display: flex;
+  align-items: center;
+  gap: 7px 18px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0 17px;
+}
+.profile-key span:first-child {
+  color: #edf6fa;
+}
+.profile-key span:nth-child(2) {
+  color: #51d1ff;
+}
+.profile-key span:nth-child(-n + 2)::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  border-top: 2px dashed;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.profile-key span:nth-child(2)::before {
+  border-top-style: solid;
+}
+.profile-key small {
+  color: #ffca83;
+  font-size: 12px;
+}
+.profile-row > div {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.profile-row b {
+  color: var(--ink);
+  font: 500 13px var(--mono);
+}
+.profile-row button {
+  min-width: 0;
+  display: block;
+  padding: 0;
+  background: #12232f;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.profile-row button:hover {
+  box-shadow: 0 0 0 1px var(--cyan);
+}
+.profile-row svg {
+  width: 100%;
+  display: block;
+}
+.profile-row button span {
+  display: none;
+}
+@media (max-width: 760px) {
+  dialog:has(.profile-grid) #dialog-body {
+    padding: 9px 13px 18px;
+  }
+  .profile-head {
+    display: none;
+  }
+  .profile-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 19px;
+  }
+  .profile-row > div {
+    grid-column: span 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3px;
+  }
+  .profile-row button {
+    height: 100%;
+  }
+  .profile-row button span {
+    display: block;
+    font-size: 11px;
+    padding: 7px 1px 0;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .profile-row text {
+    font-size: 17px;
+  }
+  .profile-key {
+    column-gap: 12px;
+  }
+}

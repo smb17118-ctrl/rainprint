@@ -632,7 +632,7 @@ async function start(assets: Assets) {
         ?.focus({ preventScroll: true })
     }
     if (study && el.dataset.evidence) {
-      const info = evidenceDetails(study, storm, k, u, comparison, el.dataset.evidence)
+      const info = evidenceDetails(study, storm, k, u, comparison, el.dataset.evidence, storms)
       showDialog(info.title, info.body)
     }
     if (el.dataset.level) {
@@ -651,6 +651,12 @@ async function start(assets: Assets) {
     if (openTab || open) {
       endTour()
       change((openTab ?? open) as Tab)
+    }
+    if (el.dataset.profile && el.dataset.station !== undefined) {
+      endTour()
+      choose(Number(el.dataset.station))
+      void loadStorm(el.dataset.profile)
+      return
     }
     if (site !== undefined) choose(Number(site))
     if (id) {

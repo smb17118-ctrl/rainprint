@@ -5,6 +5,7 @@ import type { Candidate } from '../model/hydrology.ts'
 import { candidateKey } from '../model/protocol.ts'
 import { esc, icon } from './icons.ts'
 import { graph } from './charts.ts'
+import { profileGrid } from './profiles.ts'
 import { peakDisplay, row, foot, sensorHeading } from './details.ts'
 import { dateName, percent, Units } from './format.ts'
 import { gateLine } from './shell.ts'
@@ -112,6 +113,7 @@ export function evidenceDetails(
   u: Units,
   which: Comparison,
   topic: string,
+  storms: Storm[],
 ) {
   const fold = study.folds.find((f) => f.heldOut === storm.id)!
   const held = which === 'withheld'
@@ -141,6 +143,7 @@ export function evidenceDetails(
     return {
       title: mode + ' across storms',
       body: `<p>${held ? 'Each event below was excluded from its own fit.' : 'All main storms were used together for this fit.'} ${p.count} available sensor profiles enter the score.</p>
+   ${profileGrid(study, storms, which, u)}
    <table class="readings"><thead><tr><th>Storm</th><th>Within ±30%</th><th>MAE</th></tr></thead><tbody>
    ${study.folds
      .map((f) => {

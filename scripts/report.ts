@@ -1,6 +1,7 @@
 import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { json } from './local-site.ts'
+import { json, localSite } from './local-site.ts'
+import { profileFigure } from '../src/view/profiles.ts'
 import { writeDesignReport } from './design-report.ts'
 import type { Suite } from '../src/model/summary.ts'
 import type { Study } from './observational.ts'
@@ -343,6 +344,8 @@ Both rows evaluate the settings selected on the screening mesh against the same 
 
 ## Street measurements
 
+![All withheld hydrographs across the four FloodNet sites](media/validation.svg)
+
 ${v.sensors.map((n, i) => i + 1 + '. ' + n).join('\n')}
 
 The November Liberty Avenue profile is absent. It is excluded from all denominators. Model peaks and durations use one-minute output over the full event. NSE uses only paired observed instants. Positive errors mean overprediction. TP, FP, FN and TN are the threshold classifications. Hit uses observed positives, false-positive rate uses observed negatives and false alarm ratio uses predicted positives. Rates with no denominator remain undefined.
@@ -369,6 +372,10 @@ The result is for screening. See [limitations](LIMITATIONS.md) before using any 
 `
 }
 export function writeValidationReport() {
+  writeFileSync(
+    'docs/media/validation.svg',
+    profileFigure(json<Study>('results/validation.json'), localSite().storms),
+  )
   writeFileSync('docs/VALIDATION.md', validationReport())
   if (existsSync('results/placements.json'))
     writeDesignReport(existsSync('results/suite.json') ? json<Suite>('results/suite.json') : undefined)
