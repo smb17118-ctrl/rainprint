@@ -68,3 +68,25 @@ Long offline studies can use the [optional AVX2 kernel](../scripts/native/sweep.
 ## Outdoor hazard
 
 The [FD2321 rating](https://assets.publishing.service.gov.uk/media/602bbc3de90e07055f646148/Flood_risks_to_people_-_Phase_2_Guidance_Document_Technical_report.pdf#page=74) uses the simultaneous flow and depth, $HR = h (|u| + 0.5) + DF$, with depth in metres and speed in m/s. The urban debris factor is one when depth reaches 0.25 m or speed exceeds 2 m/s and zero otherwise. At shared class boundaries we include 0.75 in moderate, 1.25 in significant, and 2.5 in significant. Higher values are extreme. The [sampler](../src/model/hazard.ts) keeps the maximum rating at one-minute instants in each cell. Brief surges may be missed. This UK index illustrates possible outdoor conditions and cannot establish travel safety in New York.
+
+## From rain cells to impact
+
+Where did the water in a flooded street come from? [Vercruysse et al.](https://doi.org/10.1016/j.jhydrol.2019.124038) studied source areas and [Iliadis et al.](https://doi.org/10.1016/j.jhydrol.2024.131113) connected them to the value of blue-green infrastructure. Experiments that switch off rainfall in turn test the consequence of removing a source. [Wilson and Coulthard](https://gmd.copernicus.org/articles/16/2415/2023/) showed how water tracers can identify contributions during one flood calculation. In Rainprint, a tag answers a composition question. Only a new hydraulic simulation can establish what a proposed intervention would change.
+
+### Tag transport
+
+The [particle observer](../src/model/particles.ts) reads the actual HLL mass fluxes without modifying them. A tag retains its rain cell forever. For a cell with surface depth $h$ after the source terms, the conditional probability of leaving through a face with signed outward unit discharge $F$ is
+
+$$p = \frac{\max(0,F)\Delta t}{h\Delta x}.$$
+
+The surface column is assumed well mixed at every step. Let $a$ be the depth just taken into the subsurface bucket and $b$ that removed by drains. One uniform draw on $[0,h+a+b)$ partitions the full column into $a$, $b$, the four positive exported depths and the remainder. This is equivalent to choosing a loss with its withdrawn volume fraction, then drawing from just the water still on the surface. An open face exports the tag permanently. Storage includes water that later percolates. We group it with soil uptake in the source-to-fate diagram.
+
+P1 ports the supplied closed-basin test with 20 uniform releases at rainfall interval midpoints. With variable rainfall, the observer instead stratifies by **accumulated rain depth**. It shuffles the order of the rain cells and staggers releases through each stratum. Every cell gets the same number of equal-volume tags over the entire event. No tags arrive during a dry interval. Grouping active tags by position improves cache locality. A fixed pseudorandom seed makes a run repeatable. Individual paths are Monte Carlo realizations of cell mixing, not resolved trajectories of objects moving through a gutter.
+
+### What is counted
+
+At the minute of greatest harmful volume, mark each non-roof cell bordering an included building on a face with at least 12 inches of water. Count its entire water column once, even when several buildings share the cell. Every tag in that column credits the block and surface where it originated. We use the same threshold and area as the hydraulic indicator. On coarse previews, multiply by the open fraction of a receiving cell and sample one fine land-cover cell per origin tag.
+
+For concentration, rank source blocks in descending order of harmful volume **per square metre**. The curve accumulates both source area and volume, including the zero-contribution part of the domain. The halfway point includes the whole block that crosses 50%. These are approximate block assignments for land outside buildings. A block's contribution is neither a statement about its residents nor a prediction of damage.
+
+The complete tag population supplies the block calculation and end-of-window fate totals. A separate random sample without replacement supplies the map, keeping the download small. We store positions at recorded instants, compress integer moves, and use the nearest instant for an inquiry. Starting with a 24 m radius, the inquiry expands to 40, 64 or 96 m if needed to find 36 or more tags. It reports its actual time, radius and sample count. Surface and block shares include every match. The display favors longer paths among those matches when it must thin the drawing. Straight segments connect sampled positions. They do not locate a pipe, private drain or opening in a structure.
