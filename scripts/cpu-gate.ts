@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { localSite } from './local-site.ts'
+import { batchHooks } from './accelerator.ts'
 import { designStorms, prepare } from '../src/model/hydrology.ts'
 import { simulate } from '../src/model/simulate.ts'
 import { sampleHazard } from '../src/model/hazard.ts'
@@ -14,6 +15,7 @@ const schedule: number[][] = []
 const hazard = new Float32Array(mesh.nx * mesh.ny)
 const start = performance.now()
 const { run, state } = simulate(mesh, footprints, storm, {
+  ...(factor === 1 ? batchHooks() : {}),
   before({ flow }, dt, rate) {
     schedule.push([dt, rate])
   },

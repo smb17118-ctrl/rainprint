@@ -102,3 +102,24 @@ The independent browser calculation repeats the equations in a Worker on a 32 m 
 The block view uses **all** tags occupying cells at least 12 inches deep along building perimeters at the minute of greatest simultaneous exposed volume. Each cell counts once, weighted by non-roof area. The concentration curve orders blocks by traced volume per square metre and accumulates their areas, including blocks with zero contribution. The map and table use total volume by block. The flow diagram counts the final fate of all storm tags, including any still on the surface. Its soil and storage category combines unemptied buckets with water already lost to soil. Sewer return cannot be inferred from one-way L1 losses.
 
 Research on flood-source mapping precedes this tool. See [Vercruysse and colleagues and Iliadis and colleagues](REFERENCES.md). To our knowledge the distinctive combination here is single-run tag accounting with interactive queries and design screening in the browser. Tags track water under a given flow field. Altering storage changes that field, so avoided flooding requires a new hydraulic run.
+
+## From exposure to a project list
+
+For an event with one-minute output times $t$, the design objective is
+
+$$
+V=\max_t \sum_{i \in B} A_i\,h_i(t)\,\mathbf{1}[h_i(t)\geq0.3048\,\mathrm{m}].
+$$
+
+Here $B$ is the union of exterior perimeter cells. $A_i$ is the open part of the cell. The sum includes the whole water column in a qualifying cell. Two buildings sharing a wet cell do not double the volume. A building count, by contrast, can include both footprints. The maximum of the simultaneous sum can be much smaller than the sum of each cell's maximum. Report the signed difference $V_\text{base}-V_\text{plan}$ on one mesh, letting each run find its own time of maximum exposure.
+
+The [selection protocol](OPTIMIZATION.md) groups eligible cells by approximate block and practice. For each group, rank the estimated intercepted volume per dollar, counting a tag once for each distinct cell it visits before the peak. A separate source-only ranking and a through-flow ranking test alternatives. Cap estimated capture at local storage. These scores nominate candidate sites and can overlap. A full May simulation on the planning grid decides whether to add a proposed increment. We accept the largest positive reduction per dollar, retain rejected trials and repeat to the ceiling. The same sequence supplies the smaller budget option. The sewer alternative buys additional capacity at the same central cost. It cannot bypass inlet limits. The [design comparison](DESIGN_RESULTS.md) reports the random placements, enumeration on a small subset and available fine-grid outcomes.
+
+We fix the sites before re-running each storm. The performance estimate for the built plan comes from that paired run. The coarse search and the fine reference can disagree, even about the sign of the effect. No site was moved after checking the reference runs. The highest-valued opportunity need not be buildable. A roof of adequate area may be structurally unsuitable and a surface project may conflict with utilities.
+
+## Sizing, loss estimates and the price basis
+
+- For a practice covering $Q$ square metres with effective storage depth $d$ metres, the incremental volume is $S=Qd$. Divide by the assumed emptying period in seconds to get the constant outlet rate required. The drawdown column checks the implied duration against the assumed limit. It cannot verify that an outlet of this capacity exists. Field infiltration, head, drawdown testing and an outlet design are still required.
+- A sewer quantity is in metres. Full circular conduit discharge follows $Q_f=A(D/4)^{2/3}\sqrt{S_0}/n$. Prorate the flow by equivalent upgraded length and the assumed link length. This is extra regional capacity in a screening model. Its value depends on the actual downstream network.
+- For each low, central and high price case, multiply rated quantity by that case's unit price. Multiply each line's capital by the corresponding annual maintenance percentage before summing. These are planning-level, order-of-magnitude amounts. See the [sizing and price basis](COSTS.md) for source projects, engineering assumptions and the [parameter register](../src/model/parameters.json) for the numerical inputs.
+- The [damage calculation](ECONOMICS.md) applies published residential and commercial curves to positive depths above assumed openings. Multiply the interpolated loss fraction by footprint area and the indexed maximum value per unit area. Compare the same openings and valuation basis in the baseline and plan. Negative avoided loss means an increase. This event comparison has no assigned annual probability.
