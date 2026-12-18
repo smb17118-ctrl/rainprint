@@ -27,7 +27,7 @@
     "e2e:live": "node tests/e2e.ts --live",
     "snapshots": "node scripts/snapshots.ts",
     "poster": "node scripts/poster.ts",
-    "video": "node scripts/capture.ts",
+    "video": "node scripts/video.ts",
     "data": "node scripts/python.ts data-pipeline/build.py",
     "reference": "node scripts/reference-suite.ts",
     "trace": "node scripts/tag-experiment.ts && node scripts/attribute.ts --publish",

@@ -1,3 +1,4 @@
+import type { FilmClock } from './view/film.ts'
 import './style.css'
 import './evidence.css'
 import './trace.css'
@@ -797,7 +798,46 @@ async function start(assets: Assets) {
   setTimeout(() => origins.preload(), 600)
   setTimeout(() => void designer.preload(), 1600)
   byId('info').setAttribute('title', 'How to read the map · ' + mode)
-  requestAnimationFrame(animate)
+  if (import.meta.env.MODE === 'cinema') {
+    // The local capture build controls the clock. It uses the same map,
+    // sampled paths, design layers and readings as the interactive site.
+    const frame: FilmClock = (cmd) => {
+      pause()
+      const sensor = site.sensors[0]
+      if (cmd.minute !== undefined) go(cmd.minute)
+      if (cmd.angle !== undefined) view.angle = cmd.angle
+      if (cmd.pitch !== undefined) view.pitch = cmd.pitch
+      if (cmd.zoom !== undefined || cmd.east !== undefined || cmd.south !== undefined) {
+        view.focus(
+          cmd.east === undefined ? view.x : sensor.x + cmd.east,
+          cmd.south === undefined ? view.y : sensor.y + cmd.south,
+          cmd.zoom ?? view.zoom,
+        )
+      }
+      if (cmd.split !== undefined) moveSplit(view.width * cmd.split)
+      reposition()
+      if (origins.active) origins.draw(cmd.ms)
+      layer.time = cmd.ms / 1000
+      painter.render(view, layer)
+      dirty = false
+      const { left, top } = region.getBoundingClientRect()
+      const p = view.project(sensor.x + (cmd.project?.[0] ?? 0), sensor.y + (cmd.project?.[1] ?? 0))
+      return {
+        minute,
+        x: left + p.x,
+        y: top + p.y,
+        w: view.width,
+        h: view.h,
+        bearing: view.angle,
+        pitch: view.pitch,
+        east: view.x - sensor.x,
+        south: view.y - sensor.y,
+        zoom: view.zoom,
+        sensor: { x: sensor.x, y: sensor.y },
+      }
+    }
+    window.rainprintFrame = frame
+  } else requestAnimationFrame(animate)
 }
 assetsPromise.then(start).catch((error) => {
   app.innerHTML =

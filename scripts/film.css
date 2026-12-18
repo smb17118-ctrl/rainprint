@@ -1,0 +1,422 @@
+/* Editorial layer over the local app. The stage is 1440 × 810 CSS pixels
+   rendered at 4:3 density. No values inside charts or maps are replaced. */
+body[data-shot] *,
+body[data-shot] ::before,
+body[data-shot] ::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+  scrollbar-width: none;
+}
+body[data-shot] #map-hint,
+body[data-shot] #scale,
+body[data-shot] #legend {
+  visibility: hidden;
+}
+body[data-shot] :focus {
+  outline: none;
+}
+body[data-shot] dialog[open] {
+  margin: 0 auto;
+  top: 25px;
+  bottom: auto;
+  max-height: 627px;
+  width: 624px;
+}
+body[data-shot] dialog[open].paper-preview {
+  margin: 0 auto;
+  top: 20px;
+  max-height: 630px;
+  width: 1040px;
+}
+body[data-shot] dialog:has(.profile-grid)[open] {
+  width: 1100px;
+  overflow: hidden;
+}
+body[data-shot] .profile-head {
+  font-size: 14px;
+}
+body[data-shot='matrix'] dialog[open] .dialog-bar {
+  padding-block: 11px;
+}
+body[data-shot='matrix'] #dialog-body > p:first-child {
+  margin: 3px 0 9px;
+}
+body[data-shot='matrix'] .profile-key {
+  margin: 3px 0;
+}
+body[data-shot='matrix'] .profile-head {
+  margin: 8px 0;
+}
+body[data-shot='matrix'] .profile-row {
+  margin: 5px 0;
+}
+body[data-shot] dialog[open]:not(.paper-preview):not(:has(.profile-grid)) p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+body[data-shot] dialog[open]:not(.paper-preview) .pair {
+  font-size: 16px;
+  min-height: 43px;
+}
+body[data-shot] dialog[open] .pair strong {
+  font-size: 16px;
+}
+body[data-shot='curve'] dialog[open],
+body[data-shot='random'] dialog[open] {
+  width: 700px;
+}
+body[data-shot='curve'] .invest-curve {
+  max-width: 560px;
+  margin-inline: auto;
+}
+body[data-shot='bench'] dialog[open] {
+  width: 670px;
+}
+body[data-shot] .paper-preview #filebar button {
+  font-size: 14px;
+}
+body[data-shot] dialog::backdrop {
+  background: #040d18c9;
+  backdrop-filter: blur(6px);
+}
+body[data-shot] #panel {
+  box-shadow: 0 12px 50px #03091380;
+}
+#film-slate {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  --act: #71ddff;
+  text-align: left;
+  font-family: var(--sans, Inter, Arial, sans-serif);
+  color: #f7fbff;
+  isolation: isolate;
+}
+#film-slate.is-trace {
+  --act: #ffbf62;
+}
+#film-slate.is-fix {
+  --act: #66e4ab;
+}
+#film-copy {
+  position: absolute;
+  bottom: 161px;
+  left: 24px;
+  width: 944px;
+  padding: 17px 25px 20px;
+  border-radius: 11px;
+  background: linear-gradient(113deg, #071520fa, #091721ef 74%, #091820ea);
+  border: 1px solid #7899aa73;
+  border-left: 4px solid var(--act);
+  box-shadow: 0 10px 36px #020d1777;
+}
+#film-kicker {
+  color: var(--act);
+  font: 500 15px/1.22 var(--mono);
+  letter-spacing: 1.7px;
+  white-space: pre-wrap;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+#film-line {
+  font-size: 26px;
+  line-height: 1.23;
+  letter-spacing: -0.55px;
+  font-weight: 540;
+  text-wrap: balance;
+}
+#film-line em {
+  color: var(--act);
+  font-style: normal;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+#film-slate.is-wide #film-copy {
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1150px;
+  bottom: 25px;
+  text-align: center;
+  padding: 10px 24px 12px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#film-slate.is-wide #film-line {
+  font-size: 28px;
+  line-height: 1.22;
+}
+#film-slate.is-wide #film-kicker {
+  margin-bottom: 9px;
+}
+#film-slate.is-wide::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 157px;
+  background: linear-gradient(#06111c00, #06111c 21%, #06111c);
+  z-index: -1;
+}
+#film-slate.is-lead {
+  background:
+    linear-gradient(90deg, #04101afc 0%, #04121af2 26%, #04111cc7 47%, #0614202e 80%, #06142036),
+    linear-gradient(0deg, #03101b8c, transparent 36%);
+}
+#film-slate.is-lead #film-copy {
+  bottom: auto;
+  top: 48%;
+  transform: translateY(-50%);
+  left: 86px;
+  width: 839px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+#film-slate.is-lead #film-kicker {
+  font-size: 17px;
+  margin: 0 0 24px;
+  letter-spacing: 2.8px;
+}
+#film-slate.is-lead #film-line {
+  font-size: 54px;
+  font-weight: 545;
+  line-height: 1.13;
+  letter-spacing: -1.88px;
+}
+#film-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 96px;
+  letter-spacing: -5px;
+  font-weight: 680;
+  line-height: 1.12;
+  margin: 0 0 36px;
+}
+#film-brand img {
+  width: 87px;
+  height: auto;
+}
+#film-slate.is-title #film-line {
+  font-size: 39px;
+  letter-spacing: -1.36px;
+}
+#film-steps {
+  margin-top: 18px;
+  display: flex;
+  gap: 26px;
+  font-size: 39px;
+  letter-spacing: -1.18px;
+  font-weight: 600;
+}
+#film-steps span:nth-child(1) {
+  color: #ffbd64;
+}
+#film-steps span:nth-child(2) {
+  color: #66e4ab;
+}
+#film-steps span:nth-child(3) {
+  color: #7ae2ff;
+}
+#film-logo {
+  position: absolute;
+  top: 58px;
+  left: 86px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 27px;
+  font-weight: 630;
+  letter-spacing: -1px;
+  color: #ecf5ff;
+}
+#film-logo img {
+  width: 31px;
+  height: auto;
+}
+body[data-lead] #app > :not(#workspace),
+body[data-lead] #workspace > :not(#map-region),
+body[data-lead] #map-region > :not(#scene):not(#origins) {
+  visibility: hidden;
+}
+#film-link {
+  margin-top: 45px;
+  color: #d6f4ff;
+  font: 500 23px/1.35 var(--mono);
+  letter-spacing: -0.5px;
+}
+#film-disclosure {
+  position: absolute;
+  left: 86px;
+  bottom: 46px;
+  max-width: 1160px;
+  font-size: 19px;
+  font-weight: 480;
+  letter-spacing: -0.21px;
+  line-height: 1.42;
+  color: #e4edf4;
+  text-shadow: 0 1px 5px black;
+}
+body[data-shot='end'] #film-slate.is-lead {
+  background:
+    linear-gradient(0deg, #04101b 0%, #04101bd2 15%, #04101b00 43%),
+    linear-gradient(90deg, #04101afc 0%, #04121af2 26%, #04111cc7 47%, #0614202e 80%, #06142036);
+}
+body[data-shot='end'] #film-copy {
+  top: 43%;
+}
+body[data-shot='world'] #film-slate.is-lead #film-kicker {
+  font-size: 16px;
+  letter-spacing: 1.9px;
+}
+#film-cursor {
+  position: absolute;
+  z-index: 1;
+  filter: drop-shadow(0px 2px 3px #020d18b0);
+  margin: -2px 0 0 -2px;
+}
+#film-cursor svg {
+  width: 27px;
+  height: 33px;
+}
+#film-tap {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid var(--act);
+  box-shadow:
+    0 0 0 2px #021a2d7d,
+    0 0 28px #91e3ff59;
+  background: #eef6ff30;
+  transform: translate(-50%, -50%);
+}
+#film-focus {
+  position: absolute;
+  box-shadow:
+    0 0 0 2px var(--act),
+    0 0 14px #112a34;
+  outline: 4px solid #041b264d;
+  border-radius: 11px;
+  z-index: -1;
+}
+#film-footnote {
+  position: absolute;
+  left: 86px;
+  bottom: 40px;
+  max-width: 888px;
+  color: #c2d7e8;
+  font: 500 15px/1.45 var(--mono);
+}
+
+/* Close-ups keep the original chart nodes and their data-bound labels. */
+body[data-lead] #map-region {
+  transform: scale(1.2);
+  transform-origin: 60% 50%;
+}
+body:is([data-shot='curve'], [data-shot='random']) #dialog-body > :not([data-window]) {
+  display: none;
+}
+body:is([data-shot='curve'], [data-shot='random']) #dialog-body > h3 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+  margin: 15px 0;
+}
+body:is([data-shot='curve'], [data-shot='random']) dialog[open] {
+  width: 774px;
+  top: 55px;
+}
+body[data-shot='curve'] dialog[open] {
+  top: 94px;
+}
+body[data-shot='curve'] .invest-curve {
+  max-width: none;
+  margin-top: 26px;
+}
+body[data-shot='random'] dialog[open] .placement-plot {
+  display: block;
+  width: 569px;
+  margin: 0 auto;
+}
+body[data-shot='random'] dialog[open] #dialog-body > p {
+  margin: 9px 0 16px;
+}
+body[data-shot='sheet'] #dialog[open] > *:not(#film-slate) {
+  visibility: hidden;
+}
+body[data-shot='sheet'] #dialog[open] {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+#film-plan {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1254px;
+  height: 602px;
+  display: grid;
+  grid-template-columns: 742px 439px;
+  grid-template-rows: 1fr 1fr;
+  gap: 11px 24px;
+  background: white;
+  padding: 18px 24px;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px #02081060;
+}
+#film-plan img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+#film-plan .extent {
+  grid-row: span 2;
+}
+body:has(.is-zoom) #panel {
+  top: 48%;
+  bottom: auto;
+  transform-origin: right center;
+  transform: translateY(-50%) scale(1.46);
+  right: 32px;
+  border-color: #517487;
+  box-shadow: 0 16px 70px #0309179c;
+}
+body:has(.is-zoom) #panel > nav,
+body:has(.is-zoom) #panel .drawer,
+body:has(.is-zoom) #detail > :not(.trace-result):not(.study):not(.pair-summary),
+body:has(.is-zoom) .trace-result .text-cta,
+body:has(.is-zoom) .pair-summary .text-cta,
+body:has(.is-zoom) .pair-summary .comparison-picker,
+body:has(.is-zoom) .pair-summary #open-report,
+body:has(.is-zoom) .study .picker,
+body:has(.is-zoom) .study .storm-list,
+body:has(.is-zoom) .study .graph-key ~ *,
+body:has(.is-zoom) .study .graph ~ *:not(.graph-key),
+body:has(.is-zoom) #scale,
+body:has(.is-zoom) #compass,
+body:has(.is-zoom) #playback {
+  display: none;
+}
+body:has(.is-zoom) #detail {
+  flex: none;
+  overflow: visible;
+}
+body:has(.is-zoom) #film-copy {
+  width: 771px;
+  bottom: 89px;
+}
+body:has(.is-zoom) #film-line {
+  font-size: 25px;
+}
+body[data-shot='fates'] #panel {
+  transform: translateY(-50%) scale(1.32);
+}
+body[data-shot='predicted'] #panel {
+  transform: translateY(-50%) scale(1.6);
+}
+body[data-shot='predicted'] #film-copy {
+  width: 747px;
+}
