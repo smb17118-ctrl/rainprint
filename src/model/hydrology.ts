@@ -128,7 +128,7 @@ export function prepare(
     const rate = t?.intake ?? e?.intake ?? land.intake.value
     // When a coarse pixel contains both soil and hardscape, use finite soil
     // intake plus rapid depression filling, not an unbounded infiltration sink.
-    intake[c] += (factor > 1 ? Math.min(rate, 360) : rate) * MM_H * portion
+    intake[c] += (factor > 1 ? Math.min(rate, P.coarseIntake.value) : rate) * MM_H * portion
     release[c] += (land.percolation.value + (e?.release ?? 0) + (t?.release ?? 0)) * MM_H * portion
     if (sealed) connected[c] += portion
     drains[c] +=

@@ -6,9 +6,9 @@
     "source": "reference/rainprint_ref.c#G"
   },
   "dry": {
-    "value": 0.000001,
+    "value": 1e-6,
     "unit": "m",
-    "range": [1e-8, 0.00001],
+    "range": [1e-8, 1e-5],
     "source": "reference/rainprint_ref.c#HDRY"
   },
   "cfl": {
@@ -318,5 +318,49 @@
     "unit": "in/h",
     "range": [1.77, 3.66],
     "source": "NYC Emergency Management. https://www.nyc.gov/assets/em/downloads/pdf/hazard_mitigation/2024-RL_Full-Report_Digital_pages.pdf. Last intensity is a separate Ida sensitivity case."
+  },
+  "hazard": {
+    "thresholds": {
+      "value": [0.75, 1.25, 2.5],
+      "unit": "rating",
+      "range": [0.75, 2.5],
+      "source": "Defra and Environment Agency FD2321/TR2 §7, tables 7.1–7.2 (urban). https://assets.publishing.service.gov.uk/media/602bbc3de90e07055f646148/Flood_risks_to_people_-_Phase_2_Guidance_Document_Technical_report.pdf#page=74"
+    },
+    "still": {
+      "value": 0.5,
+      "unit": "m/s",
+      "range": [0.5, 0.5],
+      "source": "Defra and Environment Agency FD2321/TR2 §7, tables 7.1–7.2 (urban). https://assets.publishing.service.gov.uk/media/602bbc3de90e07055f646148/Flood_risks_to_people_-_Phase_2_Guidance_Document_Technical_report.pdf#page=74"
+    },
+    "debrisDepth": {
+      "value": 0.25,
+      "unit": "m",
+      "range": [0.25, 0.25],
+      "source": "Defra and Environment Agency FD2321/TR2 §7, tables 7.1–7.2 (urban). https://assets.publishing.service.gov.uk/media/602bbc3de90e07055f646148/Flood_risks_to_people_-_Phase_2_Guidance_Document_Technical_report.pdf#page=74"
+    },
+    "debrisSpeed": {
+      "value": 2,
+      "unit": "m/s",
+      "range": [2, 2],
+      "source": "Defra and Environment Agency FD2321/TR2 §7, tables 7.1–7.2 (urban). https://assets.publishing.service.gov.uk/media/602bbc3de90e07055f646148/Flood_risks_to_people_-_Phase_2_Guidance_Document_Technical_report.pdf#page=74"
+    },
+    "debrisUrban": {
+      "value": 1,
+      "unit": "rating",
+      "range": [0, 1],
+      "source": "Defra and Environment Agency FD2321/TR2 §7, tables 7.1–7.2 (urban). https://assets.publishing.service.gov.uk/media/602bbc3de90e07055f646148/Flood_risks_to_people_-_Phase_2_Guidance_Document_Technical_report.pdf#page=74"
+    }
+  },
+  "coarseIntake": {
+    "value": 360,
+    "unit": "mm/h",
+    "range": [36, 3600],
+    "source": "docs/METHODS.md#rain-cover-and-storage. Area-averaging assumption, active only on coarser meshes. Fixed before the search."
+  },
+  "displayDepth": {
+    "value": 15,
+    "unit": "mm",
+    "range": [5, 30],
+    "source": "scripts/reference.ts. Display threshold for centimetre frames, independent of solver depths."
   }
 }

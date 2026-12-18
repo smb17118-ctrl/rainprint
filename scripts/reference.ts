@@ -6,6 +6,8 @@ import { simulate, type Run, type Hooks } from '../src/model/simulate.ts'
 import { pathToFileURL } from 'node:url'
 import { batchHooks } from './accelerator.ts'
 import type { Storm } from '../src/model/site.ts'
+import P from '../src/model/parameters.json' with { type: 'json' }
+import { sampleHazard } from '../src/model/hazard.ts'
 
 export function packFrames(nx: number, ny: number, frames: Map<number, Uint8Array>) {
   const times = Array.from(frames.keys()).sort((a, b) => a - b)
@@ -19,7 +21,8 @@ export function packFrames(nx: number, ny: number, frames: Map<number, Uint8Arra
 }
 function displayFrame(h: Float64Array) {
   const f = new Uint8Array(h.length)
-  for (let c = 0; c < f.length; c++) if (h[c] >= 0.015) f[c] = Math.min(255, Math.round(h[c] * 100))
+  for (let c = 0; c < f.length; c++)
+    if (h[c] >= P.displayDepth.value / 1000) f[c] = Math.min(255, Math.round(h[c] * 100))
   return f
 }
 export function record(
@@ -37,6 +40,9 @@ export function record(
   const mesh = prepare(grid, factor, candidate, edits, id)
   const prefix = name + '-' + id
   const frames = new Map<number, Uint8Array>()
+  // Auxiliary record of the worst one-minute FD2321 hazard rating. This
+  // observer never modifies the flow state, fitting inputs or selection.
+  const hazard = factor === 1 ? new Float32Array(mesh.nx * mesh.ny) : null
   const start = performance.now()
   let max = 0,
     peak = 0,
@@ -47,6 +53,10 @@ export function record(
     ...hooks,
     minute: (st, m, s) => {
       hooks.minute?.(st, m, s)
+      if (hazard) {
+        const { h, hu, hv } = st.flow
+        sampleHazard(hazard, h, hu, hv)
+      }
       if (m % interval === 0 || m === storm.rain.length) frames.set(m, displayFrame(st.flow.h))
       if (s.harmful > max) {
         peak = m
@@ -67,6 +77,7 @@ export function record(
   const directory = '.cache/runs/' + prefix + '-' + mesh.dx + '/'
   mkdirSync(directory, { recursive: true })
   writeFileSync(directory + 'peak.bin', new Uint8Array(state.flow.peak.buffer))
+  if (hazard) writeFileSync(directory + 'hazard.bin', new Uint8Array(hazard.buffer))
   const data = packFrames(mesh.nx, mesh.ny, frames)
   writeFileSync(directory + 'frames.gz', data)
   writeFileSync(directory + 'run.json', JSON.stringify(run))
