@@ -231,6 +231,82 @@
     "range": [6, 18],
     "source": "Environment Agency 2021. https://assets.publishing.service.gov.uk/media/603660e18fa8f5480ff52477/Improving_surface_water_flood_mapping_-_estimating_local_drainage_rates_-_report.pdf"
   },
+  "inlet": {
+    "width": {
+      "value": 0.6096,
+      "unit": "m",
+      "range": [0.3048, 1.2192],
+      "source": "FHWA HEC-22, 4th ed., Example 7.5. Assumed single 2 ft by 3 ft grate, no site dimensions available. https://highways.dot.gov/media/211721#page=140"
+    },
+    "length": {
+      "value": 0.9144,
+      "unit": "m",
+      "range": [0.6096, 1.8288],
+      "source": "FHWA HEC-22, 4th ed., Example 7.5. https://highways.dot.gov/media/211721#page=140"
+    },
+    "opening": {
+      "value": 0.8,
+      "unit": "fraction",
+      "range": [0.34, 0.9],
+      "source": "FHWA HEC-22, Table 7.5, P-1-7/8-4. https://highways.dot.gov/media/211721#page=139"
+    },
+    "cw": {
+      "value": 0.37,
+      "unit": "1",
+      "range": [0.37, 0.37],
+      "source": "FHWA HEC-22, eq. 7.14, dimensionless coefficient. https://highways.dot.gov/media/211721#page=138"
+    },
+    "co": {
+      "value": 0.67,
+      "unit": "1",
+      "range": [0.67, 0.67],
+      "source": "FHWA HEC-22, eq. 7.15. https://highways.dot.gov/media/211721#page=138"
+    },
+    "clog": {
+      "value": [0.25, 0.5, 0.75],
+      "unit": "blocked fraction",
+      "range": [0, 1],
+      "source": "FHWA HEC-22, 7.3.1 and Example 7.5, 25 and 50 percent examples. 75 percent is a high-obstruction stress assumption. https://highways.dot.gov/media/211721#page=139"
+    }
+  },
+  "search": {
+    "capacity": {
+      "value": [12, 25.4, 38.1, 44.45],
+      "unit": "mm/h over connected impervious area",
+      "range": [12, 44.45],
+      "source": "Environment Agency default, NYC DEP 2024 Stormwater Analysis p.10 (Queens 1.5 and citywide new 1.75 in/h), plus intermediate 1 in/h. Effective catchment loss is a sensitivity assumption. https://www.nyc.gov/assets/dep/downloads/pdf/water/stormwater/2024-stormwater-analysis-report.pdf#page=10"
+    },
+    "factor": {
+      "value": 4,
+      "unit": "mesh ratio",
+      "range": [1, 8],
+      "source": "G1 verified screening resolution over the whole domain. results/gpu.json"
+    },
+    "sagDepth": {
+      "value": 0.3048,
+      "unit": "m",
+      "range": [0.1016, 0.6096],
+      "source": "Screening threshold borrowed from NYC mapped deep water category to group topographic pools. Not a measured pipe connection. https://www.nyc.gov/assets/em/downloads/pdf/hazard_mitigation/2024-RL_Full-Report_Digital_pages.pdf#page=89"
+    },
+    "sagArea": {
+      "value": 1011.714,
+      "unit": "m²",
+      "range": [256, 4096],
+      "source": "Screening assumption based on the City's nominal 0.25 acre minimum mapped area. https://services2.arcgis.com/IsDCghZ73NgoYoz5/ArcGIS/rest/services/Moderate_Current_Sea_Levels/FeatureServer"
+    },
+    "forcing": {
+      "value": [0.8, 1, 1.2],
+      "unit": "multiplier",
+      "range": [0.8, 1.2],
+      "source": "Prespecified sensitivity bracket around NOAA MRMS. No probabilistic interpretation. docs/PROTOCOL.md"
+    },
+    "weights": {
+      "value": [0.45, 0.3, 0.15, 0.1],
+      "unit": "fraction",
+      "range": [0, 1],
+      "source": "Prespecified design weights for peak, profile RMSE, peak time and durations. docs/PROTOCOL.md"
+    }
+  },
   "thresholds": {
     "value": [4, 12, 24],
     "unit": "in",
