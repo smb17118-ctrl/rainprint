@@ -12,3 +12,6 @@ export const candidateKey = (c: Candidate) =>
   [c.level, c.capacity, c.clog, c.pipeMm].filter((s) => s !== undefined).join('-')
 export const mainIds = ['2025-10-30', '2026-05-20', '2026-08-20', '2026-11-12']
 export const controlIds = ['2026-08-23', '2026-09-27']
+
+// Predeclared reporting targets from docs/PROTOCOL.md. The selection loss is separate.
+export const tolerances = { relativePeak: 0.3, timingMinutes: 15, share: 0.6 } as const

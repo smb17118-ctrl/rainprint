@@ -1,7 +1,7 @@
 import { thresholds, INCH, type Candidate } from './hydrology.ts'
 import type { Profile, Storm } from './site.ts'
 import { nse, sum } from './statistics.ts'
-import { mainIds, candidateKey } from './protocol.ts'
+import { mainIds, candidateKey, tolerances } from './protocol.ts'
 import P from './parameters.json' with { type: 'json' }
 
 export type Trace = number[][]
@@ -90,8 +90,8 @@ export function sensorScore(h: number[], o: Profile) {
     nse: nse(obs, predicted),
     durations,
     loss,
-    depthTarget: Math.abs(relative) <= 0.3,
-    timeTarget: timing !== null && Math.abs(timing) <= 15,
+    depthTarget: Math.abs(relative) <= tolerances.relativePeak,
+    timeTarget: timing !== null && Math.abs(timing) <= tolerances.timingMinutes,
   }
 }
 export type Pair = ReturnType<typeof sensorScore> & {
@@ -171,7 +171,7 @@ export function pool(rows: Pair[]) {
     timeHits,
     depthFraction: depthHits / count,
     timeFraction: timeHits / count,
-    depthPass: depthHits / count >= 0.6,
+    depthPass: depthHits / count >= tolerances.share,
     timePass: timeHits === count,
     thresholds: thresholds.map((limit, i) => ({
       limit,
