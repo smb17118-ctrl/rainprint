@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1119" />
+    <title>Watch Rainprint · Hollis, Queens</title>
+    <meta
+      name="description"
+      content="Watch a street flood in Hollis, trace its sources, compare two designs and inspect the evidence from street sensors."
+    />
+    <link rel="icon" href="rainprint.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --line: #253948;
+        --ink: #f0f6fa;
+        --mute: #a8bdcb;
+        --blue: #6edfff;
+        --panel: #0e1b26;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #081118;
+        color: var(--ink);
+        font:
+          normal 16px/1.46 'Segoe UI',
+          Arial,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1560px;
+        margin: auto;
+        padding-inline: clamp(15px, 4vw, 70px);
+      }
+      header,
+      .brand,
+      nav,
+      .tools,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        height: 74px;
+        justify-content: space-between;
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #ffbc52;
+        outline-offset: -3px;
+        border-radius: 4px;
+      }
+      .brand {
+        font-size: 22px;
+        font-weight: 650;
+        letter-spacing: -0.04em;
+        gap: 9px;
+        color: var(--ink);
+      }
+      .brand img {
+        width: 32px;
+        height: 34px;
+      }
+      .tools {
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .action {
+        background: var(--blue);
+        border-radius: 7px;
+        padding: 11px 18px;
+        color: #07151f;
+      }
+      .action:hover {
+        background: #a1ecff;
+        text-decoration: none;
+      }
+      .action:focus-visible {
+        outline-color: #15495e;
+      }
+      h1 {
+        margin: 0;
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+        font-size: clamp(28px, 3vw, 47px);
+      }
+      .eyebrow {
+        color: var(--mute);
+        margin: clamp(10px, 2.6vh, 40px) 0 8px;
+        font-weight: 650;
+        font-size: 12px;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .studio {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(302px, 24vw, 360px);
+        gap: clamp(12px, 1.6vw, 28px);
+        margin: 24px 0;
+      }
+      video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #030a0f;
+        display: block;
+        border-radius: 10px;
+        object-fit: contain;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      .frame {
+        position: relative;
+      }
+      #start {
+        position: absolute;
+        left: 50%;
+        top: 47%;
+        transform: translate(-50%, -50%);
+        background: #07151ff2;
+        color: white;
+        border: 1px solid #8be6fd;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        line-height: 1.2;
+        font:
+          600 16px 'Segoe UI',
+          Arial,
+          sans-serif;
+        border-radius: 28px;
+        padding: 14px 24px;
+        box-shadow: 0 3px 24px #010d19a0;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #start::before {
+        content: '';
+        border: 8px solid transparent;
+        border-right: 0;
+        border-left: 13px solid var(--blue);
+      }
+      #start:hover,
+      #start:focus-visible {
+        background: #15364c;
+      }
+      #start:focus-visible {
+        outline: 3px solid #ffbc52;
+        outline-offset: 3px;
+      }
+      #start[hidden] {
+        display: none;
+      }
+      .source {
+        display: block;
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        color: #a7c5d5;
+        margin: 2px 0 4px;
+      }
+      a[aria-current] .source {
+        color: var(--blue);
+      }
+      .film {
+        min-width: 0;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 12px;
+      }
+      nav a {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1px 10px;
+        padding: 13px 4px;
+        color: var(--ink);
+        font-weight: 600;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+      }
+      .time {
+        font:
+          normal 13px/1.6 Consolas,
+          monospace;
+        color: var(--mute);
+        letter-spacing: -0.015em;
+      }
+      nav a:hover,
+      .lines a:hover,
+      [aria-current='true'] {
+        background: #142d3b;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      nav a[aria-current='true'] {
+        border-color: var(--blue);
+      }
+      a[aria-current='true'] .time {
+        color: var(--blue);
+      }
+      aside {
+        background: var(--panel);
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+      }
+      h2 {
+        margin: 0;
+        padding: 15px 17px;
+        border-bottom: 1px solid var(--line);
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+      .lines {
+        flex: 1 0 0;
+        height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-color: #40586c transparent;
+      }
+      .lines a {
+        padding: 13px 15px;
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 10px;
+        line-height: 1.48;
+        font-size: 15px;
+        color: #c4d4df;
+        border-bottom: 1px solid var(--line);
+      }
+      .lines a[aria-current='true'] {
+        box-shadow: inset 3px 0 var(--blue);
+        color: var(--ink);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        justify-content: space-between;
+        padding-block: 17px 27px;
+        color: var(--mute);
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        font-size: 14px;
+      }
+      footer span {
+        margin-right: auto;
+      }
+      #unavailable {
+        line-height: 1.5;
+        color: #ffd897;
+      }
+      @media (max-width: 1050px) {
+        .time {
+          font-size: 12px;
+        }
+        nav a {
+          font-size: 14px;
+          flex-direction: column;
+          padding: 8px 4px;
+        }
+      }
+      @media (max-width: 900px) {
+        .studio {
+          display: block;
+          margin-block: 19px;
+        }
+        aside {
+          margin-top: 20px;
+        }
+        .lines {
+          flex: none;
+          height: clamp(190px, 34vh, 410px);
+        }
+      }
+      @media (max-width: 580px) {
+        .tools .proof {
+          display: none;
+        }
+        header {
+          height: 62px;
+        }
+        .brand {
+          font-size: 19px;
+          gap: 6px;
+        }
+        .brand img {
+          width: 27px;
+        }
+        .action {
+          padding: 9px 12px;
+          font-size: 13px;
+        }
+        .eyebrow {
+          font-size: 11px;
+          margin: 12px 0 6px;
+        }
+        h1 {
+          font-size: clamp(24px, 6.4vw, 31px);
+        }
+        nav {
+          gap: 4px;
+        }
+        nav a {
+          font-size: 13px;
+        }
+        h2 {
+          font-size: 16px;
+          padding: 11px 13px;
+        }
+        .lines a {
+          font-size: 14px;
+          padding: 11px 14px;
+        }
+        .studio {
+          margin-block: 16px;
+        }
+        aside {
+          margin-top: 16px;
+        }
+        footer {
+          font-size: 13px;
+        }
+        footer span {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img alt="" src="rainprint.svg" />Rainprint</a>
+      <div class="tools">
+        <a class="proof" href="https://github.com/smb17118-ctrl/rainprint/blob/main/docs/VALIDATION.md">Validation report</a
+        ><a href="./" class="action">Open the twin →</a>
+      </div>
+    </header>
+    <main>
+      <p class="eyebrow">Hollis, Queens &nbsp; / &nbsp; Demo &nbsp; · &nbsp; 2:58</p>
+      <h1>Every flood has a rainprint.</h1>
+      <div class="studio">
+        <div class="film">
+          <div class="frame">
+            <video
+              id="film"
+              controls
+              playsinline
+              preload="metadata"
+              poster="poster.jpg"
+              aria-label="Rainprint demonstration, with narration and on-screen captions"
+              src="demo.mp4"
+            >
+              <a href="demo.mp4">Open the film</a>
+            </video>
+            <button type="button" id="start" hidden>Play film</button>
+          </div>
+          <p id="unavailable" hidden role="status">
+            Your browser couldn’t play the film. <a href="demo.mp4" download>Download the video</a> or
+            read the transcript.
+          </p>
+          <nav aria-label="Jump to a chapter"><a href="demo.mp4#t=0" data-scene="rain" data-start="0"><span class="time">0:00</span><span><span class="line">Hollis</span></span></a>
+<a href="demo.mp4#t=12" data-scene="point" data-start="12"><span class="time">0:12</span><span><span class="line">Trace</span></span></a>
+<a href="demo.mp4#t=75" data-scene="paint" data-start="75"><span class="time">1:15</span><span><span class="line">Fix</span></span></a>
+<a href="demo.mp4#t=110" data-scene="prove" data-start="110"><span class="time">1:50</span><span><span class="line">Prove</span></span></a>
+<a href="demo.mp4#t=145" data-scene="report" data-start="145"><span class="time">2:25</span><span><span class="line">Export</span></span></a></nav>
+        </div>
+        <aside aria-labelledby="words">
+          <h2 id="words">Transcript</h2>
+          <div class="lines"><a href="demo.mp4#t=0" data-scene="rain" data-start="0"><span class="time">0:00</span><span><span class="source">HOLLIS, QUEENS   /   NYC DEP</span><span class="line">New York designs new sewers for 1.75 inches of rain an hour.</span></span></a>
+<a href="demo.mp4#t=6" data-scene="flood" data-start="6"><span class="time">0:06</span><span><span class="source">FLOODNET   /   MAY 20, 2026</span><span class="line">Here in Queens, a sensor measured 46 inches of standing water.</span></span></a>
+<a href="demo.mp4#t=12" data-scene="point" data-start="12"><span class="time">0:12</span><span><span class="source">TRACE   /   THE QUESTION</span><span class="line">Click the flooded block. Where did this water come from?</span></span></a>
+<a href="demo.mp4#t=17" data-scene="paths" data-start="17"><span class="time">0:17</span><span><span class="source">TRACE   /   SIMULATED PATHS</span><span class="line">The amber lines trace water back to the roofs and streets where it landed.</span></span></a>
+<a href="demo.mp4#t=23" data-scene="title" data-start="23"><span class="time">0:23</span><span><span class="source">RAINPRINT</span><span class="line">Every flood has a rainprint. Trace it. Fix it. Prove it.</span></span></a>
+<a href="demo.mp4#t=30" data-scene="ida" data-start="30"><span class="time">0:30</span><span><span class="source">HURRICANE IDA, 2021   /   NYC ACTION PLAN</span><span class="line">In an earlier storm, 11 of 13 New Yorkers who died lived below grade.</span></span></a>
+<a href="demo.mp4#t=35" data-scene="world" data-start="35"><span class="time">0:35</span><span><span class="source">RENTSCHLER ET AL.   /   1-IN-100-YEAR FLOOD EXPOSURE</span><span class="line">An estimated 1.81 billion people are exposed worldwide.</span></span></a>
+<a href="demo.mp4#t=40" data-scene="sewers" data-start="40"><span class="time">0:40</span><span><span class="source">NYC DEP   /   AT ABOUT $1 BILLION A YEAR</span><span class="line">Priority sewer upgrades could take 30 years. What helps sooner?</span></span></a>
+<a href="demo.mp4#t=45" data-scene="terrain" data-start="45"><span class="time">0:45</span><span><span class="source">TRACE   /   OPEN CITY DATA</span><span class="line">Rainprint replays the storm over real terrain, with buildings and street drains.</span></span></a>
+<a href="demo.mp4#t=51" data-scene="parcel" data-start="51"><span class="time">0:51</span><span><span class="source">TRACE   /   TRACKING WATER</span><span class="line">We tag simulated drops and follow them from cell to cell.</span></span></a>
+<a href="demo.mp4#t=57" data-scene="blocks" data-start="57"><span class="time">0:57</span><span><span class="source">TRACE   /   AT LEAST 12 INCHES DEEP</span><span class="line">Group the origins by block. Which blocks supplied deep water beside buildings?</span></span></a>
+<a href="demo.mp4#t=63" data-scene="concentration" data-start="63"><span class="time">1:03</span><span><span class="source">TRACE   /   MAY PEAK EXPOSURE</span><span class="line">18.9% of the area supplied about half of that water.</span></span></a>
+<a href="demo.mp4#t=69" data-scene="fates" data-start="69"><span class="time">1:09</span><span><span class="source">TRACE   /   WHERE THE RAIN WENT</span><span class="line">See how much rain stayed on the surface, drained away, or soaked into the ground.</span></span></a>
+<a href="demo.mp4#t=75" data-scene="paint" data-start="75"><span class="time">1:15</span><span><span class="source">FIX   /   TRY AN IDEA</span><span class="line">Paint a blue roof to store rain and release it slowly.</span></span></a>
+<a href="demo.mp4#t=80" data-scene="budget" data-start="80"><span class="time">1:20</span><span><span class="source">FIX   /   BUDGET INSPIRED BY SOUTH JAMAICA HOUSES</span><span class="line">Or give Auto-design $6 million, matching a real project in Queens.</span></span></a>
+<a href="demo.mp4#t=86" data-scene="curve" data-start="86"><span class="time">1:26</span><span><span class="source">FIX   /   SITE SELECTION</span><span class="line">It ranks sites by their rainprint and simulates each proposed addition.</span></span></a>
+<a href="demo.mp4#t=92" data-scene="random" data-start="92"><span class="time">1:32</span><span><span class="source">FIX   /   32-METER SCREENING GRID</span><span class="line">It beat 189 of 200 random plans at equal cost.</span></span></a>
+<a href="demo.mp4#t=98" data-scene="split" data-start="98"><span class="time">1:38</span><span><span class="source">FIX   /   BASELINE AND PLAN</span><span class="line">Same street. Same storm. Slide across to see the plan on the right.</span></span></a>
+<a href="demo.mp4#t=104" data-scene="performance" data-start="104"><span class="time">1:44</span><span><span class="source">FIX   /   MAY · 4-METER GRID   /   CYAN SHOWS LOWER DEPTH</span><span class="line">Peak volume of deep water beside buildings fell by 2.14%.</span></span></a>
+<a href="demo.mp4#t=110" data-scene="prove" data-start="110"><span class="time">1:50</span><span><span class="source">PROVE   /   EQUAL COST · MAY AT 183RD STREET</span><span class="line">The sewer plan wins at the sensor. Can we trust that gap?</span></span></a>
+<a href="demo.mp4#t=115" data-scene="withhold" data-start="115"><span class="time">1:55</span><span><span class="source">PROVE   /   MAY HELD OUT</span><span class="line">We chose the drainage settings using the other storms, leaving May out.</span></span></a>
+<a href="demo.mp4#t=121" data-scene="predicted" data-start="121"><span class="time">2:01</span><span><span class="source">PROVE   /   183RD STREET</span><span class="line">The sensor measured 46 inches. The model predicted about 37 inches.</span></span></a>
+<a href="demo.mp4#t=127" data-scene="matrix" data-start="127"><span class="time">2:07</span><span><span class="source">PROVE   /   HELD-OUT PEAKS</span><span class="line">8 of 15 peaks were within 30%. We missed our target.</span></span></a>
+<a href="demo.mp4#t=133" data-scene="limits" data-start="133"><span class="time">2:13</span><span><span class="source">PROVE   /   ONE LIMIT</span><span class="line">We model inlet capacity. We cannot predict when sewers push water back up.</span></span></a>
+<a href="demo.mp4#t=139" data-scene="bench" data-start="139"><span class="time">2:19</span><span><span class="source">PROVE   /   CPU AND GPU</span><span class="line">We check water balance, tracing and agreement between the solvers.</span></span></a>
+<a href="demo.mp4#t=145" data-scene="report" data-start="145"><span class="time">2:25</span><span><span class="source">PRELIMINARY ENGINEERING REPORT</span><span class="line">Check the storage volume, how fast it drains, and the range of possible costs.</span></span></a>
+<a href="demo.mp4#t=151" data-scene="sheet" data-start="151"><span class="time">2:31</span><span><span class="source">CONCEPT PLAN   /   FIELD SURVEY REQUIRED</span><span class="line">The plan sheet shows where to look. Each site still needs a survey.</span></span></a>
+<a href="demo.mp4#t=157" data-scene="downloads" data-start="157"><span class="time">2:37</span><span><span class="source">GEOJSON   /   DXF   /   CSV</span><span class="line">Export the plan for mapping, drafting, and estimating.</span></span></a>
+<a href="demo.mp4#t=161" data-scene="browser" data-start="161"><span class="time">2:41</span><span><span class="source">OPEN SOURCE</span><span class="line">It runs in your browser. No installation.</span></span></a>
+<a href="demo.mp4#t=165" data-scene="use" data-start="165"><span class="time">2:45</span><span><span class="source">NEXT   /   A SITE WALK</span><span class="line">Residents and engineers can pick sites to inspect together. Next, test sewer backflow.</span></span></a>
+<a href="demo.mp4#t=172" data-scene="end" data-start="172"><span class="time">2:52</span><span><span class="source">RAINPRINT   /   HOLLIS, QUEENS</span><span class="line">Every flood has a rainprint. Trace it. Fix it. Prove it.</span></span></a></div>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <span
+        >Captions on screen · Synthetic narration ·
+        <a href="https://github.com/smb17118-ctrl/rainprint/blob/main/docs/AI_DISCLOSURE.md">AI disclosure</a></span
+      ><a href="https://github.com/smb17118-ctrl/rainprint/blob/main/docs/VALIDATION.md">Results</a><a href="https://github.com/smb17118-ctrl/rainprint">Source code</a
+      ><a href="demo.mp4" download="rainprint_demo.mp4">Download film</a>
+    </footer>
+    <script>
+      const film = document.getElementById('film')
+      const error = document.getElementById('unavailable')
+      const start = document.getElementById('start')
+      start.hidden = false
+      start.addEventListener('click', () => {
+        film.focus({ preventScroll: true })
+        film.play().catch((e) => {
+          if (e.name !== 'AbortError') unavailable()
+        })
+      })
+      film.addEventListener('play', () => {
+        start.hidden = true
+      })
+      const transcript = document.querySelector('.lines')
+      const lines = [...transcript.querySelectorAll('a')]
+      const chapters = [...document.querySelectorAll('nav a')]
+      function mark(items, t) {
+        const current = items.findLast((el) => Number(el.dataset.start) <= t) || items[0]
+        if (current.hasAttribute('aria-current')) return
+        for (const el of items) el.removeAttribute('aria-current')
+        current.setAttribute('aria-current', 'true')
+        if (items === lines && !transcript.matches(':hover,:focus-within')) {
+          const y = current.offsetTop - transcript.offsetTop
+          if (
+            y < transcript.scrollTop ||
+            y + current.offsetHeight > transcript.scrollTop + transcript.clientHeight
+          ) {
+            transcript.scrollTop = Math.max(0, y - 30)
+          }
+        }
+      }
+      function sync() {
+        mark(lines, film.currentTime)
+        mark(chapters, film.currentTime)
+      }
+      function unavailable() {
+        start.hidden = true
+        error.hidden = false
+      }
+      for (const a of [...chapters, ...lines]) {
+        a.addEventListener('click', (event) => {
+          if (
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            event.button !== 0 ||
+            film.error
+          )
+            return
+          event.preventDefault()
+          film.currentTime = Number(a.dataset.start)
+          sync()
+          film.play().catch((e) => {
+            if (e.name !== 'AbortError') unavailable()
+          })
+        })
+      }
+      film.addEventListener('timeupdate', sync)
+      film.addEventListener('seeked', sync)
+      film.addEventListener('playing', () => {
+        error.hidden = true
+      })
+      film.addEventListener('error', unavailable)
+      if (film.error) unavailable()
+      sync()
+    </script>
+  </body>
+</html>

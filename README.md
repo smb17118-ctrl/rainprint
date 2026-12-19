@@ -2,7 +2,7 @@
 
 **Every flood has a rainprint. Trace it. Fix it. Prove it.**
 
-[Open the live twin](https://smb17118-ctrl.github.io/rainprint/) · [Guided tour](https://smb17118-ctrl.github.io/rainprint/?show=tour) · [Read the validation report](docs/VALIDATION.md)
+[Open the live twin](https://smb17118-ctrl.github.io/rainprint/) · [Watch the demo](https://smb17118-ctrl.github.io/rainprint/watch.html) · [Read the validation report](docs/VALIDATION.md)
 
 Rainprint traces a street flood in Hollis, Queens, back to the roofs and pavement that supplied the water, then tests what a neighborhood could change on a fixed budget.
 
