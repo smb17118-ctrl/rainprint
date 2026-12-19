@@ -269,7 +269,60 @@ footer a,
   opacity: 1;
 }
 #app:not([data-ready]) #map-region {
+  inset: 0;
   background: url('/poster.jpg') 35% center/cover;
+}
+#app:not([data-ready]) :is(#info, #panel, #evidence, #map-region > :not(.vignette)) {
+  visibility: hidden;
+}
+#opening-view {
+  position: absolute;
+  width: var(--right);
+  top: var(--margin);
+  right: var(--margin);
+  background: #0e1924fa;
+  border: 1px solid #344452;
+  border-radius: 16px;
+  box-shadow: 0 14px 42px #020b1645;
+}
+#opening-view .reading:not(:empty) {
+  margin-bottom: 18px;
+}
+.opening-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d1e4f2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.opening-status::before {
+  content: '';
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid #355568;
+  border-top-color: var(--cyan);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening-status::before {
+    animation: map-loading 0.9s linear infinite;
+  }
+}
+@keyframes map-loading {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (max-width: 760px) {
+  #opening-view {
+    inset: auto var(--margin) var(--margin);
+    width: auto;
+  }
+  #opening-view .peaks strong {
+    font-size: clamp(18px, 6.4vw, 25px);
+  }
 }
 #labels,
 #sensors,

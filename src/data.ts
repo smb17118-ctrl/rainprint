@@ -45,12 +45,19 @@ export const getBytes = async (name: string) => {
 }
 export const getJSON = async <T>(name: string): Promise<T> => (await file(name)).json()
 export type Replay = { run: Run; frames: Frames }
-export async function getReplay(id: string, plan = 'base', base?: Frames): Promise<Replay> {
-  const key = plan + '-' + id
-  const [run, bytes] = await Promise.all([getJSON<Run>(key + '.json'), getBytes(key + '.gz')])
+async function summary(key: string) {
+  const run = await getJSON<Run>(key + '.json')
   // Sensor peaks match the time support used for the validation hydrograph.
   run.deepest = run.deepest.map((_, k) => Math.max(...run.series.map((v) => v.sensor[k])))
+  return run
+}
+async function replayFor(key: string, report: Promise<Run>, base?: Frames): Promise<Replay> {
+  const [run, bytes] = await Promise.all([report, getBytes(key + '.gz')])
   return { run, frames: readFrames(bytes, base, true) }
+}
+export function getReplay(id: string, plan = 'base', base?: Frames) {
+  const key = plan + '-' + id
+  return replayFor(key, summary(key), base)
 }
 export type DesignAssets = { plans: PortfolioFile; placements: ComparisonSet | null; samples: number[] }
 export async function getDesign(): Promise<DesignAssets> {
@@ -68,18 +75,29 @@ export async function getDesign(): Promise<DesignAssets> {
     samples: control?.samples.map((t) => t.avoided) ?? [],
   }
 }
-export async function getAssets() {
+export type FirstReading = { site: Site; storm: Storm; run: Run }
+export async function getAssets(onReading?: (reading: FirstReading) => void) {
   const studies = import.meta.glob<Study>('../results/validation.json', { import: 'default' })
   const loader = Object.values(studies)[0]
   const catalogs = import.meta.glob<Suite>('../results/suite.json', { import: 'default' })
   const getList = Object.values(catalogs)[0]
-  const [site, gridData, buildings, streets, storms, replay, study, suite] = await Promise.all([
-    getJSON<Site>('site.json'),
+  // Make the actual sensor result available while the large maps stream.
+  const key = 'base-' + featured
+  const report = summary(key)
+  const first = Promise.all([getJSON<Site>('site.json'), getJSON<Storm[]>('storms.json'), report]).then(
+    ([site, storms, run]) => {
+      const storm = storms.find((s) => s.id === featured)
+      if (!storm) throw new Error('Missing opening storm')
+      onReading?.({ site, storm, run })
+      return { site, storms }
+    },
+  )
+  const [{ site, storms }, gridData, buildings, streets, replay, study, suite] = await Promise.all([
+    first,
     getBytes('grid.gz'),
     getBytes('buildings.gz'),
     getBytes('streets.gz'),
-    getJSON<Storm[]>('storms.json'),
-    getReplay(featured),
+    replayFor(key, report),
     loader ? loader() : null,
     getList ? getList() : null,
   ])

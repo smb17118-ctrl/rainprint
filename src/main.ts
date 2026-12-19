@@ -1,3 +1,4 @@
+import { opening } from './view/opening.ts'
 import { changeKey } from './view/depth-change.ts'
 import type { FilmClock } from './view/film.ts'
 import './style.css'
@@ -28,12 +29,13 @@ const compact = matchMedia('(max-width: 760px)')
 const app = byId('app')
 app.innerHTML = shell()
 performance.mark('shell')
-const assetsPromise = getAssets()
+const u = new Units()
+const preview = opening(app, u, params.get('show'))
+const assetsPromise = getAssets(preview.show)
 const earlyRenderer = startRenderer(byId<HTMLCanvasElement>('scene'), params.has('flat'))
 performance.mark('context')
 async function start(assets: Assets) {
   const { grid, site, storms, study } = assets
-  const u = new Units()
   const view = new View(grid)
   const region = byId('map-region'),
     canvas = byId<HTMLCanvasElement>('scene')
@@ -41,6 +43,7 @@ async function start(assets: Assets) {
     dialog = byId<HTMLDialogElement>('dialog')
   installTips(dialog)
   const { painter, mode: capability } = await paintMap(canvas, assets, view, earlyRenderer)
+  const entry = preview.finish()
   performance.mark('scene')
   const mode = params.has('worker') ? 'worker' : capability
   let tab: Tab = 'trace',
@@ -966,7 +969,7 @@ async function start(assets: Assets) {
   } else {
     // Published links enter the same actions as the on-screen controls.
     // The plain URL always starts with the storm playing (unless reduced).
-    switch (params.get('show')) {
+    switch (entry) {
       case 'tour':
         tourStage(0)
         break

@@ -88,6 +88,7 @@ node tests/report.ts
 node tests/tour.ts
 node tests/entries.ts
 npm run e2e -- --trial
+node tests/opening.ts
 node tests/load.ts --mbps=25 --n=3
 node tests/load.ts --no-stream --name=portable
 node tests/load.ts --engine=webkit --name=webkit
@@ -98,7 +99,7 @@ The [replay sweep](../tests/sweep.ts) uses the controls to try every archived pl
 
 The trace test's `--live` switch requests an independent local Worker calculation. The E2E live script is the one that visits GitHub Pages. The load test reports request and paint timings and checks size budgets. Results vary with network conditions, device load and drivers.
 
-The load check uses a fresh browser context per view and checks that each large opening file appears once in the resource timings. The `presented` mark waits two animation frames after the first draw and controls become available. The test also switches units to exercise a real control. The 25 Mbps setting uses Chromium network emulation. Other engines use the local preview without throttling. Look under `test-results/load/` for the waterfall and screenshots. Add `--live` for Pages.
+The opening test holds back the terrain file and switches units while the sensor comparison is on screen. It checks that a request to start or cancel the tour survives the transition to the map. The load check uses a fresh browser context per view and checks that each large opening file appears once in the resource timings. The `presented` mark waits two animation frames after the first draw and controls become available. The test also switches units to exercise a real control. The 25 Mbps setting uses Chromium network emulation. Other engines use the local preview without throttling. Look under `test-results/load/` for the waterfall and screenshots. Add `--live` for Pages.
 
 For a cross-engine check install the appropriate Playwright engines locally and use `npm run browsers`. Edge requires an installed browser and the `--installed` switch. WebKit coverage on another operating system cannot certify Safari on an actual iPhone. See [the export checks](EXPORTS.md) for independent CAD and projection checks.
 
