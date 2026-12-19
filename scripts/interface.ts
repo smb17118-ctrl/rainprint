@@ -66,7 +66,14 @@ export function interfaceRecord() {
     sample && plan
       ? {
           initial: sample.kpi.harmful,
-          ...(grey ? { sewer: grey.kpi.harmful, sewerSensorIn: grey.deepest[0] / INCH } : {}),
+          ...(grey
+            ? {
+                sewer: grey.kpi.harmful,
+                sewerSensorIn: grey.deepest[0] / INCH,
+                sewerMinusSurface: grey.kpi.harmful - plan.kpi.harmful,
+                surfaceMinusSewerIn: (plan.deepest[0] - grey.deepest[0]) / INCH,
+              }
+            : {}),
           after: plan.kpi.harmful,
           avoided: sample.kpi.harmful - plan.kpi.harmful,
           percent: 100 * (1 - plan.kpi.harmful / sample.kpi.harmful),

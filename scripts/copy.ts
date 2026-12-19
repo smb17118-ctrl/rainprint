@@ -57,7 +57,8 @@ export function literalCopy(file: string, source: string): Occurrence[] {
     if (node.type === 'Literal' && typeof node.value === 'string') add(node, node.value)
     else for (const child of Object.values(node)) walk(child)
   }
-  if (file.endsWith('.html')) add({ start: 0 }, source.replace(/<style[^>]*>[\s\S]*?<\/style>/g, ''))
+  if (file.endsWith('.html'))
+    add({ start: 0 }, source.replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/g, ''))
   else {
     const ast = parseSync(file, source)
     if (ast.errors.length) throw new Error('Cannot inspect copy in ' + file)
@@ -69,6 +70,7 @@ export function literalCopy(file: string, source: string): Occurrence[] {
 export function appCopy() {
   const files = [
     'index.html',
+    'scripts/watch.html',
     ...['src', 'src/view', 'src/model'].flatMap((dir) =>
       readdirSync(dir)
         .filter((name) => name.endsWith('.ts'))

@@ -119,6 +119,8 @@ export const copyFacts: Record<string, Spec> = {
   mayPeak: ui('may/sensorIn/0', 'fixed 2'),
   afterPeak: ui('may/sensorIn/1', 'fixed 2'),
   greyPeak: ui('may/sewerSensorIn', 'fixed 2'),
+  districtGap: ui('may/sewerMinusSurface', 'fixed 0'),
+  localGap: ui('may/surfaceMinusSewerIn', 'fixed 2'),
   greyExposed: ui('may/sewer', 'grouped'),
   exposed: ui('may/initial', 'grouped'),
   reduced: ui('may/after', 'grouped'),

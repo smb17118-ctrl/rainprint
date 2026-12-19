@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1119" />
+    <title>Watch Rainprint · Hollis, Queens</title>
+    <meta
+      name="description"
+      content="Watch a street flood in Hollis, trace its sources, compare two designs and inspect the evidence from street sensors."
+    />
+    <link rel="icon" href="rainprint.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --line: #253948;
+        --ink: #f0f6fa;
+        --mute: #a8bdcb;
+        --blue: #6edfff;
+        --panel: #0e1b26;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #081118;
+        color: var(--ink);
+        font:
+          normal 16px/1.46 'Segoe UI',
+          Arial,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1560px;
+        margin: auto;
+        padding-inline: clamp(15px, 4vw, 70px);
+      }
+      header,
+      .brand,
+      nav,
+      .tools,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        height: 74px;
+        justify-content: space-between;
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #ffbc52;
+        outline-offset: -3px;
+        border-radius: 4px;
+      }
+      .brand {
+        font-size: 22px;
+        font-weight: 650;
+        letter-spacing: -0.04em;
+        gap: 9px;
+        color: var(--ink);
+      }
+      .brand img {
+        width: 32px;
+        height: 34px;
+      }
+      .tools {
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .action {
+        background: var(--blue);
+        border-radius: 7px;
+        padding: 11px 18px;
+        color: #07151f;
+      }
+      .action:hover {
+        background: #a1ecff;
+        text-decoration: none;
+      }
+      .action:focus-visible {
+        outline-color: #15495e;
+      }
+      h1 {
+        margin: 0;
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+        font-size: clamp(28px, 3vw, 47px);
+      }
+      .eyebrow {
+        color: var(--mute);
+        margin: clamp(10px, 2.6vh, 40px) 0 8px;
+        font-weight: 650;
+        font-size: 12px;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .studio {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(302px, 24vw, 360px);
+        gap: clamp(12px, 1.6vw, 28px);
+        margin: 24px 0;
+      }
+      video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #030a0f;
+        display: block;
+        border-radius: 10px;
+        object-fit: contain;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      .frame {
+        position: relative;
+      }
+      #start {
+        position: absolute;
+        left: 50%;
+        top: 47%;
+        transform: translate(-50%, -50%);
+        background: #07151ff2;
+        color: white;
+        border: 1px solid #8be6fd;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        line-height: 1.2;
+        font:
+          600 16px 'Segoe UI',
+          Arial,
+          sans-serif;
+        border-radius: 28px;
+        padding: 14px 24px;
+        box-shadow: 0 3px 24px #010d19a0;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #start::before {
+        content: '';
+        border: 8px solid transparent;
+        border-right: 0;
+        border-left: 13px solid var(--blue);
+      }
+      #start:hover,
+      #start:focus-visible {
+        background: #15364c;
+      }
+      #start:focus-visible {
+        outline: 3px solid #ffbc52;
+        outline-offset: 3px;
+      }
+      #start[hidden] {
+        display: none;
+      }
+      .source {
+        display: block;
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        color: #a7c5d5;
+        margin: 2px 0 4px;
+      }
+      a[aria-current] .source {
+        color: var(--blue);
+      }
+      .film {
+        min-width: 0;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 12px;
+      }
+      nav a {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1px 10px;
+        padding: 13px 4px;
+        color: var(--ink);
+        font-weight: 600;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+      }
+      .time {
+        font:
+          normal 13px/1.6 Consolas,
+          monospace;
+        color: var(--mute);
+        letter-spacing: -0.015em;
+      }
+      nav a:hover,
+      .lines a:hover,
+      [aria-current='true'] {
+        background: #142d3b;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      nav a[aria-current='true'] {
+        border-color: var(--blue);
+      }
+      a[aria-current='true'] .time {
+        color: var(--blue);
+      }
+      aside {
+        background: var(--panel);
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+      }
+      h2 {
+        margin: 0;
+        padding: 15px 17px;
+        border-bottom: 1px solid var(--line);
+        font-size: 17px;
+        letter-spacing: -0.02em;
+      }
+      .lines {
+        flex: 1 0 0;
+        height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-color: #40586c transparent;
+      }
+      .lines a {
+        padding: 13px 15px;
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 10px;
+        line-height: 1.48;
+        font-size: 15px;
+        color: #c4d4df;
+        border-bottom: 1px solid var(--line);
+      }
+      .lines a[aria-current='true'] {
+        box-shadow: inset 3px 0 var(--blue);
+        color: var(--ink);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        justify-content: space-between;
+        padding-block: 17px 27px;
+        color: var(--mute);
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        font-size: 14px;
+      }
+      footer span {
+        margin-right: auto;
+      }
+      #unavailable {
+        line-height: 1.5;
+        color: #ffd897;
+      }
+      @media (max-width: 1050px) {
+        .time {
+          font-size: 12px;
+        }
+        nav a {
+          font-size: 14px;
+          flex-direction: column;
+          padding: 8px 4px;
+        }
+      }
+      @media (max-width: 900px) {
+        .studio {
+          display: block;
+          margin-block: 19px;
+        }
+        aside {
+          margin-top: 20px;
+        }
+        .lines {
+          flex: none;
+          height: clamp(190px, 34vh, 410px);
+        }
+      }
+      @media (max-width: 580px) {
+        .tools .proof {
+          display: none;
+        }
+        header {
+          height: 62px;
+        }
+        .brand {
+          font-size: 19px;
+          gap: 6px;
+        }
+        .brand img {
+          width: 27px;
+        }
+        .action {
+          padding: 9px 12px;
+          font-size: 13px;
+        }
+        .eyebrow {
+          font-size: 11px;
+          margin: 12px 0 6px;
+        }
+        h1 {
+          font-size: clamp(24px, 6.4vw, 31px);
+        }
+        nav {
+          gap: 4px;
+        }
+        nav a {
+          font-size: 13px;
+        }
+        h2 {
+          font-size: 16px;
+          padding: 11px 13px;
+        }
+        .lines a {
+          font-size: 14px;
+          padding: 11px 14px;
+        }
+        .studio {
+          margin-block: 16px;
+        }
+        aside {
+          margin-top: 16px;
+        }
+        footer {
+          font-size: 13px;
+        }
+        footer span {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img alt="" src="rainprint.svg" />Rainprint</a>
+      <div class="tools">
+        <a class="proof" href="{{repo}}/blob/main/docs/VALIDATION.md">Validation report</a
+        ><a href="./" class="action">Open the twin →</a>
+      </div>
+    </header>
+    <main>
+      <p class="eyebrow">Hollis, Queens &nbsp; / &nbsp; Demo &nbsp; · &nbsp; {{duration}}</p>
+      <h1>Every flood has a rainprint.</h1>
+      <div class="studio">
+        <div class="film">
+          <div class="frame">
+            <video
+              id="film"
+              controls
+              playsinline
+              preload="metadata"
+              poster="poster.jpg"
+              aria-label="Rainprint demonstration, with narration and on-screen captions"
+              src="demo.mp4"
+            >
+              <a href="demo.mp4">Open the film</a>
+            </video>
+            <button type="button" id="start" hidden>Play film</button>
+          </div>
+          <p id="unavailable" hidden role="status">
+            Your browser couldn’t play the film. <a href="demo.mp4" download>Download the video</a> or
+            read the transcript.
+          </p>
+          <nav aria-label="Jump to a chapter">{{chapters}}</nav>
+        </div>
+        <aside aria-labelledby="words">
+          <h2 id="words">Transcript</h2>
+          <div class="lines">{{transcript}}</div>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <span
+        >Captions on screen · Synthetic narration ·
+        <a href="{{repo}}/blob/main/docs/AI_DISCLOSURE.md">AI disclosure</a></span
+      ><a href="{{repo}}/blob/main/docs/VALIDATION.md">Results</a><a href="{{repo}}">Source code</a
+      ><a href="demo.mp4" download="rainprint_demo.mp4">Download film</a>
+    </footer>
+    <script>
+      const film = document.getElementById('film')
+      const error = document.getElementById('unavailable')
+      const start = document.getElementById('start')
+      start.hidden = false
+      start.addEventListener('click', () => {
+        film.focus({ preventScroll: true })
+        film.play().catch((e) => {
+          if (e.name !== 'AbortError') unavailable()
+        })
+      })
+      film.addEventListener('play', () => {
+        start.hidden = true
+      })
+      const transcript = document.querySelector('.lines')
+      const lines = [...transcript.querySelectorAll('a')]
+      const chapters = [...document.querySelectorAll('nav a')]
+      function mark(items, t) {
+        const current = items.findLast((el) => Number(el.dataset.start) <= t) || items[0]
+        if (current.hasAttribute('aria-current')) return
+        for (const el of items) el.removeAttribute('aria-current')
+        current.setAttribute('aria-current', 'true')
+        if (items === lines && !transcript.matches(':hover,:focus-within')) {
+          const y = current.offsetTop - transcript.offsetTop
+          if (
+            y < transcript.scrollTop ||
+            y + current.offsetHeight > transcript.scrollTop + transcript.clientHeight
+          ) {
+            transcript.scrollTop = Math.max(0, y - 30)
+          }
+        }
+      }
+      function sync() {
+        mark(lines, film.currentTime)
+        mark(chapters, film.currentTime)
+      }
+      function unavailable() {
+        start.hidden = true
+        error.hidden = false
+      }
+      for (const a of [...chapters, ...lines]) {
+        a.addEventListener('click', (event) => {
+          if (
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            event.button !== 0 ||
+            film.error
+          )
+            return
+          event.preventDefault()
+          film.currentTime = Number(a.dataset.start)
+          sync()
+          film.play().catch((e) => {
+            if (e.name !== 'AbortError') unavailable()
+          })
+        })
+      }
+      film.addEventListener('timeupdate', sync)
+      film.addEventListener('seeked', sync)
+      film.addEventListener('playing', () => {
+        error.hidden = true
+      })
+      film.addEventListener('error', unavailable)
+      if (film.error) unavailable()
+      sync()
+    </script>
+  </body>
+</html>

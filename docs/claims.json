@@ -1246,6 +1246,6 @@
     "placement": "results/optimizer.json and results/placements.json. Every dot in the control figure is one sample. The site and unit-price checks reprice the stored plans. User paintings are priced from the same parameter register.",
     "previews": "Live counts and monetary changes depend on user input. src/model/metrics.ts, impact.ts, practices.ts and optimize.ts compute them. The reference grid never inherits results from user edits.",
     "units": "results/interface.json#/configuration. Metric storage uses m³. US display multiplies by usGallonsPerM3 and rounds to whole gallons. Sensor depth divides metres by 0.0254 for inches. Tooltips specify local precision.",
-    "video": "results/film.json records the cue boundaries and linked caption inputs. Dynamic numbers shown by the filmed interface use the same models, dates and display functions as the live application."
+    "video": "results/film.json records the cue boundaries and linked caption inputs. Dynamic numbers shown by the filmed interface use the same models, dates and display functions as the live application. The film player reuses these labels, cue times, lines and the verified duration. The public page is compared with the script in full."
   }
 }

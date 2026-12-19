@@ -18,4 +18,6 @@ A moving marker, a user's budget or a depth at a chosen pixel can take many valu
 
 The public repository contains numeric references and fingerprints for the submission text, along with [the film cue sheet](../results/film.json). The handoff documents remain private. The local release check reads both private texts, checks each occurrence and verifies an exact match between caption script and cue sheet. A public clone can still re-evaluate every registered private claim and check every caption. Only the local workspace can check the private files themselves.
 
-The checker writes no data or documentation. Negative tests in [claims.test.ts](../tests/claims.test.ts) exercise edits to digits, units, signs, sources and labels. A revised result should be reviewed in context before the corresponding claim and its fingerprint are updated.
+When a film is installed, the checker reconstructs the [player](../scripts/watch.ts) from the verified captions, source labels and cue boundaries. It compares the complete HTML, including the transcript, chapter positions and end time. The numeric content can only come from the same cue sheet used to make the video.
+
+The normal check writes no data or documentation. Negative tests in [claims.test.ts](../tests/claims.test.ts) exercise edits to digits, units, signs, sources and labels. A revised result should be reviewed in context before the corresponding claim and its fingerprint are updated.

@@ -100,3 +100,9 @@ Install [the separate video dependencies](../data-pipeline/requirements-video.tx
 - `npm run video` writes the movie files directly to the local ignored `submission/` folder. It does not publish anything.
 
 The [cue sheet](../results/film.json), [capture driver](../scripts/cinema.ts), [caption layouts](../scripts/slate.ts), [voice provenance](NOTICES.md) and [AI disclosure](AI_DISCLOSURE.md) describe the production process.
+
+### Film player
+
+The public video and its self-contained player sit outside the application bundle. The chapter links work as media fragments even without scripting. The transcript follows the same timed source as the audio and burned captions. With scripts enabled, select any sentence to replay it.
+
+To refresh the player after reviewing a render, copy the narrated master or its compressed web edition to `public/demo.mp4`. Run `node scripts/watch.ts`, `npm run verify` and `node tests/watch.ts`. The last check uses a browser with H.264 and AAC playback. It checks every caption and timestamp, starts playback, jumps between all chapters and captures three layouts. Use `--edge` to run on an installed Edge browser and `--live` for the published page. The claims check catches differences between the page and the recorded cue sheet.

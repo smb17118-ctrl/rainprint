@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { story, secondsOf, type Script } from '../scripts/film.ts'
+import { watchPage } from '../scripts/watch.ts'
 
 const cue = {
   scene: 'rain',
@@ -60,3 +61,24 @@ if (published.cues[0].scene)
     assert(f.cues.some((c) => c.scene === 'matrix'))
     assert(f.cues.some((c) => c.scene === 'limits'))
   })
+
+test('transcript and five native chapter links take their positions from the rendered cue sheet', () => {
+  const reel = {
+    seconds: 65,
+    fps: 24,
+    cues: ['rain', 'point', 'paint', 'prove', 'report'].map((scene, i) => ({
+      scene,
+      start: i * 13,
+      end: (i + 1) * 13,
+      label: 'A & B',
+      line: 'The peak at <this> sensor.',
+    })),
+  }
+  const html = watchPage(reel)
+  assert(!html.includes('{{'))
+  assert(html.includes('1:05'))
+  assert(!html.includes('<this>'))
+  assert.equal(html.match(/The peak at &lt;this&gt; sensor\./g)?.length, 5)
+  for (const cue of reel.cues) assert.equal(html.split('href="demo.mp4#t=' + cue.start + '"').length, 3)
+  assert.throws(() => watchPage({ ...reel, cues: reel.cues.slice(1) }), /Missing chapters/)
+})

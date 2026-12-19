@@ -7,6 +7,7 @@ import { prose, timedScript, verifyWords, copyFacts } from './writing.ts'
 import { publications } from './public-facts.ts'
 import { interfaceRecord } from './interface.ts'
 import { live } from '../src/data.ts'
+import { checkViewer } from './watch.ts'
 
 const ledger = 'docs/claims.json'
 const summary = 'results/interface.json'
@@ -42,7 +43,7 @@ const runtime = {
   units:
     'results/interface.json#/configuration. Metric storage uses m³. US display multiplies by usGallonsPerM3 and rounds to whole gallons. Sensor depth divides metres by 0.0254 for inches. Tooltips specify local precision.',
   video:
-    'results/film.json records the cue boundaries and linked caption inputs. Dynamic numbers shown by the filmed interface use the same models, dates and display functions as the live application.',
+    'results/film.json records the cue boundaries and linked caption inputs. Dynamic numbers shown by the filmed interface use the same models, dates and display functions as the live application. The film player reuses these labels, cue times, lines and the verified duration. The public page is compared with the script in full.',
 }
 type Ledger = {
   publications: typeof publications
@@ -94,6 +95,7 @@ export function update() {
   writeFileSync(summary, encode(uiRecord))
   for (const [i, file] of releaseFiles.entries()) writeFileSync(file, files[i].body)
   writeFileSync(ledger, encode(record))
+  checkViewer(true)
 }
 
 export function check() {
@@ -106,6 +108,7 @@ export function check() {
   const ui = bindApp(appCopy(), r)
   assert.deepEqual(record.ui, ui, 'Untracked numeric interface copy')
   const cueSheet = filmCopy(r)
+  checkViewer()
   assert.deepEqual(record.media['submission/script.md'], cueSheet.uses)
   let checked = 0,
     privateFiles = 0
