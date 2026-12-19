@@ -72,3 +72,9 @@ The original objective subtracts each run’s maximum volume of deep water besid
 ### Check what happens when prices move
 
 The two designs spend the same capital at the middle unit prices. The low and high unit prices can change both the cost gap and the ranking per dollar. The app and [design study](DESIGN_RESULTS.md) now reprice the same sites and work at all three sets of rates, with yearly maintenance shown separately. For a storm where both plans reduce peak exposure, dividing their reductions gives the ratio of bids that ties the reduction per capital dollar. This makes the comparison usable with different quotes. The designs stay fixed. Replanning under another budget would require another search and hydraulic evaluation. These scenarios do not estimate the likelihood of any price, the useful life of the work or a return on investment.
+
+### Give each visit and evaluation a drawing reference
+
+The block schedule was enough for a cost roll-up, but an individual block could contain many isolated works. The [field schedule](EXPORTS.md#planning-field-visits) now groups the same items by survey group and practice. It uses the center of an actual member cell so a reference point cannot land in a gap. An engineer can compare exact quantities and prices for the work with the GeoJSON cells and DXF layers and add their own site findings. The practice checks are prompts for survey. Nothing in the schedule establishes rights of entry, ownership or feasibility.
+
+A second table lists the events in the performance section of the report, with signed reductions, exposure over time, the first-contact effect and costs for the same drawing. An edited layout can contribute only its own trial. Saved plans include only evaluated pairs. This prevents a browser edit from inheriting results from a different layout. Both tables use metric units in either display setting.

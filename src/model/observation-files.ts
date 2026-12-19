@@ -1,3 +1,4 @@
+import { csvField } from './csv.ts'
 import type { Study } from '../../scripts/observational.ts'
 import type { Storm } from './site.ts'
 import { eventWindow } from './event-time.ts'
@@ -9,12 +10,6 @@ export type Comparison = 'withheld' | 'calibrated'
 export type EvidenceFile = 'peaks' | 'observations' | 'minutes'
 
 type Value = string | number | boolean | null
-function encode(v: Value) {
-  if (v === null) return ''
-  if (typeof v === 'number' && !Number.isFinite(v)) throw Error('Invalid field measurement')
-  const cell = String(v)
-  return /[",\r\n]/.test(cell) ? '"' + cell.replaceAll('"', '""') + '"' : cell
-}
 
 /** All sites, one protocol. Keep the unobserved slot in the peak register.
  * Emit no invented dry samples in gaps. Observation times are irregular. */
@@ -144,6 +139,6 @@ export function observationFile(study: Study, storms: Storm[], mode: Comparison,
   }
   return {
     name: 'rainprint-hollis-' + protocol + '-' + kind + '.csv',
-    text: rows.map((r) => r.map(encode).join(',')).join('\r\n') + '\r\n',
+    text: rows.map((r) => r.map(csvField).join(',')).join('\r\n') + '\r\n',
   }
 }

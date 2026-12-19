@@ -74,6 +74,19 @@ try {
       assert(first.toLowerCase().includes(term.toLowerCase()), term)
     const table = await frame.locator('.p4 table').first().innerText()
     assert(table.includes('UTC ' + shifted.s.id))
+    const toolbar = el('#filebar')
+    const outside = await toolbar.evaluate((e) =>
+      [...e.querySelectorAll('button')].some(
+        (btn) =>
+          btn.getBoundingClientRect().right > e.getBoundingClientRect().right ||
+          btn.scrollWidth > btn.clientWidth + 1,
+      ),
+    )
+    assert(!outside, 'Export buttons fit ' + width)
+    const [run] = await Promise.all([page.waitForEvent('download'), click('[data-save=runs]')])
+    assert(run.suggestedFilename().endsWith('-' + shifted.s.id + '.runs.csv'))
+    await run.saveAs(root + width + '-results.csv')
+    await page.screenshot({ path: root + width + '-tools.png' })
     const [file] = await Promise.all([page.waitForEvent('download'), click('[data-save=html]')])
     assert(file.suggestedFilename().endsWith('-' + shifted.s.id + '.html'))
     const path = root + width + '-' + file.suggestedFilename()

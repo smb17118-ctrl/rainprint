@@ -1,5 +1,5 @@
 /** Real-data interaction tests for the two design paths and equal-cost control. */
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
 import { launch } from '../scripts/browser.ts'
@@ -280,6 +280,29 @@ try {
       await shot('running')
       if (testLive && !mobile) {
         await compare('trial')
+        await click('#open-report')
+        await page.frameLocator('#print-page').locator('.sheet').first().waitFor()
+        const stem = root + width + '-trial'
+        for (const type of ['geojson', 'csv', 'dxf', 'sites', 'runs']) {
+          const pending = page.waitForEvent('download')
+          await click('[data-save="' + type + '"]')
+          const file = await pending
+          const ext = type === 'sites' || type === 'runs' ? type + '.csv' : type
+          await file.saveAs(stem + '.' + ext)
+        }
+        const name = JSON.parse(readFileSync(stem + '.geojson', 'utf8')).name
+        const lines = readFileSync(stem + '.runs.csv', 'utf8')
+          .trimEnd()
+          .split('\r\n')
+        assert.equal(lines.length, 2, 'Only one event was evaluated in the edited trial')
+        const [drawing, plan, source, mesh, storm] = lines[1].split(',')
+        assert.equal(plan, 'edited')
+        assert.equal(drawing, name)
+        assert(['GPU', 'Worker'].includes(source))
+        assert(Number(mesh) > 0 && storm)
+        assert(readFileSync(stem + '.sites.csv', 'utf8').includes('\r\n' + name + ','))
+        console.log(width, 'Downloaded the edited plan for', storm, source, mesh)
+        await click('#close')
         await click('#end-pair')
         assert.equal(await el('#paint-cost').textContent(), first)
       } else if (await el('#stop-design').count()) await click('#stop-design')

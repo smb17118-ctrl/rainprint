@@ -96,17 +96,28 @@ try {
       await click('#go-top')
       if (width === 1440) {
         let id = ''
-        for (const type of ['html', 'svg', 'geojson', 'csv', 'dxf']) {
+        for (const type of ['html', 'svg', 'geojson', 'csv', 'sites', 'runs', 'dxf']) {
           const started = page.waitForEvent('download')
           await click('[data-save=' + type + ']')
           const file = await started
           const stem = file.suggestedFilename().split('.')[0]
           if (!id) id = stem
           assert.equal(id, stem)
-          await file.saveAs(root + 'plan.' + type)
-          const raw = readFileSync(root + 'plan.' + type, 'utf8')
+          const ext = type === 'sites' || type === 'runs' ? type + '.csv' : type
+          assert.equal(file.suggestedFilename(), id + '.' + ext)
+          await file.saveAs(root + 'plan.' + ext)
+          const raw = readFileSync(root + 'plan.' + ext, 'utf8')
           assert(raw.includes(id.split('-').slice(0, 2).join('-')))
           if (type === 'geojson') assert(JSON.parse(raw).features.length)
+          if (type === 'sites') assert(raw.includes('reference_cell,crs,easting_m,northing_m'))
+          if (type === 'runs') {
+            const table = raw.trim().split('\r\n')
+            assert(table[0].includes('window_start_utc,window_end_utc'))
+            assert.equal(
+              table.length - 1,
+              await frame.locator('.p4 table').first().locator('tbody tr').count(),
+            )
+          }
         }
         const pdf = await browser.newPage({ viewport: { width: 850, height: 1170 } })
         await pdf.setContent(readFileSync(root + 'plan.html', 'utf8'))

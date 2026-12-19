@@ -1,6 +1,7 @@
 /** The screen is in metres from the NW corner. GeoJSON uses longitude and
  * latitude. DXF uses grid easting and northing. Neither implies a survey. */
 import registration from '../../results/registration.json' with { type: 'json' }
+import { csvRows } from './csv.ts'
 import { surveyGroups } from './fieldwork.ts'
 import type { Grid, Site } from './site.ts'
 import { cellQuantity, totals, kinds, names, type Kind, type Plan } from './practices.ts'
@@ -132,17 +133,70 @@ export function planCSV(items: Lot[]) {
     ...bill(r.kind, r.qty),
     basis: caution,
   }))
-  const quote = (v: unknown) => {
-    const text = String(v ?? '')
-    return /[",\n\r]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text
+  return csvRows(output)
+}
+
+const review: Record<Kind, string> = {
+  green: 'Verify structural reserve, waterproofing, roof access, overflow and maintenance route.',
+  blue: 'Verify roof load, emergency overflow, drain condition, access and outlet maintenance.',
+  permeable: 'Confirm soil intake, groundwater, utility cover, drainage route and cleaning access.',
+  garden: 'Confirm gutter inflow, curb grades, utilities, accessible clear width and planting care.',
+  plaza: 'Confirm public access, grading, accessible routes, drawdown and emergency overflow.',
+  tank: 'Check utilities, groundwater, structural loads, cover and inspection access.',
+  sewer: 'Verify downstream capacity, inverts, connection approval and an actual alignment.',
+}
+/** One field row per survey group and practice. A roof may have more than
+ * one practice. Its whole group count must not be added across those rows.
+ * A centroid could fall outside the work. Index an actual member cell. */
+export function siteCSV(site: Site, items: Lot[]) {
+  const ref = drawingID(items)
+  const map = new Map<string, Lot[]>()
+  for (const item of items) {
+    const key = item.surveyGroup + '/' + item.kind
+    const bucket = map.get(key) ?? []
+    bucket.push(item)
+    map.set(key, bucket)
   }
-  return (
-    [
-      Object.keys(output[0]).join(','),
-      ...output.map((row) => Object.values(row).map(quote).join(',')),
-    ].join('\r\n') + '\r\n'
+  const groups = [...map.values()].map((g) => g.sort((a, b) => a.cell - b.cell))
+  groups.sort(([a], [b]) =>
+    a.surveyGroup < b.surveyGroup ? -1 : a.surveyGroup > b.surveyGroup ? 1 : a.cell - b.cell,
+  )
+  return csvRows(
+    groups.map((group) => {
+      const first = group[0]
+      const x = first.x + site.dx / 2,
+        y = first.y + site.dx / 2
+      const [lon, lat] = coordinates(site, x, y)
+      const blocks = [...new Set(group.map((i) => i.block))].sort((a, b) => a - b)
+      const layers = [...new Set(group.map(layer))].sort()
+      const n = group.reduce((sum, i) => sum + i.quantity, 0)
+      return {
+        drawing: ref,
+        survey_group: first.surveyGroup,
+        practice: names[first.kind],
+        blocks: blocks.join(' | '),
+        layers: layers.join(' | '),
+        group_cells: first.groupCells,
+        practice_cells: group.length,
+        partial_cells: group.filter((i) => i.share < 1).length,
+        reference_cell: first.cell,
+        crs: site.crs,
+        easting_m: rounded(site.bounds[0] + x, 3),
+        northing_m: rounded(site.bounds[3] - y, 3),
+        longitude: lon,
+        latitude: lat,
+        ...bill(first.kind, n),
+        checks: review[first.kind],
+        access_and_permission: '',
+        maintenance_plan: '',
+        review_status: '',
+        field_notes: '',
+        basis: caution,
+      }
+    }),
   )
 }
+
 // Southwest to southeast to northeast to northwest. This is positive
 // (counterclockwise) in the exported map coordinate systems.
 function corners({ x, y }: Lot, d: number) {

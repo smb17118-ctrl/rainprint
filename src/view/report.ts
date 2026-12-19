@@ -1,11 +1,12 @@
 import type { Assets } from '../data.ts'
 import { live, repo } from '../data.ts'
 import { exposureWindow } from '../model/window-exposure.ts'
+import { evaluated, runCSV } from './report-data.ts'
 import { eventWindow } from '../model/event-time.ts'
 import type { Storm } from '../model/site.ts'
 import { names, type Estimate } from '../model/practices.ts'
 import { avoided, lossChange, type Triple } from '../model/impact.ts'
-import { lots, drawingID, planCSV, planDXF, planGeoJSON } from '../model/deliverables.ts'
+import { lots, drawingID, planCSV, siteCSV, planDXF, planGeoJSON } from '../model/deliverables.ts'
 import { INCH, thresholds } from '../model/hydrology.ts'
 import P from '../model/parameters.json' with { type: 'json' }
 import { esc } from './icons.ts'
@@ -183,9 +184,9 @@ const schedule = (e: Estimate, cells: ReturnType<typeof lots>) => {
  <div class="callout"><b>Before procurement.</b> Verify subsurface conditions, ownership, utilities, roof loads, accessibility, soil tests, safe overflow and downstream connections. Obtain current bids and agree on a maintenance operator.</div>`
 }
 
-function performancePage({ assets, pair, storm }: Packet) {
+function performancePage(packet: Packet) {
+  const { pair, storm } = packet
   const { before, after } = pair
-  const data = assets.suite?.models ?? []
   const delta = (a: number, b: number) => qty(a - b, 1)
   const pairValue = (x: number, y: number) => count(x) + ' → ' + count(y)
   function result(
@@ -205,15 +206,7 @@ function performancePage({ assets, pair, storm }: Packet) {
       saving === null ? '—' : signedMoney(saving.total) + (saving.contactLarger ? ' †' : ''),
     ]
   }
-  const rows: ReturnType<typeof result>[] = []
-  if (pair.key) {
-    for (const s of assets.storms) {
-      const a = data.find((m) => m.storm === s.id && m.plan === 'base'),
-        b = data.find((m) => m.storm === s.id && m.plan === pair.key)
-      if (a && b) rows.push(result(s, a, b))
-    }
-  }
-  if (!rows.length) rows.push(result(storm, before, after))
+  const rows = evaluated(packet).map(({ s, a, b }) => result(s, a, b))
   const a = before.impact,
     b = after.impact
   const loss = a && b ? avoided(a.damage, b.damage) : null
@@ -304,6 +297,8 @@ export function documentSet(c: Packet) {
     geojson: () => planGeoJSON(assets.site, cells),
     dxf: () => planDXF(assets.site, cells),
     csv: () => planCSV(cells),
+    sites: () => siteCSV(assets.site, cells),
+    runs: () => runCSV(ref, c),
   }
   return { ref, files, stem: ref + '-' + storm.id }
 }

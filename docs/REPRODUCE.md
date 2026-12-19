@@ -83,13 +83,17 @@ node tests/access.ts
 node tests/evidence.ts
 node tests/sensor-files.ts
 node tests/clock.ts
+node tests/decision.ts
 node tests/recovery.ts
 node tests/figures.ts
 node tests/trace.ts --live
 node tests/spot.ts
 node tests/design.ts --full --solve
+python data-pipeline/check_plan.py test-results/design/1440-trial
+python data-pipeline/check_plan.py test-results/design/1060-trial
 npm run e2e:sweep
 node tests/report.ts
+python data-pipeline/check_plan.py test-results/report/plan
 node tests/tour.ts
 node tests/tour.ts --compact
 node tests/entries.ts

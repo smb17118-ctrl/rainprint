@@ -8,6 +8,8 @@ const types = {
   dxf: 'application/dxf',
   svg: 'image/svg+xml',
   csv: 'text/csv',
+  sites: 'text/csv',
+  runs: 'text/csv',
 }
 type Type = keyof typeof types
 const labels: Record<Type, string> = {
@@ -15,7 +17,9 @@ const labels: Record<Type, string> = {
   geojson: 'GeoJSON',
   dxf: 'DXF',
   svg: 'Plan SVG',
-  csv: 'CSV',
+  csv: 'Costs CSV',
+  sites: 'Sites CSV',
+  runs: 'Runs CSV',
 }
 
 export function mountReport(dialog: HTMLDialogElement, c: Packet) {
@@ -25,7 +29,7 @@ export function mountReport(dialog: HTMLDialogElement, c: Packet) {
     `<button data-save="${k}" title="Download ${labels[k]}">${icon('download', 14)}${labels[k]}</button>`
   dialog.classList.add('paper-preview')
   div.innerHTML = `<div id="filebar">
- <button id="print-report" disabled>${icon('file', 16)}Print / Save PDF</button>${btn('html')}${btn('svg')}${btn('geojson')}${btn('dxf')}${btn('csv')}
+ <button id="print-report" disabled>${icon('file', 16)}Print / Save PDF</button>${btn('html')}${btn('svg')}${btn('dxf')}${btn('geojson')}${btn('csv')}${btn('sites')}${btn('runs')}
  </div>
  <div id="paper-nav"><p>${esc(c.pair.title)}<span> · ${ref}</span></p><div><button id="report-zoom" aria-pressed="false">Zoom</button><button id="go-plan">Plan sheet</button><button id="go-top">Summary</button></div></div>
  <iframe title="Preliminary engineering report" id="print-page" src="about:blank"></iframe>`
@@ -70,7 +74,8 @@ export function mountReport(dialog: HTMLDialogElement, c: Packet) {
   div.querySelector<HTMLButtonElement>('#go-top')!.onclick = () => go(0)
   for (const el of div.querySelectorAll<HTMLButtonElement>('[data-save]')) {
     const k = el.dataset.save as Type
-    el.onclick = () => downloadText(stem + '.' + k, files[k](), types[k])
+    const suffix = k === 'sites' || k === 'runs' ? k + '.csv' : k
+    el.onclick = () => downloadText(stem + '.' + suffix, files[k](), types[k])
   }
   dialog.addEventListener(
     'close',

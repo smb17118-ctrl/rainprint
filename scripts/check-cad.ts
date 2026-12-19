@@ -4,7 +4,7 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { localSite } from './local-site.ts'
 import { readPlans } from './optimize.ts'
 import { bit, inventory, kinds, validatePlan, type Plan } from '../src/model/practices.ts'
-import { lots, planCSV, planDXF, planGeoJSON } from '../src/model/deliverables.ts'
+import { lots, planCSV, planDXF, planGeoJSON, siteCSV } from '../src/model/deliverables.ts'
 
 const { grid, footprints } = localSite()
 const inv = inventory(grid, footprints)
@@ -31,4 +31,5 @@ mkdirSync(root, { recursive: true })
 writeFileSync(root + 'plan.geojson', planGeoJSON(grid.site, items))
 writeFileSync(root + 'plan.dxf', planDXF(grid.site, items))
 writeFileSync(root + 'plan.csv', planCSV(items))
+writeFileSync(root + 'plan.sites.csv', siteCSV(grid.site, items))
 console.log(name ?? 'Mixed practice test', items.length, 'cells')
