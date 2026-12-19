@@ -60,6 +60,7 @@ The whole-storm matrix covers **all** rain, including tags that never reached a 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [`2026-05-20`](../results/trace-2026-05-20.json) | 119 | 24,867.3 | 24,763.3 | -0.42% | 18.9% | 0.048% |
 | [`2026-08-20`](../results/trace-2026-08-20.json) | 239 | 26,117.2 | 26,049.9 | -0.26% | 17.4% | 0.011% |
+| [`moderate`](../results/trace-moderate.json) | 60 | 26,277.6 | 26,317.8 | 0.15% | 18.3% | 0.033% |
 
 The area column is the smallest cumulative area along the ranked curve that reaches half the exposed volume. The last column is the largest absolute destination difference divided by total rain. The exposure error instead uses the exposed volume as its denominator. A small volume can have a large relative error.
 

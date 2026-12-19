@@ -75,6 +75,9 @@ The [same fixed sites](../results/suite.json) are used across storms. Each pair 
 | Event | Plan | Base m³ | Plan m³ | Saved m³ | Residential | Below grade | Loss avoided |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-05-20 | Surface & roof plan | 24,867.3 | 24,334.1 | 533.3 | 1925 → 1918 | 1464 → 1459 | $1,532,023 |
+| moderate | Starter portfolio | 26,277.6 | 25,947.0 | 330.6 | 1937 → 1929 | 1463 → 1455 | $894,725 |
+| moderate | Surface & roof plan | 26,277.6 | 25,700.5 | 577.1 | 1937 → 1921 | 1463 → 1448 | $1,718,116 |
+| moderate | Sewer upgrade | 26,277.6 | 25,881.6 | 396.0 | 1937 → 1926 | 1463 → 1452 | $798,265 |
 
 ## Who crosses the threshold?
 
@@ -83,5 +86,8 @@ A net decrease can hide a new exposure elsewhere. We matched each main residenti
 | Event | Plan | Below | New | Both | Median cm | Basement below | Basement new |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-05-20 | Surface & roof plan | 7 | 0 | 1918 | 9.4 | 5 | 0 |
+| moderate | Starter portfolio | 8 | 0 | 1929 | 1.2 | 8 | 0 |
+| moderate | Surface & roof plan | 16 | 0 | 1921 | 5.1 | 15 | 0 |
+| moderate | Sewer upgrade | 11 | 0 | 1926 | 5.1 | 11 | 0 |
 
 The [machine-readable results](../results/suite.json) include both directions at 4, 12 and 24 inches for all main buildings. A crossing can reflect a small depth change. It does not establish water entry, a safe basement or harm to a resident. Check downstream effects in the field and in a calibrated pipe network before recommending construction.
