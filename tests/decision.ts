@@ -3,7 +3,8 @@ import { mkdirSync } from 'node:fs'
 import { preview } from 'vite'
 import { launch } from '../scripts/browser.ts'
 import { readPlans } from '../scripts/optimize.ts'
-import { json } from '../scripts/local-site.ts'
+import { json, folder } from '../scripts/local-site.ts'
+import type { Storm } from '../src/model/site.ts'
 import { featured, live } from '../src/data.ts'
 import type { Suite } from '../src/model/summary.ts'
 import type { RecessionFile } from '../scripts/recession-study.ts'
@@ -17,6 +18,7 @@ const url = remote ? live : server!.resolvedUrls!.local[0]
 const root = 'test-results/' + (remote ? 'live-' : '') + 'decision/'
 mkdirSync(root, { recursive: true })
 const suite = json<Suite>('results/suite.json')
+const measured = json<Storm[]>(folder + 'storms.json')
 const design = readPlans()
 const source = json<RecessionFile>('results/recession.json')
 function measures(id: string, plan: string) {
@@ -42,6 +44,9 @@ const events: Record<string, string> = {
   ida: 'Ida-like design',
   '2026-09-27': 'Sep 26, 2026',
   '2026-11-12': 'Nov 12, 2026',
+  '2025-10-30': 'Oct 30, 2025',
+  '2026-08-20': 'Aug 20, 2026',
+  '2026-08-23': 'Aug 23, 2026',
 }
 const browser = await launch()
 try {
@@ -78,7 +83,10 @@ try {
     await page.evaluate(() => document.fonts.ready)
     await click('#tab-fix')
     const u = new Units()
-    for (const id of [featured, 'limited', 'extreme', 'moderate', 'ida', '2026-11-12', '2026-09-27']) {
+    assert(suite.complete)
+    const order = [featured, ...Object.keys(events)]
+    assert.deepEqual(order.slice().sort(), suite.stormIds.slice().sort())
+    for (const id of order) {
       const sample = (key: string) => suite.models.find((m) => m.storm === id && m.plan === key)!
       const b = sample('base'),
         a = sample('showcase'),
@@ -111,14 +119,26 @@ try {
       if (id === 'extreme') assert.deepEqual(answers, ['Sewer', 'Surface', 'Sewer'])
       if (id === featured) assert.deepEqual(answers, ['Surface', 'Surface', 'Sewer'])
       if (id === '2026-09-27') assert.deepEqual(answers, ['Neither', 'Neither', 'Unresolved'])
-      const dry = id === '2026-09-27' || id === '2026-11-12'
+      const observation = measured.find((s) => s.id === id)?.observations[0]
+      const dry = b.deepest[0] === 0 && (observation?.peakIn ?? 0) > 0
+      assert.equal(await head.getAttribute('data-sensor'), '0')
       assert.equal(await at('.dry-warning').count(), Number(dry))
-      assert.equal(await at('.loss-warning').count(), Number(dry))
-      if (dry) {
-        assert.equal(answers[2], 'Unresolved')
+      assert.equal(answers[2] === 'Unresolved', dry)
+      if (id === '2026-08-23') {
         assert.equal(b.deepest[0], 0)
-        const effect = id === '2026-09-27' ? 'surface' : 'sewer'
-        assert((await at('.loss-warning').innerText()).includes('the ' + effect + ' plan'))
+        assert(!observation)
+        assert.equal(answers[2], 'Neither')
+      }
+      const flagged = [a, g].filter((plan) => {
+        const jump = b.impact.firstContact[1] - plan.impact.firstContact[1]
+        const total = b.impact.damage[1] - plan.impact.damage[1]
+        return Math.abs(jump) > Math.abs(total - jump)
+      })
+      assert.equal(await at('.loss-warning').count(), Number(flagged.length > 0))
+      if (flagged.length) {
+        const expect =
+          flagged.length === 2 ? 'both plans' : flagged[0] === a ? 'the surface plan' : 'the sewer plan'
+        assert((await at('.loss-warning').innerText()).includes(expect))
         await at('.loss-warning').evaluate((el) => el.scrollIntoView({ block: 'center' }))
         await shot(id + '-loss')
         await at('.budget-choice').evaluate((el) => el.scrollIntoView({ block: 'center' }))

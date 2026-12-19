@@ -6,6 +6,8 @@ import P from '../model/parameters.json' with { type: 'json' }
 import { esc } from './icons.ts'
 import { count, shortMoney } from './format.ts'
 
+const quantity = (n: number, noun: 'cell' | 'block') => count(n) + ' ' + noun + (n === 1 ? '' : 's')
+
 const ink = '#112e3f',
   leaf = '#006553',
   gray = '#486476'
@@ -223,7 +225,7 @@ export function planSheet(assets: Assets, items: Lot[], title: string) {
           label(
             320,
             10,
-            count(items.filter((i) => i.kind === k).length) + ' cells',
+            quantity(items.filter((i) => i.kind === k).length, 'cell'),
             11,
             gray,
             500,
@@ -246,7 +248,7 @@ export function planSheet(assets: Assets, items: Lot[], title: string) {
  ${group(363, 561, label(0, 0, 'PROPOSED WORKS', 12, ink, 700) + symbols + label(0, 195, 'Buildings and streets show existing conditions.', 11, gray))}
  ${label(2, 776, 'Detail covers the block with the highest typical cost. Cell symbols indicate a siting area. Quantities can be fractional.', 11, gray)}
  ${box(2, 791, 704, 51, '#fff', ink)}
- ${label(15, 811, id, 13, ink, 700)}${label(15, 829, count(items.length) + ' cells   /   ' + count(byBlock.size) + ' blocks', 11, gray)}
+ ${label(15, 811, id, 13, ink, 700)}${label(15, 829, quantity(items.length, 'cell') + '   /   ' + quantity(byBlock.size, 'block'), 11, gray)}
  ${box(190, 791, 1, 51, ink)}${label(204, 811, 'NAD83  /  UTM ZONE 18N', 11, ink, 700)}
  ${label(204, 829, 'Use graphic scales. Grid north up.', 11, gray)}
  ${box(438, 791, 1, 51, ink)}

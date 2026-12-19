@@ -108,7 +108,22 @@ try {
           await file.saveAs(root + 'plan.' + ext)
           const raw = readFileSync(root + 'plan.' + ext, 'utf8')
           assert(raw.includes(id.split('-').slice(0, 2).join('-')))
-          if (type === 'geojson') assert(JSON.parse(raw).features.length)
+          if (type === 'geojson') {
+            const cells: { properties: { block: number } }[] = JSON.parse(raw).features
+            assert(cells.length)
+            const blocks = new Set(cells.map((c) => c.properties.block)).size
+            const title = [
+              cells.length.toLocaleString('en-US'),
+              cells.length === 1 ? 'cell' : 'cells',
+              '/',
+              blocks.toLocaleString('en-US'),
+              blocks === 1 ? 'block' : 'blocks',
+            ].join(' ')
+            for (const kind of ['html', 'svg']) {
+              const file = readFileSync(root + 'plan.' + kind, 'utf8').replace(/\s+/g, ' ')
+              assert(file.includes('>' + title + '<'), title + ' missing from ' + kind)
+            }
+          }
           if (type === 'sites') assert(raw.includes('reference_cell,crs,easting_m,northing_m'))
           if (type === 'runs') {
             const table = raw.trim().split('\r\n')
