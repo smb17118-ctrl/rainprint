@@ -299,11 +299,13 @@
     "smallSites": 6,
     "reductionVsMeanPercent": 62.858564189605445,
     "plans": 3,
-    "publishedRuns": 10,
+    "publishedRuns": 15,
     "complete": false
   },
   "may": {
     "initial": 24867.32735282031,
+    "sewer": 24354.94480043674,
+    "sewerSensorIn": 33.55984246041984,
     "after": 24334.067182416602,
     "avoided": 533.2601704037079,
     "percent": 2.1444209216284316,
