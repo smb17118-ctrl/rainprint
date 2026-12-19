@@ -427,7 +427,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 51,
+      "line": 52,
       "claims": [
         "levelNames/0"
       ],
@@ -435,7 +435,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 51,
+      "line": 52,
       "claims": [
         "levelNames/1"
       ],
@@ -443,7 +443,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 51,
+      "line": 52,
       "claims": [
         "levelNames/1"
       ],
@@ -451,7 +451,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 51,
+      "line": 52,
       "claims": [
         "levelNames/1"
       ],
@@ -459,7 +459,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 51,
+      "line": 52,
       "claims": [
         "levelNames/0"
       ],
@@ -467,7 +467,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 402,
+      "line": 427,
       "claims": [
         "levelNames/1"
       ],
@@ -475,7 +475,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 402,
+      "line": 427,
       "claims": [
         "levelNames/1"
       ],
@@ -483,7 +483,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 402,
+      "line": 427,
       "claims": [
         "levelNames/0"
       ],
@@ -491,7 +491,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 449,
+      "line": 474,
       "claims": [
         "levelNames/1"
       ],
@@ -499,7 +499,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 662,
+      "line": 707,
       "claims": [
         "levelNames/0"
       ],
@@ -507,7 +507,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 662,
+      "line": 707,
       "claims": [
         "levelNames/1"
       ],
@@ -515,7 +515,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 869,
+      "line": 918,
       "claims": [
         "mapDimensions/0"
       ],
@@ -643,7 +643,7 @@
     },
     {
       "file": "src/view/design.ts",
-      "line": 191,
+      "line": 192,
       "claims": [
         "zero"
       ],
@@ -1028,7 +1028,7 @@
         "initialPlayback",
         "sensorCount"
       ],
-      "fingerprint": "0a0e02f4b11ed70320be5e2f311c767f5390432bc053f6884a356c1335153f83"
+      "fingerprint": "3976bb403048090cc1e4693b6d5e30ce8debb60464bd02664cd8b573262a6b21"
     },
     {
       "file": "src/view/tour.ts",
@@ -1235,6 +1235,7 @@
   },
   "runtime": {
     "scope": "Literal UI, README, Devpost and video copy are indexed by file and line. Live chart ticks, user edits, synthetic design inputs and sensor values are outputs, described below by the series or function that generates them.",
+    "changeMap": "results/interface.json#/configuration/changeKey sets the cutoff and colors. The replay interpolates the paired centimetre rasters at the selected time. The point readout uses the containing cell. Building and damage estimates use the run records.",
     "precipitation": "results/interface.json#/events. Rain profiles and reported depths use the exact storms.json archive pinned by results/inputs.json#/processed/storms.json. Display clocks use America/New_York or elapsed minutes for design events.",
     "geometry": "results/domain.json and results/inventory.json, plus the site and grid hashes in results/inputs.json. Cell positions, block numbers, asset IDs and projection coordinates come from those files.",
     "reference": "results/suite.json#/models. Each row pins a complete time series and map with separate dataHash and mapHash. tests/suite.test.ts checks decoded cells against offset-corrected hydrographs and verifies every reported maximum and budget.",

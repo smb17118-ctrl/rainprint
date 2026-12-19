@@ -19,6 +19,8 @@ type Film = { cues: { start: string; end: string; copy: string }[]; seconds: num
 const runtime = {
   scope:
     'Literal UI, README, Devpost and video copy are indexed by file and line. Live chart ticks, user edits, synthetic design inputs and sensor values are outputs, described below by the series or function that generates them.',
+  changeMap:
+    'results/interface.json#/configuration/changeKey sets the cutoff and colors. The replay interpolates the paired centimetre rasters at the selected time. The point readout uses the containing cell. Building and damage estimates use the run records.',
   precipitation:
     'results/interface.json#/events. Rain profiles and reported depths use the exact storms.json archive pinned by results/inputs.json#/processed/storms.json. Display clocks use America/New_York or elapsed minutes for design events.',
   geometry:

@@ -42,6 +42,7 @@ export function shell() {
      <div id="compare-readout">
      <div id="compare-name"></div>
      <span>Before <b id="compare-a"></b></span><span>With plan <b id="compare-b"></b></span>
+     <button id="depth-change" type="button" title="Compare the rounded map depths at this time. Cyan means less water with the plan. Orange means more.">Highlight changes</button>
      </div>
     </div>
     <div class="weather" id="weather"></div>

@@ -1,6 +1,7 @@
 import type { Grid, Footprint, RoadLabel } from '../model/site.ts'
 import type { Frames } from '../model/frames.ts'
 import { brackets } from '../model/frames.ts'
+import { changeInk } from './depth-change.ts'
 
 export type Point = { x: number; y: number }
 export type Layer = {
@@ -8,6 +9,7 @@ export type Layer = {
   minute: number
   after: Frames | null
   split: number
+  difference: boolean
   time: number
   rain: number
   heat: Uint8Array
@@ -134,7 +136,16 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
       key = ''
     },
     render(v, l) {
-      const signature = [l.revision, l.minute.toFixed(1), l.split, v.x, v.y, v.zoom, v.angle].join('|')
+      const signature = [
+        l.revision,
+        l.minute.toFixed(1),
+        l.split,
+        l.difference,
+        v.x,
+        v.y,
+        v.zoom,
+        v.angle,
+      ].join('|')
       if (signature === key) return
       key = signature
       const { lo, hi, mix } = brackets(l.frames, l.minute)
@@ -143,7 +154,7 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
       for (let c = 0; c < nx * ny; c++) {
         const x = c % nx,
           y = Math.floor(c / nx)
-        const useAfter = l.after && v.project(x * dx, y * dx).x > l.split * v.w
+        const useAfter = l.after && (l.difference || v.project(x * dx, y * dx).x > l.split * v.w)
         const frames = useAfter ? l.after! : l.frames
         const factor = useAfter ? nx / frames.nx : f
         const a = useAfter ? after! : { lo, hi, mix }
@@ -154,13 +165,23 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
         let col = palette[grid.cover[c]]
         if (h >= 2 && grid.cover[c] !== 1)
           col = h < 10 ? 0x1669b2 : h < 30 ? 0x08a4fa : h < 60 ? 0x41d8ff : 0x9debff
+        if (l.difference && grid.cover[c] !== 1) {
+          const base = l.frames,
+            length = base.nx * base.ny
+          const cell = Math.floor(x / f) + Math.floor(y / f) * base.nx
+          const existing =
+            base.values[lo * length + cell] * (1 - mix) + base.values[hi * length + cell] * mix
+          col =
+            changeInk(h - existing) ?? (Math.max(h, existing) >= 2 ? 0x162939 : palette[grid.cover[c]])
+        }
         if (l.heat[c]) {
           const t = l.heat[c] / 290
           const blend = (shift: number, color: number) =>
             Math.round(((col >> shift) & 255) * (1 - t) + color * t)
           col = (blend(16, 255) << 16) + (blend(8, 149) << 8) + blend(0, 35)
         }
-        if (l.edits[c] && (!l.after || useAfter)) col = l.edits[c] > 128 ? 0x49f396 : 0x478978
+        if (!l.difference && l.edits[c] && (!l.after || useAfter))
+          col = l.edits[c] > 128 ? 0x49f396 : 0x478978
         image.data[4 * c] = col >> 16
         image.data[4 * c + 1] = (col >> 8) & 255
         image.data[4 * c + 2] = col & 255
@@ -182,7 +203,8 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
         const top = v.project(p[0] / 4, p[1] / 4)
         if (top.x < -70 || top.y < -70 || top.x > v.w + 70 || top.y > v.h + 70) continue
         if (
-          ((!l.after || top.x > l.split * v.w) &&
+          (!l.difference &&
+            (!l.after || top.x > l.split * v.w) &&
             l.edits[cellAt(grid, { x: p[0] / 4, y: p[1] / 4 })]) ||
           l.heat[cellAt(grid, { x: p[0] / 4, y: p[1] / 4 })]
         )

@@ -1,3 +1,4 @@
+import { changeKey } from './view/depth-change.ts'
 import type { FilmClock } from './view/film.ts'
 import './style.css'
 import './evidence.css'
@@ -65,6 +66,7 @@ async function start(assets: Assets) {
     minute,
     after: null,
     split,
+    difference: false,
     time: 0,
     rain: 0,
     heat: new Uint8Array(grid.ground.length),
@@ -166,7 +168,9 @@ async function start(assets: Assets) {
     reposition()
   }
   let hintTimer = 0
-  function hint(message: string) {
+  let probing = false
+  function hint(message: string, probe = false) {
+    probing = probe
     const box = byId('map-hint')
     box.hidden = false
     box.textContent = message
@@ -207,6 +211,10 @@ async function start(assets: Assets) {
     byId('play').setAttribute('aria-label', playing ? 'Pause replay' : 'Play replay')
   }
   function position(t: number) {
+    if (probing) {
+      byId('map-hint').hidden = true
+      probing = false
+    }
     minute = clamp(t, 0, storm.rain.length)
     layer.minute = minute
     layer.rain = (storm.rain[Math.min(Math.floor(minute), storm.rain.length - 1)] ?? 0) * 60
@@ -255,7 +263,21 @@ async function start(assets: Assets) {
     playing = !playing
     updatePlayback()
   }
+  function setDifference(active: boolean) {
+    layer.difference = active && !!layer.after
+    byId('map-hint').hidden = true
+    byId('division').hidden = layer.difference
+    byId('depth-change').textContent = layer.difference ? 'Back to split view' : 'Highlight changes'
+    byId('comparison').classList.toggle('change-mode', layer.difference)
+    legend()
+    dirty = true
+  }
   function legend() {
+    if (layer.difference && layer.after) {
+      byId('legend').innerHTML =
+        `<div>Change <span>≥ ${u.d(changeKey.thresholdCm / 100, 1)}</span></div><i class="difference-key"></i><div class="legend-ends"><span>Less water</span><span>More</span></div>`
+      return
+    }
     if (origins.active && origins.lens !== 'flow') {
       byId('legend').innerHTML =
         '<div>' +
@@ -326,7 +348,10 @@ async function start(assets: Assets) {
     const pair = show ? designer.pair : undefined
     const capacity = show && designer.page === 'drains' && before && after
     layer.frames = pair?.frameA ?? (capacity ? before!.frames : replay.frames)
-    layer.after = pair?.frameB ?? (capacity ? after!.frames : null)
+    const next = pair?.frameB ?? (capacity ? after!.frames : null)
+    const switched = next !== layer.after
+    layer.after = next
+    if (switched || !next) setDifference(false)
     designer.overlay()
     const painting = designer.painting
     byId('comparison').hidden = !layer.after
@@ -483,14 +508,34 @@ async function start(assets: Assets) {
       void origins.select(p)
       return
     }
+    if (stage !== -1) endTour()
+    pause()
+    const sample = (f: typeof layer.frames) => {
+      const width = (site.nx * site.dx) / f.nx
+      const index = Math.floor(p.x / width) + Math.floor(p.y / width) * f.nx
+      const h = displayDepth(f, minute, index)
+      const label = h > 0 ? (h >= 2.55 ? '≥ ' : '') + u.d(h, 1) : ''
+      return { width, label }
+    }
+    if (layer.difference && layer.after) {
+      const left = sample(layer.frames).label,
+        right = sample(layer.after).label
+      hint(
+        left || right
+          ? 'Map estimate · ' +
+              (left || 'none shown') +
+              ' before → ' +
+              (right || 'none shown') +
+              ' with plan'
+          : 'No water shown here on either map',
+        true,
+      )
+      return
+    }
     const f =
       layer.after && view.project(p.x, p.y).x > layer.split * view.w ? layer.after : layer.frames
-    const width = (site.nx * site.dx) / f.nx
-    const cell = Math.floor(p.x / width) + Math.floor(p.y / width) * f.nx
-    const depth = displayDepth(f, minute, cell)
-    hint(
-      'Surface water · ' + (depth ? u.d(depth) : 'Below display threshold') + ' · ' + width + ' m grid',
-    )
+    const { width, label } = sample(f)
+    hint('Surface water · ' + (label || 'Below display threshold') + ' · ' + width + ' m grid', true)
   }
   function drawer(expanded: boolean) {
     byId('panel').classList.toggle('expanded', expanded)
@@ -686,6 +731,10 @@ async function start(assets: Assets) {
     }
     if (topic === 'impact') showDialog('How exposure is counted', impactHelp)
     switch (el.id) {
+      case 'depth-change':
+        endTour()
+        setDifference(!layer.difference)
+        break
       case 'play':
         endTour()
         flip()

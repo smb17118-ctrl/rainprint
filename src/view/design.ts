@@ -150,6 +150,7 @@ export function allImpacts(pair: Pair, u: Units) {
   const saved = x && y ? avoided(x.damage, y.damage) : null
   return `<div class="compare-line compare-head"><span>Buildings</span><span>Before</span><span>After</span></div>
  ${thresholds.map((t, i) => compareLine(u.d(t, u.metric ? 1 : 0) + '+', a.kpi.affected[i], b.kpi.affected[i], count)).join('')}
+ <p>Use Highlight changes on the map to compare depths at the current time. Cyan shows less water with the plan. Orange shows more. The map filters small differences between rounded frames. Building counts use full numerical peaks.</p>
  <p>Homes are main residential buildings. Below-grade risk requires a below-grade basement code and deep exterior water. No indoor depth was measured.</p>
  ${
    y?.paired

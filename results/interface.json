@@ -25,6 +25,18 @@
         "48+"
       ]
     },
+    "changeKey": {
+      "thresholdCm": 3,
+      "fullCm": 12,
+      "less": [
+        2672599,
+        12909823
+      ],
+      "more": [
+        15628625,
+        16768386
+      ]
+    },
     "usGallonsPerM3": 264.172052,
     "thresholdsIn": [
       4,

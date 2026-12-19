@@ -433,3 +433,45 @@
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+
+#depth-change {
+  grid-column: 1/-1;
+  justify-self: center;
+  pointer-events: auto;
+  font-size: 11px;
+  min-height: 26px;
+  font-weight: 650;
+  padding: 3px 16px;
+  margin: 3px 0 0;
+  color: var(--accent, #6edbff);
+  border-top: 1px solid var(--border);
+  width: 100%;
+  border-radius: 0 0 8px 8px;
+}
+#depth-change:focus-visible,
+#depth-change:hover,
+.change-mode #depth-change {
+  background: #183d53;
+  color: #f4fcff;
+}
+#comparison #compare-readout {
+  padding-bottom: 0;
+}
+#legend i.difference-key {
+  background: linear-gradient(
+    90deg,
+    #c4fcff 0%,
+    #28c7d7 45%,
+    #24394a 46%,
+    #24394a 54%,
+    #ee7951 55%,
+    #ffdd82 100%
+  );
+}
+@media (max-width: 760px) {
+  #depth-change {
+    font-size: 10.5px;
+    min-height: 26px;
+    margin-top: 1px;
+  }
+}

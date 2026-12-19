@@ -53,6 +53,50 @@ try {
       if (mobile && ((await el('#drawer').getAttribute('aria-expanded')) === 'true') !== state)
         await click('#drawer')
     }
+    const highlight = async () => {
+      await page.waitForSelector('#comparison:visible')
+      await expand(false)
+      assert(await el('#division').isVisible(), 'split view expected')
+      await click('#depth-change')
+      await page.waitForSelector('.difference-key:visible')
+      assert(await el('#division').isHidden())
+      assert.match(await el('#legend').innerText(), /1\.2 in/)
+      assert.equal(await el('#depth-change').innerText(), 'Back to split view')
+      await shot('change')
+      await el('#scene').press('Enter')
+      await page.waitForSelector('#map-hint:visible')
+      assert.match(await el('#map-hint').innerText(), /No water shown here|before → .+ with plan/)
+      if (width === 1440) {
+        await page.mouse.click(452, 447)
+        assert.match(await el('#map-hint').innerText(), /in before → .+ in with plan/)
+      }
+      await click('#units')
+      assert(await el('#map-hint').isHidden())
+      assert.match(await el('#legend').innerText(), /3\.0 cm/)
+      const prior = await el('#scrub').inputValue()
+      await el('#scrub').press('ArrowLeft')
+      assert.notEqual(await el('#scrub').inputValue(), prior)
+      assert(await el('#division').isHidden())
+      await el('#scene').press('Enter')
+      assert.match(await el('#map-hint').innerText(), /No water shown here|before → .+ with plan/)
+      if (width === 1440) {
+        await page.mouse.click(452, 447)
+        assert.match(await el('#map-hint').innerText(), /cm before → .+ cm with plan/)
+      }
+      await shot('change-value')
+      await el('#scrub').press('ArrowRight')
+      await click('#units')
+      await click('#depth-change')
+      assert(await el('#division').isVisible())
+      await click('#depth-change')
+      await click('#tab-trace')
+      assert(await el('#comparison').isHidden())
+      assert.match(await el('#legend').innerText(), /Water depth/)
+      await click('#tab-fix')
+      assert(await el('#division').isVisible())
+      assert((await el('.difference-key').count()) === 0)
+      console.log(width, flat ? 'flat' : 'WebGL', 'change map, time, probe, units, reset')
+    }
     const compare = async (name: string) => {
       await page.waitForSelector('.pair-summary')
       await page.waitForSelector('#comparison:visible')
@@ -79,6 +123,11 @@ try {
       await page.waitForSelector('#app[data-ready]')
       await page.evaluate(() => document.fonts.ready)
       await click('#tab-fix')
+      if (process.argv.includes('--changes')) {
+        await click('#auto-design')
+        await highlight()
+        continue
+      }
       if (full) {
         await page.waitForSelector('#auto-design')
         await shot('home')
@@ -95,6 +144,7 @@ try {
         assert((await page.locator('.step-table tbody tr').count()) > 0)
         await click('#close')
         await click('#auto-design')
+        await highlight()
         await compare('saved')
         for (const key of ['grey', 'starter', 'showcase']) {
           await click('[data-plan=' + key + ']')

@@ -1791,3 +1791,9 @@ dialog::backdrop {
   display: grid;
   place-items: center;
 }
+
+@media (max-width: 1170px) {
+  #map-region:has(#map-hint:not([hidden])) :is(#legend, #scale) {
+    visibility: hidden;
+  }
+}

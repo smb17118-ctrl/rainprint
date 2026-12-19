@@ -14,7 +14,8 @@ Rainprint is a preliminary screening study. It cannot certify safety, predict wh
 - The lidar predates recent works. Grid cells cannot preserve every doorstep, curb, driveway, tree pit or gap. The 183rd Street underpass needed explicit conditioning. Check the [terrain decisions](DECISIONS.md) before interpreting its results. The domain includes the mapped surface basin. Subsurface connections can cross that boundary.
 - Sewer capacity is a simplified loss. The initial replay has no pipe-by-pipe geometry, invert levels, tide, backwater or reverse flow. A pooled cap cannot demonstrate that an actual line has spare capacity. A catch basin in a database may be clogged or disconnected.
 - Rain on a raised roof flows over its raster edge. A real downspout can discharge to a different yard or directly to a pipe. Land cover, existing stormwater assets and perviousness are approximations.
-- Curves and statistics use solver outputs. Display frames store centimetres, omit films below 15 mm and interpolate in space and time. Small isolated patches may come and go on the display.
+- The map stores depths in whole centimetres, omits films below 15 mm and clips values above 2.55 m. It interpolates between saved times. The WebGL view also smooths between cells. The map probe reads the containing cell. The gauge readout uses the simulated street low point with a sensor offset, so it can differ from a nearby probe.
+- **Highlight changes** subtracts these rounded maps at the same time. Cyan indicates a reduction with the plan and orange an increase. Changes below 3 cm are hidden. Colors saturate at 12 cm. A blank patch can mean a change too small to show, clipping, or a difference at another time. Use the paired building counts for threshold decisions. They use the unrounded simulated peaks.
 
 ## People and interventions
 

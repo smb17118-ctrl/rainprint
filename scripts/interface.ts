@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { json, folder } from './local-site.ts'
 import { tour } from '../src/view/tour.ts'
 import { gates } from '../src/view/shell.ts'
+import { changeKey } from '../src/view/depth-change.ts'
 import { depthKey, usGallonsPerM3 } from '../src/view/format.ts'
 import { candidates, tolerances, mainIds, controlIds } from '../src/model/protocol.ts'
 import { INCH, designStorms } from '../src/model/hydrology.ts'
@@ -89,6 +90,7 @@ export function interfaceRecord() {
       tourSeconds: tour.at(-1)!.end,
       chapters: tour.length,
       depthKey,
+      changeKey,
       usGallonsPerM3,
       thresholdsIn: P.thresholds.value,
       pageCount: sheets.length,

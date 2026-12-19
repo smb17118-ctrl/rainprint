@@ -1,9 +1,11 @@
 import * as T from 'three'
+import { changeKey } from './depth-change.ts'
 import { brackets, type Frames } from '../model/frames.ts'
 import type { Footprint, Grid } from '../model/site.ts'
 import { elevation, type Painter, type MapAssets, type View } from './map.ts'
 
 const tileMeters = 256
+const vec = (rgb: number) => [16, 8, 0].map((i) => (((rgb >> i) & 255) / 255).toFixed(7)).join(',')
 const vertex = `
   varying vec2 coord;
   varying vec3 world;
@@ -45,7 +47,14 @@ const fragment = `
   varying vec3 shade;
   uniform sampler2D city,lastFrame,currentFrame,planLast,planCurrent,overlay;
   uniform bool hasPlan;
+  uniform bool difference;
   uniform float blendTime,planTime,split,clock;
+  vec3 differenceColor(float deltaCm,vec3 neutral){
+ float magnitude=abs(deltaCm);
+ if(magnitude+1e-5 < ${changeKey.thresholdCm}.0)return neutral;
+ float t=clamp((magnitude-${changeKey.thresholdCm}.0)/${changeKey.fullCm - changeKey.thresholdCm}.0,0.,1.);
+ return deltaCm<0.?mix(vec3(${vec(changeKey.less[0])}),vec3(${vec(changeKey.less[1])}),t):mix(vec3(${vec(changeKey.more[0])}),vec3(${vec(changeKey.more[1])}),t);
+}
   uniform vec2 focus;
   uniform float scale;
   float hash(vec2 p){return fract(sin(dot(p,vec2(47.5,67.3)))*21093.7);}
@@ -75,6 +84,11 @@ const fragment = `
       float edge=smoothstep(.025,.047,h)*(1.-smoothstep(.047,.088,h));
       wet+=edge*vec3(.015,.075,.108);
       col=mix(col,wet,opacity);
+      if(difference){
+        float existing=mix(texture2D(lastFrame,coord).r,texture2D(currentFrame,coord).r,blendTime)*2.55;
+        vec3 neutral=mix(land.rgb*.79,vec3(.085,.157,.217),smoothstep(.012,.12,max(h,existing)));
+        col=differenceColor((h-existing)*100.,neutral);
+      }
       col+=vec3(.012,.017,.02)*hash(floor(world.xz*3.));
     #else
       col=shade;
@@ -84,7 +98,7 @@ const fragment = `
       col+=vec3(0.,.042,.09)*smoothstep(0.,.16,depth);
     #endif
     if(edits.r>0.)col=mix(col,vec3(1.,.55,.115),edits.r*.88);
-    if(edits.g>0.&&(!hasPlan||sceneX>split)) col=edits.g>.7?mix(col,vec3(.04,1.,.40),.94):mix(col,vec3(.22,.87,.66),.48);
+    if(!difference&&edits.g>0.&&(!hasPlan||sceneX>split)) col=edits.g>.7?mix(col,vec3(.04,1.,.40),.94):mix(col,vec3(.22,.87,.66),.48);
     float r=length((world.xz-focus)*scale);
     float distanceFog=smoothstep(.18,.88,r);
     float upper=smoothstep(.28,1.15,viewport.y);
@@ -297,6 +311,7 @@ export function createScene(
     planTime: { value: 0 },
     split: { value: 1 },
     hasPlan: { value: false },
+    difference: { value: false },
   }
   const groundMat = new T.ShaderMaterial({
     vertexShader: vertex,
@@ -372,7 +387,8 @@ export function createScene(
       uniforms.planLast.value = plan.low
       uniforms.planCurrent.value = plan.high
       uniforms.hasPlan.value = !!l.after
-      uniforms.split.value = l.split
+      uniforms.difference.value = l.difference
+      uniforms.split.value = l.difference ? -1 : l.split
       if (revision !== l.revision) {
         for (let i = 0; i < nx * ny; i++) {
           overlays[2 * i] = l.heat[i]
