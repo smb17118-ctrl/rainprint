@@ -106,6 +106,11 @@ try {
       console.log(width, flat ? 'flat' : 'WebGL', 'change map, time, probe, units, reset')
     }
     const compareBudgets = async () => {
+      const current = el('.budget-choice')
+      await current.waitFor()
+      assert.equal(await current.getAttribute('data-sensor'), '0')
+      assert.match(await current.innerText(), /Baseline peak [\d.]+ in/)
+      await shot('choice')
       const box = el('.budget-study')
       await box.waitFor()
       await click('.budget-study summary')

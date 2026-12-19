@@ -1,10 +1,11 @@
 import { INCH } from '../src/model/hydrology.ts'
-import { budgetRows } from '../src/model/budget-rows.ts'
+import { budgetRows, lowerOption } from '../src/model/budget-rows.ts'
 import { budgetPlot } from '../src/view/budget-plot.ts'
 import { distribution } from '../src/view/distribution.ts'
 import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { json } from './local-site.ts'
+import { json, folder } from './local-site.ts'
+import type { Site } from '../src/model/site.ts'
 import { readPlans } from './optimize.ts'
 import { type ComparisonSet } from '../src/model/portfolios.ts'
 import { type exhaustive } from '../src/model/optimize.ts'
@@ -198,6 +199,27 @@ function equalSection(suite: Suite) {
   const a = option('showcase'),
     b = option('grey')
   if (Math.abs(a.capital[1] - b.capital[1]) > 0.01) throw Error('Capital budgets differ')
+  const sensor = json<Site>(folder + 'site.json').sensors[0].name
+  const inches = (h: number) => fmt(h / INCH, 2)
+  const outcomes = matched.map((m) => {
+    const record = (key: string) => suite.models.find((r) => r.storm === m.id && r.plan === key)!
+    const base = record('base'),
+      surface = record('showcase'),
+      sewer = record('grey')
+    const a = base.deepest[0],
+      b = surface.deepest[0],
+      c = sewer.deepest[0]
+    return [
+      m.id,
+      lowerOption(base.kpi.harmful, surface.kpi.harmful, sewer.kpi.harmful, (h) =>
+        fmt(base.kpi.harmful - h),
+      ),
+      lowerOption(a, b, c, inches),
+      inches(a),
+      inches(b),
+      inches(c),
+    ]
+  })
   return `## What changes at equal capital cost?
 
 The surface and roof plan and the sewer option each cost **${shortMoney(a.capital[1])}** at the middle unit prices. Their annual maintenance allowances are ${money(a.maintenance[1])} and ${money(b.maintenance[1])}, respectively. The sewer alternative assumes the trunk can take the added flow. The surface plan adds ${fmt(a.vegetated, 0)} m² of planting. Cooling and water quality benefits remain unpriced.
@@ -205,6 +227,12 @@ The surface and roof plan and the sewer option each cost **${shortMoney(a.capita
 ![Volume removed from peak exposure by the two equal-cost options](media/at-equal-cost.svg)
 
 Each pair uses one rainfall input and the same baseline at ${matched[0].dx} m. The upper bar shows the surface and roof plan. The lower bar shows the sewer. Larger positive values indicate less deep water beside buildings. Negative numbers indicate more. The May storm guided the layout. All other storms use those sites unchanged. A small difference can reverse with another inlet assumption, grid or rainfall field. These events have no assigned annual probabilities.
+
+### Does the preferred plan depend on where we measure?
+
+The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **${sensor}**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. These are simulated alternatives. A small margin has no established statistical significance.
+
+${table(['Storm', 'Less deep water overall', 'Lower sensor peak', 'Existing in', 'Surface in', 'Sewer in'], outcomes)}
 
 `
 }

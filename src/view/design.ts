@@ -1,4 +1,4 @@
-import { budgetRows } from '../model/budget-rows.ts'
+import { budgetRows, lowerOption } from '../model/budget-rows.ts'
 import { budgetPlot } from './budget-plot.ts'
 import { distribution } from './distribution.ts'
 import { icon, esc } from './icons.ts'
@@ -213,6 +213,8 @@ export function designComparison(
   id: string,
   title: string,
   u: Units,
+  k: number,
+  sensor: string,
 ) {
   const { plans, placements: r } = data
   const option = (name: Key) => plans.options.find((o) => o.id === name)!
@@ -223,6 +225,7 @@ export function designComparison(
     surface = pick('showcase'),
     pipe = pick('grey')
   const volume = (v: number) => (v < 0 ? '−' + u.v(-v) : u.v(v))
+  const depth = (h: number) => u.d(h, 2)
   const matched = suite ? budgetRows(suite) : []
   const study = matched.length
     ? `<details class="budget-study">
@@ -236,9 +239,20 @@ export function designComparison(
   const equal =
     base && surface && pipe
       ? `<h3>${esc(title)} · ${base.dx} m check</h3>
- <p>The same ${shortMoney(a.cost.capital[1])} buys different changes. Positive values mean lower exposure. The sewer upgrade assumes spare capacity downstream.</p>
+ <p>Compare two ${shortMoney(a.cost.capital[1])} plans. Positive savings mean less water or damage. The sewer upgrade assumes spare capacity downstream.</p>
+ <div class="budget-choice" data-sensor="${k}">
+ ${row(
+   'Less deep water beside buildings',
+   lowerOption(base.kpi.harmful, surface.kpi.harmful, pipe.kpi.harmful, (x) =>
+     u.v(base.kpi.harmful - x),
+   ),
+ )}
+ ${row('Lower peak at the sensor', lowerOption(base.deepest[k], surface.deepest[k], pipe.deepest[k], depth))}
+ <p>${esc(sensor)} · Baseline peak ${depth(base.deepest[k])}. Small differences may reverse with better data.</p>
+ </div>
  <div class="compare-line compare-head"><span>At equal cost</span><span>Surface</span><span>Sewer</span></div>
  ${compareLine('Water avoided', base.kpi.harmful - surface.kpi.harmful, base.kpi.harmful - pipe.kpi.harmful, volume, false)}
+ ${compareLine('Sensor peak', surface.deepest[k], pipe.deepest[k], depth, false)}
  ${compareLine('Fewer at risk¹', base.kpi.residential - surface.kpi.residential, base.kpi.residential - pipe.kpi.residential, count, false)}
  ${compareLine('Loss avoided', avoided(base.impact.damage, surface.impact.damage)[1], avoided(base.impact.damage, pipe.impact.damage)[1], signedMoney, false)}
  ${compareLine('Annual care', a.cost.maintenance[1], b.cost.maintenance[1], shortMoney, false)}

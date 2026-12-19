@@ -32,3 +32,18 @@ export function budgetRows(suite: Suite): BudgetRow[] {
     }
   return rows
 }
+
+// Distinguish a lower value from a genuine improvement on existing conditions.
+// A rounded tie must remain a tie at the precision shown to the reader.
+export function lowerOption(
+  base: number,
+  surface: number,
+  sewer: number,
+  format: (v: number) => string,
+) {
+  if (![base, surface, sewer].every(Number.isFinite)) throw Error('Invalid matched outcome')
+  const best = Math.min(surface, sewer)
+  if (best >= base || format(best) === format(base)) return 'Neither'
+  if (format(surface) === format(sewer)) return 'Tie'
+  return surface < sewer ? 'Surface' : 'Sewer'
+}

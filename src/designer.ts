@@ -395,7 +395,7 @@ export class Designer {
       return
     }
     const modal = this.ui.dialog
-    const { storm } = this.ui.state()
+    const { storm, k } = this.ui.state()
     switch (el.id) {
       case 'end-pair':
         this.select(this.page)
@@ -432,7 +432,15 @@ export class Designer {
       case 'compare-design':
         modal(
           'What the budget buys',
-          designComparison(this.loaded!, this.assets.suite, storm.id, dateName(storm), this.u),
+          designComparison(
+            this.loaded!,
+            this.assets.suite,
+            storm.id,
+            dateName(storm),
+            this.u,
+            k,
+            this.assets.site.sensors[k].name,
+          ),
         )
         break
       case 'quick-details':

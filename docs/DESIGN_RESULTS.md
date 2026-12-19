@@ -76,6 +76,16 @@ The surface and roof plan and the sewer option each cost **$6M** at the middle u
 
 Each pair uses one rainfall input and the same baseline at 4 m. The upper bar shows the surface and roof plan. The lower bar shows the sewer. Larger positive values indicate less deep water beside buildings. Negative numbers indicate more. The May storm guided the layout. All other storms use those sites unchanged. A small difference can reverse with another inlet assumption, grid or rainfall field. These events have no assigned annual probabilities.
 
+### Does the preferred plan depend on where we measure?
+
+The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **183rd St / 90th Ave**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. These are simulated alternatives. A small margin has no established statistical significance.
+
+| Storm | Less deep water overall | Lower sensor peak | Existing in | Surface in | Sewer in |
+| --- | --- | --- | --- | --- | --- |
+| 2026-05-20 | Surface | Sewer | 36.73 | 34.99 | 33.56 |
+| limited | Surface | Sewer | 9.19 | 6.97 | 5.94 |
+| moderate | Surface | Sewer | 26.39 | 23.96 | 22.23 |
+
 ## Performance by storm
 
 The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here. This interim table includes the completed comparisons only.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { json } from '../scripts/local-site.ts'
 import type { Suite } from '../src/model/summary.ts'
-import { budgetRows } from '../src/model/budget-rows.ts'
+import { budgetRows, lowerOption } from '../src/model/budget-rows.ts'
 import { budgetPlot } from '../src/view/budget-plot.ts'
 import { equalFigure } from '../scripts/design-report.ts'
 
@@ -49,4 +49,15 @@ test('Equal-cost chart keeps the sign of an adverse result and handles no differ
   assert.equal(rectangles[0][2], rectangles[1][2])
   assert(!/NaN|Infinity|−0\.0/.test(budgetPlot([{ ...row, surface: 0, sewer: 0 }], true)))
   assert.equal(budgetPlot([], false), '')
+})
+
+test('compare against baseline before ranking an apparent improvement', () => {
+  const round = (v: number) => v.toFixed(1)
+  assert.equal(lowerOption(5, 4, 6, round), 'Surface')
+  assert.equal(lowerOption(5, 4, 3, round), 'Sewer')
+  assert.equal(lowerOption(5, 4.02, 4.04, round), 'Tie')
+  assert.equal(lowerOption(5, 4.98, 6, round), 'Neither')
+  assert.equal(lowerOption(5, 5, 6, round), 'Neither')
+  assert.equal(lowerOption(5, 7, 6, round), 'Neither')
+  assert.throws(() => lowerOption(5, NaN, 6, round), /Invalid matched/)
 })
