@@ -444,8 +444,8 @@
     "smallSites": 6,
     "reductionVsMeanPercent": 62.858564189605445,
     "plans": 3,
-    "publishedRuns": 35,
-    "complete": false
+    "publishedRuns": 40,
+    "complete": true
   },
   "may": {
     "initial": 24867.32735282031,

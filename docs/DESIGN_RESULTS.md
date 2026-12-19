@@ -83,8 +83,10 @@ The first comparison uses the peak volume beside buildings across the study area
 | Storm | Less deep water overall | Lower sensor peak | FloodNet in | Baseline in | Surface in | Sewer in |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-05-20 | Surface | Sewer | 46.14 | 36.73 | 34.99 | 33.56 |
+| 2025-10-30 | Surface | Sewer | 11.61 | 9.41 | 7.48 | 5.46 |
 | 2026-08-20 | Surface | Sewer | 24.06 | 27.45 | 24.77 | 22.71 |
 | 2026-11-12 | Surface | Neither | 7.28 | 0.00 | 0.00 | 0.00 |
+| 2026-08-23 | Surface | Neither | — | 0.00 | 0.00 | 0.00 |
 | 2026-09-27 | Neither | Neither | 0.67 | 0.00 | 0.00 | 0.00 |
 | limited | Surface | Sewer | — | 9.19 | 6.97 | 5.94 |
 | moderate | Surface | Sewer | — | 26.39 | 23.96 | 22.23 |
@@ -98,8 +100,10 @@ The original score compares the largest simultaneous volume of deep water beside
 | Storm | Duration, min | Base peak, min | Still present at end | Surface cut, m³·h | Sewer cut, m³·h | Lower peak | Less over time |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-05-20 | 240 | 119 | 85.6% | 979.9 | 614.4 | Surface | Surface |
+| 2025-10-30 | 300 | 152 | 96.7% | 924.2 | 149.3 | Surface | Surface |
 | 2026-08-20 | 240 | 239 | 100.0% | 789.2 | 366.8 | Surface | Surface |
 | 2026-11-12 | 720 | 529 | 95.4% | 2,431.7 | 2.4 | Surface | Surface |
+| 2026-08-23 | 180 | 113 | 98.0% | 287.3 | 0.0 | Surface | Surface |
 | 2026-09-27 | 240 | 240 | 100.0% | 0.0 | 0.0 | Neither | Neither |
 | limited | 60 | 60 | 100.0% | 131.6 | 9.4 | Surface | Surface |
 | moderate | 60 | 60 | 100.0% | 190.3 | 56.3 | Surface | Surface |
@@ -128,13 +132,18 @@ The end fraction divides the final baseline volume by its maximum. A peak in the
 | ida | Starter portfolio | 60 | 60 | 328.8 | 328.8 | 328.8 | 165.5 | — |
 | ida | Surface & roof plan | 60 | 60 | 654.3 | 654.3 | 654.3 | 292.2 | — |
 | ida | Sewer upgrade | 60 | 60 | 789.8 | 789.8 | 789.8 | 206.8 | — |
+| 2025-10-30 | Starter portfolio | 152 | 152 | 214.5 | 214.5 | 214.5 | 680.7 | — |
 | 2025-10-30 | Surface & roof plan | 152 | 154 | 316.8 | 322.5 | 311.1 | 924.2 | — |
+| 2025-10-30 | Sewer upgrade | 152 | 154 | 100.4 | 122.1 | 94.7 | 149.3 | — |
 | 2026-08-20 | Starter portfolio | 239 | 239 | 137.9 | 137.9 | 137.9 | 480.0 | — |
 | 2026-08-20 | Surface & roof plan | 239 | 239 | 191.4 | 191.4 | 191.4 | 789.2 | — |
 | 2026-08-20 | Sewer upgrade | 239 | 239 | 10.7 | 10.7 | 10.7 | 366.8 | — |
 | 2026-11-12 | Starter portfolio | 529 | 529 | 242.3 | 242.3 | 242.3 | 1,847.5 | — |
 | 2026-11-12 | Surface & roof plan | 529 | 529 | 316.9 | 316.9 | 316.9 | 2,431.7 | — |
 | 2026-11-12 | Sewer upgrade | 529 | 529 | 0.2 | 0.2 | 0.2 | 2.4 | 4.7 at 432 |
+| 2026-08-23 | Starter portfolio | 113 | 110 | 121.7 | 130.0 | 119.8 | 203.8 | — |
+| 2026-08-23 | Surface & roof plan | 113 | 109 | 179.6 | 183.9 | 178.8 | 287.3 | — |
+| 2026-08-23 | Sewer upgrade | 113 | 113 | 0.0 | 0.0 | 0.0 | 0.0 | — |
 | 2026-09-27 | Starter portfolio | 240 | 240 | 0.0 | 0.0 | 0.0 | 0.0 | — |
 | 2026-09-27 | Surface & roof plan | 240 | 240 | 0.0 | 0.0 | 0.0 | 0.0 | — |
 | 2026-09-27 | Sewer upgrade | 240 | 240 | 0.0 | 0.0 | 0.0 | 0.0 | — |
@@ -160,8 +169,10 @@ For each price case the pair shows **surface / sewer**, measured in cubic meters
 | Storm | Low | Middle | High | Equal-value capital ratio |
 | --- | --- | --- | --- | --- |
 | 2026-05-20 | 167.60 / 229.50 | 88.88 / 85.40 | 47.30 / 50.03 | 1.041 |
+| 2025-10-30 | 99.58 / 44.96 | 52.81 / 16.73 | 28.11 / 9.80 | 3.156 |
 | 2026-08-20 | 60.16 / 4.78 | 31.90 / 1.78 | 16.98 / 1.04 | 17.933 |
 | 2026-11-12 | 99.60 / 0.08 | 52.82 / 0.03 | 28.11 / 0.02 | 1,712.055 |
+| 2026-08-23 | 56.44 / 0.00 | 29.93 / 0.00 | 15.93 / 0.00 | — |
 | 2026-09-27 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | — |
 | limited | 101.63 / 24.90 | 53.90 / 9.27 | 28.69 / 5.43 | 5.817 |
 | moderate | 181.38 / 177.37 | 96.18 / 66.00 | 51.19 / 38.66 | 1.457 |
@@ -181,8 +192,10 @@ The **$2M starter plan** is part of the **$6M surface and roof plan**. Every sta
 | moderate | 330.6 | 246.5 | 577.1 | 165.3 | 61.6 |
 | extreme | 308.3 | 285.7 | 594.1 | 154.2 | 71.4 |
 | ida | 328.8 | 325.5 | 654.3 | 164.4 | 81.4 |
+| 2025-10-30 | 214.5 | 102.3 | 316.8 | 107.3 | 25.6 |
 | 2026-08-20 | 137.9 | 53.5 | 191.4 | 69.0 | 13.4 |
 | 2026-11-12 | 242.3 | 74.6 | 316.9 | 121.2 | 18.6 |
+| 2026-08-23 | 121.7 | 57.9 | 179.6 | 60.8 | 14.5 |
 | 2026-09-27 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
 The first difference compares the starter with the baseline. The second compares the larger plan with the starter still in place. Both use the peak volume of deep water beside buildings at each run’s own worst minute. The full reduction equals the sum before rounding. Negative numbers mean an increase. All three layouts use independent hydraulic runs.
@@ -207,7 +220,7 @@ Start by checking overflow routes, roof structure, utility clearances and mainte
 
 ## Performance by storm
 
-Date keys refer to [UTC window starts](VALIDATION.md#event-windows). The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here. This interim table includes the completed comparisons only.
+Date keys refer to [UTC window starts](VALIDATION.md#event-windows). The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.
 
 | Event | Plan | Base m³ | Plan m³ | Saved m³ | Residential | Below grade | Loss avoided |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -226,13 +239,18 @@ Date keys refer to [UTC window starts](VALIDATION.md#event-windows). The [same f
 | ida | Starter portfolio | 60,665.0 | 60,336.2 | 328.8 | 3437 → 3433 | 2815 → 2812 | $460,700 |
 | ida | Surface & roof plan | 60,665.0 | 60,010.7 | 654.3 | 3437 → 3428 | 2815 → 2809 | $906,132 |
 | ida | Sewer upgrade | 60,665.0 | 59,875.2 | 789.8 | 3437 → 3425 | 2815 → 2807 | $1,528,830 |
+| 2025-10-30 | Starter portfolio | 15,889.6 | 15,675.1 | 214.5 | 1360 → 1353 | 980 → 977 | $1,047,330 |
 | 2025-10-30 | Surface & roof plan | 15,889.6 | 15,572.7 | 316.8 | 1360 → 1350 | 980 → 975 | $1,840,280 |
+| 2025-10-30 | Sewer upgrade | 15,889.6 | 15,789.2 | 100.4 | 1360 → 1357 | 980 → 978 | $577,312 |
 | 2026-08-20 | Starter portfolio | 26,117.2 | 25,979.3 | 137.9 | 2215 → 2213 | 1716 → 1714 | $795,370 |
 | 2026-08-20 | Surface & roof plan | 26,117.2 | 25,925.8 | 191.4 | 2215 → 2205 | 1716 → 1707 | $1,466,269 |
 | 2026-08-20 | Sewer upgrade | 26,117.2 | 26,106.5 | 10.7 | 2215 → 2204 | 1716 → 1705 | $967,782 |
 | 2026-11-12 | Starter portfolio | 19,500.1 | 19,257.8 | 242.3 | 1687 → 1682 | 1265 → 1262 | $1,212,342 |
 | 2026-11-12 | Surface & roof plan | 19,500.1 | 19,183.2 | 316.9 | 1687 → 1680 | 1265 → 1261 | $1,844,852 |
 | 2026-11-12 | Sewer upgrade | 19,500.1 | 19,499.9 | 0.2 | 1687 → 1687 | 1265 → 1265 | $35,944 |
+| 2026-08-23 | Starter portfolio | 7,405.1 | 7,283.4 | 121.7 | 681 → 679 | 431 → 430 | $1,003,679 |
+| 2026-08-23 | Surface & roof plan | 7,405.1 | 7,225.5 | 179.6 | 681 → 677 | 431 → 429 | $1,744,162 |
+| 2026-08-23 | Sewer upgrade | 7,405.1 | 7,405.1 | 0.0 | 681 → 681 | 431 → 431 | $0 |
 | 2026-09-27 | Starter portfolio | 19.8 | 19.8 | 0.0 | 2 → 2 | 1 → 1 | $674,453 |
 | 2026-09-27 | Surface & roof plan | 19.8 | 19.8 | 0.0 | 2 → 2 | 1 → 1 | $1,130,496 |
 | 2026-09-27 | Sewer upgrade | 19.8 | 19.8 | 0.0 | 2 → 2 | 1 → 1 | $0 |
@@ -258,13 +276,18 @@ A net decrease can hide a new exposure elsewhere. We matched each main residenti
 | ida | Starter portfolio | 4 | 0 | 3433 | 2.1 | 3 | 0 |
 | ida | Surface & roof plan | 9 | 0 | 3428 | 6.5 | 6 | 0 |
 | ida | Sewer upgrade | 12 | 0 | 3425 | 6.8 | 8 | 0 |
+| 2025-10-30 | Starter portfolio | 7 | 0 | 1353 | 1.4 | 3 | 0 |
 | 2025-10-30 | Surface & roof plan | 10 | 0 | 1350 | 3.4 | 5 | 0 |
+| 2025-10-30 | Sewer upgrade | 3 | 0 | 1357 | 5.5 | 2 | 0 |
 | 2026-08-20 | Starter portfolio | 2 | 0 | 2213 | 11.3 | 2 | 0 |
 | 2026-08-20 | Surface & roof plan | 10 | 0 | 2205 | 6.8 | 9 | 0 |
 | 2026-08-20 | Sewer upgrade | 11 | 0 | 2204 | 5.6 | 11 | 0 |
 | 2026-11-12 | Starter portfolio | 5 | 0 | 1682 | 13.2 | 3 | 0 |
 | 2026-11-12 | Surface & roof plan | 7 | 0 | 1680 | 14.3 | 4 | 0 |
 | 2026-11-12 | Sewer upgrade | 0 | 0 | 1687 | — | 0 | 0 |
+| 2026-08-23 | Starter portfolio | 2 | 0 | 679 | 7.7 | 1 | 0 |
+| 2026-08-23 | Surface & roof plan | 4 | 0 | 677 | 7.7 | 2 | 0 |
+| 2026-08-23 | Sewer upgrade | 0 | 0 | 681 | — | 0 | 0 |
 | 2026-09-27 | Starter portfolio | 0 | 0 | 2 | — | 0 | 0 |
 | 2026-09-27 | Surface & roof plan | 0 | 0 | 2 | — | 0 | 0 |
 | 2026-09-27 | Sewer upgrade | 0 | 0 | 2 | — | 0 | 0 |
@@ -292,13 +315,18 @@ Each column counts **lower / higher** modeled peaks outside main residential bui
 | ida | Starter portfolio | 67 / 0 | 44 / 0 | 4 / 0 | 41 / 0 |
 | ida | Surface & roof plan | 168 / 0 | 47 / 0 | 45 / 0 | 43 / 0 |
 | ida | Sewer upgrade | 151 / 0 | 115 / 0 | 39 / 0 | 101 / 0 |
+| 2025-10-30 | Starter portfolio | 36 / 0 | 14 / 0 | 13 / 0 | 12 / 0 |
 | 2025-10-30 | Surface & roof plan | 50 / 0 | 28 / 0 | 15 / 0 | 19 / 0 |
+| 2025-10-30 | Sewer upgrade | 37 / 0 | 15 / 0 | 9 / 0 | 8 / 0 |
 | 2026-08-20 | Starter portfolio | 56 / 0 | 25 / 0 | 7 / 0 | 21 / 0 |
 | 2026-08-20 | Surface & roof plan | 98 / 0 | 71 / 0 | 35 / 0 | 49 / 0 |
 | 2026-08-20 | Sewer upgrade | 74 / 0 | 59 / 0 | 56 / 0 | 36 / 0 |
 | 2026-11-12 | Starter portfolio | 33 / 0 | 14 / 0 | 13 / 0 | 12 / 0 |
 | 2026-11-12 | Surface & roof plan | 46 / 0 | 19 / 0 | 16 / 0 | 15 / 0 |
 | 2026-11-12 | Sewer upgrade | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-08-23 | Starter portfolio | 23 / 0 | 13 / 0 | 10 / 0 | 7 / 0 |
+| 2026-08-23 | Surface & roof plan | 30 / 0 | 18 / 0 | 14 / 0 | 10 / 0 |
+| 2026-08-23 | Sewer upgrade | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 | 2026-09-27 | Starter portfolio | 10 / 0 | 6 / 0 | 3 / 0 | 0 / 0 |
 | 2026-09-27 | Surface & roof plan | 15 / 0 | 8 / 0 | 5 / 0 | 0 / 0 |
 | 2026-09-27 | Sewer upgrade | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
@@ -326,13 +354,18 @@ At a hypothetical **4 inch opening**, the published [damage curve](ECONOMICS.md#
 | ida | Starter portfolio | $460,700 | $53,061 | $407,640 | — |
 | ida | Surface & roof plan | $906,132 | $53,061 | $853,072 | — |
 | ida | Sewer upgrade | $1,528,830 | $56,663 | $1,472,167 | — |
+| 2025-10-30 | Starter portfolio | $1,047,330 | $42,579 | $1,004,750 | — |
 | 2025-10-30 | Surface & roof plan | $1,840,280 | $132,979 | $1,707,302 | — |
+| 2025-10-30 | Sewer upgrade | $577,312 | $183,747 | $393,565 | — |
 | 2026-08-20 | Starter portfolio | $795,370 | $62,231 | $733,139 | — |
 | 2026-08-20 | Surface & roof plan | $1,466,269 | $137,892 | $1,328,377 | — |
 | 2026-08-20 | Sewer upgrade | $967,782 | $243,000 | $724,782 | — |
 | 2026-11-12 | Starter portfolio | $1,212,342 | $42,757 | $1,169,585 | — |
 | 2026-11-12 | Surface & roof plan | $1,844,852 | $42,757 | $1,802,096 | — |
 | 2026-11-12 | Sewer upgrade | $35,944 | $26,635 | $9,309 | Yes |
+| 2026-08-23 | Starter portfolio | $1,003,679 | $82,866 | $920,813 | — |
+| 2026-08-23 | Surface & roof plan | $1,744,162 | $163,440 | $1,580,723 | — |
+| 2026-08-23 | Sewer upgrade | $0 | $0 | $0 | — |
 | 2026-09-27 | Starter portfolio | $674,453 | $551,702 | $122,751 | Yes |
 | 2026-09-27 | Surface & roof plan | $1,130,496 | $969,635 | $160,861 | Yes |
 | 2026-09-27 | Sewer upgrade | $0 | $0 | $0 | — |
