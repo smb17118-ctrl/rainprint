@@ -275,6 +275,16 @@
       "format": "as written",
       "value": "50"
     },
+    "copy.mayDay": {
+      "source": "results/interface.json#/dates/featured",
+      "format": "token 2",
+      "value": "20"
+    },
+    "copy.mayYear": {
+      "source": "results/interface.json#/dates/featured",
+      "format": "token 0",
+      "value": "2026"
+    },
     "copy.street": {
       "source": "results/interface.json#/configuration/sites/0",
       "format": "token 0",
@@ -290,15 +300,250 @@
       "format": "fixed 2",
       "value": "46.14"
     },
-    "copy.mayDay": {
-      "source": "results/interface.json#/dates/featured",
-      "format": "token 2",
-      "value": "20"
+    "copy.mayHeld": {
+      "source": "results/interface.json#/study/mayHeldIn",
+      "format": "fixed 2",
+      "value": "36.73"
     },
-    "copy.mayYear": {
-      "source": "results/interface.json#/dates/featured",
+    "copy.tour": {
+      "source": "results/interface.json#/configuration/tourSeconds",
+      "format": "as written",
+      "value": "60"
+    },
+    "copy.areaShare": {
+      "source": "results/trace-2026-05-20.json#/half/area",
+      "format": "percent 1",
+      "value": "18.9"
+    },
+    "copy.waterShare": {
+      "source": "results/trace-2026-05-20.json#/half/amount",
+      "format": "percent 1",
+      "value": "50.6"
+    },
+    "copy.threshold": {
+      "source": "results/interface.json#/configuration/thresholdsIn/1",
+      "format": "as written",
+      "value": "12"
+    },
+    "copy.starterBudget": {
+      "source": "results/optimizer.json#/options/0/cost/capital/1",
+      "format": "dollars in millions",
+      "value": "2"
+    },
+    "copy.experimentalBudget": {
+      "source": "results/optimizer.json#/options/1/cost/capital/1",
+      "format": "dollars in millions",
+      "value": "6"
+    },
+    "copy.screen": {
+      "source": "results/optimizer.json#/dx",
+      "format": "as written",
+      "value": "32"
+    },
+    "copy.beaten": {
+      "source": "results/placements.json#/result/beaten",
+      "format": "as written",
+      "value": "189"
+    },
+    "copy.placementCount": {
+      "source": "results/placements.json#/result/count",
+      "format": "as written",
+      "value": "200"
+    },
+    "copy.sheets": {
+      "source": "results/interface.json#/configuration/pageCount",
+      "format": "as written",
+      "value": "5"
+    },
+    "copy.depthHits": {
+      "source": "results/validation.json#/held/pooled/depthHits",
+      "format": "as written",
+      "value": "8"
+    },
+    "copy.profiles": {
+      "source": "results/validation.json#/held/pooled/count",
+      "format": "as written",
+      "value": "15"
+    },
+    "copy.peakTolerance": {
+      "source": "results/interface.json#/study/tolerances/depthPct",
+      "format": "as written",
+      "value": "30"
+    },
+    "copy.target": {
+      "source": "results/interface.json#/study/tolerances/minimumPct",
+      "format": "as written",
+      "value": "60"
+    },
+    "copy.timeHits": {
+      "source": "results/validation.json#/held/pooled/timeHits",
+      "format": "as written",
+      "value": "12"
+    },
+    "copy.timeTolerance": {
+      "source": "results/interface.json#/study/tolerances/timeMin",
+      "format": "as written",
+      "value": "15"
+    },
+    "copy.calDepthHits": {
+      "source": "results/validation.json#/calibration/pooled/depthHits",
+      "format": "as written",
+      "value": "8"
+    },
+    "copy.passed": {
+      "source": "results/interface.json#/checks/passed",
+      "format": "as written",
+      "value": "10"
+    },
+    "copy.testCount": {
+      "source": "results/interface.json#/checks/count",
+      "format": "as written",
+      "value": "10"
+    },
+    "copy.p1": {
+      "source": "results/tagging.json#/r2",
+      "format": "fixed 5",
+      "value": "0.99997"
+    },
+    "copy.tooLow": {
+      "source": "results/peak-check.json#/pooled/below",
+      "format": "as written",
+      "value": "13"
+    },
+    "copy.medianCloser": {
+      "source": "results/peak-check.json#/pooled/closer",
+      "format": "as written",
+      "value": "13"
+    },
+    "copy.grids": {
+      "source": "results/interface.json#/study/candidates",
+      "format": "as written",
+      "value": "16"
+    },
+    "copy.training": {
+      "source": "results/interface.json#/study/trainingStorms",
+      "format": "as written",
+      "value": "3"
+    },
+    "copy.folds": {
+      "source": "results/interface.json#/study/folds",
+      "format": "as written",
+      "value": "4"
+    },
+    "copy.searchGrid": {
+      "source": "results/gpu.json#/dx",
+      "format": "as written",
+      "value": "16"
+    },
+    "copy.ref": {
+      "source": "results/domain.json#/dx",
+      "format": "as written",
+      "value": "4"
+    },
+    "copy.cpu": {
+      "source": "results/interface.json#/configuration/cpuPrecision",
       "format": "token 0",
-      "value": "2026"
+      "value": "64"
+    },
+    "copy.roofArea": {
+      "source": "results/optimizer.json#/options/1/cost/lines/0/quantity",
+      "format": "grouped",
+      "value": "13,341"
+    },
+    "copy.gardenArea": {
+      "source": "results/optimizer.json#/options/1/cost/lines/1/quantity",
+      "format": "grouped",
+      "value": "4,302"
+    },
+    "copy.designBlocks": {
+      "source": "results/optimizer.json#/options/1/cost/blocks",
+      "format": "as written",
+      "value": "18"
+    },
+    "copy.storage": {
+      "source": "results/optimizer.json#/options/1/cost/storage",
+      "format": "grouped",
+      "value": "2,164"
+    },
+    "copy.minCost": {
+      "source": "results/optimizer.json#/options/1/cost/capital/0",
+      "format": "millions 2",
+      "value": "3.18"
+    },
+    "copy.maxCost": {
+      "source": "results/optimizer.json#/options/1/cost/capital/2",
+      "format": "millions 2",
+      "value": "11.27"
+    },
+    "copy.annual": {
+      "source": "results/optimizer.json#/options/1/cost/maintenance/1",
+      "format": "grouped",
+      "value": "302,965"
+    },
+    "copy.exposed": {
+      "source": "results/interface.json#/may/initial",
+      "format": "grouped",
+      "value": "24,867"
+    },
+    "copy.mayPeak": {
+      "source": "results/interface.json#/may/sensorIn/0",
+      "format": "fixed 2",
+      "value": "36.73"
+    },
+    "copy.reduced": {
+      "source": "results/interface.json#/may/after",
+      "format": "grouped",
+      "value": "24,334"
+    },
+    "copy.afterPeak": {
+      "source": "results/interface.json#/may/sensorIn/1",
+      "format": "fixed 2",
+      "value": "34.99"
+    },
+    "copy.greyExposed": {
+      "source": "results/interface.json#/may/sewer",
+      "format": "grouped",
+      "value": "24,355"
+    },
+    "copy.greyPeak": {
+      "source": "results/interface.json#/may/sewerSensorIn",
+      "format": "fixed 2",
+      "value": "33.56"
+    },
+    "copy.saved": {
+      "source": "results/interface.json#/may/avoided",
+      "format": "grouped",
+      "value": "533"
+    },
+    "copy.savedPct": {
+      "source": "results/interface.json#/may/percent",
+      "format": "fixed 2",
+      "value": "2.14"
+    },
+    "copy.districtGap": {
+      "source": "results/interface.json#/may/sewerMinusSurface",
+      "format": "fixed 0",
+      "value": "21"
+    },
+    "copy.localGap": {
+      "source": "results/interface.json#/may/surfaceMinusSewerIn",
+      "format": "fixed 2",
+      "value": "1.43"
+    },
+    "copy.mayError": {
+      "source": "results/interface.json#/study/mayErrorIn",
+      "format": "fixed 2",
+      "value": "9.41"
+    },
+    "copy.deltaHomes": {
+      "source": "results/interface.json#/may/residential",
+      "format": "as written",
+      "value": "7"
+    },
+    "copy.deltaBelow": {
+      "source": "results/interface.json#/may/belowGrade",
+      "format": "as written",
+      "value": "5"
     },
     "copy.node": {
       "source": "results/interface.json#/configuration/nodeMajor",
@@ -310,15 +555,90 @@
       "format": "token 0",
       "value": "2"
     },
-    "copy.cpu": {
-      "source": "results/interface.json#/configuration/cpuPrecision",
-      "format": "token 0",
-      "value": "64"
-    },
     "copy.webgl": {
       "source": "results/interface.json#/configuration/webgl",
       "format": "token 0",
       "value": "2"
+    },
+    "copy.model": {
+      "source": "results/interface.json#/configuration/engine",
+      "format": "token 0",
+      "value": "6"
+    },
+    "copy.sewerRate": {
+      "source": "publications/newSewers",
+      "format": "token 0",
+      "value": "1.75"
+    },
+    "copy.idaYear": {
+      "source": "publications/idaDate",
+      "format": "token 1",
+      "value": "2021"
+    },
+    "copy.idaIn": {
+      "source": "publications/idaRain",
+      "format": "token 1",
+      "value": "3.15"
+    },
+    "copy.deaths": {
+      "source": "publications/lives",
+      "format": "token 0",
+      "value": "13"
+    },
+    "copy.belowGradeDeaths": {
+      "source": "publications/lives",
+      "format": "token 1",
+      "value": "11"
+    },
+    "copy.priorityYears": {
+      "source": "publications/priority",
+      "format": "token 1",
+      "value": "30"
+    },
+    "copy.annualBillions": {
+      "source": "publications/priority",
+      "format": "token 0",
+      "value": "1"
+    },
+    "copy.inlets": {
+      "source": "results/inventory.json#/inlets",
+      "format": "grouped",
+      "value": "2,926"
+    },
+    "copy.better": {
+      "source": "results/interface.json#/design/moreEffective",
+      "format": "as written",
+      "value": "11"
+    },
+    "copy.exposedBillions": {
+      "source": "publications/exposure",
+      "format": "token 0",
+      "value": "1.81"
+    },
+    "copy.oneIn": {
+      "source": "publications/exposure",
+      "format": "token 2",
+      "value": "1"
+    },
+    "copy.returnYears": {
+      "source": "publications/exposure",
+      "format": "token 3",
+      "value": "100"
+    },
+    "copy.planting": {
+      "source": "results/optimizer.json#/options/1/cost/vegetated",
+      "format": "grouped",
+      "value": "4,302"
+    },
+    "copy.pilotGallons": {
+      "source": "publications/pilotStorage",
+      "format": "token 0",
+      "value": "330,000"
+    },
+    "copy.pilotMillions": {
+      "source": "publications/pilot",
+      "format": "token 0",
+      "value": "6"
     },
     "clock.start0": {
       "source": "results/film.json#/cues/0/start",
@@ -329,11 +649,6 @@
       "source": "results/film.json#/cues/0/end",
       "format": "as written",
       "value": "0:06"
-    },
-    "copy.sewerRate": {
-      "source": "publications/newSewers",
-      "format": "token 0",
-      "value": "1.75"
     },
     "clock.start1": {
       "source": "results/film.json#/cues/1/start",
@@ -1080,69 +1395,507 @@
     "README.md": [
       {
         "file": "README.md",
-        "line": 13,
+        "line": 11,
         "claims": [
+          "copy.mayDay",
+          "copy.mayYear",
           "copy.street",
           "copy.avenue",
           "copy.measured",
-          "copy.mayDay",
-          "copy.mayYear"
+          "copy.mayHeld",
+          "copy.tour"
         ],
-        "fingerprint": "9cc98640ab7c0b7adcdf700072af3b7f9352c7b6c3630828cc5f2b357711a241"
+        "fingerprint": "ba552fb4164adeb039922b249dc65588d7c4aa3828c3d6cb66fb53c4124bd2bd"
       },
       {
         "file": "README.md",
-        "line": 23,
+        "line": 16,
+        "claims": [
+          "copy.areaShare",
+          "copy.waterShare",
+          "copy.threshold"
+        ],
+        "fingerprint": "612852c0c9bae2711d00464b11fe73698e6359673d283d321e7b4971403f8e83"
+      },
+      {
+        "file": "README.md",
+        "line": 17,
+        "claims": [
+          "copy.starterBudget",
+          "copy.experimentalBudget"
+        ],
+        "fingerprint": "ad019a9a6d747f27b13caf4d46259c18c3859e24c036155658919269d64fa3e1"
+      },
+      {
+        "file": "README.md",
+        "line": 18,
+        "claims": [
+          "copy.screen",
+          "copy.beaten",
+          "copy.placementCount"
+        ],
+        "fingerprint": "43051709b755e17924e71081018d00c6098d165cb49e48028e151cdcd592010f"
+      },
+      {
+        "file": "README.md",
+        "line": 19,
+        "claims": [
+          "copy.sheets"
+        ],
+        "fingerprint": "16155e322549657e0785b4de21d6586e0f7b4cb5961256211d67a732826f107b"
+      },
+      {
+        "file": "README.md",
+        "line": 27,
+        "claims": [
+          "copy.depthHits",
+          "copy.profiles",
+          "copy.peakTolerance",
+          "copy.target"
+        ],
+        "fingerprint": "24bcaff954808adad6ba15dce5110c3b4e07a384d1ee95dd382378e7108e5559"
+      },
+      {
+        "file": "README.md",
+        "line": 28,
+        "claims": [
+          "copy.timeHits",
+          "copy.profiles",
+          "copy.timeTolerance"
+        ],
+        "fingerprint": "6c8905f3b5bb1611ba0819f4e752fb022d4375f13e647db10b339007c89fbac2"
+      },
+      {
+        "file": "README.md",
+        "line": 29,
+        "claims": [
+          "copy.calDepthHits",
+          "copy.profiles",
+          "copy.peakTolerance"
+        ],
+        "fingerprint": "d1fe4480ccafefc48a6f77f6bfeb9c31c4b27c740f15456913cad539f7e5345f"
+      },
+      {
+        "file": "README.md",
+        "line": 30,
+        "claims": [
+          "copy.passed",
+          "copy.testCount"
+        ],
+        "fingerprint": "934a428e9935b48e14005a1e5d303a45c3ddde34c25eb2499b14ecb989f34982"
+      },
+      {
+        "file": "README.md",
+        "line": 31,
+        "claims": [
+          "copy.p1"
+        ],
+        "fingerprint": "4744805170617ce1603e6028c8fcb1941ddaa18dd28738f1f817b525a4feac80"
+      },
+      {
+        "file": "README.md",
+        "line": 33,
+        "claims": [
+          "copy.tooLow",
+          "copy.profiles",
+          "copy.medianCloser",
+          "copy.profiles"
+        ],
+        "fingerprint": "0fdc398e665ce028edf4410d2fb7867f52c8256d03e26dc7aac38060fd9adf24"
+      },
+      {
+        "file": "README.md",
+        "line": 35,
+        "claims": [
+          "copy.grids",
+          "copy.training",
+          "copy.folds",
+          "copy.searchGrid",
+          "copy.ref",
+          "copy.cpu"
+        ],
+        "fingerprint": "c7459c728fe4f978af3a14c091ba514bda1d13c92d470c6e8daf6cdf50626996"
+      },
+      {
+        "file": "README.md",
+        "line": 43,
+        "claims": [
+          "copy.experimentalBudget",
+          "copy.roofArea",
+          "copy.gardenArea",
+          "copy.designBlocks",
+          "copy.storage",
+          "copy.minCost",
+          "copy.maxCost",
+          "copy.annual"
+        ],
+        "fingerprint": "5a54e52d240d1006666c495b756868ebbc6621e738f9f0b937a66de2f92e3c19"
+      },
+      {
+        "file": "README.md",
+        "line": 45,
+        "claims": [
+          "copy.ref"
+        ],
+        "fingerprint": "10d50e103f5737e988d2858ff363a96f5f34166dfdab719653b64cf585edd85b"
+      },
+      {
+        "file": "README.md",
+        "line": 47,
+        "claims": [
+          "copy.exposed",
+          "copy.mayPeak"
+        ],
+        "fingerprint": "ae7c454f163a1e68db3b6f37a3b6858a3df8a598379f642d30380d6f3db9c686"
+      },
+      {
+        "file": "README.md",
+        "line": 48,
+        "claims": [
+          "copy.reduced",
+          "copy.afterPeak"
+        ],
+        "fingerprint": "7b10829d3d2b2f9aa56b69337e0f448af9a3073e3b066d4dfbd1500252421db5"
+      },
+      {
+        "file": "README.md",
+        "line": 49,
+        "claims": [
+          "copy.greyExposed",
+          "copy.greyPeak"
+        ],
+        "fingerprint": "b52bb9003c09a990a2c1d276258508cc2f72685e05719fbe88c937d30eda752e"
+      },
+      {
+        "file": "README.md",
+        "line": 51,
+        "claims": [
+          "copy.saved",
+          "copy.savedPct",
+          "copy.districtGap",
+          "copy.localGap",
+          "copy.mayError"
+        ],
+        "fingerprint": "34fd47705d96ca3f963466ba160ba2e3c3f56f8f776e8750cfb5310c572f3cad"
+      },
+      {
+        "file": "README.md",
+        "line": 53,
+        "claims": [
+          "copy.threshold",
+          "copy.deltaHomes",
+          "copy.deltaBelow"
+        ],
+        "fingerprint": "62a6fe8cd409366fabb34a0548344c682d1e56b4f93b5203a75951827b61ffda"
+      },
+      {
+        "file": "README.md",
+        "line": 69,
         "claims": [
           "copy.node"
         ],
-        "fingerprint": "32852838ae3154e8028edf48562685ae24408d39420a5a0c068788de7f0e4ac5"
+        "fingerprint": "b6942b0e2f4ed18cd6e2e3a89e9b5bea5b483a15e431fb39b78fb803f9ce21c1"
       },
       {
         "file": "README.md",
-        "line": 32,
+        "line": 78,
         "claims": [
           "copy.e2e",
           "copy.e2e"
         ],
-        "fingerprint": "7c4ca06b4d57bef6f507cb842248bc8e9c7bc5c4ab0e547cee3f93ea7e41072e"
+        "fingerprint": "18cb3465b6b135d639f6e47b97bfaa8c8f5b484330fb2094d07ba98c5d3b9996"
       },
       {
         "file": "README.md",
-        "line": 39,
+        "line": 95,
         "claims": [
-          "copy.cpu"
+          "copy.webgl"
         ],
-        "fingerprint": "ce3f39225ec36ca42f68c7463120a779acdffaa063dc1640ce5e9c3af84160f7"
+        "fingerprint": "dd4eb0ca4ecb9a38be74bb053399f09b81d79112ed47d8f5687945869547941f"
+      },
+      {
+        "file": "README.md",
+        "line": 101,
+        "claims": [
+          "copy.model"
+        ],
+        "fingerprint": "ab6da59b0dcadf72d1c5c57858184d79c526f077501875803cb2b44f6e6458c6"
       }
     ],
     "submission/DEVPOST.md": [
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 5,
+        "claims": [
+          "copy.measured",
+          "copy.experimentalBudget"
+        ],
+        "fingerprint": "05e6ec2bad0cf840d55e26e97ed9c3f1e8167eeb5867bfb4580772990153584f"
+      },
       {
         "file": "submission/DEVPOST.md",
         "line": 7,
         "claims": [
           "copy.webgl"
         ],
-        "fingerprint": "e56a01c07c50b7a9d31d3df6d8170746f82663e6db6bb691d49a05f9b7522d7a"
+        "fingerprint": "ea97ae0a4c2c3287acffad31128e9d90005950075ef79c6f366d601127d0457c"
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 23,
+        "line": 11,
+        "claims": [
+          "copy.tour"
+        ],
+        "fingerprint": "c646b8db0537279a6feb50d92bed4692ad6aed04a79a9bd2d90a347bbaaad938"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 24,
+        "claims": [
+          "copy.sewerRate",
+          "copy.idaYear",
+          "copy.idaIn",
+          "copy.deaths",
+          "copy.belowGradeDeaths",
+          "copy.street"
+        ],
+        "fingerprint": "69e57bc3966dace318fba08a03eb42b94b3dd910c8ebd59d51a2ab077dd31905"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 26,
         "claims": [
           "copy.mayDay",
           "copy.mayYear",
-          "copy.measured",
-          "copy.street"
+          "copy.measured"
         ],
-        "fingerprint": "d4b2d3ce934a73c389e41345140790057e948b1292a53196128de5ab358ad36e"
+        "fingerprint": "e8729c9c6fb2d2a701e01df6702f4bfa7b097f8b172c7363c3a78ccf96d90d61"
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 51,
+        "line": 28,
         "claims": [
+          "copy.priorityYears",
+          "copy.annualBillions"
+        ],
+        "fingerprint": "c7e2f2b16a817a863214d90a0ebcd086da154820f3d14184522e6607e7664b60"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 32,
+        "claims": [
+          "copy.areaShare",
+          "copy.waterShare",
+          "copy.threshold"
+        ],
+        "fingerprint": "c47067634aa657aff45ff0ec4ea44ac52dd5135ba8aaab1eef65c8586518340b"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 34,
+        "claims": [
+          "copy.experimentalBudget",
+          "copy.designBlocks"
+        ],
+        "fingerprint": "82aebc941980575304e70f2b3683aa52dc2616f9f1dcd16cf51c68d79e4a6466"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 41,
+        "claims": [
+          "copy.inlets"
+        ],
+        "fingerprint": "cdb816fdf7f750e7d30a5e4aae1cbabba22c7054ce9a360509f4e692449a1ee1"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 45,
+        "claims": [
+          "copy.screen",
+          "copy.beaten",
+          "copy.placementCount",
+          "copy.better"
+        ],
+        "fingerprint": "dba070051266b6a0e64c42902a999d18b071bf4bdfb7a39f6058c4829afd25b5"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 49,
+        "claims": [
+          "copy.folds",
+          "copy.training",
+          "copy.grids",
+          "copy.searchGrid",
+          "copy.ref"
+        ],
+        "fingerprint": "b396f5d993b3b38f3e2d41fc6de6e02b3806da158c6bc4621a4cce44b9da64f1"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 53,
+        "claims": [
+          "copy.peakTolerance",
+          "copy.depthHits",
+          "copy.profiles",
+          "copy.target"
+        ],
+        "fingerprint": "8df6922b7ac0c1c7a74937b5158a13de21305c1ad5b4311cdf4ded10dab80f56"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 54,
+        "claims": [
+          "copy.timeTolerance",
+          "copy.timeHits",
+          "copy.profiles"
+        ],
+        "fingerprint": "34e4837f57523a23244284775809bf2ea48a8313d62d9e664e6380d069bb7528"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 55,
+        "claims": [
+          "copy.peakTolerance",
+          "copy.calDepthHits",
+          "copy.profiles"
+        ],
+        "fingerprint": "37b6711d94c78a702439a930fce4834de9f558f7059729369aa3d66f06c70740"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 56,
+        "claims": [
+          "copy.street",
+          "copy.mayHeld",
+          "copy.measured"
+        ],
+        "fingerprint": "6414722010acd2c1730b7313531eabedbd5637b71ae2b68a671917c0d0f77a20"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 57,
+        "claims": [
+          "copy.passed",
+          "copy.testCount"
+        ],
+        "fingerprint": "a914776570f7a3c0262a159ad17f2ab63997eb5bcff5b5177b47511a3f16b1e6"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 59,
+        "claims": [
+          "copy.tooLow",
+          "copy.profiles",
+          "copy.medianCloser",
+          "copy.profiles"
+        ],
+        "fingerprint": "0fdc398e665ce028edf4410d2fb7867f52c8256d03e26dc7aac38060fd9adf24"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 66,
+        "claims": [
+          "copy.exposedBillions",
+          "copy.oneIn",
+          "copy.returnYears"
+        ],
+        "fingerprint": "dca3f258eae1b3ed9fb9acddc394b0b2fffa1507b1de7dc24f7616027be006a4"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 68,
+        "claims": [
+          "copy.planting"
+        ],
+        "fingerprint": "741d27e2f80b5785c359c20799b56ca74c4eff3e97682ff4158f6555ce682323"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 72,
+        "claims": [
+          "copy.pilotGallons",
+          "copy.pilotMillions",
+          "copy.storage",
+          "copy.minCost",
+          "copy.maxCost",
+          "copy.annual"
+        ],
+        "fingerprint": "da3246fbb11c4f8b552f2ec96388c66e7dd2673df36172d1f682ce31414a9a90"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 74,
+        "claims": [
+          "copy.ref",
+          "copy.threshold",
+          "copy.street"
+        ],
+        "fingerprint": "2ba62e78e824f99c72d4b4ac3c5676545e1987e788a9c941d3019ecfb16d4328"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 76,
+        "claims": [
+          "copy.exposed",
+          "copy.mayPeak"
+        ],
+        "fingerprint": "7876dbc305e6f657332d327981180f8c98a123edfd1c3d1970ae025cf23f162a"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 77,
+        "claims": [
+          "copy.reduced",
+          "copy.afterPeak"
+        ],
+        "fingerprint": "7b10829d3d2b2f9aa56b69337e0f448af9a3073e3b066d4dfbd1500252421db5"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 78,
+        "claims": [
+          "copy.greyExposed",
+          "copy.greyPeak"
+        ],
+        "fingerprint": "b52bb9003c09a990a2c1d276258508cc2f72685e05719fbe88c937d30eda752e"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 80,
+        "claims": [
+          "copy.saved",
+          "copy.savedPct",
+          "copy.districtGap",
+          "copy.localGap",
+          "copy.mayError"
+        ],
+        "fingerprint": "d5677a80a0b73a157bd488b9668c0ba2fb40b0c5d39eb84914aae8218c52a362"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 82,
+        "claims": [
+          "copy.deltaHomes",
+          "copy.deltaBelow"
+        ],
+        "fingerprint": "17a30ece2542805126d56518387333a41c9f5dedd0e427fe70d162c1efade6b2"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 93,
+        "claims": [
+          "copy.cpu",
           "copy.webgl"
         ],
-        "fingerprint": "21ca3859612f9cefbd6a6498687579d48536a9832825dc3b132d8fe912888f81"
+        "fingerprint": "333299571effe84d2dbd052ca4ad968f25524dbb311dacef5c510c120575999b"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 119,
+        "claims": [
+          "copy.model"
+        ],
+        "fingerprint": "2ff601bb1189226419660655a8f4f46c8a3af571a5c949ae46b800cdab148bf9"
       }
     ],
     "submission/script.md": [

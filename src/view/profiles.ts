@@ -126,5 +126,5 @@ export function profileFigure(study: Study, storms: Storm[]) {
      )
      .join('')}
    ${label(24, h - 17, 'Depth scale varies by storm. Each panel spans the full window. Missing observations are excluded from scores.')}
-  </g></svg>\n`
+  </g></svg>\n`.replace(/[ \t]+$/gm, '')
 }

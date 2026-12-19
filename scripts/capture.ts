@@ -77,6 +77,8 @@ shot(
     await p.locator('#switch-sensor').click()
     await p.locator('dialog [data-site="0"]').click()
     await p.locator('#tab-fix').click()
+    const drains = p.locator('[data-tool="drains"]')
+    if (await drains.isVisible()) await drains.click()
   },
 )
 shot(

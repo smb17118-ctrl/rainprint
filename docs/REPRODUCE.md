@@ -21,6 +21,10 @@ The production build is in `dist/`. Serve it over HTTP. For development use `npm
 - `node tests/entries.ts --live` tests the public links to `?show=tour`, `?show=trace`, `?show=plan`, `?show=compare`, `?show=prove` and `?show=report`. It pauses and resumes the tour, checks focus on keyboard navigation and saves desktop, phone and flat map views. Omit `--live` for a local production build with the featured plan and trace archive.
 - `npm run e2e:live` visits the public deployment. It follows the entire timed tour on desktop, a phone viewport and a browser with WebGL disabled. For every chapter it checks for the expected display and captures a screenshot. The output is under `test-results/live/`. The local `npm run e2e` uses a preview server and writes under `test-results/local/`.
 
+### Check the field scores separately
+
+Run `python data-pipeline/check_validation.py` from the repository with Python 3.10 or later. It uses only the standard library. These calculations read the raw processed sensor profiles, the predeclared settings and the numerical hydrographs. They reconstruct every search loss and each fold’s selected model, then check minute threshold crossings, held-out peaks, timing, paired errors, threshold detections, calibration, the smaller controls and the recorded water balances. This verifies the scoring independently of the TypeScript code. It cannot check a surveying error or reproduce the flow equations independently. CI runs this command after the Node checks.
+
 ## Follow a number
 
 | Question                       | Starting point                                                                                              | Calculation                                               |

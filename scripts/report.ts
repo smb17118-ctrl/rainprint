@@ -355,6 +355,8 @@ export function validationReport() {
 
 Generated from [recorded experiments](../results/validation-inputs.json), [search scores](../results/search.json) and [final comparisons](../results/validation.json). Run \`npm run validate\` for the full experiment, or \`npm run report\` to rebuild these tables from committed results.
 
+The [separate Python check](../data-pipeline/check_validation.py) recalculates the training losses, selected settings, withheld metrics, calibration and small checks directly from the archived profiles. It checks the scoring without rerunning the hydraulic model.
+
 **Held-out street peaks**
 
 ${fraction(held.depthHits, held.count)} of street peaks fall within ±30%. ${fraction(held.timeHits, held.count)} peak times fall within ±15 minutes. ${held.depthPass ? 'The pooled depth target was met.' : 'The depth target of at least 60% was missed.'} ${held.timePass ? 'All available peaks met the timing target.' : 'The timing target was missed on some pairs.'} ${held.depthPass && held.timePass ? 'This is a site-specific test on a small archive.' : 'These results do not support reliable street-level prediction.'}
