@@ -1,3 +1,5 @@
+import { fieldwork } from './fieldwork.ts'
+import { optionNames, keys } from '../src/model/portfolios.ts'
 import { INCH } from '../src/model/hydrology.ts'
 import { budgetRows, lowerOption } from '../src/model/budget-rows.ts'
 import { budgetPlot } from '../src/view/budget-plot.ts'
@@ -106,6 +108,47 @@ The automated checks reconstruct every layout from its seed or recorded selectio
 `
 }
 
+function surveyTable() {
+  const sites = fieldwork()
+  return `## How dispersed is the work?
+
+The larger surface plan fits a single capital budget but touches **${sites.showcase.roofFootprints} mapped building footprints**. Its garden cells form **${sites.showcase.gardenPatches} separate patches**. Of those, **${sites.showcase.singleGardens}** occupy a single model cell. A partly funded cell still counts as one location, even when the budget covers just a fraction of its area.
+
+${table(
+  [
+    'Plan',
+    'Drawing',
+    'Blocks',
+    'Roof footprints',
+    'Garden patches',
+    'One-cell patches',
+    'Largest patch, cells',
+    'Partly funded cells',
+  ],
+  keys.map((id) => {
+    const s = sites[id]
+    return [
+      optionNames[id],
+      s.drawing,
+      s.blocks,
+      s.roofFootprints,
+      s.gardenPatches,
+      s.singleGardens,
+      s.largestGardenCells,
+      s.partialCells,
+    ]
+  }),
+)}
+
+A roof check covers one building footprint regardless of the number of cells. A garden patch joins cells that share an edge. A diagonal contact does not connect patches. These are [survey groups](EXPORTS.md) in the model. A driveway or utility can split a patch, and a real installation might connect several small patches. The count says nothing about ownership or consent.
+
+The sewer allowance sits in **${sites.grey.sewerPatches} separate patches** of model cells. The quoted length prices equivalent capacity. It gives no route or proof that the proposed capacity is available at the low point. Check pipe inverts, connections and downstream conditions.
+
+Start by checking overflow routes, roof structure, utility clearances and maintenance access. Obtain separate mobilization and traffic control allowances. Area rates alone may understate the cost of serving many small locations. [Recomputed counts](../results/fieldwork.json).
+
+`
+}
+
 export function designReport(suite?: Suite) {
   const first = screeningReport()
   if (!suite) return first
@@ -170,7 +213,7 @@ The signed reduction was ${fmt(gain)} m³ at ${may.dx} m and ${fmt(target)} m³ 
   return (
     first.replace('## May placement test', () => intro) +
     `
-${equalSection(suite)}## Performance by storm
+${equalSection(suite)}${surveyTable()}## Performance by storm
 
 The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.${suite.complete ? '' : ' This interim table includes the completed comparisons only.'}
 
@@ -251,6 +294,7 @@ export function controlFigure() {
   )
 }
 export function writeDesignReport(suite?: Suite) {
+  writeFileSync('results/fieldwork.json', JSON.stringify(fieldwork(), null, 2) + '\n')
   writeFileSync('docs/DESIGN_RESULTS.md', designReport(suite))
   writeFileSync('docs/media/placement.svg', controlFigure())
   const matched = suite && equalFigure(suite)

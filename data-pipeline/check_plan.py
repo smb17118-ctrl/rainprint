@@ -7,8 +7,10 @@ same check against the installed GDAL shared object. No data is downloaded.
 import csv
 import ctypes as ct
 import ctypes.util
+import gzip
 import json
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -69,6 +71,62 @@ def read_dxf(path):
     return records
 
 
+def survey_groups(features, schedule):
+    """Rebuild field stops from the cell IDs and footprint raster, independently of JS."""
+    folder = ROOT / "public/scenarios/hollis"
+    site = json.loads((folder / "site.json").read_bytes())
+    ny, nx = site["ny"], site["nx"]
+    grid = gzip.decompress((folder / "grid.gz").read_bytes())
+    size = nx * ny
+    footprints = np.frombuffer(grid, dtype="<u2", count=size, offset=2 * size)
+    blocks = np.frombuffer(grid, dtype="<u2", count=size, offset=4 * size)
+    rows, roofs, ground, items = defaultdict(list), defaultdict(set), defaultdict(set), {}
+    for feature in features:
+        item = feature["properties"]
+        cell = item["cell"]
+        assert 0 <= cell < size and cell not in items and cell == feature["id"]
+        assert blocks[cell] == item["block"] and 0 < item["share"] <= 1
+        items[cell] = item
+        rows[(item["block"], item["practice"])].append(item)
+        kind = item["layer"].split("_")[1].lower()
+        if kind in {"blue", "green"}:
+            assert footprints[cell] > 0
+            roofs[footprints[cell]].add(cell)
+        else:
+            ground[kind].add(divmod(cell, nx))
+
+    def verify_group(kind, cells):
+        key = f"{kind}-{min(cells)}"
+        for cell in cells:
+            assert items[cell]["survey_group"] == key
+            assert items[cell]["group_cells"] == len(cells)
+
+    for cells in roofs.values():
+        verify_group("roof", cells)
+    patches = 0
+    for kind, todo in ground.items():
+        while todo:
+            stack = [todo.pop()]
+            patch = set()
+            while stack:
+                r, c = stack.pop()
+                patch.add(r * nx + c)
+                for pair in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)):
+                    if pair in todo:
+                        stack.append(pair)
+                        todo.remove(pair)
+            verify_group(kind, patch)
+            patches += 1
+    for row in schedule:
+        part = rows.pop((int(row["block"]), row["practice"]))
+        assert len(part) == int(row["cells"])
+        assert len({p["survey_group"] for p in part}) == int(row["survey_groups"])
+        assert sum(p["group_cells"] == 1 for p in part) == int(row["isolated_cells"])
+        assert sum(p["share"] < 1 for p in part) == int(row["partial_cells"])
+    assert not rows
+    print("Survey groups verified", len(roofs), "footprints and", patches, "patches")
+
+
 def check(base):
     data = json.loads(base.with_suffix(".geojson").read_bytes())
     with base.with_suffix(".csv").open(encoding="utf-8-sig", newline="") as f:
@@ -77,6 +135,7 @@ def check(base):
     records = read_dxf(base.with_suffix(".dxf"))
     features = data["features"]
     assert len(records) == len(features) == sum(int(row["cells"]) for row in schedule)
+    survey_groups(features, schedule)
     to_xy = Transformer.from_crs(4326, 26918, always_xy=True)
     worst = 0
     for feature, (layer, vertices) in zip(features, records, strict=True):

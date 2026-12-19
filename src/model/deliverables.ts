@@ -1,6 +1,7 @@
 /** The screen is in metres from the NW corner. GeoJSON uses longitude and
  * latitude. DXF uses grid easting and northing. Neither implies a survey. */
 import registration from '../../results/registration.json' with { type: 'json' }
+import { surveyGroups } from './fieldwork.ts'
 import type { Grid, Site } from './site.ts'
 import { cellQuantity, totals, kinds, names, type Kind, type Plan } from './practices.ts'
 
@@ -22,7 +23,7 @@ export function coordinates(site: Site, x: number, y: number): [number, number] 
     }
   return [rounded(lon, 8), rounded(lat, 8)]
 }
-export type Lot = {
+type Allowance = {
   cell: number
   block: number
   kind: Kind
@@ -31,9 +32,10 @@ export type Lot = {
   x: number
   y: number
 }
+export type Lot = Allowance & { surveyGroup: string; groupCells: number }
 export function lots(grid: Grid, plan: Plan): Lot[] {
   const { nx, dx } = grid.site
-  const units: Lot[] = []
+  const units: Allowance[] = []
   for (const { kind, block, cells, share = 1 } of plan) {
     for (const cell of cells) {
       units.push({
@@ -47,7 +49,10 @@ export function lots(grid: Grid, plan: Plan): Lot[] {
       })
     }
   }
-  return units.sort((a, b) => a.cell - b.cell)
+  return surveyGroups(
+    grid,
+    units.sort((a, b) => a.cell - b.cell),
+  )
 }
 /** A stable short drawing reference, never used for data integrity. */
 export function drawingID(items: Lot[]) {
@@ -82,10 +87,32 @@ const bill = (kind: Kind, qty: number) => {
 const caution = 'Preliminary screening. Planning-level, order of magnitude. Not for construction.'
 export function planCSV(items: Lot[]) {
   const ref = drawingID(items)
-  const groups = new Map<string, { block: number; kind: Kind; cells: number; qty: number }>()
+  const groups = new Map<
+    string,
+    {
+      block: number
+      kind: Kind
+      cells: number
+      qty: number
+      groups: Set<string>
+      partial: number
+      singles: number
+    }
+  >()
   for (const i of items) {
     const key = i.block + '-' + i.kind
-    const prev = groups.get(key) ?? { block: i.block, kind: i.kind, cells: 0, qty: 0 }
+    const prev = groups.get(key) ?? {
+      block: i.block,
+      kind: i.kind,
+      cells: 0,
+      qty: 0,
+      groups: new Set<string>(),
+      partial: 0,
+      singles: 0,
+    }
+    prev.groups.add(i.surveyGroup)
+    if (i.share < 1) prev.partial++
+    if (i.groupCells === 1) prev.singles++
     prev.qty += i.quantity
     prev.cells++
     groups.set(key, prev)
@@ -99,6 +126,9 @@ export function planCSV(items: Lot[]) {
     block: r.block,
     practice: names[r.kind],
     cells: r.cells,
+    survey_groups: r.groups.size,
+    isolated_cells: r.singles,
+    partial_cells: r.partial,
     ...bill(r.kind, r.qty),
     basis: caution,
   }))
@@ -144,6 +174,8 @@ export function planGeoJSON(site: Site, items: Lot[]) {
           practice: names[i.kind],
           layer: layer(i),
           share: i.share,
+          survey_group: i.surveyGroup,
+          group_cells: i.groupCells,
           ...bill(i.kind, i.quantity),
         },
         geometry: { type: 'Polygon', coordinates: [outer] },

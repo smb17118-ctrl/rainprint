@@ -29,6 +29,8 @@ Buildings count when the water outside reaches a threshold. A basement code is a
 
 Attribution is linear bookkeeping of a nonlinear hydraulic process. Removing a source changes routing and can displace water. Its attributed share alone cannot establish the benefit of a design.
 
+Many garden cells in the [larger plan](DESIGN_RESULTS.md#how-dispersed-is-the-work) stand alone. The layout uses an area rate and may underprice mobilization, traffic control and recurring service at dispersed sites. A shared cell edge does not establish continuity at the curb. A shared footprint does not establish that a roof can carry water or that its owner will participate.
+
 Any damage and cost estimates are planning-level, order of magnitude. Local floor levels, contents, utilities, access, soils, maintenance, easements and construction prices need field evidence. Require survey, community consultation, utility coordination, geotechnical and sewer-network checks, professional design and agency review before implementation.
 
 The amber lines are connections between model positions sampled over time. They are neither surveyed drains nor measured water paths. The source map apportions tagged volume by approximate tax block, with no inference of responsibility. The dashed circle expands when samples are sparse and can include hydraulically separate patches. A single-run rainprint records sources in a nonlinear system. It cannot predict what would happen if the rain had fallen elsewhere. We assess an intervention by solving the water equations again.

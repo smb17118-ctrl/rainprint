@@ -9,6 +9,7 @@ import P from '../model/parameters.json' with { type: 'json' }
 import { esc } from './icons.ts'
 import { count, percent, shortMoney, signedMoney, dateName, efficiencyText } from './format.ts'
 import { profileFit } from '../model/profile-fit.ts'
+import { fieldScope } from '../model/fieldwork.ts'
 import { candidateKey } from '../model/protocol.ts'
 import type { Pair } from './design.ts'
 import { planSheet } from './plan-sheet.ts'
@@ -112,7 +113,24 @@ function cover(c: Packet) {
  <p class="footnote">Counts use each main building’s exterior maximum. The basement proxy requires a residential below-grade code and 12 in outside. Volume is water at least 12 in deep beside buildings at each run’s worst minute.${b.impact?.paired ? ' Among residences, ' + count(b.impact.paired.residential.dropped) + ' fell below 12 in and ' + count(b.impact.paired.residential.added) + ' newly reached it.' : ''}</p>
  <div class="callout${!pair.key || gap < 0 ? ' warn' : ''}"><b>${pair.key ? 'Reference comparison.' : 'Exploratory browser comparison.'}</b> ${pair.key ? 'These paired calculations kept the drainage settings and rainfall fixed.' : 'Coarse cells blend roads, yards and buildings. Rerun at the reference resolution before using this estimate.'} No indoor flooding or structural safety has been established. ${basis}</div>`
 }
-const schedule = (e: Estimate) => {
+function fieldNote(items: ReturnType<typeof lots>) {
+  const s = fieldScope(items)
+  const parts = [
+    s.roofFootprints ? 'Mapped roof footprints to check · ' + count(s.roofFootprints) : '',
+    s.gardenPatches
+      ? 'Garden patches · ' +
+        count(s.gardenPatches) +
+        '. Single-cell patches · ' +
+        count(s.singleGardens)
+      : '',
+    s.sewerPatches
+      ? 'Sewer allowance patches · ' + count(s.sewerPatches) + '. Pipe alignment requires a survey'
+      : '',
+  ].filter(Boolean)
+  if (!parts.length) return ''
+  return `<h2>Field checks by location</h2><p>${parts.join('. ')}. Patch cells share edges. Use GeoJSON groups to plan visits. Check access and utility conflicts before pricing.</p>`
+}
+const schedule = (e: Estimate, cells: ReturnType<typeof lots>) => {
   const lines = e.lines
   return `<div class="kicker${lines.length >= 5 ? ' long-schedule' : ''}">Cost basis &nbsp; / &nbsp; metric quantities</div><h1>Quantities and sizing</h1>
  <p class="summary">Quantities use site area or pipe length. Municipal programs inform the prices. ${basis}</p>
@@ -148,6 +166,7 @@ const schedule = (e: Estimate) => {
  <h2>Annual maintenance allowance</h2>
  ${table(['Practice', 'Low', 'Typical', 'High'], [...(lines.length < 5 ? lines.map((l) => [names[l.kind], ...amount(l.maintenance)]) : []), ['Total', ...amount(e.maintenance)]], 'dense')}
  <p class="footnote">Maintenance varies by practice and capital cost. See the CSV for each allowance. Estimates exclude financing, escalation and replacement.</p>
+ ${lines.length <= 3 ? fieldNote(cells) : ''}
  <div class="callout"><b>Before procurement.</b> Verify subsurface conditions, ownership, utilities, roof loads, accessibility, soil tests, safe overflow and downstream connections. Obtain current bids and agree on a maintenance operator.</div>`
 }
 
@@ -258,7 +277,7 @@ export function documentSet(c: Packet) {
   const paper =
     strip('Preliminary engineering report', ref, 1, cover(c)) +
     strip('Site plan and legend', ref, 2, svg) +
-    strip('Cost and drainage checks', ref, 3, schedule(pair.cost)) +
+    strip('Cost and drainage checks', ref, 3, schedule(pair.cost, cells)) +
     strip('Scenario comparison', ref, 4, performancePage(c)) +
     strip('Engineering basis', ref, 5, evidencePage(c))
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=805"><title>Rainprint · ${ref} · ${esc(storm.id)}</title><style>${css}</style></head><body><main>${paper}</main></body></html>`

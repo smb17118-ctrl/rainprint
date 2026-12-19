@@ -5,6 +5,7 @@ import { json } from '../scripts/local-site.ts'
 import type { Suite } from '../src/model/summary.ts'
 import { budgetRows, lowerOption } from '../src/model/budget-rows.ts'
 import { budgetPlot } from '../src/view/budget-plot.ts'
+import { INCH } from '../src/model/hydrology.ts'
 import { equalFigure } from '../scripts/design-report.ts'
 
 const suite = json<Suite>('results/suite.json')
@@ -60,4 +61,24 @@ test('compare against baseline before ranking an apparent improvement', () => {
   assert.equal(lowerOption(5, 5, 6, round), 'Neither')
   assert.equal(lowerOption(5, 7, 6, round), 'Neither')
   assert.throws(() => lowerOption(5, NaN, 6, round), /Invalid matched/)
+})
+
+test('The published comparison distinguishes the May tradeoff from the reversal under extreme design rain', () => {
+  // This is the scope of the design claim in the README and submission.
+  // Revisit the prose if a change to either model or plan moves the rankings.
+  for (const id of ['2026-05-20', 'moderate', 'extreme']) {
+    const trio = ['base', 'showcase', 'grey'].map((plan) =>
+      suite.models.find((m) => m.storm === id && m.plan === plan)!,
+    )
+    assert(trio.every(Boolean), 'Missing equal-budget data for ' + id)
+    const [base, surface, sewer] = trio
+    const overall = lowerOption(base.kpi.harmful, surface.kpi.harmful, sewer.kpi.harmful, (x) =>
+      x.toFixed(1),
+    )
+    const local = lowerOption(base.deepest[0], surface.deepest[0], sewer.deepest[0], (x) =>
+      (x / INCH).toFixed(2),
+    )
+    assert.equal(overall, id === 'extreme' ? 'Sewer' : 'Surface', id + ' volume')
+    assert.equal(local, 'Sewer', id + ' local depth')
+  }
 })

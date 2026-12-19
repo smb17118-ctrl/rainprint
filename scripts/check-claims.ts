@@ -9,6 +9,7 @@ import { interfaceRecord } from './interface.ts'
 import { live } from '../src/data.ts'
 import { checkViewer } from './watch.ts'
 import { checkLoop } from './loop-proof.ts'
+import { fieldwork } from './fieldwork.ts'
 
 const ledger = 'docs/claims.json'
 const summary = 'results/interface.json'
@@ -35,6 +36,8 @@ const runtime = {
     'results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.',
   rainprint:
     'results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.',
+  fieldChecks:
+    'results/fieldwork.json counts distinct building footprints and edge-connected garden and sewer patches in the selected plans. src/model/fieldwork.ts uses the same rule for arbitrary user plans in the report, GeoJSON and CSV.',
   capitalComparison:
     'results/suite.json#/models and results/optimizer.json#/options. Equal-budget bars subtract each plan’s peak deep volume beside buildings from the matching baseline at the same resolution. The live chart converts cubic meters to gallons when requested.',
   placement:
@@ -111,6 +114,11 @@ export function check() {
   const cueSheet = filmCopy(r)
   checkViewer()
   checkLoop()
+  assert.deepEqual(
+    book('results/fieldwork.json'),
+    fieldwork(),
+    'Field checks differ from the selected cells',
+  )
   assert.deepEqual(record.media['submission/script.md'], cueSheet.uses)
   let checked = 0,
     privateFiles = 0

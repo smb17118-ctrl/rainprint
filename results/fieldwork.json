@@ -1,0 +1,35 @@
+{
+  "starter": {
+    "drawing": "RP-CB76E520",
+    "blocks": 10,
+    "cells": 664,
+    "roofFootprints": 13,
+    "gardenPatches": 48,
+    "singleGardens": 35,
+    "largestGardenCells": 3,
+    "sewerPatches": 0,
+    "partialCells": 4
+  },
+  "showcase": {
+    "drawing": "RP-B0F20420",
+    "blocks": 18,
+    "cells": 1109,
+    "roofFootprints": 16,
+    "gardenPatches": 197,
+    "singleGardens": 134,
+    "largestGardenCells": 4,
+    "sewerPatches": 0,
+    "partialCells": 12
+  },
+  "grey": {
+    "drawing": "RP-26523B48",
+    "blocks": 1,
+    "cells": 79,
+    "roofFootprints": 0,
+    "gardenPatches": 0,
+    "singleGardens": 0,
+    "largestGardenCells": 0,
+    "sewerPatches": 12,
+    "partialCells": 1
+  }
+}

@@ -50,6 +50,8 @@ The $6M plan combines 13,341 m² of blue roofs and 4,302 m² of curb gardens acr
 
 **The answer changes with the objective.** In May, roofs and gardens cut peak exposure by **533 m³ (2.14%)**, about 21 m³ more than the sewer upgrade. At the street sensor the sewer upgrade produced a peak 1.43 inches lower than the roof and garden plan. For context, the held-out model missed the measured peak by 9.41 inches here. We would check the drainage and elevations in the field before choosing either option.
 
+**The answer also changes with the rain.** Under [moderate design rain](docs/DESIGN_RESULTS.md#what-changes-at-equal-capital-cost), roofs and gardens removed more deep water across the study area. Under extreme design rain, the sewer upgrade did better on both measures. The sewer estimate assumes spare capacity downstream.
+
 The comparison counts water in open cells at least 12 inches deep beside buildings at each run’s worst minute. During the event, 7 fewer residential buildings reached this depth outside, including 5 fewer with a possible basement. These counts do not establish that any home stayed dry. The [storm-by-storm comparison](docs/DESIGN_RESULTS.md) reports the fine-grid reruns separately from the coarser search.
 
 ## Evidence by judging criterion

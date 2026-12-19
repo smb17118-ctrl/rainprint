@@ -87,6 +87,22 @@ The first comparison uses the peak volume beside buildings across the study area
 | moderate | Surface | Sewer | — | 26.39 | 23.96 | 22.23 |
 | extreme | Sewer | Sewer | — | 60.48 | 59.34 | 58.69 |
 
+## How dispersed is the work?
+
+The larger surface plan fits a single capital budget but touches **16 mapped building footprints**. Its garden cells form **197 separate patches**. Of those, **134** occupy a single model cell. A partly funded cell still counts as one location, even when the budget covers just a fraction of its area.
+
+| Plan | Drawing | Blocks | Roof footprints | Garden patches | One-cell patches | Largest patch, cells | Partly funded cells |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Starter portfolio | RP-CB76E520 | 10 | 13 | 48 | 35 | 3 | 4 |
+| Surface & roof plan | RP-B0F20420 | 18 | 16 | 197 | 134 | 4 | 12 |
+| Sewer upgrade | RP-26523B48 | 1 | 0 | 0 | 0 | 0 | 1 |
+
+A roof check covers one building footprint regardless of the number of cells. A garden patch joins cells that share an edge. A diagonal contact does not connect patches. These are [survey groups](EXPORTS.md) in the model. A driveway or utility can split a patch, and a real installation might connect several small patches. The count says nothing about ownership or consent.
+
+The sewer allowance sits in **12 separate patches** of model cells. The quoted length prices equivalent capacity. It gives no route or proof that the proposed capacity is available at the low point. Check pipe inverts, connections and downstream conditions.
+
+Start by checking overflow routes, roof structure, utility clearances and maintenance access. Obtain separate mobilization and traffic control allowances. Area rates alone may understate the cost of serving many small locations. [Recomputed counts](../results/fieldwork.json).
+
 ## Performance by storm
 
 The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here. This interim table includes the completed comparisons only.
