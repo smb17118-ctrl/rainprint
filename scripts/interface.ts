@@ -166,6 +166,23 @@ export function interfaceRecord() {
         : {}),
       depthHits: study?.held.pooled.depthHits ?? null,
       timingHits: study?.held.pooled.timeHits ?? null,
+      bySensor: study
+        ? Object.fromEntries(
+            (['held', 'calibration'] as const).map((mode) => [
+              mode,
+              study[mode].sensors.map((s) => ({
+                street: study.sensors[s.sensor],
+                profiles: s.count,
+                samples: s.samples,
+                inBand: s.depthHits,
+                below: study[mode].pairs.filter((p) => p.sensor === s.sensor && p.difference < 0)
+                  .length,
+                biasM: s.bias,
+                maeM: s.mae,
+              })),
+            ]),
+          )
+        : null,
     },
     checks: {
       labels: Object.keys(gates),

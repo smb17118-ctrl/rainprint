@@ -275,7 +275,85 @@
     "mayHeldIn": 36.73499547636887,
     "mayErrorIn": 9.405004523631128,
     "depthHits": 8,
-    "timingHits": 12
+    "timingHits": 12,
+    "bySensor": {
+      "held": [
+        {
+          "street": "183rd St / 90th Ave",
+          "profiles": 4,
+          "samples": 344,
+          "inBand": 3,
+          "below": 3,
+          "biasM": -0.0984154207391651,
+          "maeM": 0.14141588051807258
+        },
+        {
+          "street": "184th St / 91st Ave",
+          "profiles": 4,
+          "samples": 319,
+          "inBand": 2,
+          "below": 4,
+          "biasM": -0.17711887674827131,
+          "maeM": 0.17711887674827131
+        },
+        {
+          "street": "Liberty Ave / 183rd St",
+          "profiles": 3,
+          "samples": 186,
+          "inBand": 0,
+          "below": 3,
+          "biasM": -0.42638781884891536,
+          "maeM": 0.42638781884891536
+        },
+        {
+          "street": "Woodhull Ave / 193rd St",
+          "profiles": 4,
+          "samples": 716,
+          "inBand": 3,
+          "below": 3,
+          "biasM": -0.018411997424860153,
+          "maeM": 0.06444280973375743
+        }
+      ],
+      "calibration": [
+        {
+          "street": "183rd St / 90th Ave",
+          "profiles": 4,
+          "samples": 344,
+          "inBand": 3,
+          "below": 3,
+          "biasM": -0.0984154207391651,
+          "maeM": 0.14141588051807258
+        },
+        {
+          "street": "184th St / 91st Ave",
+          "profiles": 4,
+          "samples": 319,
+          "inBand": 2,
+          "below": 4,
+          "biasM": -0.17711887674827131,
+          "maeM": 0.17711887674827131
+        },
+        {
+          "street": "Liberty Ave / 183rd St",
+          "profiles": 3,
+          "samples": 186,
+          "inBand": 0,
+          "below": 3,
+          "biasM": -0.42638781884891536,
+          "maeM": 0.42638781884891536
+        },
+        {
+          "street": "Woodhull Ave / 193rd St",
+          "profiles": 4,
+          "samples": 716,
+          "inBand": 3,
+          "below": 3,
+          "biasM": -0.018411997424860153,
+          "maeM": 0.06444280973375743
+        }
+      ]
+    }
   },
   "checks": {
     "labels": [

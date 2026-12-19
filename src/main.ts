@@ -10,6 +10,8 @@ import './view/compact.css'
 import { Designer } from './designer.ts'
 import { installTips } from './view/terms.ts'
 import { Explorer } from './explorer.ts'
+import { observationFile } from './model/observation-files.ts'
+import { downloadText } from './view/download.ts'
 import { chartRun, evidencePanel, evidenceDetails, type Comparison } from './view/evidence.ts'
 import { getAssets, featured, available, repo, getReplay, type Assets, type Replay } from './data.ts'
 import { icon, esc } from './view/icons.ts'
@@ -807,8 +809,26 @@ async function start(assets: Assets) {
         ?.focus({ preventScroll: true })
     }
     if (study && el.dataset.evidence) {
-      const info = evidenceDetails(study, storm, k, u, comparison, el.dataset.evidence, storms)
+      const sensor = el.dataset.evidenceSensor
+      const info = evidenceDetails(
+        study,
+        storm,
+        sensor === undefined ? k : Number(sensor),
+        u,
+        comparison,
+        el.dataset.evidence,
+        storms,
+      )
       showDialog(info.title, info.body)
+      if (sensor !== undefined)
+        dialog
+          .querySelector<HTMLElement>('[data-evidence-sensor="' + sensor + '"]')
+          ?.focus({ preventScroll: true })
+    }
+    const file = el.dataset.verifyFile
+    if (study && (file === 'peaks' || file === 'observations' || file === 'minutes')) {
+      const csv = observationFile(study, storms, comparison, file)
+      downloadText(csv.name, csv.text, 'text/csv')
     }
     if (el.dataset.level) {
       trial?.abort()
@@ -826,6 +846,7 @@ async function start(assets: Assets) {
     if (openTab || open) {
       endTour()
       change((openTab ?? open) as Tab)
+      if ((openTab ?? open) === 'prove' && mobile()) drawer(true)
     }
     if (el.dataset.profile && el.dataset.station !== undefined) {
       endTour()
@@ -1066,6 +1087,7 @@ async function start(assets: Assets) {
         pause()
         change('prove')
         position(storm.observations[0]!.peakSec / 60)
+        if (params.get('show') === 'prove' && mobile()) drawer(true)
         if (params.get('show') === 'report' && designer.canExport) void openReport()
         break
     }

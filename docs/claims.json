@@ -1007,7 +1007,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 72,
+      "line": 74,
       "claims": [
         "levelNames/0"
       ],
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 72,
+      "line": 74,
       "claims": [
         "levelNames/1"
       ],
@@ -1023,7 +1023,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 72,
+      "line": 74,
       "claims": [
         "levelNames/1"
       ],
@@ -1031,7 +1031,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 72,
+      "line": 74,
       "claims": [
         "levelNames/1"
       ],
@@ -1039,7 +1039,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 72,
+      "line": 74,
       "claims": [
         "levelNames/0"
       ],
@@ -1047,7 +1047,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 495,
+      "line": 497,
       "claims": [
         "levelNames/1"
       ],
@@ -1055,7 +1055,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 495,
+      "line": 497,
       "claims": [
         "levelNames/1"
       ],
@@ -1063,7 +1063,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 495,
+      "line": 497,
       "claims": [
         "levelNames/0"
       ],
@@ -1071,7 +1071,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 542,
+      "line": 544,
       "claims": [
         "levelNames/1"
       ],
@@ -1079,7 +1079,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 816,
+      "line": 836,
       "claims": [
         "levelNames/0"
       ],
@@ -1087,7 +1087,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 816,
+      "line": 836,
       "claims": [
         "levelNames/1"
       ],
@@ -1319,7 +1319,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 100,
+      "line": 108,
       "claims": [
         "depthPct"
       ],
@@ -1327,7 +1327,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 101,
+      "line": 109,
       "claims": [
         "timeMin"
       ],
@@ -1335,7 +1335,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 140,
+      "line": 199,
       "claims": [
         "forcing0"
       ],
@@ -1343,7 +1343,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 141,
+      "line": 200,
       "claims": [
         "forcing2"
       ],
@@ -1351,7 +1351,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 146,
+      "line": 205,
       "claims": [
         "streetName"
       ],
@@ -1359,15 +1359,15 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 159,
+      "line": 218,
       "claims": [
         "depthPct"
       ],
-      "fingerprint": "4cc99bffed50ec872e68a8edded8328e6724b1e42a97910792b01acc27f9a8e3"
+      "fingerprint": "59d6cc3c1a9ca801ff3a92dbdd24e686d6209c67e92fe30c120f70d8f829db16"
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 169,
+      "line": 228,
       "claims": [
         "depthPct"
       ],
@@ -1375,7 +1375,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 170,
+      "line": 229,
       "claims": [
         "timeMin"
       ],
@@ -1383,7 +1383,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 181,
+      "line": 241,
       "claims": [
         "levelNames/0",
         "levelNames/1"
@@ -2522,7 +2522,7 @@
     "precipitation": "results/interface.json#/events. Rain profiles and reported depths use the exact storms.json archive pinned by results/inputs.json#/processed/storms.json. Display clocks use America/New_York or elapsed minutes for design events.",
     "geometry": "results/domain.json and results/inventory.json, plus the site and grid hashes in results/inputs.json. Cell positions, block numbers, asset IDs and projection coordinates come from those files.",
     "reference": "results/suite.json#/models. Each row pins a complete time series and map with separate dataHash and mapHash. tests/suite.test.ts checks decoded cells against offset-corrected hydrographs and verifies every reported maximum and budget.",
-    "evaluation": "results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero. results/peak-check.json compares each withheld prediction with the median at the same sensor across the other training storms. src/model/profile-fit.ts uses the paired counts, observation moments, squared errors and individual efficiencies in each results/validation.json group to compare fit within and across profiles.",
+    "evaluation": "results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero. results/peak-check.json compares each withheld prediction with the median at the same sensor across the other training storms. src/model/profile-fit.ts uses the paired counts, observation moments, squared errors and individual efficiencies in each results/validation.json group to compare fit within and across profiles. The sensor table reads the selected group’s sensors and pairs, selects the lowest depthFraction and counts negative peak errors. src/model/observation-files.ts joins pairs to QC observations by event and site and linearly interpolates the paired model series at their original timestamps.",
     "solver": "results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.",
     "rainprint": "results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. src/model/sample-check.ts compares sample and census shares from the same sensor ring and minute, retains ties and reports the largest absolute difference in percentage points. For sampled clicks it counts tags between first and second place. Live requests recompute a finite sample, with time, sample size and radius on screen.",
     "stages": "results/suite.json has the peak exposed volumes at each budget. src/model/budget-rows.ts differences the baseline and starter for the first stage, then the starter and full plan for the expansion. The May share in results/interface.json is the first reduction divided by the full reduction. Costs are the paired estimates in results/optimizer.json.",

@@ -12,7 +12,8 @@ import { peakDisplay, row, foot, sensorHeading } from './details.ts'
 import { dateName, percent, Units, efficiencyText } from './format.ts'
 import { gateLine } from './shell.ts'
 
-export type Comparison = 'withheld' | 'calibrated'
+import type { Comparison } from '../model/observation-files.ts'
+export type { Comparison } from '../model/observation-files.ts'
 const pm = (v: number) => (v >= 0 ? '+' : '')
 const modelName = (c: Candidate, u: Units) =>
   c.level +
@@ -43,6 +44,8 @@ export function evidencePanel(
   const fold = study.folds.find((r) => r.heldOut === storm.id)!
   const totals = held ? study.held : study.calibration
   const pair = totals.pairs.find((p) => p.storm === storm.id && p.sensor === k)
+  const sensor = totals.sensors.find((s) => s.sensor === k)!
+  const low = totals.sensors.reduce((a, b) => (b.depthFraction < a.depthFraction ? b : a))
   const input = fold[which].ensemble
   const variant = input.map((x) => x.peak[k])
   const airport = input.find((x) => x.variant === 'gauge')!
@@ -67,6 +70,11 @@ export function evidencePanel(
   ${graph(storm, run, k, u)}
   <button class="all-curves" data-evidence="folds"><span>All storms</span>
     <strong class="${pooled.depthPass ? 'good' : 'amber'}">${pooled.depthHits}/${pooled.count} peaks within ±${percent(tolerances.relativePeak)}</strong>
+    ${icon('right', 15)}</button>
+  <button class="all-curves by-sensor" data-evidence="station">
+    <span><span>This sensor</span>
+    <strong class="${sensor.depthPass ? 'good' : 'amber'}">${sensor.depthHits}/${sensor.count} peaks within ±${percent(tolerances.relativePeak)}</strong></span>
+    ${low.sensor !== k && low.depthFraction < sensor.depthFraction ? `<span class="lowest-rate"><span>Lowest rate · ${esc(study.sensors[low.sensor].split(' / ')[0])}</span><strong class="${low.depthPass ? 'good' : 'amber'}">${low.depthHits}/${low.count} in band</strong></span>` : ''}
     ${icon('right', 15)}</button>
   <p class="note">${description}${altLabel}</p>
   ${
@@ -119,6 +127,55 @@ function typicalPeak(study: Study, u: Units) {
  <p>The model came closer on ${a.closer} of ${a.count} profiles. This extra check did not affect which drainage settings were chosen.</p>
  </section>`
 }
+function evidenceFiles(mode: string) {
+  return `<section class="observation-files">
+    <h3>Check the data</h3>
+    <p>${mode} · all sensors and test storms. Compare peaks, check the model at each FloodNet reading or take the full model curves with rainfall. Depths in meters, time in UTC.</p>
+    <div><button data-verify-file="peaks">Peak checks CSV</button>
+    <button data-verify-file="observations">Paired data CSV</button>
+    <button data-verify-file="minutes">Model curves CSV</button></div>
+  </section>`
+}
+function sensorRecord(study: Study, k: number, u: Units, which: Comparison, mode: string) {
+  const totals = which === 'withheld' ? study.held : study.calibration
+  const pairs = totals.pairs.filter((p) => p.sensor === k)
+  const below = pairs.filter((p) => p.difference < 0).length
+  const d = (v: number) => u.depth(v).toFixed(1)
+  const signed = (v: number) => pm(v) + d(v)
+  const band = '±' + percent(tolerances.relativePeak)
+  const sensorRows = totals.sensors
+    .map(
+      (s) => `<tr>
+  <th scope="row"><button class="link" data-evidence="station" data-evidence-sensor="${s.sensor}" aria-pressed="${k === s.sensor}">${esc(study.sensors[s.sensor])}</button></th>
+  <td class="${s.depthPass ? 'good' : 'amber'}">${s.depthHits}/${s.count}</td>
+  <td>${signed(s.bias)}</td><td>${d(s.mae)}</td></tr>`,
+    )
+    .join('')
+  const stormRows = study.folds
+    .map(({ heldOut: id }) => {
+      const p = pairs.find((p) => p.storm === id)
+      return `<tr><th scope="row"><button class="link" data-profile="${id}" data-station="${k}">${id}</button></th>
+    ${
+      p
+        ? `<td>${d(p.measured)}</td><td>${d(p.model)}</td>
+    <td class="${p.depthTarget ? 'good' : 'amber'}">${signed(p.difference)}</td>`
+        : '<td colspan="3" class="missing-profile">No profile · excluded</td>'
+    }</tr>`
+    })
+    .join('')
+  return `<section class="sensor-record">
+  <p>${mode} · peaks in ${u.metric ? 'centimeters' : 'inches'}. Select a street to see its storms. The band counts model peaks within ${band} of the measured peak.</p>
+  <table aria-label="Peak checks by sensor" class="readings"><thead><tr><th>Street</th><th>In band</th><th>Bias</th><th>MAE</th></tr></thead>
+  <tbody>${sensorRows}</tbody></table>
+  <p>Bias averages the signed peak errors (model minus measured). MAE averages their absolute sizes.</p>
+  <h3>${esc(study.sensors[k])}</h3>
+  <p>The model was below ${below} of ${pairs.length} measured peaks. Select a date to open that storm.</p>
+  <table aria-label="Peaks by event at ${esc(study.sensors[k])}" class="readings"><thead><tr><th>Event (UTC)</th><th>Measured</th><th>Model</th><th>Error</th></tr></thead>
+  <tbody>${stormRows}</tbody></table>
+  </section>
+  ${evidenceFiles(mode)}
+  ${foot('How the profiles are scored', 'docs/VALIDATION.md')}`
+}
 export function evidenceDetails(
   study: Study,
   storm: Storm,
@@ -133,6 +190,8 @@ export function evidenceDetails(
   const totals = held ? study.held : study.calibration
   const p = totals.pooled
   const mode = held ? 'Held out' : 'Calibration'
+  if (topic === 'station')
+    return { title: 'Model fit by sensor', body: sensorRecord(study, k, u, which, mode) }
   if (topic === 'rain') {
     const input = fold[which].ensemble
     const names = {
@@ -173,6 +232,7 @@ export function evidenceDetails(
    <p id="within-fit">The pooled score compares all readings to one mean. The second uses a separate mean for each flood at each sensor. On ${curves.worse} of ${curves.scored} profiles, a flat line at that profile’s measured mean beat the model on squared error.</p>
    <p>${p.depthPass ? 'The peak target was met.' : 'The peak target was missed.'} A spatially uniform rain estimate and simplified drainage can miss the timing and recession. Use this for screening only.</p>
    ${held ? typicalPeak(study, u) : ''}
+   ${evidenceFiles(mode)}
    ${foot('All pairs and tests', 'docs/VALIDATION.md')}`,
     }
   }

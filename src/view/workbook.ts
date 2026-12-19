@@ -1,3 +1,4 @@
+import { downloadText } from './download.ts'
 import { documentSet, type Packet } from './report.ts'
 import { esc, icon } from './icons.ts'
 
@@ -69,17 +70,7 @@ export function mountReport(dialog: HTMLDialogElement, c: Packet) {
   div.querySelector<HTMLButtonElement>('#go-top')!.onclick = () => go(0)
   for (const el of div.querySelectorAll<HTMLButtonElement>('[data-save]')) {
     const k = el.dataset.save as Type
-    el.onclick = () => {
-      const blob = new Blob([files[k]()], { type: types[k] + ';charset=utf-8' })
-      const url = URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = stem + '.' + k
-      document.body.append(link)
-      link.click()
-      link.remove()
-      setTimeout(() => URL.revokeObjectURL(url), 30000)
-    }
+    el.onclick = () => downloadText(stem + '.' + k, files[k](), types[k])
   }
   dialog.addEventListener(
     'close',

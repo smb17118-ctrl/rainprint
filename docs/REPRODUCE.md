@@ -25,6 +25,8 @@ The production build is in `dist/`. Serve it over HTTP. For development use `npm
 
 Run `python data-pipeline/check_validation.py` from the repository with Python 3.10 or later. It uses only the standard library. These calculations read the raw processed sensor profiles, the predeclared settings and the numerical hydrographs. They reconstruct every search loss and each fold’s selected model, then check minute threshold crossings, held-out peaks, timing, paired errors, threshold detections, calibration, the smaller controls and the recorded water balances. This verifies the scoring independently of the TypeScript code. It cannot check a surveying error or reproduce the flow equations independently. CI runs this command after the Node checks.
 
+The [Prove view](https://smb17118-ctrl.github.io/rainprint/?show=prove) also lets you check the scoring in a spreadsheet. Use **This sensor** to see how the aggregate changes by street. Download the files under **Check the data** and follow the [calculation notes](EXPORTS.md#check-a-floodnet-comparison). The download buttons always use the protocol shown in the dialog.
+
 ## Follow a number
 
 | Question                       | Starting point                                                                                              | Calculation                                               |
@@ -79,6 +81,8 @@ Run the following against a fresh production build.
 ```sh
 node tests/access.ts
 node tests/evidence.ts
+node tests/sensor-files.ts
+node tests/recovery.ts
 node tests/figures.ts
 node tests/trace.ts --live
 node tests/spot.ts
