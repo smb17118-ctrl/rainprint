@@ -18,18 +18,19 @@ The production build is in `dist/`. Serve it over HTTP. For development use `npm
 - `npm run verify` runs unit tests, analytical checks, water balance, particle transport, GPU comparisons, the claims audit and a production build. The numerical tests require a working WebGL2 float-rendering environment. The ordinary application can fall back to CPU work and saved maps.
 - `npm run report` regenerates the [validation tables](VALIDATION.md), [hydrograph graphic](media/validation.svg), [siting comparison](DESIGN_RESULTS.md) and [source accounting](TRACE.md) from the stored data. This skips the expensive hydraulic runs. Compare local changes with `git diff -- docs`.
 - `npm run check:claims` resolves each numeric statement against its source, including the referenced public passages. See [how the checks work](CLAIMS.md).
+- `node tests/entries.ts --live` tests the public links to `?show=tour`, `?show=trace`, `?show=plan`, `?show=prove` and `?show=report`. It pauses and resumes the tour, checks focus on keyboard navigation and saves desktop, phone and flat map views. Omit `--live` for a local production build with the featured plan and trace archive.
 - `npm run e2e:live` visits the public deployment. It exercises the desktop tour, phone controls, and a browser with WebGL disabled. The output is under `test-results/live/`. The local `npm run e2e` uses a preview server and writes under `test-results/local/`.
 
 ## Follow a number
 
-| Question | Starting point | Calculation |
-| --- | --- | --- |
-| What did FloodNet observe? | [Archived profiles](../public/scenarios/hollis/storms.json) and [event audit](../results/observations.json) | [Input definitions](DATA_SOURCES.md) |
-| Which setting was selected? | [Candidate losses](../results/search.json) and [frozen rules](PROTOCOL.md) | [Selection and metrics](../src/model/validation.ts) |
-| How did an unseen storm score? | [Stored hydrographs](../results/validation-inputs.json) and [per-pair results](../results/validation.json) | [Recompute scores](../scripts/observational.ts) |
-| Where did the water fall? | [Tagged May run](../results/trace-2026-05-20.json) | [Volume and fate accounting](../src/model/rainprint.ts) |
-| What was purchased? | [Plan ledger](../results/optimizer.json) and [randomized controls](../results/placements.json) | [Sizing and pricing](../src/model/practices.ts) |
-| What changed on the fine grid? | [Per-storm metrics and checksums](../results/suite.json) | [Matched runs and packing](../scripts/reference-suite.ts) |
+| Question                       | Starting point                                                                                              | Calculation                                               |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| What did FloodNet observe?     | [Archived profiles](../public/scenarios/hollis/storms.json) and [event audit](../results/observations.json) | [Input definitions](DATA_SOURCES.md)                      |
+| Which setting was selected?    | [Candidate losses](../results/search.json) and [frozen rules](PROTOCOL.md)                                  | [Selection and metrics](../src/model/validation.ts)       |
+| How did an unseen storm score? | [Stored hydrographs](../results/validation-inputs.json) and [per-pair results](../results/validation.json)  | [Recompute scores](../scripts/observational.ts)           |
+| Where did the water fall?      | [Tagged May run](../results/trace-2026-05-20.json)                                                          | [Volume and fate accounting](../src/model/rainprint.ts)   |
+| What was purchased?            | [Plan ledger](../results/optimizer.json) and [randomized controls](../results/placements.json)              | [Sizing and pricing](../src/model/practices.ts)           |
+| What changed on the fine grid? | [Per-storm metrics and checksums](../results/suite.json)                                                    | [Matched runs and packing](../scripts/reference-suite.ts) |
 
 The reference replays combine full numerical summaries with compact maps. Never infer the peak volume or a duration from colors in a compressed frame. UI values come from the numerical summaries, sensor samples or explicitly labeled local calculations.
 
@@ -50,14 +51,14 @@ On a POSIX shell the last three lines can be combined as `RAINPRINT_NATIVE=1 RAI
 
 These are the individual stages of `npm run analysis`, in order.
 
-| Command | Work |
-| --- | --- |
-| `npm run validate` | Search the declared L0 and L1 grid, hold out each storm in turn, select the all-event calibration, simulate finalists and controls, score the forcing variants and write the evidence. `npm run calibrate` can also run the search alone. |
-| `npm run trace` | Replay the measured and design storms with volume tags. Store the sampled paths, all-tag accounting and May weights for design. |
-| `npm run design` | Build eligible sites and a budget path with matched hydraulic simulations. |
-| `npm run placements` | Recompute the equal-quantity random layouts and small exhaustive search. |
-| `npm run reference` | Rerun the fixed portfolios and pack each compact scenario. An interrupted batch can reuse completed cases. |
-| `npm run report` | Regenerate the reports and figures. |
+| Command              | Work                                                                                                                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run validate`   | Search the declared L0 and L1 grid, hold out each storm in turn, select the all-event calibration, simulate finalists and controls, score the forcing variants and write the evidence. `npm run calibrate` can also run the search alone. |
+| `npm run trace`      | Replay the measured and design storms with volume tags. Store the sampled paths, all-tag accounting and May weights for design.                                                                                                           |
+| `npm run design`     | Build eligible sites and a budget path with matched hydraulic simulations.                                                                                                                                                                |
+| `npm run placements` | Recompute the equal-quantity random layouts and small exhaustive search.                                                                                                                                                                  |
+| `npm run reference`  | Rerun the fixed portfolios and pack each compact scenario. An interrupted batch can reuse completed cases.                                                                                                                                |
+| `npm run report`     | Regenerate the reports and figures.                                                                                                                                                                                                       |
 
 The intermediate fields, frame sequences and particle snapshots in `.cache/` need substantially more space than the distributed assets. Use a fresh checkout or a separate cache when changing code, model settings or data. The reference runner checks an input signature, but that signature does not identify arbitrary code changes. Do not mix previously tagged paths with changed physics. Use [accelerator comparisons](../results/acceleration.json), [inlet checks](../results/acceleration-l1.json), [particle checks](../results/acceleration-tags.json) and [planning checks](../results/acceleration-planning.json) to interpret numerical differences. Floating-point order can affect the last digits and individual stochastic trajectories.
 
@@ -80,6 +81,7 @@ node tests/spot.ts
 node tests/design.ts --full --solve
 node tests/report.ts
 node tests/tour.ts
+node tests/entries.ts
 npm run e2e -- --trial
 node tests/load.ts --mbps=25 --n=3
 ```

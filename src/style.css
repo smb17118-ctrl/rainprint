@@ -1797,3 +1797,14 @@ dialog::backdrop {
     visibility: hidden;
   }
 }
+
+#tour-pause {
+  margin-left: auto;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+#tour-pause:hover,
+#tour-pause:focus-visible {
+  background: #153c50;
+}

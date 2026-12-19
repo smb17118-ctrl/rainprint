@@ -45,6 +45,11 @@ export class Explorer {
   get indexed() {
     return traceIds().includes(this.api.state().storm.id)
   }
+  get concentration() {
+    return this.refs?.summary.storm === this.api.state().storm.id
+      ? this.refs?.summary.footprint.half
+      : null
+  }
   get enabled() {
     return this.indexed || typeof Worker !== 'undefined'
   }

@@ -53,6 +53,14 @@ try {
       if (mobile && ((await el('#drawer').getAttribute('aria-expanded')) === 'true') !== state)
         await click('#drawer')
     }
+    async function probeSensor() {
+      const p = await el('.marker[data-site="0"]').evaluate((marker) => {
+        const screen = document.getElementById('scene')!.getBoundingClientRect()
+        const m = new DOMMatrix((marker as HTMLElement).style.transform)
+        return { x: screen.left + m.e, y: screen.top + m.f }
+      })
+      await page.mouse.click(p.x, p.y)
+    }
     const highlight = async () => {
       await page.waitForSelector('#comparison:visible')
       await expand(false)
@@ -67,7 +75,7 @@ try {
       await page.waitForSelector('#map-hint:visible')
       assert.match(await el('#map-hint').innerText(), /No water shown here|before → .+ with plan/)
       if (width === 1440) {
-        await page.mouse.click(452, 447)
+        await probeSensor()
         assert.match(await el('#map-hint').innerText(), /in before → .+ in with plan/)
       }
       await click('#units')
@@ -80,7 +88,7 @@ try {
       await el('#scene').press('Enter')
       assert.match(await el('#map-hint').innerText(), /No water shown here|before → .+ with plan/)
       if (width === 1440) {
-        await page.mouse.click(452, 447)
+        await probeSensor()
         assert.match(await el('#map-hint').innerText(), /cm before → .+ cm with plan/)
       }
       await shot('change-value')

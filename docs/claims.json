@@ -467,7 +467,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 427,
+      "line": 436,
       "claims": [
         "levelNames/1"
       ],
@@ -475,7 +475,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 427,
+      "line": 436,
       "claims": [
         "levelNames/1"
       ],
@@ -483,7 +483,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 427,
+      "line": 436,
       "claims": [
         "levelNames/0"
       ],
@@ -491,7 +491,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 474,
+      "line": 483,
       "claims": [
         "levelNames/1"
       ],
@@ -499,7 +499,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 707,
+      "line": 749,
       "claims": [
         "levelNames/0"
       ],
@@ -507,7 +507,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 707,
+      "line": 749,
       "claims": [
         "levelNames/1"
       ],
@@ -515,7 +515,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 918,
+      "line": 993,
       "claims": [
         "mapDimensions/0"
       ],
@@ -1032,7 +1032,7 @@
     },
     {
       "file": "src/view/tour.ts",
-      "line": 24,
+      "line": 26,
       "claims": [
         "streetName"
       ],
@@ -1040,7 +1040,7 @@
     },
     {
       "file": "src/view/tour.ts",
-      "line": 59,
+      "line": 73,
       "claims": [
         "depthPct"
       ],

@@ -113,6 +113,15 @@ async function start(assets: Assets) {
     view.focus(s.x + (mobile() ? 18 : 38), s.y + 14, width)
     reposition()
   }
+  const planDivider = () => (mobile() ? 0.325 : 0.364)
+  function frameShowcase() {
+    // Keep proposed roofs and the pond at 183rd in view together.
+    const sensor = site.sensors[0]
+    split = planDivider()
+    if (mobile()) view.focus(sensor.x - 195, sensor.y - 204, 690)
+    else view.focus(sensor.x - 205, sensor.y - 160, 790)
+    reposition()
+  }
   function fit() {
     const xs = site.sensors.map((a) => a.x),
       ys = site.sensors.map((a) => a.y)
@@ -541,10 +550,21 @@ async function start(assets: Assets) {
     byId('panel').classList.toggle('expanded', expanded)
     byId('drawer').setAttribute('aria-expanded', String(expanded))
   }
-  let tourStart = 0,
+  let tourTime = 0,
+    tourLast = 0,
+    tourPaused = false,
     stage = -1
+  function updateTourPause() {
+    const control = byId('tour-pause')
+    const label = tourPaused ? 'Resume' : 'Pause'
+    control.textContent = label
+    control.setAttribute('aria-label', label + ' tour')
+  }
   function endTour() {
+    const restore = byId('tour-card').contains(document.activeElement)
     stage = -1
+    tourPaused = false
+    if (restore) byId('tour').focus({ preventScroll: true })
     byId('tour-card').hidden = true
     byId('tour').setAttribute('aria-pressed', 'false')
     app.classList.remove('touring')
@@ -558,19 +578,35 @@ async function start(assets: Assets) {
       return
     }
     if (dialog.open) dialog.close()
+    const focused = byId('tour-card').contains(document.activeElement)
+      ? document.activeElement!.id
+      : document.activeElement === byId('tour') && document.activeElement.matches(':focus-visible')
+        ? 'tour-pause'
+        : ''
     stage = index
-    tourStart = now - tour[index].start * 1000
+    tourLast = now
+    tourTime = tour[index].start * 1000
     drawer(false)
     byId('tour-card').hidden = false
     app.dataset.stage = String(index)
     byId('tour-drawing').hidden = true
+    const plan = assets.suite?.models.find((r) => r.storm === storm.id && r.plan === 'showcase')
+    const baseline = assets.suite?.models.find((r) => r.storm === storm.id && r.plan === 'base')
     byId('tour-card').innerHTML = tourText(index, {
+      concentration: origins.concentration,
+      savedShare:
+        baseline?.kpi.harmful && plan ? 1 - plan.kpi.harmful / baseline.kpi.harmful : undefined,
       observed: u.d(storm.observations[0]!.peakIn * 0.0254, 2),
       modeled: u.d(replay.run.deepest[0], 2),
       trace: origins.indexed,
       plans: designer.available.includes('showcase'),
       evidence: study?.held.pooled,
     })
+    updateTourPause()
+    if (focused) {
+      const next = document.getElementById(focused) as HTMLButtonElement | null
+      ;(next && !next.disabled ? next : byId('next')).focus({ preventScroll: true })
+    }
     byId('tour').setAttribute('aria-pressed', 'true')
     app.classList.add('touring')
     pause()
@@ -598,9 +634,7 @@ async function start(assets: Assets) {
       split = 0.5
       change('fix')
       if (designer.available.includes('showcase')) {
-        const sensor = site.sensors[0]
-        view.focus(sensor.x - 214, sensor.y - (mobile() ? 42 : 118), mobile() ? 645 : 890)
-        reposition()
+        frameShowcase()
         if (designer.pair?.key !== 'showcase') void designer.open('showcase')
         else position(replay.run.peakMinute)
       } else {
@@ -642,7 +676,10 @@ async function start(assets: Assets) {
     return Math.max(0, storm.observations[0]!.peakSec / 60 - 38)
   }
   function tickTour(now: number) {
-    const t = (now - tourStart) / 1000
+    if (tourPaused) return
+    tourTime += Math.max(0, now - tourLast)
+    tourLast = now
+    const t = tourTime / 1000
     if (t >= tour[stage].end) {
       tourStage(stage + 1, now)
       return
@@ -650,7 +687,9 @@ async function start(assets: Assets) {
     byId('tour-card').querySelector('progress')!.value = t
     if (stage === 0) position(tourBeginning() + (t * 38) / tour[0].end)
     if (stage === 3 && layer.after && !reduced.matches) {
-      split = 0.5 + 0.29 * Math.sin(((t - tour[3].start) * Math.PI * 2) / (tour[3].end - tour[3].start))
+      const start = designer.pair?.key === 'showcase' ? planDivider() : 0.5
+      const phase = (t - tour[3].start) / (tour[3].end - tour[3].start)
+      split = start + (0.79 - start) * Math.sin(Math.PI * phase) ** 2
       reposition()
     }
   }
@@ -689,7 +728,10 @@ async function start(assets: Assets) {
       }
       origins.click(el)
     }
-    if (tab === 'fix') designer.click(el)
+    if (tab === 'fix') {
+      if (el.id === 'auto-design' && k === 0) frameShowcase()
+      designer.click(el)
+    }
     if (el.dataset.score) {
       comparison = el.dataset.score as Comparison
       panel(false)
@@ -799,6 +841,11 @@ async function start(assets: Assets) {
             })
         } else endTour()
         break
+      case 'tour-pause':
+        tourPaused = !tourPaused
+        tourLast = performance.now()
+        updateTourPause()
+        break
       case 'skip':
         endTour()
         byId('tour').focus({ preventScroll: true })
@@ -843,8 +890,10 @@ async function start(assets: Assets) {
     const height = box.borderBoxSize[0]?.blockSize ?? byId('tour-card').offsetHeight
     byId('tour-drawing').style.setProperty('--card-height', height + 'px')
   }).observe(byId('tour-card'))
-  let last = performance.now(),
-    lastPaint = 0
+  document.addEventListener('visibilitychange', () => {
+    tourLast = performance.now()
+  })
+  let lastPaint = 0
   function animate(now: number) {
     if (!document.hidden && !dialog.open && now - lastPaint >= (view.flat ? 150 : 32)) {
       if (stage !== -1) tickTour(now)
@@ -860,8 +909,7 @@ async function start(assets: Assets) {
         dirty = false
       }
       lastPaint = now
-    } else if ((document.hidden || dialog.open) && stage !== -1) tourStart += now - last
-    last = now
+    } else if ((document.hidden || dialog.open) && stage !== -1) tourLast = now
     requestAnimationFrame(animate)
   }
   performance.mark('layout')
@@ -911,7 +959,34 @@ async function start(assets: Assets) {
       }
     }
     window.rainprintFrame = frame
-  } else requestAnimationFrame(animate)
+  } else {
+    // Published links enter the same actions as the on-screen controls.
+    // The plain URL always starts with the storm playing (unless reduced).
+    switch (params.get('show')) {
+      case 'tour':
+        tourStage(0)
+        break
+      case 'trace':
+        if (origins.enabled) void origins.select()
+        break
+      case 'plan':
+        pause()
+        change('fix')
+        if (designer.available.includes('showcase')) {
+          frameShowcase()
+          void designer.open('showcase')
+        }
+        break
+      case 'prove':
+      case 'report':
+        pause()
+        change('prove')
+        position(storm.observations[0]!.peakSec / 60)
+        if (params.get('show') === 'report' && designer.canExport) void openReport()
+        break
+    }
+    requestAnimationFrame(animate)
+  }
 }
 assetsPromise.then(start).catch((error) => {
   app.innerHTML =

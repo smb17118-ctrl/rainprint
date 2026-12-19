@@ -38,6 +38,12 @@ try {
       for (let i = 0; i <= 5; i++) {
         await click(i === 0 ? '#tour' : '#next')
         await page.waitForSelector('#app[data-stage="' + i + '"]')
+        assert.equal(await loc('#tour-pause').getAttribute('aria-label'), 'Pause tour')
+        if (i > 0)
+          assert(
+            await loc('#next').evaluate((e) => document.activeElement === e),
+            'Focus on the chapter controls was lost',
+          )
         if (i === 2 && complete) {
           await page.waitForSelector('#origins:visible')
           await page.waitForSelector('.ranked')

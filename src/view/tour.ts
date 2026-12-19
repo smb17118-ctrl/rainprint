@@ -1,5 +1,5 @@
 import { esc, icon } from './icons.ts'
-import { shortMoney } from './format.ts'
+import { shortMoney, percent } from './format.ts'
 import P from '../model/parameters.json' with { type: 'json' }
 export const tour = [
   { start: 0, end: 9 },
@@ -14,6 +14,8 @@ export type Guide = {
   modeled: string
   trace: boolean
   plans: boolean
+  concentration?: { area: number; amount: number } | null
+  savedShare?: number
   evidence?: { count: number; depthHits: number }
 }
 export function tourText(index: number, q: Guide) {
@@ -34,7 +36,13 @@ export function tourText(index: number, q: Guide) {
     q.trace
       ? [
           'Where did that water fall?',
-          'Follow the amber paths back from this flooded block. Each path follows a sample of the rain picked up by the model.',
+          q.concentration
+            ? 'Amber traces this block’s water. Across Hollis at peak exposure, ' +
+              percent(q.concentration.area, 1) +
+              ' of the area supplied ' +
+              percent(q.concentration.amount, 1) +
+              ' of the deep water beside buildings.'
+            : 'Follow the amber paths back from this flooded block to the roofs and streets where the rain fell.',
         ]
       : [
           'Flooding across the neighborhood',
@@ -43,14 +51,20 @@ export function tourText(index: number, q: Guide) {
     q.plans
       ? [
           'Test a ' + budget + ' plan',
-          'Green marks roof storage and rain gardens. The divider compares the same storm with and without those changes.',
+          q.savedShare && Math.abs(q.savedShare) >= 0.0001
+            ? 'Green marks roof storage and rain gardens. In May, the plan ' +
+              (q.savedShare > 0 ? 'cut' : 'raised') +
+              ' the peak volume of deep water beside buildings by ' +
+              percent(Math.abs(q.savedShare), 2) +
+              '.'
+            : 'Green marks roof storage and rain gardens. The divider compares the same storm with and without those changes.',
         ]
       : [
           'Test a drainage change',
           'A separate browser run screens the effect of changing the available drainage capacity.',
         ],
     [
-      'Check a storm left out',
+      'Test an unseen storm',
       q.evidence
         ? 'Across withheld storms, ' +
           q.evidence.depthHits +
@@ -70,7 +84,7 @@ export function tourText(index: number, q: Guide) {
         ],
   ]
   const [title, copy] = scenes[index]
-  return `<div class="tour-top"><span class="overline">${['TRACE', 'TRACE', 'TRACE', 'FIX', 'PROVE', 'PROVE'][index]} &nbsp; / &nbsp; ${index + 1} OF ${tour.length}</span><button id="skip">End tour</button></div>
+  return `<div class="tour-top"><span class="overline">${['TRACE', 'TRACE', 'TRACE', 'FIX', 'PROVE', 'PROVE'][index]} &nbsp; / &nbsp; ${index + 1} OF ${tour.length}</span><button id="tour-pause" aria-label="Pause tour">Pause</button><button id="skip">End tour</button></div>
  <h3>${esc(title)}</h3><p>${esc(copy)}</p>
  ${index === 5 && q.plans ? `<button id="tour-export">${icon('file', 14)} Open report and exports</button>` : ''}
  <div class="tour-bottom"><button id="prev" ${index === 0 ? 'disabled' : ''}>Back</button><progress aria-label="Tour progress" max="${tour.at(-1)!.end}" value="${tour[index].start}"></progress><button id="next">${index === tour.length - 1 ? 'Finish' : 'Next'}</button></div>`
