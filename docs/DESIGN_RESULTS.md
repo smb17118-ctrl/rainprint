@@ -144,6 +144,7 @@ The [same fixed sites](../results/suite.json) are used across storms. Each pair 
 | ida | Sewer upgrade | 60,665.0 | 59,875.2 | 789.8 | 3437 → 3425 | 2815 → 2807 | $1,528,830 |
 | 2026-08-20 | Surface & roof plan | 26,117.2 | 25,925.8 | 191.4 | 2215 → 2205 | 1716 → 1707 | $1,466,269 |
 | 2026-08-20 | Sewer upgrade | 26,117.2 | 26,106.5 | 10.7 | 2215 → 2204 | 1716 → 1705 | $967,782 |
+| 2026-09-27 | Surface & roof plan | 19.8 | 19.8 | 0.0 | 2 → 2 | 1 → 1 | $1,130,496 |
 
 ## Who crosses the threshold?
 
@@ -168,5 +169,6 @@ A net decrease can hide a new exposure elsewhere. We matched each main residenti
 | ida | Sewer upgrade | 12 | 0 | 3425 | 6.8 | 8 | 0 |
 | 2026-08-20 | Surface & roof plan | 10 | 0 | 2205 | 6.8 | 9 | 0 |
 | 2026-08-20 | Sewer upgrade | 11 | 0 | 2204 | 5.6 | 11 | 0 |
+| 2026-09-27 | Surface & roof plan | 0 | 0 | 2 | — | 0 | 0 |
 
 The [machine-readable results](../results/suite.json) include both directions at 4, 12 and 24 inches for all main buildings. A crossing can reflect a small depth change. It does not establish water entry, a safe basement or harm to a resident. Check downstream effects in the field and in a calibrated pipe network before recommending construction.

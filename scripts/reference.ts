@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
+import { sparseBytes } from '../src/model/sparse.ts'
 import { folder, localSite } from './local-site.ts'
 import { readFrames, combine, type Frames } from '../src/model/frames.ts'
 import { designStorms, prepare, type Candidate, type Treatment } from '../src/model/hydrology.ts'
@@ -100,6 +101,11 @@ export function record(
   )
   return { run, data }
 }
+function compress(values: Buffer, offset: number) {
+  const regular = gzipSync(values, { level: 7 })
+  const sparse = gzipSync(sparseBytes(values, offset), { level: 7 })
+  return sparse.length < regular.length ? sparse : regular
+}
 export function deltaCode(frames: Uint8Array) {
   const b = gunzipSync(frames)
   if (b.readUInt32LE(0) !== 0x31504e52) throw new Error('Expected absolute frames')
@@ -107,7 +113,7 @@ export function deltaCode(frames: Uint8Array) {
   const offset = 10 + 2 * b.readUInt16LE(8)
   b.writeUInt32LE(0x32504e52)
   for (let i = b.length - 1; i >= offset + n; i--) b[i] -= b[i - n]
-  const delta = gzipSync(b, { level: 7 })
+  const delta = compress(b, offset)
   return delta.byteLength < frames.byteLength ? delta : frames
 }
 export function publishReference(run: Run, frames: Uint8Array, name = 'base', base?: Frames) {
@@ -137,9 +143,9 @@ export function pairCode(frames: Uint8Array, base: Frames) {
   header.writeUInt16LE(ny, 6)
   header.writeUInt16LE(length, 8)
   time.forEach((v, i) => header.writeUInt16LE(v, 10 + 2 * i))
-  const first = gzipSync(Buffer.concat([header, values]), { level: 7 })
+  const first = compress(Buffer.concat([header, values]), header.length)
   for (let i = values.length - 1; i >= n; i--) values[i] -= values[i - n]
   header.writeUInt32LE(0x34504e52, 0)
-  const next = gzipSync(Buffer.concat([header, values]), { level: 7 })
+  const next = compress(Buffer.concat([header, values]), header.length)
   return first.byteLength <= next.byteLength ? first : next
 }

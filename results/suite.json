@@ -62,8 +62,8 @@
         0.941287948274234
       ],
       "dataHash": "491e893e51ce17aa38fb6bee5cce777d571f3893968458a1139e7e303a98d900",
-      "mapHash": "ef3b6b13324abe67292f16ad12fe1747c791798c84ed6a6c5beb47ad21cd1e66",
-      "size": 1619640,
+      "mapHash": "29df2c378e88a61e4d69fa30db2a3a12aa9e6f6e67936640c643e046b3664158",
+      "size": 1253437,
       "frames": 62
     },
     {
@@ -150,8 +150,8 @@
         0.9412856590080678
       ],
       "dataHash": "c8bd2aff3b9726b03cedee093e0b00c35b59d2bd173a7fe2b4ab622c6134d2ad",
-      "mapHash": "34e1248913890585a39d9d1f4a8e95d8641dd5a9bd6775385c6b2434829bfb65",
-      "size": 120720,
+      "mapHash": "a67931a3f349eed2bd6e37f1b867148b181b4d770b8ed3b70d50513cbfcbfcdc",
+      "size": 61294,
       "frames": 61
     },
     {
@@ -238,8 +238,8 @@
         0.9375771527316916
       ],
       "dataHash": "aa438b12b9b6f8e367cc9a9df4b6f3b184eba00a44de4b3797273ca3b3839ba9",
-      "mapHash": "1038acb818cbf2c1b20da9b09e1738344ea678d557d675fecdb699f6191016b0",
-      "size": 162526,
+      "mapHash": "f930b70ef99aea10b349955236c520453a2da64f8494fd8ec152e42f1c3f2fba",
+      "size": 90412,
       "frames": 62
     },
     {
@@ -326,8 +326,8 @@
         0.9412577781842137
       ],
       "dataHash": "01894ef44ee1f986298b26ec012457ea71bea94efdbfd9234f5da9e20800f3b5",
-      "mapHash": "ffbc3b14267e6b6cd86ea161d83c25c9f8181bb60423e30abb896116a8ad33b7",
-      "size": 151027,
+      "mapHash": "34580e81b9ca2a373bc69bfa139397f7dcde0fc8bbf147fe66e51ba163a31139",
+      "size": 86682,
       "frames": 62
     },
     {
@@ -380,8 +380,8 @@
         0.3736149465464703
       ],
       "dataHash": "f9200684a1459e28fcb5063ceefc4bd730f2b1a33a4f9328f9f5dce2ea1c66b9",
-      "mapHash": "5ab17db062d578a86bbe2430db51b93ebf0912831e387cba1fc5d0a93a69b389",
-      "size": 912293,
+      "mapHash": "5dcc1ce262af78775c3f9eeb63e437bde54262a841e96508425c21f90d295c8b",
+      "size": 696530,
       "frames": 21
     },
     {
@@ -468,8 +468,8 @@
         0.3736077358092704
       ],
       "dataHash": "e86cad283930f2cea1387bcfa3d4aad31f901d15a4c74d845856c0cb2e174ebb",
-      "mapHash": "76330210d56fc592fe6924b60e416e78d30e82020079314f8d43dec51cbad477",
-      "size": 45445,
+      "mapHash": "878a37d74ea78b0e8582b5aa56bf8b8eb416dda0d2210cf772dadf005a5fd127",
+      "size": 25162,
       "frames": 21
     },
     {
@@ -556,8 +556,8 @@
         0.3695759254828105
       ],
       "dataHash": "75627b181ab455e5cb4c9e42d0b1b9d5c1f691852e0618c16b88bb598b52ff1a",
-      "mapHash": "167e103a21538f76bb0c41c3ce9898a44a69c7e1db714002b7e6cddb8a1daa08",
-      "size": 67585,
+      "mapHash": "177590db6c2290445d9a97859d9a977daa0b99af38a95264281f6f019bf04b34",
+      "size": 41047,
       "frames": 21
     },
     {
@@ -644,8 +644,8 @@
         0.37352054938627066
       ],
       "dataHash": "ec1890a27220bfb1be1849066f4f606b154da46fe9eabbc952889292fbb5ecf3",
-      "mapHash": "160e5673561137ba4964811ffa12ef583dc60c2d2e8f05ff9979b789da7c9eae",
-      "size": 44616,
+      "mapHash": "694960985b633cf3e6089d2b0e11ba2bfb221b4a9ea058afd8ea68f1eb2afa56",
+      "size": 24911,
       "frames": 21
     },
     {
@@ -698,8 +698,8 @@
         0.7662406836499798
       ],
       "dataHash": "9002c0e96c6d4f0541d5cf704246697707a84d5e88a270d3d6e124b0328cfd29",
-      "mapHash": "998bde8e2be37cdb99ffa1c86a82a0c35a1fb00b2bb78a70c23c2ac44fc1910b",
-      "size": 1004196,
+      "mapHash": "68a59f92c38dcbb13fd187f5e042c7ce62a1b111e0ebb564c470823855331d54",
+      "size": 778708,
       "frames": 21
     },
     {
@@ -786,8 +786,8 @@
         0.7662370671729142
       ],
       "dataHash": "3448f2ca26ce331ced61da7998a853aca7b0d070110f886935d92f5afeb8e025",
-      "mapHash": "b6613d643b1a4ea01aadce972f793d740f1ffed85a20a21069bf7ae07ceae8ef",
-      "size": 50352,
+      "mapHash": "94e7289a8ba0a4e67f839e3d8fe1f2c0abf0f328c97810cefddaa3f3d068ba99",
+      "size": 29245,
       "frames": 21
     },
     {
@@ -874,8 +874,8 @@
         0.7614154582480306
       ],
       "dataHash": "2ad92f4dacbeac4d1ff8d5edd1a3dc74a90faaeafb905dfac62e3a376ffb2bd4",
-      "mapHash": "a8be1f03a92c40f5536ab9b46fb8c115d1d4378347215c590d69ccfd8051a41f",
-      "size": 75115,
+      "mapHash": "528361a3d923c10d2767f02529ef29046f9addb6bb494ed7300ae18c2f8c7e8b",
+      "size": 47173,
       "frames": 21
     },
     {
@@ -962,8 +962,8 @@
         0.7662079784604703
       ],
       "dataHash": "e8aa85d10179dd44f3ce5d818914ccc01f0f6e815f1ab1afe8b85f316e8aea62",
-      "mapHash": "66c672c8357de7bd32ce151c74126b1ee25b55e202f39c01bf011b136f94d18b",
-      "size": 62759,
+      "mapHash": "1a2d24dc3d9ebd7deacf32188816ba8a9dc36b60a608675447afd7b8f7e8c79d",
+      "size": 38455,
       "frames": 21
     },
     {
@@ -1016,8 +1016,8 @@
         1.6612235859972877
       ],
       "dataHash": "8f762989abaa99148b2f850466f87d458fc9d6827e9fcd96b6bc5e3375387c33",
-      "mapHash": "8aa406f44f3fb02418dd04bc06ed818f87fe6a4127e3297561b9af5db129a097",
-      "size": 1277158,
+      "mapHash": "53f4929a7f27ed47de51338416eef836f2e1cb99a75ac79b5505535f2b0a7eb5",
+      "size": 1027758,
       "frames": 21
     },
     {
@@ -1104,8 +1104,8 @@
         1.661222306681886
       ],
       "dataHash": "55b52e3a1f5706d05e77cc8fdce86087f1ebb7bfe5c33a82b00a4d629555936d",
-      "mapHash": "e118cf390b42b90fbcd4631ca6d0504f3801be951394d6cb52148c90493953f2",
-      "size": 65112,
+      "mapHash": "46553cda5f54bfe906a3a053abd04a9f5ac4ea26e0c3f717d55efcf58f8bcf5d",
+      "size": 40813,
       "frames": 21
     },
     {
@@ -1192,8 +1192,8 @@
         1.6573935267377744
       ],
       "dataHash": "16c0d58057264fc6306fe3228247b49a954b94c85459a3e31af6ec1a6d858815",
-      "mapHash": "bc944efde34abaecc61fd5e0609ad308736f66904f76e4905f96ba80e59f15c7",
-      "size": 95586,
+      "mapHash": "a4b252c8a96fd9fc9c6096fef272f859d264cbfb363246bb4ec125368c95d5c9",
+      "size": 63326,
       "frames": 21
     },
     {
@@ -1280,8 +1280,8 @@
         1.661200428713638
       ],
       "dataHash": "f2b5bb958f2c8c02c93084a5457e2ebb1660e6760880cd2f6aeca44337f1b857",
-      "mapHash": "42016c9d0105f2e420f8c55aa4abf0adfbe6974d0237a7dd6b9acdcf238042c1",
-      "size": 96107,
+      "mapHash": "440fbb5620c2715212df492d33faeb0773cdfe2b2ea524e85f5b433f1235b84e",
+      "size": 63591,
       "frames": 21
     },
     {
@@ -1334,8 +1334,8 @@
         1.4272573308124978
       ],
       "dataHash": "609c787d7ef8701c337d2c3696365f7be94669f1c1fa8d205286d4e44fa7107c",
-      "mapHash": "0e741f07fae6859df3b250b78c14539247c2c1a2aca39499f891a67c475c46b8",
-      "size": 1204801,
+      "mapHash": "ec9cf2cdbd6fdcdcdcd728bd3834ee09e6615fc202bb4b02a3d4b43417529d3f",
+      "size": 961166,
       "frames": 21
     },
     {
@@ -1422,8 +1422,8 @@
         1.4272556358398407
       ],
       "dataHash": "ccc23bd52ae59c08a0630c96a2e5e3c7f6891db7e7074682f816601d0df94638",
-      "mapHash": "0bb97b6572b983833258dfb2c0bdead8887936163348cb84bab13b5f89f9702f",
-      "size": 61503,
+      "mapHash": "e8c478e3ad59bd8816267edf1554d3f27b08b02d3c612d7a5d71ba8e8353c4b2",
+      "size": 38088,
       "frames": 21
     },
     {
@@ -1510,8 +1510,8 @@
         1.4230282813280875
       ],
       "dataHash": "6d2c940bea0c0c707017cb67c0199bdd6f9e00f984a2ed620b5275acbfb79325",
-      "mapHash": "a99893c118b3e8032f519c5604346625b9141adf48c0735c75dcb0dfa41ace94",
-      "size": 90289,
+      "mapHash": "6eafef77333c6c8eb22b912c203b5a2f77d5daf9f3cc6e46118ab20e1d191987",
+      "size": 59067,
       "frames": 21
     },
     {
@@ -1598,8 +1598,8 @@
         1.427232417455183
       ],
       "dataHash": "fb7795745fcf81514ca6aabd80f353dd33906a152c07a39e2e01bac95c5ef0b5",
-      "mapHash": "a0741683e38cd2f58144140dd1874c291b5f4698264d068d6920ea1300308eee",
-      "size": 87083,
+      "mapHash": "3f8b0baf23368cc3b96e4e22b4f1eace85e52f27423ebbd2be3fd24bbe01f307",
+      "size": 56885,
       "frames": 21
     },
     {
@@ -1652,8 +1652,8 @@
         0.413148047371821
       ],
       "dataHash": "88de96ebb62844e3c26211c2ff189902d435953c629d9ae437c140cc4658885c",
-      "mapHash": "fa2af6af071d6381b6c99d13e46308a40c284c6b5c94ebac9c151e327c1ddc18",
-      "size": 954879,
+      "mapHash": "b01e3b328dbdd33a0384341ac686d82ad41a2ae8e224e0293ff2e5580a1935ce",
+      "size": 743464,
       "frames": 26
     },
     {
@@ -1706,8 +1706,8 @@
         0.7801476246177945
       ],
       "dataHash": "4a5d7832f2526487e472c9f7c1154c3c81a634ba6b2a8f8a78a93a18b1ff7b7f",
-      "mapHash": "1e142ae2bce90c52e83059ab53561690566d264886cdb6283707689a9fd48ae6",
-      "size": 1078333,
+      "mapHash": "e96ec060cebd76ef712203d0bfd3fd7b87ea5a01b45bae91ab6a51bed3105b50",
+      "size": 854370,
       "frames": 26
     },
     {
@@ -1794,8 +1794,8 @@
         0.7758930586582864
       ],
       "dataHash": "70eb6ca87a811299fe41fdc0e2bbbf1cd1637cd590cdf3e345d287deac95ca0b",
-      "mapHash": "b6e2f4a829767e6ad823a1bc713c9624e2375ec2e344e924375c19d7beca87fe",
-      "size": 78745,
+      "mapHash": "199baf6afeb34b28d359bfe7d5dafad5fc8deaa15e63042f2d5de6763005b2d0",
+      "size": 51710,
       "frames": 26
     },
     {
@@ -1882,8 +1882,8 @@
         0.780115349770566
       ],
       "dataHash": "a96fb408fac415af45cc7325ffb9a483dd9d4266a619c339bd8a73c0648343f2",
-      "mapHash": "ada486af794f8900e60937808d0328150db607385465fb71788b574cd8e4fec5",
-      "size": 70670,
+      "mapHash": "8751804ea83b2f54b8e388f22dee18f3cb55a56e43a799faf633221c1cba43a0",
+      "size": 46642,
       "frames": 26
     },
     {
@@ -1936,8 +1936,8 @@
         0.10367639003670984
       ],
       "dataHash": "be4f5f25bcac18343a02064d71072e86aa7a498211be054499df9a6846b597ae",
-      "mapHash": "2bf91f383b3ba648da3e63c55a94acb98b24a1fdbe60e47744662c719ba79cec",
-      "size": 926212,
+      "mapHash": "c21ebdb3e2d3dc35954cd47f4daf402d6bcedc16d4a14e8b4a1c110499aed7f5",
+      "size": 720677,
       "frames": 26
     },
     {
@@ -1990,8 +1990,8 @@
         0.04357626263956946
       ],
       "dataHash": "56fea1befa917791bc938bc3b81e40eafe8aabb1c9aae00f27fcafe03718f1e2",
-      "mapHash": "133d0b8abc8285d3205ca5d6afa9e30743824c9155208b139abaa9d764f7f564",
-      "size": 671297,
+      "mapHash": "70d0c4cac642225d5a89c0537d45279b607173cc718fd0312d701dadbd71e2a9",
+      "size": 509532,
       "frames": 25
     },
     {
@@ -2044,8 +2044,96 @@
         0
       ],
       "dataHash": "5b3194cb23407b88e8cc7a234b24bb70e7ad9f02683c4cc850bad86b037c2fe8",
-      "mapHash": "408dc7a90807c64c855305d48b2c0081125bfb0b81a97ca2ce21d3ee5b505570",
-      "size": 153086,
+      "mapHash": "f7482d473a0c9c67fedb2c4e9e336e047ec87b7515d5b9882d856277318465be",
+      "size": 98250,
+      "frames": 25
+    },
+    {
+      "storm": "2026-09-27",
+      "plan": "showcase",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          76,
+          3,
+          0
+        ],
+        "residential": 2,
+        "basements": 1,
+        "area": 10336,
+        "street": 10.96,
+        "harmful": 19.83802036344706,
+        "volume": 15476.527764836665
+      },
+      "impact": {
+        "damage": [
+          1193539.682094369,
+          25814333.227275886,
+          85080950.44323936
+        ],
+        "hazard": [
+          3795584,
+          384,
+          0,
+          0
+        ],
+        "paired": {
+          "affected": [
+            {
+              "dropped": 4,
+              "added": 0,
+              "persistent": 76,
+              "medianChange": 0.08340467047347835
+            },
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 3,
+              "medianChange": null
+            },
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 0,
+              "medianChange": null
+            }
+          ],
+          "residential": {
+            "dropped": 0,
+            "added": 0,
+            "persistent": 2,
+            "medianChange": null
+          },
+          "basements": {
+            "dropped": 0,
+            "added": 0,
+            "persistent": 1,
+            "medianChange": null
+          }
+        }
+      },
+      "peakMinute": 240,
+      "steps": 20679,
+      "floodMinute": 240,
+      "budget": {
+        "rain": 73959.42405519534,
+        "soil": 41495.89031036953,
+        "storedBelow": 13695.30108577096,
+        "outflow": 365.68107502255725,
+        "sewer": 2926.023819124531,
+        "surface": 15476.527764836665,
+        "relative": 9.61346829211901e-13,
+        "clip": 0
+      },
+      "deepest": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dataHash": "78dbc4118f8b277cba63f3108c63b226231c286cd1286de3c9854cc6b39ea398",
+      "mapHash": "886fcdec7a5537579e6e64b4c3dc544d8cee751cae06e916397bcc4b86fd0325",
+      "size": 22476,
       "frames": 25
     }
   ],

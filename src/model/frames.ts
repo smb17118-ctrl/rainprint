@@ -1,27 +1,32 @@
 import { unpack } from './site.ts'
+import { expandSparse } from './sparse.ts'
 export type Frames = { time: number[]; length: number; nx: number; ny: number; values: Uint8Array }
 export function readFrames(data: Uint8Array, base?: Frames, takeOwnership = false): Frames {
   const b = unpack(data)
   const header = new DataView(b.buffer, b.byteOffset, b.byteLength)
-  const format = header.getUint32(0, true)
-  if (![0x31504e52, 0x32504e52, 0x33504e52, 0x34504e52].includes(format))
+  if (b.length < 10 || !/^RN[PS][1-4]$/.test(String.fromCharCode(...b.subarray(0, 4))))
     throw new Error('Frame format')
+  const sparse = b[2] === 83
+  const format = b[3] - 48
   const nx = header.getUint16(4, true),
     ny = header.getUint16(6, true)
   const length = header.getUint16(8, true)
+  const offset = 10 + length * 2
+  if (offset > b.length) throw new Error('Truncated frame times')
   const time = Array.from({ length }, (_, i) => header.getUint16(10 + i * 2, true))
-  const values =
-    format !== 0x31504e52 && b === data && !takeOwnership
-      ? b.slice(10 + length * 2)
-      : b.subarray(10 + length * 2)
+  const values = sparse
+    ? expandSparse(b.subarray(offset), length * nx * ny)
+    : format !== 1 && b === data && !takeOwnership
+      ? b.slice(offset)
+      : b.subarray(offset)
   if (values.length !== length * nx * ny) throw new Error('Truncated frames')
   // Lossless modulo-256 differences from the previous displayed frame.
-  if (format === 0x32504e52 || format === 0x34504e52)
+  if (format === 2 || format === 4)
     for (let i = nx * ny; i < values.length; i++) values[i] += values[i - nx * ny]
   const frames = { nx, ny, length, time, values }
   if (!length || !nx || !ny || time.some((t, i) => i > 0 && t <= time[i - 1]))
     throw new Error('Invalid frame times')
-  if (format === 0x33504e52 || format === 0x34504e52) {
+  if (format === 3 || format === 4) {
     if (!base) throw new Error('Missing baseline for paired replay')
     combine(frames, base, 1)
   }

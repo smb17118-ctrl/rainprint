@@ -65,7 +65,13 @@ The [WebGL2 solver](../src/gpu/solver.ts) keeps bed and depth separate. It write
 
 The last texel of the speed reduction stores the step, maximum speed, seconds left in the current rain interval and highest fraction of the CFL bound used. Inlets and flow use that same step. With $t$ seconds left and an absolute step cap $D$, at least $\lfloor t/D\rfloor$ whole steps fit. The CPU can send that many updates before reading the remaining time. Below one maximum step it checks after each update. The GPU still recomputes the limiting speed at every step and truncates at the minute boundary. We check progress and allow a relative rounding tolerance of $10^{-5}$ on the ratio to the limit in single precision. The scheduled GPU test separately supplies the recorded reference steps to isolate arithmetic differences.
 
-Long offline studies can use the [optional AVX2 kernel](../scripts/native/sweep.c) with the TypeScript driver, Float64 state and the same numerical scheme. The [L0](../results/acceleration.json) and [L1](../results/acceleration-l1.json) differential checks compare the results to the pure TypeScript path. The scalar path needs no native compiler. Published map files are compressed temporal differences of byte-valued centimetre frames where that reduces size. Peak and validation statistics come from the full-precision runs before display quantization.
+Long offline studies can use the [optional AVX2 kernel](../scripts/native/sweep.c) with the TypeScript driver, Float64 state and the same numerical scheme. The [L0](../results/acceleration.json) and [L1](../results/acceleration-l1.json) differential checks compare the results to the pure TypeScript path. The scalar path needs no native compiler. Peak and validation statistics come from the full-precision runs before display quantization.
+
+### From model cells to map frames
+
+[Display frames](../src/model/frames.ts) store depth in whole centimetres. A file can hold absolute values, differences from the previous time, or plan differences relative to the baseline at the same minute. Where times differ, the predictor uses the two bracketing baseline frames. The encoder and decoder use the same interpolation and integer rounding. Arithmetic on the stored differences wraps modulo 256, which preserves the full range of the displayed depths.
+
+To avoid inflating long arrays of zeros while the map starts, the [encoder](../src/model/sparse.ts) can count consecutive unchanged cells and assign a single byte to small positive or negative changes before gzip. The file header distinguishes ordinary (`RNP`) from run-coded (`RNS`) payloads. The [packer](../scripts/reference-suite.ts) reads each output back and compares every time and cell byte against the original display stack. The [replay tests](../tests/replay.test.ts) include extra peak times and byte wrap. The [compression tests](../tests/sparse.test.ts) exercise every byte value and damaged inputs.
 
 ## Outdoor hazard
 
