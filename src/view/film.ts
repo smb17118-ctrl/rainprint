@@ -24,6 +24,7 @@ export type FilmClock = (frame: FrameCommand) => {
   south: number
   zoom: number
   sensor: { x: number; y: number }
+  sample?: { minute: number; target: { x: number; y: number } }
 }
 declare global {
   interface Window {

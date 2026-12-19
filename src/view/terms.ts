@@ -71,6 +71,8 @@ const sections = {
     Ensemble: 'Repeat the model with alternative rainfall inputs to see how much the result changes.',
     'Mean absolute peak error':
       'Average size of the peak depth miss, ignoring whether the model was high or low.',
+    'Fit within profiles':
+      'Compares errors with the spread of measured depths around each flood’s own mean at each sensor.',
     'Pooled curve fit':
       'Nash–Sutcliffe efficiency across all measured instants, compared with their overall mean.',
     NSE: 'Nash–Sutcliffe efficiency compares the model with simply using the mean measured depth.',

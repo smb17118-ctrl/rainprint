@@ -7,6 +7,7 @@ import { build, preview } from 'vite'
 import type { Page } from 'playwright'
 import { launch } from './browser.ts'
 import { featured } from '../src/data.ts'
+import { reproduceClick, queryFile, type Click } from './loop-proof.ts'
 import { folder, json } from './local-site.ts'
 import type { Storm } from '../src/model/site.ts'
 import type { FrameCommand } from '../src/view/film.ts'
@@ -47,7 +48,7 @@ const notes: Record<string, Caption> = {
   fates: [
     'Trace',
     'Follow the rain to the end of the storm.',
-    'Each band carries a share of the tagged volume from a surface to a destination.',
+    'Band width shows tagged volume from a surface to a destination. Inlet flow is one-way.',
   ],
   compare: [
     'Fix',
@@ -89,11 +90,13 @@ const install = () => {
     const size = statSync(path).size
     assert(size > 20000 && size < 5000000, path + ' file size')
   }
+  const query = reproduceClick(json<Click>(root + 'sample.json'), root + 'trace.gif')
   mkdirSync('submission/gallery', { recursive: true })
   for (const k of names) copyFileSync(file(k), file(k).replace(images, 'submission/gallery/'))
   copyFileSync(root + 'thumbnail.jpg', 'submission/thumbnail.jpg')
   copyFileSync(root + 'trace.gif', 'submission/gallery/00-trace.gif')
   copyFileSync(root + 'trace.gif', 'docs/media/trace.gif')
+  writeFileSync(queryFile, JSON.stringify(query, null, 2) + '\n')
   copyFileSync(root + 'captions.md', 'submission/gallery/CAPTIONS.md')
   for (const k of ['compare', 'validation', 'sheet']) copyFileSync(file(k), 'docs/media/' + k + '.jpg')
   console.log('Installed', names.length, 'captioned views, thumbnail and silent loop')
@@ -125,6 +128,20 @@ async function prepare(page: Page, url: string) {
 }
 async function artwork(page: Page, plate: Page, url: string) {
   await prepare(page, url)
+  // Fit the visible sections to the plate without truncating a row or button.
+  await page.addStyleTag({
+    content: `
+    #detail .trace-result:has(.fates) + .trace-controls,
+    #detail .trace-end, #detail .trace-controls:has(#live-trace),
+    #detail .trace-controls:has(.ranked) #source-table {display:none}
+    #detail .trace-result:has(.curve){padding-block:10px}
+    #detail .trace-result:has(.curve) .curve{width:94%;margin:3px auto 0}
+    #detail .trace-result:has(.curve) h2{margin-block:5px}
+    #detail .trace-result:has(.curve) .note{margin-top:4px}
+    #detail .trace-controls:has(.ranked){padding-block:8px}
+    #detail .trace-controls:has(.ranked) .rank{min-height:25px;padding-block:3px}
+  `,
+  })
   const click = async (s: string) => page.locator(s).first().click()
   const wait = async (s: string) => page.locator(s).first().waitFor()
   const shoot = (cfg: FrameCommand) => frame(page, { waterMs: 1500, ...cfg })
@@ -132,6 +149,23 @@ async function artwork(page: Page, plate: Page, url: string) {
   const grab = async (key: string) => {
     await page.mouse.move(2, 2)
     await page.evaluate(() => document.fonts.ready)
+    const clipped = await page.locator('#detail').evaluate((el) => {
+      if (document.querySelector('dialog[open]')) return []
+      const { bottom } = el.getBoundingClientRect()
+      const reader = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+      const range = new Range()
+      const partial = []
+      while (reader.nextNode()) {
+        const n = reader.currentNode
+        if (!n.textContent?.trim()) continue
+        range.selectNodeContents(n)
+        for (const r of range.getClientRects())
+          if (r.top < bottom - 1 && r.bottom > bottom + 1)
+            partial.push([n.textContent.trim().slice(0, 50), Math.round(r.bottom - bottom)])
+      }
+      return partial
+    })
+    assert.deepEqual(clipped, [], 'Cut-off text in ' + key + ' ' + JSON.stringify(clipped))
     pictures[key] = imageURL(await page.screenshot({ type: 'jpeg', quality: 97 }))
     console.log('Captured', key)
   }
@@ -330,7 +364,7 @@ async function artwork(page: Page, plate: Page, url: string) {
   await plate.close()
   writeFileSync(
     root + 'captions.md',
-    '# Gallery captions\n\n- 00-trace.gif · Select a flooded street and follow modeled water to its origins.\n' +
+    '# Gallery captions\n\n- 00-trace.gif · Select a flooded street and follow modeled water to its origins. Shares use sampled paths at the clicked point. The sensor view uses all tags at the sensor.\n' +
       names
         .map((k) => '- ' + file(k).split('/').pop() + ' · ' + notes[k].slice(1).join(' '))
         .join('\n') +
@@ -380,6 +414,10 @@ async function captureLoop(page: Page, url: string) {
       await page.waitForSelector('.mix-keys strong', { state: 'attached' })
       labels = await page.locator('.mix-keys strong').allTextContents()
       assert.equal(labels.length, 3)
+      const { sample } = await render(1000)
+      assert(sample, 'Loop must use a sample at a clicked point')
+      if (!flag('proofs'))
+        writeFileSync(root + 'sample.json', JSON.stringify({ ...sample, labels }, null, 2) + '\n')
       assert(Math.abs(100 - labels.reduce((s, f) => s + parseFloat(f), 0)) < 0.2)
       await page.mouse.move(0, 0)
     }

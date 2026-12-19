@@ -4,7 +4,7 @@ import type { Study } from '../../scripts/observational.ts'
 import type { Run } from '../model/simulate.ts'
 import type { Site, Storm } from '../model/site.ts'
 import type { Candidate } from '../model/hydrology.ts'
-import { candidateKey } from '../model/protocol.ts'
+import { candidateKey, tolerances } from '../model/protocol.ts'
 import { esc, icon } from './icons.ts'
 import { graph } from './charts.ts'
 import { profileGrid } from './profiles.ts'
@@ -66,6 +66,9 @@ export function evidencePanel(
   ${sensorHeading(site, k)}
   ${peakDisplay(storm, run, k, u)}
   ${graph(storm, run, k, u)}
+  <button class="all-curves" data-evidence="folds"><span>All storms</span>
+    <strong class="${pooled.depthPass ? 'good' : 'amber'}">${pooled.depthHits}/${pooled.count} peaks within ±${percent(tolerances.relativePeak)}</strong>
+    ${icon('right', 15)}</button>
   <p class="note">${description}${altLabel}</p>
   ${
     pair
@@ -98,7 +101,6 @@ export function evidencePanel(
    ${row('Peaks within ±30%', pooled.depthHits + ' / ' + pooled.count)}
    ${row('Times within ±15 min', pooled.timeHits + ' / ' + pooled.count)}
    ${row('Mean absolute peak error', u.d(pooled.mae))}
-   <button class="secondary" data-evidence="folds">Compare storms ${icon('right', 16)}</button>
    <p class="note">${esc(modelName(run.candidate, u))}<br>Full replay · ${study.dx} m grid · ${dateName(storm)}</p>
  </div>
  <div class="section">

@@ -830,7 +830,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 1005,
+      "line": 1009,
       "claims": [
         "mapDimensions/0"
       ],
@@ -1062,7 +1062,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 98,
+      "line": 101,
       "claims": [
         "depthPct"
       ],
@@ -1070,7 +1070,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 99,
+      "line": 102,
       "claims": [
         "timeMin"
       ],
@@ -1078,7 +1078,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 139,
+      "line": 141,
       "claims": [
         "forcing0"
       ],
@@ -1086,7 +1086,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 140,
+      "line": 142,
       "claims": [
         "forcing2"
       ],
@@ -1094,7 +1094,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 145,
+      "line": 147,
       "claims": [
         "streetName"
       ],
@@ -1102,7 +1102,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 158,
+      "line": 160,
       "claims": [
         "depthPct"
       ],
@@ -1110,7 +1110,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 168,
+      "line": 170,
       "claims": [
         "depthPct"
       ],
@@ -1118,7 +1118,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 169,
+      "line": 171,
       "claims": [
         "timeMin"
       ],
@@ -1126,7 +1126,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 180,
+      "line": 182,
       "claims": [
         "levelNames/0",
         "levelNames/1"
@@ -1650,7 +1650,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 24,
+        "line": 25,
         "claims": [
           "copy.sewerRate",
           "copy.idaYear",
@@ -1663,7 +1663,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 26,
+        "line": 27,
         "claims": [
           "copy.mayDay",
           "copy.mayYear",
@@ -1673,7 +1673,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 28,
+        "line": 29,
         "claims": [
           "copy.priorityYears",
           "copy.annualBillions"
@@ -1682,7 +1682,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 32,
+        "line": 33,
         "claims": [
           "copy.areaShare",
           "copy.waterShare",
@@ -1692,7 +1692,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 34,
+        "line": 35,
         "claims": [
           "copy.experimentalBudget",
           "copy.designBlocks"
@@ -1701,7 +1701,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 41,
+        "line": 43,
         "claims": [
           "copy.inlets"
         ],
@@ -1709,7 +1709,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 45,
+        "line": 47,
         "claims": [
           "copy.screen",
           "copy.beaten",
@@ -1720,7 +1720,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 49,
+        "line": 51,
         "claims": [
           "copy.folds",
           "copy.training",
@@ -1732,7 +1732,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 53,
+        "line": 55,
         "claims": [
           "copy.peakTolerance",
           "copy.depthHits",
@@ -1743,7 +1743,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 54,
+        "line": 56,
         "claims": [
           "copy.timeTolerance",
           "copy.timeHits",
@@ -1753,7 +1753,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 55,
+        "line": 57,
         "claims": [
           "copy.peakTolerance",
           "copy.calDepthHits",
@@ -1763,7 +1763,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 56,
+        "line": 58,
         "claims": [
           "copy.street",
           "copy.mayHeld",
@@ -1773,7 +1773,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 57,
+        "line": 59,
         "claims": [
           "copy.passed",
           "copy.testCount"
@@ -1782,7 +1782,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 59,
+        "line": 61,
         "claims": [
           "copy.tooLow",
           "copy.profiles",
@@ -1793,7 +1793,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 66,
+        "line": 69,
         "claims": [
           "copy.exposedBillions",
           "copy.oneIn",
@@ -1803,7 +1803,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 68,
+        "line": 71,
         "claims": [
           "copy.planting"
         ],
@@ -1811,7 +1811,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 72,
+        "line": 75,
         "claims": [
           "copy.pilotGallons",
           "copy.pilotMillions",
@@ -1824,7 +1824,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 74,
+        "line": 77,
         "claims": [
           "copy.ref",
           "copy.threshold",
@@ -1834,7 +1834,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 76,
+        "line": 79,
         "claims": [
           "copy.exposed",
           "copy.mayPeak"
@@ -1843,7 +1843,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 77,
+        "line": 80,
         "claims": [
           "copy.reduced",
           "copy.afterPeak"
@@ -1852,7 +1852,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 78,
+        "line": 81,
         "claims": [
           "copy.greyExposed",
           "copy.greyPeak"
@@ -1861,7 +1861,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 80,
+        "line": 83,
         "claims": [
           "copy.saved",
           "copy.savedPct",
@@ -1873,7 +1873,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 82,
+        "line": 85,
         "claims": [
           "copy.deltaHomes",
           "copy.deltaBelow"
@@ -1882,7 +1882,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 93,
+        "line": 97,
         "claims": [
           "copy.cpu",
           "copy.webgl"
@@ -1891,7 +1891,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 119,
+        "line": 123,
         "claims": [
           "copy.model"
         ],
@@ -1999,6 +1999,6 @@
     "placement": "results/optimizer.json and results/placements.json. Every dot in the control figure is one sample. The site and unit-price checks reprice the stored plans. User paintings are priced from the same parameter register.",
     "previews": "Live counts and monetary changes depend on user input. src/model/metrics.ts, impact.ts, practices.ts and optimize.ts compute them. The reference grid never inherits results from user edits.",
     "units": "results/interface.json#/configuration. Metric storage uses m³. US display multiplies by usGallonsPerM3 and rounds to whole gallons. Sensor depth divides metres by 0.0254 for inches. Tooltips specify local precision.",
-    "video": "results/film.json records the cue boundaries and linked caption inputs. Dynamic numbers shown by the filmed interface use the same models, dates and display functions as the live application. The film player reuses these labels, cue times, lines and the verified duration. The public page is compared with the script in full."
+    "video": "results/film.json records the cue boundaries and linked caption inputs. Dynamic numbers shown by the filmed interface use the same models, dates and display functions as the live application. The film player reuses these labels, cue times, lines and the verified duration. The public page is compared with the script in full. results/gallery.json binds the README animation to a point, minute, radius, path archive, sampled counts and displayed shares. scripts/loop-proof.ts reconstructs those shares."
   }
 }

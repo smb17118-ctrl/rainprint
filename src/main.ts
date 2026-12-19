@@ -956,6 +956,10 @@ async function start(assets: Assets) {
         south: view.y - sensor.y,
         zoom: view.zoom,
         sensor: { x: sensor.x, y: sensor.y },
+        sample:
+          origins.q && !origins.q.counted
+            ? { minute: origins.q.minute, target: { x: origins.q.target.x, y: origins.q.target.y } }
+            : undefined,
       }
     }
     window.rainprintFrame = frame

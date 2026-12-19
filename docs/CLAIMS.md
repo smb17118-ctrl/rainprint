@@ -18,6 +18,8 @@ A moving marker, a user's budget or a depth at a chosen pixel can take many valu
 
 The public repository contains numeric references and fingerprints for the submission text, along with [the film cue sheet](../results/film.json). The handoff documents remain private. The local release check reads both private texts, checks each occurrence and verifies an exact match between caption script and cue sheet. A public clone can still re-evaluate every registered private claim and check every caption. Only the local workspace can check the private files themselves.
 
+The [README loop record](../results/gallery.json) stores the street click in model metres, the minute, sampling radius, source counts and displayed shares. The [independent replay of the click](../scripts/loop-proof.ts) checks the hash of the path archive, queries that point and compares the rounded shares with the recorded labels. A separate hash binds the record to the reviewed animation. The click selects a spot near the gauge. Use the full sensor tally in [the trace report](TRACE.md) for a query centered on the instrument.
+
 When a film is installed, the checker reconstructs the [player](../scripts/watch.ts) from the verified captions, source labels and cue boundaries. It compares the complete HTML, including the transcript, chapter positions and end time. The numeric content can only come from the same cue sheet used to make the video.
 
 The normal check writes no data or documentation. Negative tests in [claims.test.ts](../tests/claims.test.ts) exercise edits to digits, units, signs, sources and labels. A revised result should be reviewed in context before the corresponding claim and its fingerprint are updated.

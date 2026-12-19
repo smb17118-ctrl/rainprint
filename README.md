@@ -6,7 +6,7 @@
 
 Rainprint traces a street flood in Hollis, Queens, back to the roofs and pavement that supplied the water, then tests what a neighborhood could change on a fixed budget.
 
-![Replay of a cloudburst in Hollis, Queens, with street sensors and a model depth curve](docs/media/hero.png)
+![Clicking a flooded street reveals amber paths back to the blocks where rain fell](docs/media/trace.gif)
 
 On May 20, 2026, a FloodNet sensor at 183rd Street and 90th Avenue measured **46.14 inches of water over the road**. The held-out simulation put the peak at **36.73 inches**. Take the [60-second tour](https://smb17118-ctrl.github.io/rainprint/?show=tour) to see where the two curves agree, where they diverge and what that means for a proposed fix.
 

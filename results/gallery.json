@@ -1,0 +1,32 @@
+{
+  "storm": "2026-05-20",
+  "coordinates": "Metres east and south from the model grid’s northwest corner",
+  "series": "trace-2026-05-20.gz",
+  "seriesSha256": "829717023d00cb4df1d0e3b21c005e7a0ef2af7a4785e5bef04fe0eac7172acd",
+  "click": {
+    "target": {
+      "x": 1106.7500138416824,
+      "y": 2195.539990095185
+    },
+    "minute": 109,
+    "labels": [
+      "17.6%",
+      "45.1%",
+      "37.3%"
+    ]
+  },
+  "radiusM": 24,
+  "sampledTags": 153,
+  "blocks": 35,
+  "classes": [
+    "Roofs",
+    "Paving",
+    "Pervious and rail"
+  ],
+  "counts": [
+    27,
+    69,
+    57
+  ],
+  "loopSha256": "39cf745a938223a7a4c8dab0d43fc47426e2104460cc27d801f871b597db62ec"
+}

@@ -46,6 +46,16 @@ try {
     await page.locator('#evidence').click()
     await page.waitForSelector('[data-score="withheld"][aria-pressed=true]')
     await mark('withheld')
+    const all = page.locator('[data-evidence="folds"]')
+    assert.match(await all.innerText(), /\d+\/\d+ peaks within ±\d+%/)
+    assert(
+      await all.evaluate((el) => {
+        const parent = el.closest('#detail')!.getBoundingClientRect()
+        const { top, bottom } = el.getBoundingClientRect()
+        return top >= parent.top && bottom <= parent.bottom && bottom <= window.innerHeight
+      }),
+      'The storm comparison must be visible before scrolling',
+    )
     assert((await page.locator('.peaks').innerText()).includes('46.14'))
     await page.locator('[data-score="calibrated"]').click()
     await page.waitForSelector('[data-score="calibrated"][aria-pressed=true]')

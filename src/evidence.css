@@ -39,6 +39,34 @@
 .study .peaks {
   margin-top: 15px;
 }
+.all-curves {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  width: 100%;
+  min-height: 39px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: #102432;
+  color: var(--cyan);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 630;
+  text-align: left;
+}
+.all-curves:hover {
+  border-color: var(--cyan);
+}
+.all-curves strong {
+  margin-left: auto;
+  text-align: right;
+  font-weight: 560;
+}
+.all-curves svg {
+  flex-shrink: 0;
+}
 .study .note + .pair {
   margin-top: 11px;
 }
