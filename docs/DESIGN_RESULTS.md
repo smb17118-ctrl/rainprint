@@ -143,6 +143,33 @@ A positive cut means less water. The peak cut must fall between the two same-clo
 
 </details>
 
+## How do prices affect the choice?
+
+On the May storm the surface plan leads on peak reduction per dollar at the middle prices. The sewer option leads at both the low and high prices. The surface plan can cost about **4.1% more** than the sewer option before losing that advantage for this measure.
+
+Use the same cells, quantities and simulation results throughout. Only middle prices give the same upfront total. The pairs are illustrative planning cases. We assign no bid probabilities. A low surface estimate does not imply a low sewer bid. Dollar amounts are planning-level, order of magnitude.
+
+| Unit prices | Surface capital | Sewer capital | Surface annual care | Sewer annual care |
+| --- | --- | --- | --- | --- |
+| Low | $3,181,763 | $2,232,558 | $80,444 | $11,163 |
+| Middle | $6,000,000 | $6,000,000 | $302,965 | $60,000 |
+| High | $11,272,949 | $10,241,860 | $854,468 | $256,047 |
+
+For each price case the pair shows **surface / sewer**, measured in cubic meters of avoided peak exposure per million dollars of capital. A negative value means the plan increased peak exposure. The last column is the ratio of the two peak reductions, given only if both are positive.
+
+| Storm | Low | Middle | High | Equal-value capital ratio |
+| --- | --- | --- | --- | --- |
+| 2026-05-20 | 167.60 / 229.50 | 88.88 / 85.40 | 47.30 / 50.03 | 1.041 |
+| 2026-08-20 | 60.16 / 4.78 | 31.90 / 1.78 | 16.98 / 1.04 | 17.933 |
+| 2026-11-12 | 99.60 / 0.08 | 52.82 / 0.03 | 28.11 / 0.02 | 1,712.055 |
+| 2026-09-27 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | — |
+| limited | 101.63 / 24.90 | 53.90 / 9.27 | 28.69 / 5.43 | 5.817 |
+| moderate | 181.38 / 177.37 | 96.18 / 66.00 | 51.19 / 38.66 | 1.457 |
+| extreme | 186.71 / 377.30 | 99.01 / 140.39 | 52.70 / 82.25 | 0.705 |
+| ida | 205.64 / 353.75 | 109.05 / 131.63 | 58.04 / 77.11 | 0.828 |
+
+For a new pair of price estimates, divide surface capital by sewer capital. When that ratio is below the final column, the surface work buys more peak reduction per dollar. Above it, the sewer alternative buys more. A very small modeled reduction in the denominator can make this ratio unstable. This comparison excludes annual care, asset life, co-benefits and monetary losses. It does not establish a benefit-cost ratio. See the [unit price assumptions](COSTS.md) and [recalculation test](../tests/price-cases.test.ts).
+
 ## What does the first stage buy?
 
 The **$2M starter plan** is part of the **$6M surface and roof plan**. Every starter cell keeps its practice and its funded share when the plan grows. We check that relationship [cell by cell](../tests/phasing.test.ts). The additional capital is $4M at central planning rates. These are alternative scopes on the same footprint map. No construction sequence or estimate of phased mobilization is implied.

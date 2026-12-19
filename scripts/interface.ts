@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { json, folder } from './local-site.ts'
+import { millionDollars } from '../src/model/price-cases.ts'
 import { eventWindow } from '../src/model/event-time.ts'
 import { tour } from '../src/view/tour.ts'
 import { gates } from '../src/view/shell.ts'
@@ -192,6 +193,7 @@ export function interfaceRecord() {
       passed: Object.values(gates).filter((t) => t.pass).length,
     },
     design: {
+      priceUnit: millionDollars,
       rounds: designs.steps.length,
       controls: amount.samples.length,
       moreEffective: amount.samples.length - amount.result.beaten - amount.result.ties,

@@ -1,3 +1,5 @@
+import { featured } from '../src/data.ts'
+import { priceCases } from '../src/model/price-cases.ts'
 import { fieldwork } from './fieldwork.ts'
 import { optionNames, keys } from '../src/model/portfolios.ts'
 import { INCH } from '../src/model/hydrology.ts'
@@ -106,6 +108,58 @@ ${table(
 )}
 
 The automated checks reconstruct every layout from its seed or recorded selection path and compare hashes, costs, trial rankings and all feasible subsets. To repeat the underlying hydraulic trials, run \`npm run design\` and \`npm run placements\` after computing the baseline and rain tags. See the [methods](METHODS.md).
+`
+}
+
+function priceSection(suite: Suite) {
+  const matched = budgetRows(suite)
+  if (!matched.length) return ''
+  const data = readPlans()
+  const a = data.options.find((o) => o.id === 'showcase')!.cost
+  const b = data.options.find((o) => o.id === 'grey')!.cost
+  const rates = priceCases(0, 0, a, b).pair.map((r) => [
+    r.name,
+    money(r.surface.capital),
+    money(r.sewer.capital),
+    money(r.surface.annual),
+    money(r.sewer.annual),
+  ])
+  const details = matched.map((row) => {
+    const { pair, ratio } = priceCases(row.surface, row.sewer, a, b)
+    return [
+      row.id,
+      ...pair.map((p) => fmt(p.surface.perMillion, 2) + ' / ' + fmt(p.sewer.perMillion, 2)),
+      ratio === null ? '—' : fmt(ratio, 3),
+    ]
+  })
+  const compare = matched.find((row) => row.id === featured)
+  if (!compare) return ''
+  const { pair, ratio } = priceCases(compare.surface, compare.sewer, a, b)
+  const names = pair.map((p) =>
+    p.surface.perMillion > p.sewer.perMillion
+      ? 'Surface'
+      : p.surface.perMillion < p.sewer.perMillion
+        ? 'Sewer'
+        : 'Tie',
+  )
+  const mention =
+    ratio && names[1] === 'Surface' && names[0] === 'Sewer' && names[2] === 'Sewer'
+      ? `On the May storm the surface plan leads on peak reduction per dollar at the middle prices. The sewer option leads at both the low and high prices. The surface plan can cost about **${percent(ratio - 1, 1)} more** than the sewer option before losing that advantage for this measure.`
+      : ''
+  return `## How do prices affect the choice?
+
+${mention}
+
+Use the same cells, quantities and simulation results throughout. Only middle prices give the same upfront total. The pairs are illustrative planning cases. We assign no bid probabilities. A low surface estimate does not imply a low sewer bid. Dollar amounts are planning-level, order of magnitude.
+
+${table(['Unit prices', 'Surface capital', 'Sewer capital', 'Surface annual care', 'Sewer annual care'], rates)}
+
+For each price case the pair shows **surface / sewer**, measured in cubic meters of avoided peak exposure per million dollars of capital. A negative value means the plan increased peak exposure. The last column is the ratio of the two peak reductions, given only if both are positive.
+
+${table(['Storm', 'Low', 'Middle', 'High', 'Equal-value capital ratio'], details)}
+
+For a new pair of price estimates, divide surface capital by sewer capital. When that ratio is below the final column, the surface work buys more peak reduction per dollar. Above it, the sewer alternative buys more. A very small modeled reduction in the denominator can make this ratio unstable. This comparison excludes annual care, asset life, co-benefits and monetary losses. It does not establish a benefit-cost ratio. See the [unit price assumptions](COSTS.md) and [recalculation test](../tests/price-cases.test.ts).
+
 `
 }
 
@@ -321,7 +375,7 @@ The signed reduction was ${fmt(gain)} m³ at ${may.dx} m and ${fmt(target)} m³ 
   return (
     first.replace('## May placement test', () => intro) +
     `
-${equalSection(suite)}${durationSection(suite)}${stages(suite)}${surveyTable()}## Performance by storm
+${equalSection(suite)}${durationSection(suite)}${priceSection(suite)}${stages(suite)}${surveyTable()}## Performance by storm
 
 Date keys refer to [UTC window starts](VALIDATION.md#event-windows). The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.${suite.complete ? '' : ' This interim table includes the completed comparisons only.'}
 

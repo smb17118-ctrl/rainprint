@@ -478,6 +478,7 @@
 
 .budget-study,
 .time-study,
+.price-study,
 .phase-study {
   color: var(--muted);
   margin: 16px 0 23px;
@@ -486,6 +487,7 @@
 }
 .budget-study summary,
 .time-study summary,
+.price-study summary,
 .phase-study summary {
   padding: 12px 0;
   font-size: 13px;
@@ -495,18 +497,20 @@
 }
 .budget-study[open] summary,
 .time-study[open] summary,
+.price-study[open] summary,
 .phase-study[open] summary {
   padding-bottom: 0;
 }
-:is(.budget-study, .time-study):has(+ :is(.phase-study, .time-study)) {
+:is(.budget-study, .time-study, .price-study):has(+ :is(.phase-study, .time-study, .price-study)) {
   margin-bottom: 0;
 }
-:is(.budget-study, .time-study) + :is(.phase-study, .time-study) {
+:is(.budget-study, .time-study, .price-study) + :is(.phase-study, .time-study, .price-study) {
   margin-top: 0;
   border-top: 0;
 }
 .budget-study[open],
 .time-study[open],
+.price-study[open],
 .phase-study[open] {
   padding-bottom: 12px;
 }
@@ -550,4 +554,20 @@
   color: var(--amber);
   border-left: 2px solid var(--amber);
   padding-left: 10px;
+}
+
+.price-study h4 {
+  margin: 16px 0 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.price-study .readings small {
+  display: block;
+  margin-top: 5px;
+  font: 500 11px var(--mono);
+  color: var(--muted);
+}
+.price-study .readings td {
+  white-space: nowrap;
 }

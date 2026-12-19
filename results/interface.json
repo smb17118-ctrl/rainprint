@@ -436,6 +436,7 @@
     "passed": 10
   },
   "design": {
+    "priceUnit": 1000000,
     "rounds": 12,
     "controls": 200,
     "moreEffective": 11,

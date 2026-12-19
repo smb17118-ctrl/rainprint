@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert'
 import { mkdirSync } from 'node:fs'
 import { preview } from 'vite'
 import { launch } from '../scripts/browser.ts'
+import { readPlans } from '../scripts/optimize.ts'
 import { json } from '../scripts/local-site.ts'
 import { featured, live } from '../src/data.ts'
 import type { Suite } from '../src/model/summary.ts'
@@ -15,6 +16,7 @@ const url = remote ? live : server!.resolvedUrls!.local[0]
 const root = 'test-results/' + (remote ? 'live-' : '') + 'decision/'
 mkdirSync(root, { recursive: true })
 const suite = json<Suite>('results/suite.json')
+const design = readPlans()
 const browser = await launch()
 try {
   for (const [width, height] of [
@@ -102,6 +104,29 @@ try {
       await sheet.evaluate((el) => el.scrollIntoView({ block: 'center' }))
       await shot(id + '-time')
       await click('.time-study summary')
+      await click('.price-study summary')
+      const price = at('.price-study')
+      await price.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      await shot(id + '-prices')
+      const values = await price
+        .locator('table')
+        .last()
+        .locator('tbody tr')
+        .evaluateAll((rows) => rows.map((r) => [...r.querySelectorAll('td')].map((c) => c.innerText)))
+      assert.equal(values.length, 3)
+      for (const [i, v] of values.entries()) {
+        for (const [j, option] of [a, g].entries()) {
+          const cost = design.options.find((o) => o.id === option.plan)!.cost.capital[i]
+          const expected =
+            (((b.kpi.harmful - option.kpi.harmful) * 1e6) / cost) * (u.metric ? 1 : usGallonsPerM3)
+          const actual = Number(v[j].replaceAll(',', '').replace('−', '-'))
+          assert(Math.abs(expected - actual) <= 0.051)
+        }
+      }
+      if (id === featured) assert((await price.innerText()).includes('104.1%'))
+      if (id === '2026-09-27')
+        assert((await price.innerText()).includes('positive reduction from both'))
+      await click('.price-study summary')
       await click('#close')
       console.log(width, id, u.volume, answers.join(', '), 'verified against saved moments')
     }

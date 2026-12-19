@@ -1,4 +1,5 @@
 import { budgetRows, lowerOption, phaseEffect } from '../model/budget-rows.ts'
+import { priceStudy } from './price-study.ts'
 import { acrossWindow } from './window.ts'
 import { budgetPlot } from './budget-plot.ts'
 import { distribution } from './distribution.ts'
@@ -272,16 +273,27 @@ export function designComparison(
     </details>`
     : ''
   const timing = base && surface && pipe ? acrossWindow(base, surface, pipe, u) : null
+  const prices =
+    base && surface && pipe
+      ? priceStudy(
+          base.kpi.harmful - surface.kpi.harmful,
+          base.kpi.harmful - pipe.kpi.harmful,
+          a.cost,
+          b.cost,
+          u,
+        )
+      : ''
   const equal =
     base && surface && pipe && timing
       ? `<h3>${esc(dateName(storm))} · ${base.dx} m check</h3>
  <p>Compare two ${shortMoney(a.cost.capital[1])} plans. Positive savings mean less water or damage. The sewer upgrade assumes spare capacity downstream.</p>
  <div class="budget-choice" data-sensor="${k}">
  ${row(
-   'Lower peak beside buildings',
+   'Lower peak volume',
    lowerOption(base.kpi.harmful, surface.kpi.harmful, pipe.kpi.harmful, (x) =>
      u.v(base.kpi.harmful - x),
    ),
+   'Compare the volume of deep water beside buildings at the worst minute of each run.',
  )}
  ${timing.marker}
  ${row('Lower peak at the sensor', lowerOption(base.deepest[k], surface.deepest[k], pipe.deepest[k], depth))}
@@ -298,7 +310,7 @@ export function designComparison(
  ${reading ? `<p class="margin-check">The plans differ by ${depth(Math.abs(surface.deepest[k] - pipe.deepest[k]))} at this sensor. The baseline missed the measured peak by ${depth(Math.abs(base.deepest[k] - reading.peakIn * INCH))}. This error gives context but cannot bound the change from a project.</p>` : ''}
  <p>The surface plan adds ${u.surface(a.cost.vegetated)} of planting${a.cost.permeable ? ' and ' + u.surface(a.cost.permeable) + ' of porous paving' : ''}. Cooling and water quality benefits are unpriced.</p>`
       : ''
-  return `${equal}${study}${timing?.detail ?? ''}${phased}<h3>May cost curve · ${plans.dx} m search</h3>
+  return `${equal}${study}${timing?.detail ?? ''}${prices}${phased}<h3>May cost curve · ${plans.dx} m search</h3>
  <p>Each dot is a separate full storm run at the search resolution. Fine-grid results can change sign.</p>
  ${costCurve(plans.baseline, a.steps, u)}
  ${
