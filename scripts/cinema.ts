@@ -231,11 +231,14 @@ try {
         await scroll('.headline-benefit')
         break
       case 'prove':
-        await click('#tab-prove')
-        await wait('[data-score=withheld]')
-        await shot({ ms, minute: 84, east: 38, south: 14, zoom: 620, angle: -0.405, pitch: 0.77 })
+        await click('#compare-design')
+        await wait('.budget-choice')
         break
       case 'withhold':
+        await click('#close')
+        await click('#tab-prove')
+        await wait('[data-score=withheld]')
+        await shot({ ms, minute: 93, east: 38, south: 14, zoom: 620, angle: -0.405, pitch: 0.77 })
         await click('[data-score=withheld]')
         await scroll('[data-score=withheld]')
         break
@@ -258,6 +261,14 @@ try {
         await scrollReport(2)
         break
       case 'sheet':
+        await page
+          .frameLocator('#print-page')
+          .locator('.sheet.p3')
+          .evaluate((el) => {
+            const s = (el as HTMLElement).style
+            el.closest('main')!.style.removeProperty('zoom')
+            s.removeProperty('clip-path')
+          })
         await click('#go-plan')
         await scrollReport(1)
         break
@@ -394,9 +405,18 @@ try {
       case 'performance':
         g.outline = await bounds(page, '.headline-benefit')
         break
-      case 'prove':
-        cmd.minute = 84 + 9 * t
+      case 'prove': {
+        const local = await bounds(page, '.budget-choice .pair:nth-child(2)')
+        const caution = await bounds(page, '.margin-check')
+        const f = ease((t - 0.42) / 0.15)
+        g.outline = {
+          x: local.x + (caution.x - local.x) * f,
+          y: local.y + (caution.y - local.y) * f,
+          width: local.width + (caution.width - local.width) * f,
+          height: local.height + (caution.height - local.height) * f,
+        }
         break
+      }
       case 'withhold':
         cmd.minute = 93 + (peak - 93) * t
         g.outline = await bounds(page, '[data-score=withheld]')
@@ -408,20 +428,20 @@ try {
       case 'limits':
         track(38 + 56 * a, 14 + 45 * a, 620 + 298 * a, -0.405, 0.77, peak + 22 + 24 * t)
         break
-      case 'report':
-        await page
-          .frameLocator('#print-page')
-          .locator('.sheet')
-          .nth(2)
-          .evaluate(
-            (el, p) => {
-              const doc = el.ownerDocument
-              const y = el.getBoundingClientRect().top + (doc.scrollingElement?.scrollTop ?? 0)
-              doc.scrollingElement?.scrollTo({ top: y + 360 * p, behavior: 'instant' })
-            },
-            ease((t - 0.25) / 0.56),
-          )
+      case 'report': {
+        const tables = page.frameLocator('#print-page').locator('.sheet.p3 table')
+        const size = await tables.nth(1).boundingBox()
+        const cost = await tables.first().boundingBox()
+        if (!size || !cost) throw Error('Missing sizing or pricing table')
+        const f = ease((t - 0.54) / 0.13)
+        g.outline = {
+          x: size.x,
+          y: size.y + (cost.y - size.y) * f,
+          width: size.width,
+          height: size.height + (cost.height - size.height) * f,
+        }
         break
+      }
       case 'downloads':
         g.outline = await bounds(page, '#filebar')
         break

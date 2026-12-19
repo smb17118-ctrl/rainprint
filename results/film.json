@@ -1,51 +1,192 @@
 {
-  "seconds": 52,
-  "fps": 12,
+  "seconds": 178,
+  "fps": 24,
   "cues": [
     {
+      "scene": "rain",
       "start": "0:00",
       "end": "0:06",
-      "copy": "HOLLIS, QUEENS — New York designs new sewers for {{@sewerRate}} inches of rain per hour."
+      "copy": "HOLLIS, QUEENS   /   NYC DEP — New York designs new sewers for {{@sewerRate}} inches of rain an hour."
     },
     {
+      "scene": "flood",
       "start": "0:06",
       "end": "0:12",
-      "copy": "A FLOODNET MEASUREMENT · MAY {{@mayDay}}, {{@mayYear}} — A street sensor here measured {{@measured}} inches of standing water."
+      "copy": "FLOODNET   /   MAY {{@mayDay}}, {{@mayYear}} — Here in Queens, a sensor measured {{@wholeDepth}} inches of standing water."
     },
     {
+      "scene": "point",
       "start": "0:12",
-      "end": "0:18",
-      "copy": "TRACE · COMPARE THE CURVES — The sensor falls back to zero. The blue model curve stays too high."
+      "end": "0:17",
+      "copy": "TRACE   /   THE QUESTION — Click the flooded block. Where did this water come from?"
     },
     {
-      "start": "0:18",
+      "scene": "paths",
+      "start": "0:17",
       "end": "0:23",
-      "copy": "TRACE · THE NEIGHBORHOOD — Check another street before trusting a local match."
+      "copy": "TRACE   /   SIMULATED PATHS — The amber lines trace water back to the roofs and streets where it landed."
     },
     {
+      "scene": "title",
       "start": "0:23",
-      "end": "0:28",
-      "copy": "FIX · TEST AN ASSUMPTION — What changes if drains can take more water?"
+      "end": "0:30",
+      "copy": "RAINPRINT — Every flood has a rainprint. Trace it. Fix it. Prove it."
     },
     {
-      "start": "0:28",
-      "end": "0:36",
-      "copy": "FIX · MATCHED COARSE PREVIEWS — Two runs on the same grid isolate the effect of drainage capacity."
+      "scene": "ida",
+      "start": "0:30",
+      "end": "0:35",
+      "copy": "HURRICANE IDA, {{@idaYear}}   /   NYC ACTION PLAN — In an earlier storm, {{@belowGradeDeaths}} of {{@deaths}} New Yorkers who died lived below grade."
     },
     {
-      "start": "0:36",
-      "end": "0:41",
-      "copy": "PROVE · CHECK THE PHYSICS — Conservation and known solutions test the solver itself."
+      "scene": "world",
+      "start": "0:35",
+      "end": "0:40",
+      "copy": "RENTSCHLER ET AL.   /   {{@oneIn}}-IN-{{@returnYears}}-YEAR FLOOD EXPOSURE — An estimated {{@exposedBillions}} billion people are exposed worldwide."
     },
     {
-      "start": "0:41",
-      "end": "0:46",
-      "copy": "PROVE · CHECK THE STREET — A physics test cannot tell us how well the next storm will match."
+      "scene": "sewers",
+      "start": "0:40",
+      "end": "0:45",
+      "copy": "NYC DEP   /   AT ABOUT ${{@annualBillions}} BILLION A YEAR — Priority sewer upgrades could take {{@priorityYears}} years. What helps sooner?"
     },
     {
-      "start": "0:46",
-      "end": "0:52",
-      "copy": "RAINPRINT · AI-ASSISTED DESIGN AND IMPLEMENTATION — Every flood has a rainprint. Trace it. Fix it. Prove it."
+      "scene": "terrain",
+      "start": "0:45",
+      "end": "0:51",
+      "copy": "TRACE   /   OPEN CITY DATA — Rainprint replays the storm over real terrain, with buildings and street drains."
+    },
+    {
+      "scene": "parcel",
+      "start": "0:51",
+      "end": "0:57",
+      "copy": "TRACE   /   TRACKING WATER — We tag simulated drops and follow them from cell to cell."
+    },
+    {
+      "scene": "blocks",
+      "start": "0:57",
+      "end": "1:03",
+      "copy": "TRACE   /   AT LEAST {{@threshold}} INCHES DEEP — Group the origins by block. Which blocks supplied deep water beside buildings?"
+    },
+    {
+      "scene": "concentration",
+      "start": "1:03",
+      "end": "1:09",
+      "copy": "TRACE   /   MAY PEAK EXPOSURE — {{@areaShare}}% of the area supplied about half of that water."
+    },
+    {
+      "scene": "fates",
+      "start": "1:09",
+      "end": "1:15",
+      "copy": "TRACE   /   WHERE THE RAIN WENT — See how much rain stayed on the surface, drained away, or soaked into the ground."
+    },
+    {
+      "scene": "paint",
+      "start": "1:15",
+      "end": "1:20",
+      "copy": "FIX   /   TRY AN IDEA — Paint a blue roof to store rain and release it slowly."
+    },
+    {
+      "scene": "budget",
+      "start": "1:20",
+      "end": "1:26",
+      "copy": "FIX   /   BUDGET INSPIRED BY SOUTH JAMAICA HOUSES — Or give Auto-design ${{@experimentalBudget}} million, matching a real project in Queens."
+    },
+    {
+      "scene": "curve",
+      "start": "1:26",
+      "end": "1:32",
+      "copy": "FIX   /   SITE SELECTION — It ranks sites by their rainprint and simulates each proposed addition."
+    },
+    {
+      "scene": "random",
+      "start": "1:32",
+      "end": "1:38",
+      "copy": "FIX   /   {{@screen}}-METER SCREENING GRID — It beat {{@beaten}} of {{@placementCount}} random plans at equal cost."
+    },
+    {
+      "scene": "split",
+      "start": "1:38",
+      "end": "1:44",
+      "copy": "FIX   /   BASELINE AND PLAN — Same street. Same storm. Slide across to see the plan on the right."
+    },
+    {
+      "scene": "performance",
+      "start": "1:44",
+      "end": "1:50",
+      "copy": "FIX   /   MAY · {{@ref}}-METER GRID   /   CYAN SHOWS LOWER DEPTH — Peak volume of deep water beside buildings fell by {{@savedPct}}%."
+    },
+    {
+      "scene": "prove",
+      "start": "1:50",
+      "end": "1:55",
+      "copy": "PROVE   /   EQUAL COST · MAY AT {{@street}}RD STREET — The sewer plan wins at the sensor. Can we trust that gap?"
+    },
+    {
+      "scene": "withhold",
+      "start": "1:55",
+      "end": "2:01",
+      "copy": "PROVE   /   MAY HELD OUT — We chose the drainage settings using the other storms, leaving May out."
+    },
+    {
+      "scene": "predicted",
+      "start": "2:01",
+      "end": "2:07",
+      "copy": "PROVE   /   {{@street}}RD STREET — The sensor measured {{@wholeDepth}} inches. The model predicted about {{@mayHeldWhole}} inches."
+    },
+    {
+      "scene": "matrix",
+      "start": "2:07",
+      "end": "2:13",
+      "copy": "PROVE   /   HELD-OUT PEAKS — {{@depthHits}} of {{@profiles}} peaks were within {{@peakTolerance}}%. We missed our target."
+    },
+    {
+      "scene": "limits",
+      "start": "2:13",
+      "end": "2:19",
+      "copy": "PROVE   /   ONE LIMIT — We model inlet capacity. We cannot predict when sewers push water back up."
+    },
+    {
+      "scene": "bench",
+      "start": "2:19",
+      "end": "2:25",
+      "copy": "PROVE   /   CPU AND GPU — We check water balance, tracing and agreement between the solvers."
+    },
+    {
+      "scene": "report",
+      "start": "2:25",
+      "end": "2:31",
+      "copy": "PRELIMINARY ENGINEERING REPORT — Check the storage volume, how fast it drains, and the range of possible costs."
+    },
+    {
+      "scene": "sheet",
+      "start": "2:31",
+      "end": "2:37",
+      "copy": "CONCEPT PLAN   /   FIELD SURVEY REQUIRED — The plan sheet shows where to look. Each site still needs a survey."
+    },
+    {
+      "scene": "downloads",
+      "start": "2:37",
+      "end": "2:41",
+      "copy": "GEOJSON   /   DXF   /   CSV — Export the plan for mapping, drafting, and estimating."
+    },
+    {
+      "scene": "browser",
+      "start": "2:41",
+      "end": "2:45",
+      "copy": "OPEN SOURCE — It runs in your browser. No installation."
+    },
+    {
+      "scene": "use",
+      "start": "2:45",
+      "end": "2:52",
+      "copy": "NEXT   /   A SITE WALK — Residents and engineers can pick sites to inspect together. Next, test sewer backflow."
+    },
+    {
+      "scene": "end",
+      "start": "2:52",
+      "end": "2:58",
+      "copy": "RAINPRINT   /   HOLLIS, QUEENS — Every flood has a rainprint. Trace it. Fix it. Prove it."
     }
   ]
 }

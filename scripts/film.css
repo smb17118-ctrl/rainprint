@@ -342,6 +342,50 @@ body[data-shot='random'] dialog[open] .placement-plot {
 body[data-shot='random'] dialog[open] #dialog-body > p {
   margin: 9px 0 16px;
 }
+body[data-shot='prove'] #dialog[open] {
+  top: 55px;
+  width: 810px;
+}
+body[data-shot='prove'] #dialog-body > :not([data-window]) {
+  display: none;
+}
+body[data-shot='prove'] #dialog-body {
+  padding: 12px 30px 28px;
+}
+body[data-shot='prove'] #dialog-body p {
+  margin-block: 9px 16px;
+  font-size: 18px;
+}
+body[data-shot='prove'] #dialog-body .margin-check {
+  margin: 20px 0 0;
+  padding: 6px;
+  color: var(--ink);
+}
+body[data-shot='prove'] #dialog-body .compare-line,
+body[data-shot='prove'] #dialog-body .compare-line > *,
+body[data-shot='prove'] #dialog-body .pair,
+body[data-shot='prove'] #dialog-body .pair > * {
+  font-size: 19px;
+}
+body[data-shot='prove'] #dialog-body .compare-line {
+  min-height: 42px;
+}
+body[data-shot='prove'] .budget-choice .pair strong {
+  color: var(--green);
+}
+body[data-shot='report'] #dialog[open].paper-preview {
+  width: 1300px;
+}
+body[data-shot='report'] .dialog-bar,
+body[data-shot='report'] #filebar,
+body[data-shot='report'] #paper-nav {
+  display: none;
+}
+body[data-shot='report'] #film-focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #006655;
+  border-radius: 6px;
+}
 body[data-shot='sheet'] #dialog[open] > *:not(#film-slate) {
   visibility: hidden;
 }

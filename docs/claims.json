@@ -675,6 +675,11 @@
       "format": "as written",
       "value": "0:12"
     },
+    "copy.wholeDepth": {
+      "source": "results/observations.json#/storms/1/peaks/0",
+      "format": "fixed 0",
+      "value": "46"
+    },
     "clock.start2": {
       "source": "results/film.json#/cues/2/start",
       "format": "as written",
@@ -683,12 +688,12 @@
     "clock.end2": {
       "source": "results/film.json#/cues/2/end",
       "format": "as written",
-      "value": "0:18"
+      "value": "0:17"
     },
     "clock.start3": {
       "source": "results/film.json#/cues/3/start",
       "format": "as written",
-      "value": "0:18"
+      "value": "0:17"
     },
     "clock.end3": {
       "source": "results/film.json#/cues/3/end",
@@ -703,47 +708,272 @@
     "clock.end4": {
       "source": "results/film.json#/cues/4/end",
       "format": "as written",
-      "value": "0:28"
+      "value": "0:30"
     },
     "clock.start5": {
       "source": "results/film.json#/cues/5/start",
       "format": "as written",
-      "value": "0:28"
+      "value": "0:30"
     },
     "clock.end5": {
       "source": "results/film.json#/cues/5/end",
       "format": "as written",
-      "value": "0:36"
+      "value": "0:35"
     },
     "clock.start6": {
       "source": "results/film.json#/cues/6/start",
       "format": "as written",
-      "value": "0:36"
+      "value": "0:35"
     },
     "clock.end6": {
       "source": "results/film.json#/cues/6/end",
       "format": "as written",
-      "value": "0:41"
+      "value": "0:40"
     },
     "clock.start7": {
       "source": "results/film.json#/cues/7/start",
       "format": "as written",
-      "value": "0:41"
+      "value": "0:40"
     },
     "clock.end7": {
       "source": "results/film.json#/cues/7/end",
       "format": "as written",
-      "value": "0:46"
+      "value": "0:45"
     },
     "clock.start8": {
       "source": "results/film.json#/cues/8/start",
       "format": "as written",
-      "value": "0:46"
+      "value": "0:45"
     },
     "clock.end8": {
       "source": "results/film.json#/cues/8/end",
       "format": "as written",
-      "value": "0:52"
+      "value": "0:51"
+    },
+    "clock.start9": {
+      "source": "results/film.json#/cues/9/start",
+      "format": "as written",
+      "value": "0:51"
+    },
+    "clock.end9": {
+      "source": "results/film.json#/cues/9/end",
+      "format": "as written",
+      "value": "0:57"
+    },
+    "clock.start10": {
+      "source": "results/film.json#/cues/10/start",
+      "format": "as written",
+      "value": "0:57"
+    },
+    "clock.end10": {
+      "source": "results/film.json#/cues/10/end",
+      "format": "as written",
+      "value": "1:03"
+    },
+    "clock.start11": {
+      "source": "results/film.json#/cues/11/start",
+      "format": "as written",
+      "value": "1:03"
+    },
+    "clock.end11": {
+      "source": "results/film.json#/cues/11/end",
+      "format": "as written",
+      "value": "1:09"
+    },
+    "clock.start12": {
+      "source": "results/film.json#/cues/12/start",
+      "format": "as written",
+      "value": "1:09"
+    },
+    "clock.end12": {
+      "source": "results/film.json#/cues/12/end",
+      "format": "as written",
+      "value": "1:15"
+    },
+    "clock.start13": {
+      "source": "results/film.json#/cues/13/start",
+      "format": "as written",
+      "value": "1:15"
+    },
+    "clock.end13": {
+      "source": "results/film.json#/cues/13/end",
+      "format": "as written",
+      "value": "1:20"
+    },
+    "clock.start14": {
+      "source": "results/film.json#/cues/14/start",
+      "format": "as written",
+      "value": "1:20"
+    },
+    "clock.end14": {
+      "source": "results/film.json#/cues/14/end",
+      "format": "as written",
+      "value": "1:26"
+    },
+    "clock.start15": {
+      "source": "results/film.json#/cues/15/start",
+      "format": "as written",
+      "value": "1:26"
+    },
+    "clock.end15": {
+      "source": "results/film.json#/cues/15/end",
+      "format": "as written",
+      "value": "1:32"
+    },
+    "clock.start16": {
+      "source": "results/film.json#/cues/16/start",
+      "format": "as written",
+      "value": "1:32"
+    },
+    "clock.end16": {
+      "source": "results/film.json#/cues/16/end",
+      "format": "as written",
+      "value": "1:38"
+    },
+    "clock.start17": {
+      "source": "results/film.json#/cues/17/start",
+      "format": "as written",
+      "value": "1:38"
+    },
+    "clock.end17": {
+      "source": "results/film.json#/cues/17/end",
+      "format": "as written",
+      "value": "1:44"
+    },
+    "clock.start18": {
+      "source": "results/film.json#/cues/18/start",
+      "format": "as written",
+      "value": "1:44"
+    },
+    "clock.end18": {
+      "source": "results/film.json#/cues/18/end",
+      "format": "as written",
+      "value": "1:50"
+    },
+    "clock.start19": {
+      "source": "results/film.json#/cues/19/start",
+      "format": "as written",
+      "value": "1:50"
+    },
+    "clock.end19": {
+      "source": "results/film.json#/cues/19/end",
+      "format": "as written",
+      "value": "1:55"
+    },
+    "clock.start20": {
+      "source": "results/film.json#/cues/20/start",
+      "format": "as written",
+      "value": "1:55"
+    },
+    "clock.end20": {
+      "source": "results/film.json#/cues/20/end",
+      "format": "as written",
+      "value": "2:01"
+    },
+    "clock.start21": {
+      "source": "results/film.json#/cues/21/start",
+      "format": "as written",
+      "value": "2:01"
+    },
+    "clock.end21": {
+      "source": "results/film.json#/cues/21/end",
+      "format": "as written",
+      "value": "2:07"
+    },
+    "copy.mayHeldWhole": {
+      "source": "results/interface.json#/study/mayHeldIn",
+      "format": "fixed 0",
+      "value": "37"
+    },
+    "clock.start22": {
+      "source": "results/film.json#/cues/22/start",
+      "format": "as written",
+      "value": "2:07"
+    },
+    "clock.end22": {
+      "source": "results/film.json#/cues/22/end",
+      "format": "as written",
+      "value": "2:13"
+    },
+    "clock.start23": {
+      "source": "results/film.json#/cues/23/start",
+      "format": "as written",
+      "value": "2:13"
+    },
+    "clock.end23": {
+      "source": "results/film.json#/cues/23/end",
+      "format": "as written",
+      "value": "2:19"
+    },
+    "clock.start24": {
+      "source": "results/film.json#/cues/24/start",
+      "format": "as written",
+      "value": "2:19"
+    },
+    "clock.end24": {
+      "source": "results/film.json#/cues/24/end",
+      "format": "as written",
+      "value": "2:25"
+    },
+    "clock.start25": {
+      "source": "results/film.json#/cues/25/start",
+      "format": "as written",
+      "value": "2:25"
+    },
+    "clock.end25": {
+      "source": "results/film.json#/cues/25/end",
+      "format": "as written",
+      "value": "2:31"
+    },
+    "clock.start26": {
+      "source": "results/film.json#/cues/26/start",
+      "format": "as written",
+      "value": "2:31"
+    },
+    "clock.end26": {
+      "source": "results/film.json#/cues/26/end",
+      "format": "as written",
+      "value": "2:37"
+    },
+    "clock.start27": {
+      "source": "results/film.json#/cues/27/start",
+      "format": "as written",
+      "value": "2:37"
+    },
+    "clock.end27": {
+      "source": "results/film.json#/cues/27/end",
+      "format": "as written",
+      "value": "2:41"
+    },
+    "clock.start28": {
+      "source": "results/film.json#/cues/28/start",
+      "format": "as written",
+      "value": "2:41"
+    },
+    "clock.end28": {
+      "source": "results/film.json#/cues/28/end",
+      "format": "as written",
+      "value": "2:45"
+    },
+    "clock.start29": {
+      "source": "results/film.json#/cues/29/start",
+      "format": "as written",
+      "value": "2:45"
+    },
+    "clock.end29": {
+      "source": "results/film.json#/cues/29/end",
+      "format": "as written",
+      "value": "2:52"
+    },
+    "clock.start30": {
+      "source": "results/film.json#/cues/30/start",
+      "format": "as written",
+      "value": "2:52"
+    },
+    "clock.end30": {
+      "source": "results/film.json#/cues/30/end",
+      "format": "as written",
+      "value": "2:58"
     }
   },
   "ui": [
@@ -1932,7 +2162,7 @@
           "clock.end0",
           "copy.sewerRate"
         ],
-        "fingerprint": "fcff9f6db7dbc750cf1d006c4a77e55659ac5ea68c9df3a33a6dd6635fdb53d9"
+        "fingerprint": "12f1163b97de56953215442ca07e12d588c23aa42d728a75d2d0af4408b8f4d1"
       },
       {
         "file": "submission/script.md",
@@ -1942,9 +2172,9 @@
           "clock.end1",
           "copy.mayDay",
           "copy.mayYear",
-          "copy.measured"
+          "copy.wholeDepth"
         ],
-        "fingerprint": "ca1e3dd39e3e81cc5714d0f676ba3c8496f4a34b7565f3f28f1f1c6955542794"
+        "fingerprint": "cf93477ef8f47593a944c48cf6cefda406775e7a07ca7e92deb764de9867e50c"
       },
       {
         "file": "submission/script.md",
@@ -1953,7 +2183,7 @@
           "clock.start2",
           "clock.end2"
         ],
-        "fingerprint": "bf89bcd8fb8599e3409df7ea32fe562b8d7885d2ab2b80661e156e6e3034261e"
+        "fingerprint": "470121f7615891641f634cc5bf36de48b89a3cb089d8a06584fef39874d8b491"
       },
       {
         "file": "submission/script.md",
@@ -1962,7 +2192,7 @@
           "clock.start3",
           "clock.end3"
         ],
-        "fingerprint": "22ee02d8df4832ef59451048f1e8663451429fd8db2fec64f5d086a56a5a08db"
+        "fingerprint": "e18ff3b8ad489f3e2c3b19d0d0f7a099d9e9fd5d8dd0631e7d38b67f8c854b42"
       },
       {
         "file": "submission/script.md",
@@ -1971,34 +2201,42 @@
           "clock.start4",
           "clock.end4"
         ],
-        "fingerprint": "cf9052bd7e7a988d5cf65fe185a65be08681e35a4d1f5f307c22e429472e3a2a"
+        "fingerprint": "59f4c5e87297745b50c98bf0abb056f7345c28dce69537b3831afeda7376f779"
       },
       {
         "file": "submission/script.md",
         "line": 8,
         "claims": [
           "clock.start5",
-          "clock.end5"
+          "clock.end5",
+          "copy.idaYear",
+          "copy.belowGradeDeaths",
+          "copy.deaths"
         ],
-        "fingerprint": "92190c62715369e02861e433e4affdf69cdceca092088589afee253020139914"
+        "fingerprint": "aee462489063a90fe6c4ce94811686817e3a10a623f9a5a55031623ce3367b8b"
       },
       {
         "file": "submission/script.md",
         "line": 9,
         "claims": [
           "clock.start6",
-          "clock.end6"
+          "clock.end6",
+          "copy.oneIn",
+          "copy.returnYears",
+          "copy.exposedBillions"
         ],
-        "fingerprint": "625e5b2daf1e235295a3f5ffe465550da65e32c0fec1ef0aae4feefc85eed24a"
+        "fingerprint": "4457f43c36fb4295619bb7cc306d0fec4f928401d4ba5384f85e94ef94af4d64"
       },
       {
         "file": "submission/script.md",
         "line": 10,
         "claims": [
           "clock.start7",
-          "clock.end7"
+          "clock.end7",
+          "copy.annualBillions",
+          "copy.priorityYears"
         ],
-        "fingerprint": "a874de6f7829dc75f0b8ced4dc2450d435fdfbf99f0cddbb40e1fe53c7d8e38a"
+        "fingerprint": "cabd3fec0e6cfe10c98559838f84e3ebc40680db6b170bba4f5b770e064c7fb1"
       },
       {
         "file": "submission/script.md",
@@ -2007,7 +2245,220 @@
           "clock.start8",
           "clock.end8"
         ],
-        "fingerprint": "a41df4e8db204e3960993b065a5d98d2c56432c94c1c6ec9bd7b83f946aeb424"
+        "fingerprint": "fc76e6d99d289c7f0af3ae79eca961e4a1115a09fb1bb0005f8b4efd82af8ffa"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 12,
+        "claims": [
+          "clock.start9",
+          "clock.end9"
+        ],
+        "fingerprint": "a1f359b26f49b1cd7f2dcca1cad189d4e7477fdb9431fa77391785a2124a73d0"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 13,
+        "claims": [
+          "clock.start10",
+          "clock.end10",
+          "copy.threshold"
+        ],
+        "fingerprint": "6453b73dcfefe7b57980865bbfe8a8d4d1310f292144df86750218d4c0760ea2"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 14,
+        "claims": [
+          "clock.start11",
+          "clock.end11",
+          "copy.areaShare"
+        ],
+        "fingerprint": "b8ca7dc07c7a76fbdae91086222ca709178930a4bb3a6af97dc01e1fd51e78a4"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 15,
+        "claims": [
+          "clock.start12",
+          "clock.end12"
+        ],
+        "fingerprint": "5fb985d23de266788cf650a9d3f6018ac3b2c91def3a7fba5c421f72f384e856"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 16,
+        "claims": [
+          "clock.start13",
+          "clock.end13"
+        ],
+        "fingerprint": "356b4c57b093f30256d2b3179b0137b452a0127e42a48f3cee19040ee681dced"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 17,
+        "claims": [
+          "clock.start14",
+          "clock.end14",
+          "copy.experimentalBudget"
+        ],
+        "fingerprint": "07203feb81277c48755691c3421ffd54b978d8300ec61a863caeabdea087deed"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 18,
+        "claims": [
+          "clock.start15",
+          "clock.end15"
+        ],
+        "fingerprint": "fa8c479c9420c8584bb7008e9cf1cce2f9121347fb7932f53a32e6bccb86b76d"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 19,
+        "claims": [
+          "clock.start16",
+          "clock.end16",
+          "copy.screen",
+          "copy.beaten",
+          "copy.placementCount"
+        ],
+        "fingerprint": "8f4bfbad6c0bbfef90033c94e64c616c172c39af816844a05e5e1d702ad66630"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 20,
+        "claims": [
+          "clock.start17",
+          "clock.end17"
+        ],
+        "fingerprint": "352f4232d8e5840c8aa529cdb9fe62e65ff4f5a8c2bb8f3b90f6ce949d834147"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 21,
+        "claims": [
+          "clock.start18",
+          "clock.end18",
+          "copy.ref",
+          "copy.savedPct"
+        ],
+        "fingerprint": "4b104d5cdd0b450d731602155f23589889d3626fce1191a2f2ffbeddcc7ddab6"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 22,
+        "claims": [
+          "clock.start19",
+          "clock.end19",
+          "copy.street"
+        ],
+        "fingerprint": "e6c81d29d590a341622a24f086ef774d83a0dbbfcbb45db0262f8d7e6b68c4ad"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 23,
+        "claims": [
+          "clock.start20",
+          "clock.end20"
+        ],
+        "fingerprint": "ec25e1bc9038287996395b5b66a8e1d73187a53668dbf205d1ed5b8d39cbe3cd"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 24,
+        "claims": [
+          "clock.start21",
+          "clock.end21",
+          "copy.street",
+          "copy.wholeDepth",
+          "copy.mayHeldWhole"
+        ],
+        "fingerprint": "b9f00145b0e1a1847dca123ef00d60dc3e7cb741c441e4bf5b3f2163508106d2"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 25,
+        "claims": [
+          "clock.start22",
+          "clock.end22",
+          "copy.depthHits",
+          "copy.profiles",
+          "copy.peakTolerance"
+        ],
+        "fingerprint": "e87f388a7ef6eb7e93b2df4a40afafbe8e2033178473c35d86db85d5ecd5eef9"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 26,
+        "claims": [
+          "clock.start23",
+          "clock.end23"
+        ],
+        "fingerprint": "fa1da264e3388228b06c24691c2c8c1223d4ec189d4b39eda6f3c925ce82741b"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 27,
+        "claims": [
+          "clock.start24",
+          "clock.end24"
+        ],
+        "fingerprint": "47d8ce23d8beb847a2422fecc125df089c9a1d9d913e8a8752f20aadcb868b76"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 28,
+        "claims": [
+          "clock.start25",
+          "clock.end25"
+        ],
+        "fingerprint": "9c64c142c483fa68211cdb52ca4b560ec001672d17cf6284997034558b9dfba7"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 29,
+        "claims": [
+          "clock.start26",
+          "clock.end26"
+        ],
+        "fingerprint": "45590dc1b1f3afc52aeeb526dddf211f444982db4fb93dbd884070cd1ad000dd"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 30,
+        "claims": [
+          "clock.start27",
+          "clock.end27"
+        ],
+        "fingerprint": "5dbfd9a1154835a5ad13124484bd52ea13a08d7f2e894ffd7db46b227f423bb8"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 31,
+        "claims": [
+          "clock.start28",
+          "clock.end28"
+        ],
+        "fingerprint": "f1a36346e6bc6d047e0cd41a1b79c17a9c79057d381b3551407250a87093cf95"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 32,
+        "claims": [
+          "clock.start29",
+          "clock.end29"
+        ],
+        "fingerprint": "6e50f61f6dc4977e16fa01ca402d31e41c41a1c380860e4ad5fd378ba6d2a097"
+      },
+      {
+        "file": "submission/script.md",
+        "line": 33,
+        "claims": [
+          "clock.start30",
+          "clock.end30"
+        ],
+        "fingerprint": "60da0c54563d4fe63731520336f83cb0e3bb3ffa377d75b97d6eef0eb2a8c69c"
       }
     ]
   },

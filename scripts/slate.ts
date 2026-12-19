@@ -36,6 +36,49 @@ export async function slate(page: Page, cue: Cue) {
       }
       if (title) brand(text, 'brand')
       else if (lead) brand(root, 'logo')
+      if (scene === 'report') {
+        const frame = document.querySelector<HTMLIFrameElement>('#print-page')!
+        const doc = frame.contentDocument!
+        const sheet = doc.querySelector<HTMLElement>('.sheet.p3')!
+        const headings = sheet.querySelectorAll('h2')
+        const first = headings[0],
+          last = headings[2]?.previousElementSibling
+        if (
+          !last ||
+          !first?.textContent?.includes('Capital cost') ||
+          !headings[1].textContent?.includes('Storage')
+        )
+          throw Error('Missing quantities in the actual report')
+        // Frame the real cost and drawdown tables at a readable size.
+        const span = last.getBoundingClientRect().bottom - first.getBoundingClientRect().top
+        // Scale the sheet container too so its fixed A4 width stays centered.
+        sheet.closest('main')!.style.zoom = String(
+          Math.min((frame.clientWidth - 20) / sheet.offsetWidth, (frame.clientHeight - 28) / span),
+        )
+        // Crop in the blank space around the excerpt. At fractional zoom a
+        // little of the next heading may otherwise enter the frame.
+        const bounds = sheet.getBoundingClientRect()
+        const top = first.getBoundingClientRect().top
+        const bottom = last.getBoundingClientRect().bottom
+        const inset = (n: number) => (100 * (n - 5)) / bounds.height + '%'
+        sheet.style.clipPath =
+          'inset(' + inset(top - bounds.top) + ' 0 ' + inset(bounds.bottom - bottom) + ' 0)'
+        const center = (top + bottom) / 2
+        doc.scrollingElement!.scrollBy({ top: center - frame.clientHeight / 2, behavior: 'instant' })
+        if (
+          first.getBoundingClientRect().top < 4 ||
+          last.getBoundingClientRect().bottom > frame.clientHeight - 4 ||
+          !sheet.style.clipPath ||
+          first.getBoundingClientRect().right > frame.clientWidth ||
+          first.getBoundingClientRect().left < 0
+        )
+          throw Error(
+            'Quantity close-up cropped. Viewport ' +
+              frame.clientHeight +
+              ' headings ' +
+              JSON.stringify(Array.from(headings, (h) => h.getBoundingClientRect())),
+          )
+      }
       if (scene === 'sheet') {
         const report = document.querySelector<HTMLIFrameElement>('#print-page')?.contentDocument
         const graphic = report?.querySelector<SVGSVGElement>(
@@ -65,6 +108,28 @@ export async function slate(page: Page, cue: Cue) {
         root.classList.add('is-zoom')
         const detail = document.querySelector('#detail')
         if (detail) detail.scrollTop = 0
+      }
+      if (scene === 'prove') {
+        // Use the actual equal-cost comparison and its baseline warning.
+        const d = document.querySelector('#dialog-body')!
+        const answer = d.querySelector('.budget-choice')
+        const head = answer?.nextElementSibling
+        const volume = head?.nextElementSibling
+        const peak = volume?.nextElementSibling
+        const warning = d.querySelector('.margin-check')
+        if (
+          !dialog ||
+          !answer ||
+          !head ||
+          !volume ||
+          !peak ||
+          !warning ||
+          !peak.textContent?.includes('Sensor peak')
+        )
+          throw Error('Incomplete May budget comparison')
+        const used = new Set([answer.previousElementSibling, answer, head, volume, peak, warning])
+        for (const item of Array.from(d.children)) item.toggleAttribute('data-window', used.has(item))
+        dialog.scrollTop = 0
       }
       if (scene === 'curve' || scene === 'random') {
         const chart = document.querySelector(scene === 'curve' ? '.invest-curve' : '.placement-plot')
@@ -96,11 +161,11 @@ export async function slate(page: Page, cue: Cue) {
           box(text, 'link', live)
           const end = box(root, 'disclosure')
           end.append(
-            'AI disclosure   ·   AI-assisted concept and specification. Claude wrote the reference solver.',
+            'Student-directed project   ·   AI developed the concept and specification. Claude wrote the prototype.',
           )
           end.append(
             document.createElement('br'),
-            'OpenAI Codex built the app, data pipeline, analysis and film. Piper provided the synthetic voice.',
+            'OpenAI Codex built the app, data pipeline, analysis, docs and film. Piper synthesized the voice.',
           )
         }
       } else {
@@ -186,6 +251,8 @@ export async function layoutAudit(page: Page, cue: Cue) {
       items[el.id] = [left, top, right, bottom]
     }
     const d = document.querySelector('dialog[open]')
+    if (d && scene === 'prove' && d.scrollHeight > d.clientHeight + 1)
+      throw Error('Equal-cost comparison cropped at ' + d.clientHeight + ' of ' + d.scrollHeight)
     if (d && items['film-kicker'][1] < d.getBoundingClientRect().bottom - 1)
       throw Error('Caption covers a dialog, ' + scene)
     return items
