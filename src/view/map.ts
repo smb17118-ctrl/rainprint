@@ -224,17 +224,36 @@ function fallback(canvas: HTMLCanvasElement, asset: MapAssets): Painter {
 
 export function startRenderer(canvas: HTMLCanvasElement, forceFlat: boolean) {
   if (forceFlat) return null
-  const context = canvas.getContext('webgl2', {
-    antialias: true,
-    alpha: false,
-    powerPreference: 'high-performance',
-  })
-  if (!context) return null
-  return {
-    context,
-    float: !!context.getExtension('EXT_color_buffer_float'),
-    module: import('./scene.ts'),
+  try {
+    const context = canvas.getContext('webgl2', {
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+    })
+    if (!context) return null
+    return {
+      context,
+      float: !!context.getExtension('EXT_color_buffer_float'),
+      // The module can reject before the independent terrain fetch finishes.
+      module: import('./scene.ts').catch(() => null),
+    }
+  } catch {
+    return null
   }
+}
+
+/** A WebGL canvas cannot acquire a 2D context, even after a loss.
+ * Preserve the focus target and position in the stacking order. */
+export function topDown(canvas: HTMLCanvasElement, assets: MapAssets, view: View, replace: boolean) {
+  if (replace) {
+    const fresh = canvas.cloneNode(false) as HTMLCanvasElement
+    fresh.removeAttribute('data-engine')
+    canvas.replaceWith(fresh)
+    canvas = fresh
+  }
+  view.pitch = Math.PI / 2
+  view.flat = true
+  return { canvas, painter: fallback(canvas, assets), mode: 'flat' as const }
 }
 
 export async function paintMap(
@@ -244,15 +263,20 @@ export async function paintMap(
   boot: ReturnType<typeof startRenderer>,
 ) {
   if (boot) {
-    const { createScene } = await boot.module
-    return {
-      painter: createScene(canvas, assets, boot.context),
-      mode: boot.float ? ('gpu' as const) : ('worker' as const),
+    const scene = await boot.module
+    if (scene && !boot.context.isContextLost()) {
+      try {
+        return {
+          canvas,
+          painter: scene.createScene(canvas, assets, boot.context),
+          mode: boot.float ? ('gpu' as const) : ('worker' as const),
+        }
+      } catch (error) {
+        console.warn('WebGL could not start. Using the overhead map.', error)
+      }
     }
   }
-  view.pitch = Math.PI / 2
-  view.flat = true
-  return { painter: fallback(canvas, assets), mode: 'flat' as const }
+  return topDown(canvas, assets, view, !!boot)
 }
 
 export function bindCamera(

@@ -11,14 +11,23 @@ import { Designer } from './designer.ts'
 import { installTips } from './view/terms.ts'
 import { Explorer } from './explorer.ts'
 import { chartRun, evidencePanel, evidenceDetails, type Comparison } from './view/evidence.ts'
-import { getAssets, featured, available, getReplay, type Assets, type Replay } from './data.ts'
+import { getAssets, featured, available, repo, getReplay, type Assets, type Replay } from './data.ts'
 import { icon, esc } from './view/icons.ts'
 import { shell, tabs, type Tab } from './view/shell.ts'
 import { tracePanel, fixPanel, provePanel, impactHelp, help, scorecard } from './view/details.ts'
 import { markers, readings, overlays } from './view/overlays.ts'
 import { dateName, timeName, Units, modelDepth, depthKey } from './view/format.ts'
 import { timeline, graphCursor } from './view/charts.ts'
-import { View, paintMap, startRenderer, bindCamera, clamp, type Layer, type Point } from './view/map.ts'
+import {
+  View,
+  paintMap,
+  topDown,
+  startRenderer,
+  bindCamera,
+  clamp,
+  type Layer,
+  type Point,
+} from './view/map.ts'
 import { displayDepth } from './model/frames.ts'
 import { evaluate, type TrialResult } from './live.ts'
 import { tour, tourText } from './view/tour.ts'
@@ -34,20 +43,26 @@ performance.mark('shell')
 const u = new Units()
 const preview = opening(app, u, params.get('show'))
 const assetsPromise = getAssets(preview.show)
-const earlyRenderer = startRenderer(byId<HTMLCanvasElement>('scene'), params.has('flat'))
+let earlyRenderer = startRenderer(byId<HTMLCanvasElement>('scene'), params.has('flat'))
 performance.mark('context')
 async function start(assets: Assets) {
   const { grid, site, storms, study } = assets
   const view = new View(grid)
-  const region = byId('map-region'),
-    canvas = byId<HTMLCanvasElement>('scene')
+  const region = byId('map-region')
   const detail = byId('detail'),
     dialog = byId<HTMLDialogElement>('dialog')
   installTips(dialog)
-  const { painter, mode: capability } = await paintMap(canvas, assets, view, earlyRenderer)
+  let { canvas, painter, mode } = await paintMap(
+    byId<HTMLCanvasElement>('scene'),
+    assets,
+    view,
+    earlyRenderer,
+  )
+  const missedScene = !!earlyRenderer && mode === 'flat'
+  earlyRenderer = null
+  if (params.has('worker') && mode === 'gpu') mode = 'worker'
   const entry = preview.finish()
   performance.mark('scene')
-  const mode = params.has('worker') ? 'worker' : capability
   let tab: Tab = 'trace',
     k = 0
   let storm = storms.find((s) => s.id === featured)!
@@ -98,7 +113,9 @@ async function start(assets: Assets) {
   })
   const designer = new Designer(assets, view, layer, u, {
     state: () => ({ storm, replay, k, visible: tab === 'fix' }),
-    gpu: mode === 'gpu',
+    get gpu() {
+      return mode === 'gpu'
+    },
     refresh: (reset = true) => {
       if (tab === 'fix') syncDesign(reset)
     },
@@ -150,16 +167,40 @@ async function start(assets: Assets) {
     cursor.style.height = d * Math.sin(view.pitch) + 'px'
     cursor.classList.toggle('erase', designer.drawing.brush === 'erase')
   }
-  canvas.addEventListener('pointermove', (e) => {
-    const box = canvas.getBoundingClientRect()
-    pointer = { x: e.clientX - box.left, y: e.clientY - box.top }
-    showBrush()
-  })
-  for (const event of ['pointerleave', 'pointercancel', 'keydown', 'blur', 'focus'])
-    canvas.addEventListener(event, () => {
-      pointer = undefined
+  function bindSurface() {
+    bindCamera(canvas, view, reposition, inspect, designer)
+    if (!view.flat) canvas.addEventListener('webglcontextlost', recoverMap, { once: true })
+    canvas.addEventListener('pointermove', (e) => {
+      const box = canvas.getBoundingClientRect()
+      pointer = { x: e.clientX - box.left, y: e.clientY - box.top }
       showBrush()
     })
+    for (const event of ['pointerleave', 'pointercancel', 'keydown', 'blur', 'focus'])
+      canvas.addEventListener(event, () => {
+        pointer = undefined
+        showBrush()
+      })
+  }
+  function recoverMap() {
+    if (view.flat) return
+    const restoreFocus = document.activeElement === canvas
+    const retired = painter
+    designer.end()
+    pointer = undefined
+    const flat = topDown(canvas, assets, view, true)
+    canvas = flat.canvas
+    painter = flat.painter
+    mode = flat.mode
+    bindSurface()
+    resize()
+    app.dataset.mode = mode
+    byId('info').setAttribute('title', 'How to read the map · ' + mode)
+    if (tab === 'fix') panel(false)
+    painter.render(view, layer)
+    if (restoreFocus) canvas.focus({ preventScroll: true })
+    hint('Switched to the overhead map. Your storm and selections are unchanged.')
+    retired.dispose()
+  }
   function reposition() {
     // The chapter card covers a large part of a short phone screen.
     // Frame the map above it while keeping the normal pan and zoom scale.
@@ -457,7 +498,7 @@ async function start(assets: Assets) {
       change(tab)
       origins.preload()
     } catch {
-      hint('Replay unavailable. Try again when connected.')
+      if (key === request) hint('Replay unavailable. Try again when connected.')
     }
   }
   async function runTrial() {
@@ -598,6 +639,12 @@ async function start(assets: Assets) {
       return
     }
     if (dialog.open) dialog.close()
+    if (index === 0) {
+      // A slower storm requested before the tour must not replace May
+      // underneath an explanation of the measured flood.
+      ++request
+      byId('map-hint').hidden = true
+    }
     const focused = byId('tour-card').contains(document.activeElement)
       ? document.activeElement!.id
       : document.activeElement === byId('tour') && document.activeElement.matches(':focus-visible')
@@ -900,7 +947,7 @@ async function start(assets: Assets) {
   setWeather()
   legend()
   updatePlayback()
-  bindCamera(canvas, view, reposition, inspect, designer)
+  bindSurface()
   resize()
   focus()
   panel()
@@ -937,6 +984,7 @@ async function start(assets: Assets) {
   performance.mark('rendered')
   app.dataset.mode = mode
   app.dataset.ready = 'true'
+  if (missedScene) hint('The overhead map uses the same terrain and storm data.')
   setTimeout(() => origins.preload(), 600)
   setTimeout(() => void designer.preload(), 1600)
   byId('info').setAttribute('title', 'How to read the map · ' + mode)
@@ -1025,7 +1073,17 @@ async function start(assets: Assets) {
   }
 }
 assetsPromise.then(start).catch((error) => {
-  app.innerHTML =
-    '<div id="boot" role="alert"><div>Could not open Hollis. <a href="?flat=1">Try the 2D replay</a></div></div>'
-  console.error(error)
+  const prior = app.querySelector('#opening-view .reading')
+  delete app.dataset.ready
+  app.innerHTML = `<div id="boot" role="alert"><section class="recovery-card">
+  <div class="overline">Rainprint · Hollis, Queens</div>
+  <h1>The map couldn’t open</h1>
+  <p>Some map or storm data could not load. Check your connection and try again.</p>
+  <button type="button" id="retry-opening">Retry</button>
+  <a href="${repo}/blob/main/docs/VALIDATION.md" target="_blank" rel="noreferrer">Read the validation report ↗</a></section></div>`
+  const retry = byId('retry-opening')
+  if (prior?.querySelector('.peaks')) retry.before(prior)
+  retry.onclick = () => location.reload()
+  retry.focus({ preventScroll: true })
+  console.warn('Rainprint could not start', error)
 })

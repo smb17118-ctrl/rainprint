@@ -90,11 +90,14 @@ node tests/tour.ts --compact
 node tests/entries.ts
 npm run e2e -- --trial
 node tests/opening.ts
+node tests/recovery.ts
 node tests/load.ts --mbps=25 --n=3
 node tests/load.ts --no-stream --name=portable
 node tests/load.ts --engine=webkit --name=webkit
 node tests/load.ts --engine=firefox --name=firefox
 ```
+
+[Recovery tests](../tests/recovery.ts) serve the build locally. A browser exposing the WebGL context-loss test extension is required for those cases. They interrupt the map during a design comparison, tracing and editing, then check real overhead-map pixels, focus and continued use. Other cases make the local server return an error on specific assets and delay a storm request until the tour has begun. No failures are injected into the public site.
 
 The [replay sweep](../tests/sweep.ts) uses the controls to try every archived plan without refreshing the tab. For each storm it reads the sensor peak, exposed buildings, basement count, road length, flooded area, exposure reduction and avoided damage. It checks the displayed values against that storm’s own baseline and plan files. It switches between US customary and metric units and keeps the prior plan selected when the next storm offers it. See `test-results/sweep/` for the checked pairs. Use `npm run e2e:sweep -- --live` for Pages, `--flat` for a flat map and `--partial` during an incremental data build. The default requires a complete set of replays.
 
