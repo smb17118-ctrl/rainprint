@@ -67,6 +67,94 @@
     },
     {
       "storm": "2026-05-20",
+      "plan": "starter",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          9210,
+          2131,
+          488
+        ],
+        "residential": 1922,
+        "basements": 1461,
+        "area": 898720,
+        "street": 8389.009999999778,
+        "harmful": 24602.558641755782,
+        "volume": 309538.277276424
+      },
+      "impact": {
+        "damage": [
+          276685174.8800165,
+          660365930.5366682,
+          868325557.0788051
+        ],
+        "hazard": [
+          8271952,
+          181344,
+          163680,
+          144
+        ],
+        "paired": {
+          "affected": [
+            {
+              "dropped": 1,
+              "added": 0,
+              "persistent": 9210,
+              "medianChange": 0.047261254167134906
+            },
+            {
+              "dropped": 3,
+              "added": 0,
+              "persistent": 2131,
+              "medianChange": 0.006493079018937975
+            },
+            {
+              "dropped": 3,
+              "added": 0,
+              "persistent": 488,
+              "medianChange": 0.02118859586877697
+            }
+          ],
+          "residential": {
+            "dropped": 3,
+            "added": 0,
+            "persistent": 1922,
+            "medianChange": 0.006493079018937975
+          },
+          "basements": {
+            "dropped": 3,
+            "added": 0,
+            "persistent": 1461,
+            "medianChange": 0.006493079018937975
+          }
+        }
+      },
+      "peakMinute": 116,
+      "steps": 62388,
+      "floodMinute": 105,
+      "budget": {
+        "rain": 575117.3117792363,
+        "soil": 74489.20736967698,
+        "storedBelow": 18264.049657839252,
+        "outflow": 59067.253434883416,
+        "sewer": 285942.2295320174,
+        "surface": 137354.5717847028,
+        "relative": 2.0262255154213382e-13,
+        "clip": 0
+      },
+      "deepest": [
+        0.9123320623466943,
+        0.4048675984740695,
+        0.4800510155446863,
+        0.9412856590080678
+      ],
+      "dataHash": "c8bd2aff3b9726b03cedee093e0b00c35b59d2bd173a7fe2b4ab622c6134d2ad",
+      "mapHash": "34e1248913890585a39d9d1f4a8e95d8641dd5a9bd6775385c6b2434829bfb65",
+      "size": 120720,
+      "frames": 61
+    },
+    {
+      "storm": "2026-05-20",
       "plan": "showcase",
       "dx": 4,
       "kpi": {

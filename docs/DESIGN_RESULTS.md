@@ -109,6 +109,7 @@ The [same fixed sites](../results/suite.json) are used across storms. Each pair 
 
 | Event | Plan | Base m³ | Plan m³ | Saved m³ | Residential | Below grade | Loss avoided |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-05-20 | Starter portfolio | 24,867.3 | 24,602.6 | 264.8 | 1925 → 1922 | 1464 → 1461 | $667,183 |
 | 2026-05-20 | Surface & roof plan | 24,867.3 | 24,334.1 | 533.3 | 1925 → 1918 | 1464 → 1459 | $1,532,023 |
 | 2026-05-20 | Sewer upgrade | 24,867.3 | 24,354.9 | 512.4 | 1925 → 1919 | 1464 → 1459 | $1,013,982 |
 | limited | Starter portfolio | 18,119.7 | 17,894.3 | 225.4 | 1432 → 1429 | 1039 → 1036 | $1,060,082 |
@@ -127,6 +128,7 @@ A net decrease can hide a new exposure elsewhere. We matched each main residenti
 
 | Event | Plan | Below | New | Both | Median cm | Basement below | Basement new |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-05-20 | Starter portfolio | 3 | 0 | 1922 | 0.6 | 3 | 0 |
 | 2026-05-20 | Surface & roof plan | 7 | 0 | 1918 | 9.4 | 5 | 0 |
 | 2026-05-20 | Sewer upgrade | 6 | 0 | 1919 | 4.0 | 5 | 0 |
 | limited | Starter portfolio | 3 | 0 | 1429 | 9.5 | 3 | 0 |
