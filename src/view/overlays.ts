@@ -31,20 +31,22 @@ export function readings(storm: Storm, run: Run, minute: number, k: number, u: U
 export function overlays(view: View, assets: Assets, k: number, mobile: boolean, u: Units) {
   const w = view.width,
     h = view.h
+  const short = h < 490
   const markers = assets.site.sensors.map((s) => view.project(s.x, s.y))
   document.querySelectorAll<HTMLElement>('.marker').forEach((el, i) => {
     const { x, y } = markers[i]
     el.style.transform = 'translate(' + x + 'px,' + y + 'px)'
-    el.hidden = x < 14 || x > w - 12 || y < 16 || y > h - (mobile ? 66 : 112)
+    el.hidden = x < 14 || x > w - 12 || y < 16 || y > h - (mobile || short ? 66 : 112)
     el.classList.toggle('selected', k === i)
     const check = markers[k]
     el.classList.toggle(
       'compact',
-      i !== k && (mobile || Math.hypot(x - check.x, y - check.y) < 196 || view.zoom > 1050),
+      i !== k && (mobile || short || Math.hypot(x - check.x, y - check.y) < 196 || view.zoom > 1050),
     )
     el.classList.toggle(
       'downward',
-      y < (mobile ? 125 : 148) || (i !== k && x > check.x && y > check.y - 58 && y < h - 240),
+      y < (short ? 68 : mobile ? 125 : 148) ||
+        (i !== k && x > check.x && y > check.y - 58 && y < h - 240),
     )
     el.style.setProperty('--offset', Math.min(0, w - x - 95) + Math.max(0, 95 - x) + 'px')
   })

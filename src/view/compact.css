@@ -1,0 +1,339 @@
+/* Keep the first tracing action in view on small phones. */
+@media (max-width: 559px) and (max-height: 660px) {
+  :root {
+    --fold: max(40%, 216px);
+  }
+  #storm-button .overline {
+    display: none;
+  }
+  #storm-button b {
+    margin: 0;
+  }
+  #storm-button > svg:first-child {
+    height: 20px;
+  }
+  #panel:not(.expanded) .focus-section {
+    padding-top: 8px;
+  }
+  #panel:not(.expanded) .overline + h2 {
+    margin: 4px 0 0;
+  }
+  #panel:not(.expanded) .peaks {
+    margin: 7px 0 1px;
+  }
+  .amber-btn {
+    min-height: 36px;
+    margin-top: 6px;
+  }
+  #panel:not(.expanded) .drawer {
+    min-height: 16px;
+  }
+}
+
+@media (max-width: 354px) {
+  footer {
+    padding-inline: 8px;
+  }
+  footer button,
+  footer a {
+    gap: 4px;
+  }
+  footer a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  footer a {
+    justify-content: center;
+    min-width: 26px;
+    min-height: 26px;
+  }
+}
+
+/* In landscape put the map and a scrollable reading side by side.
+   Keep the selected gauge above the rain and playback controls. */
+@media (min-width: 560px) and (max-height: 559px) {
+  :root {
+    --right: clamp(246px, 37vw, 348px);
+    --margin: 9px;
+  }
+  header {
+    height: 46px;
+    gap: 14px;
+  }
+  .wordmark {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .wordmark img {
+    width: 23px;
+    height: 30px;
+  }
+  .place {
+    display: none;
+  }
+  .header-end {
+    gap: 10px;
+  }
+  .tour-btn {
+    min-height: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+  footer {
+    height: calc(27px + env(safe-area-inset-bottom));
+    font-size: 10.5px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .desktop {
+    display: none;
+  }
+  #panel,
+  #opening-view {
+    border-radius: 11px;
+  }
+  nav button {
+    font-size: 11px;
+    height: 36px;
+    gap: 4px;
+    letter-spacing: 0.3px;
+  }
+  .section {
+    padding: 11px 14px;
+  }
+  .overline {
+    font-size: 9.5px;
+  }
+  .overline + h2 {
+    margin: 5px 0 0;
+    font-size: 17px;
+  }
+  .peaks {
+    margin: 10px 0 4px;
+    gap: 9px;
+  }
+  .peaks > div + div {
+    padding-left: 12px;
+  }
+  .peaks span {
+    font-size: 11px;
+  }
+  .peaks strong {
+    font-size: 21px;
+  }
+  .peaks strong small {
+    font-size: 12px;
+  }
+  .focus-section:has(.amber-btn) {
+    display: flex;
+    flex-direction: column;
+  }
+  .focus-section .graph {
+    order: 1;
+  }
+  .focus-section .graph-key {
+    order: 2;
+  }
+  .amber-btn {
+    min-height: 35px;
+    margin: 8px 0;
+  }
+  #storm-button {
+    gap: 6px;
+    padding: 6px 9px;
+  }
+  #storm-button .overline {
+    display: none;
+  }
+  #storm-button b {
+    margin: 0;
+    font-size: 12px;
+  }
+  #storm-button > svg:first-child {
+    width: 18px;
+    height: 21px;
+  }
+  #storm-button > svg:last-child {
+    margin: 0;
+    width: 12px;
+  }
+  .map-buttons button {
+    width: 32px;
+    height: 31px;
+  }
+  #scale,
+  #compass {
+    display: none;
+  }
+  #legend {
+    padding: 6px 8px;
+    bottom: 76px;
+    min-width: 130px;
+    border-radius: 8px;
+    font-size: 10px;
+  }
+  #legend i {
+    height: 4px;
+    margin: 4px 0 1px;
+  }
+  #legend .legend-ends {
+    font-size: 9px;
+  }
+  .marker .flag {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+  .marker .flag b,
+  .marker .flag .values {
+    font-size: 11px;
+  }
+  #playback {
+    height: 57px;
+    padding: 7px;
+    gap: 8px;
+    border-radius: 11px;
+    bottom: var(--margin);
+  }
+  #play {
+    width: 32px;
+    height: 32px;
+  }
+  .now {
+    font-size: 13px;
+    min-width: 68px;
+    gap: 4px;
+  }
+  #intensity {
+    font-size: 10px;
+  }
+  .time-axis {
+    height: 42px;
+  }
+  .time-axis svg {
+    height: 25px;
+  }
+  .ticks {
+    font-size: 9px;
+  }
+  #speed {
+    min-width: 30px;
+    padding: 4px;
+  }
+  #comparison #compare-readout {
+    top: 51px;
+    min-width: 181px;
+    padding-top: 5px;
+    gap: 2px 0;
+  }
+  #compare-name {
+    font-size: 10px;
+    padding-inline: 5px;
+  }
+  #compare-readout b {
+    font-size: 14px;
+  }
+  .touring[data-stage='3'] #comparison #compare-readout {
+    top: 6px;
+    left: var(--margin);
+    transform: none;
+    padding-bottom: 6px;
+  }
+  .touring[data-stage='3'] #depth-change {
+    display: none;
+  }
+  .touring #split-handle {
+    top: calc((100% - var(--card-height, 146px) + 54px) / 2);
+    width: 36px;
+    height: 36px;
+  }
+  .touring[data-stage='2'] .trace-top .section-heading,
+  .touring[data-stage='4'] .study .storm-list,
+  .touring[data-stage='4'] .study .overline,
+  .touring[data-stage='4'] .study h2 {
+    display: none;
+  }
+  .touring[data-stage='4'] .study {
+    padding-block: 7px;
+  }
+  .touring[data-stage='4'] .study .peaks {
+    margin: 5px 0;
+  }
+  .touring #playback,
+  .touring .weather,
+  .touring .map-tools {
+    display: none;
+  }
+  #tour-card,
+  .touring[data-stage='5'] #tour-card {
+    width: min(475px, calc(100% - var(--sidebar) - 2 * var(--margin)));
+    bottom: var(--margin);
+    padding: 7px 12px;
+  }
+  #tour-card p {
+    font-size: 12px;
+    line-height: 1.3;
+    margin: 3px 0;
+  }
+  #tour-card h3 {
+    font-size: 15px;
+    margin: 0;
+  }
+  #tour-drawing {
+    padding: 6px 10px calc(var(--card-height, 142px) + 21px);
+  }
+  #tour-drawing svg {
+    padding: 4px;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 690px) and (max-height: 559px) {
+  .ticks span:not(:first-child, :last-child) {
+    display: none;
+  }
+  .section {
+    padding-inline: 10px;
+  }
+  .graph-key {
+    font-size: 10px;
+  }
+  #legend {
+    min-width: 115px;
+  }
+}
+
+@media (max-height: 360px), (max-width: 559px) and (max-height: 615px) {
+  .marker:not(.downward) .flag {
+    bottom: calc(50% + 19px);
+  }
+  .marker .stem {
+    height: 10px;
+  }
+  .marker.downward .flag {
+    top: calc(50% + 19px);
+  }
+}
+
+/* The comparison handle must stay between the reading and the tour
+   caption. The caption can wrap as the screen width or font metrics change. */
+@media (max-height: 360px), (max-width: 559px) and (max-height: 735px) {
+  .touring[data-stage='3'] #comparison #compare-readout {
+    top: 4px;
+    padding: 3px 0;
+    gap: 0;
+  }
+  .touring[data-stage='3'] #compare-name,
+  .touring[data-stage='3'] #depth-change,
+  .touring[data-stage='3'] .mode-bar {
+    display: none;
+  }
+  .touring[data-stage='3'] #split-handle {
+    top: calc((100% - var(--card-height, 150px) + 20px) / 2);
+    width: 32px;
+    height: 32px;
+  }
+  .touring[data-stage='3'] .pair-summary {
+    padding-block: 8px;
+  }
+}

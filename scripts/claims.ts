@@ -133,7 +133,7 @@ export function technical({ file, text }: Occurrence) {
       'WebGL2RenderingContext',
       'webgl2',
       '2d',
-      '(max-width: 760px)',
+      '(max-width: 559px), (max-width: 760px) and (min-height: 560px)',
       ';charset=utf-8',
       '9999-12-31',
     ].includes(text)

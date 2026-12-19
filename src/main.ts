@@ -6,6 +6,7 @@ import './evidence.css'
 import './trace.css'
 import './design.css'
 import './view/workbook.css'
+import './view/compact.css'
 import { Designer } from './designer.ts'
 import { installTips } from './view/terms.ts'
 import { Explorer } from './explorer.ts'
@@ -25,7 +26,8 @@ import { tour, tourText } from './view/tour.ts'
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
 const params = new URLSearchParams(location.search)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const compact = matchMedia('(max-width: 760px)')
+// A short phone in landscape needs the side panel to leave room for the map.
+const compact = matchMedia('(max-width: 559px), (max-width: 760px) and (min-height: 560px)')
 const app = byId('app')
 app.innerHTML = shell()
 performance.mark('shell')
@@ -159,6 +161,19 @@ async function start(assets: Assets) {
       showBrush()
     })
   function reposition() {
+    // The chapter card covers a large part of a short phone screen.
+    // Frame the map above it while keeping the normal pan and zoom scale.
+    if (view.h < 420) {
+      view.cy = view.h * (mobile() ? 0.477 : 0.46)
+      if (stage >= 0 && stage < 5) {
+        const bottom =
+          byId('tour-card').getBoundingClientRect().top - region.getBoundingClientRect().top
+        const anchor =
+          stage === 2 ? bottom * 0.4 : stage === 3 ? bottom * 0.76 : Math.max(72, bottom * 0.6)
+        view.cy = Math.min(view.cy, anchor)
+      }
+      byId('keyboard-target').style.top = view.cy + 'px'
+    }
     showBrush()
     dirty = true
     overlays(view, assets, k, mobile(), u)
@@ -564,6 +579,7 @@ async function start(assets: Assets) {
     control.setAttribute('aria-label', label + ' tour')
   }
   function endTour() {
+    const reset = stage !== -1 && view.h < 420
     const restore = byId('tour-card').contains(document.activeElement)
     stage = -1
     tourPaused = false
@@ -574,6 +590,7 @@ async function start(assets: Assets) {
     app.removeAttribute('data-stage')
     byId('tour-drawing').hidden = true
     byId('tour-drawing').replaceChildren()
+    if (reset) reposition()
   }
   function tourStage(index: number, now = performance.now()) {
     if (index < 0 || index >= tour.length) {
@@ -891,7 +908,7 @@ async function start(assets: Assets) {
   new ResizeObserver(resize).observe(region)
   new ResizeObserver(([box]) => {
     const height = box.borderBoxSize[0]?.blockSize ?? byId('tour-card').offsetHeight
-    byId('tour-drawing').style.setProperty('--card-height', height + 'px')
+    byId('workspace').style.setProperty('--card-height', height + 'px')
   }).observe(byId('tour-card'))
   document.addEventListener('visibilitychange', () => {
     tourLast = performance.now()
