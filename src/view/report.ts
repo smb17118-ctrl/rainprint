@@ -107,7 +107,7 @@ function cover(c: Packet) {
    ],
    'compact',
  )}
- <p class="footnote">Counts use maximum exterior depth for each main building. The basement proxy counts residential buildings with a below-grade code and at least 12 in outside. Volume sums water at 12 in or deeper beside buildings at each run’s worst minute.</p>
+ <p class="footnote">Counts use each main building’s exterior maximum. The basement proxy requires a residential below-grade code and 12 in outside. Volume is water at least 12 in deep beside buildings at each run’s worst minute.${b.impact?.paired ? ' Among residences, ' + count(b.impact.paired.residential.dropped) + ' fell below 12 in and ' + count(b.impact.paired.residential.added) + ' newly reached it.' : ''}</p>
  <div class="callout${!pair.key || gap < 0 ? ' warn' : ''}"><b>${pair.key ? 'Reference comparison.' : 'Exploratory browser comparison.'}</b> ${pair.key ? 'These paired calculations kept the drainage settings and rainfall fixed.' : 'Coarse cells blend roads, yards and buildings. Rerun at the reference resolution before using this estimate.'} No indoor flooding or structural safety has been established. ${basis}</div>`
 }
 const schedule = (e: Estimate) => {

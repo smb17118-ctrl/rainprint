@@ -11,3 +11,9 @@ All money in Rainprint is **planning-level, order of magnitude**. A difference b
 5. Subtract plan loss from baseline loss **in the same case**. Sort the paired differences when presenting a range. A lower exposure assumption does not guarantee a smaller marginal benefit. Negative savings are possible.
 
 The [source excerpt](../results/damage.json) records cell addresses, curves, values and the SHA-256 of the [JRC workbook](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC105688/copy_of_global_flood_depth-damage_functions__30102017.xlsx). The [extraction script](../data-pipeline/damage.py) checks these fields before rebuilding the excerpt. Values are continental means and national proxies. They are not a New York insurance, appraisal or claims model. No losses are monetized for transport, health, fatalities, displacement or business interruption. Arterial access and basement exposure remain separate indicators.
+
+## Changes in exposure
+
+The [design comparison](DESIGN_RESULTS.md) matches the same main building before and after each fixed plan using the maximum unrounded solver depth along its perimeter over the event. At each threshold we count buildings above or at the threshold in both runs, those newly reaching it, and those falling below it. A main footprint counts once even when it shares a cell with a neighbor. The residential and below-grade columns use 12 inches. The median absolute shift is calculated only among buildings that changed sides. No addresses or building-level results are exported.
+
+These comparisons depend on the chosen depth threshold. Lower modeled exterior water does not demonstrate prevented damage or water entry. Even an unchanged exterior count can conceal changes of depth, time and velocity.

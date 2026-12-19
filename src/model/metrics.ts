@@ -17,13 +17,19 @@ export function frameMetrics(mesh: Mesh, idx: ExposureIndex, h: ArrayLike<number
   }
   return { area, street, harmful, volume: volume * dx * dx }
 }
-export function exposure(idx: ExposureIndex, h: ArrayLike<number>) {
+export function perimeterDepths(idx: ExposureIndex, h: ArrayLike<number>) {
   const { building, cells, footprints } = idx
   const depths = new Float64Array(footprints.length)
   for (let j = 0; j < cells.length; j++) {
     const k = building[j] - 1
     depths[k] = Math.max(depths[k], h[cells[j]])
   }
+  return depths
+}
+
+export function exposure(idx: ExposureIndex, h: ArrayLike<number>) {
+  const { footprints } = idx
+  const depths = perimeterDepths(idx, h)
   const affected = [0, 0, 0]
   let residential = 0,
     basements = 0
@@ -45,3 +51,43 @@ export function score(mesh: Mesh, idx: ExposureIndex, maxDepth: ArrayLike<number
   return { ...exposure(idx, maxDepth), ...frameMetrics(mesh, idx, maxDepth) }
 }
 export type Score = ReturnType<typeof score>
+
+/** Same footprints on the same grid. A net count can hide a transfer of
+ * exposure. Keep both directions and how far the crossing buildings moved. */
+export function exposureChange(
+  idx: ExposureIndex,
+  before: ArrayLike<number>,
+  after: ArrayLike<number>,
+) {
+  if (before.length !== idx.perimeter.length || after.length !== before.length)
+    throw Error('Expected paired peak rasters')
+  const a = perimeterDepths(idx, before),
+    b = perimeterDepths(idx, after)
+  function cross(limit: number, mask: number) {
+    let dropped = 0,
+      added = 0,
+      persistent = 0
+    const shifts: number[] = []
+    for (let i = 0; i < a.length; i++) {
+      if ((idx.footprints[i][0] & mask) !== mask) continue
+      if (!Number.isFinite(a[i]) || !Number.isFinite(b[i])) throw Error('Non-finite perimeter maximum')
+      const was = a[i] >= limit,
+        now = b[i] >= limit
+      if (was && now) persistent++
+      if (was === now) continue
+      if (was) dropped++
+      else added++
+      shifts.push(Math.abs(a[i] - b[i]))
+    }
+    shifts.sort((x, y) => x - y)
+    const n = shifts.length
+    const medianChange = n ? (shifts[n >> 1] + shifts[(n - 1) >> 1]) / 2 : null
+    return { dropped, added, persistent, medianChange }
+  }
+  return {
+    affected: thresholds.map((t) => cross(t, 1)),
+    residential: cross(thresholds[1], 3),
+    basements: cross(thresholds[1], 5),
+  }
+}
+export type ExposureChange = ReturnType<typeof exposureChange>

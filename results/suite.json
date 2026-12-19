@@ -89,7 +89,41 @@
           181200,
           162384,
           128
-        ]
+        ],
+        "paired": {
+          "affected": [
+            {
+              "dropped": 2,
+              "added": 0,
+              "persistent": 9209,
+              "medianChange": 0.053911132990578925
+            },
+            {
+              "dropped": 7,
+              "added": 0,
+              "persistent": 2127,
+              "medianChange": 0.09388068786496417
+            },
+            {
+              "dropped": 10,
+              "added": 0,
+              "persistent": 481,
+              "medianChange": 0.14760954402733595
+            }
+          ],
+          "residential": {
+            "dropped": 7,
+            "added": 0,
+            "persistent": 1918,
+            "medianChange": 0.09388068786496417
+          },
+          "basements": {
+            "dropped": 5,
+            "added": 0,
+            "persistent": 1459,
+            "medianChange": 0.17307192658237622
+          }
+        }
       },
       "peakMinute": 119,
       "steps": 62377,
@@ -110,9 +144,9 @@
         0.480055944433624,
         0.9375771527316916
       ],
-      "dataHash": "e73deec9d5bd715b3e450f25e1580a014bd24a5d861670fda6ebc4e5cde13fdc",
+      "dataHash": "aa438b12b9b6f8e367cc9a9df4b6f3b184eba00a44de4b3797273ca3b3839ba9",
       "mapHash": "1038acb818cbf2c1b20da9b09e1738344ea678d557d675fecdb699f6191016b0",
-      "size": 162129,
+      "size": 162526,
       "frames": 62
     },
     {

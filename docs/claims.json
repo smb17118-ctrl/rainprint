@@ -467,7 +467,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 396,
+      "line": 402,
       "claims": [
         "levelNames/1"
       ],
@@ -475,7 +475,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 396,
+      "line": 402,
       "claims": [
         "levelNames/1"
       ],
@@ -483,7 +483,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 396,
+      "line": 402,
       "claims": [
         "levelNames/0"
       ],
@@ -491,7 +491,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 443,
+      "line": 449,
       "claims": [
         "levelNames/1"
       ],
@@ -499,7 +499,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 656,
+      "line": 662,
       "claims": [
         "levelNames/0"
       ],
@@ -507,7 +507,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 656,
+      "line": 662,
       "claims": [
         "levelNames/1"
       ],
@@ -515,7 +515,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 863,
+      "line": 869,
       "claims": [
         "mapDimensions/0"
       ],
@@ -643,7 +643,7 @@
     },
     {
       "file": "src/view/design.ts",
-      "line": 180,
+      "line": 191,
       "claims": [
         "zero"
       ],
@@ -948,7 +948,7 @@
         "thresholdsIn/1",
         "thresholdsIn/1"
       ],
-      "fingerprint": "d47001fcb80b8df59d119bdce5cada89574613cd8112f10ede60895eb3491109"
+      "fingerprint": "9c79af55620bab257b646c016af8e8b19598a08826ee91f97033afe13cf003c7"
     },
     {
       "file": "src/view/report.ts",
@@ -973,6 +973,14 @@
         "thresholdsIn/1"
       ],
       "fingerprint": "cdf87deb14e514f869e483cde7f09cbe70f795a589780dc3464e379275de3858"
+    },
+    {
+      "file": "src/view/report.ts",
+      "line": 110,
+      "claims": [
+        "thresholdsIn/1"
+      ],
+      "fingerprint": "2cd6991802643f7f7349e525515a8ced70e5023a72c5ae792e66dabc5665f3b2"
     },
     {
       "file": "src/view/report.ts",

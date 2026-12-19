@@ -65,6 +65,23 @@ for (const id of suite.stormIds)
       assert.deepEqual(run.kpi, round(record.kpi))
       assert.deepEqual(run.budget, round(record.budget))
       assert.deepEqual(run.impact, round(record.impact))
+      const transition = record.impact.paired
+      if (record.plan === 'base') assert.equal(transition, undefined)
+      else {
+        assert(transition, 'Missing paired building check')
+        const a = suite.models.find((m) => m.storm === record.storm && m.plan === 'base')!.kpi
+        const b = record.kpi
+        const rows = [...transition.affected, transition.residential, transition.basements]
+        const before = [...a.affected, a.residential, a.basements]
+        const after = [...b.affected, b.residential, b.basements]
+        for (const [index, t] of rows.entries()) {
+          assert.equal(t.dropped + t.persistent, before[index])
+          assert.equal(t.added + t.persistent, after[index])
+          assert([t.dropped, t.added, t.persistent].every((n) => Number.isInteger(n) && n >= 0))
+          if (t.added + t.dropped) assert(t.medianChange != null && t.medianChange > 0)
+          else assert.equal(t.medianChange, null)
+        }
+      }
       assert.deepEqual(run.deepest, round(record.deepest))
       const b = record.budget
       const residual = Math.abs(b.rain - b.soil - b.storedBelow - b.outflow - b.sewer - b.surface)

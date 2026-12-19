@@ -1,3 +1,5 @@
+import { thresholds } from '../src/model/hydrology.ts'
+import { exposureChange } from '../src/model/metrics.ts'
 import { test } from 'node:test'
 import { strict as assert } from 'node:assert'
 import data from '../results/damage.json' with { type: 'json' }
@@ -41,4 +43,40 @@ test('One exterior maximum per main footprint, paired entry assumptions and haza
   assert(a.damage[0] === 0 && a.damage[1] > 0 && a.damage[2] > a.damage[1])
   assert.deepEqual(avoided([10, 70, 90], [20, 40, 80]), [-10, 30, 30])
   assert.throws(() => impacts(idx, [0.2, 0], hazard, area), /mesh/)
+})
+
+test('A zero net change can hide new exposures. Equality counts and repeated edges collapse.', () => {
+  const idx: ExposureIndex = {
+    footprints: [
+      [7, 60, 0, 20, 1, [], []],
+      [3, 60, 0, 20, 1, [], []],
+      [1, 60, 0, 20, 1, [], []],
+      [0, 60, 0, 20, 1, [], []],
+    ],
+    building: Uint16Array.of(1, 1, 2, 3, 4),
+    cells: Uint32Array.of(0, 1, 2, 3, 4),
+    perimeter: Uint8Array.of(1, 1, 1, 1, 1),
+  }
+  const threshold = thresholds[1]
+  const movement = exposureChange(
+    idx,
+    [threshold, threshold + 0.02, threshold - 0.01, 0.8, 0.7],
+    [0, threshold - 0.02, threshold, 0.8, 0],
+  )
+  assert.deepEqual(movement.affected[1], {
+    persistent: 1,
+    added: 1,
+    dropped: 1,
+    medianChange: movement.residential.medianChange,
+  })
+  assert.equal(movement.residential.persistent, 0)
+  assert.equal(movement.residential.added, 1)
+  assert.equal(movement.residential.dropped, 1)
+  assert.equal(movement.basements.added, 0)
+  assert.equal(movement.basements.dropped, 1)
+  assert(Math.abs(movement.residential.medianChange! - 0.025) < 1e-12)
+  assert(Math.abs(movement.basements.medianChange! - 0.04) < 1e-12)
+  assert.equal(movement.affected[0].medianChange, null)
+  assert.throws(() => exposureChange(idx, [0], [0]), /paired/)
+  assert.throws(() => exposureChange(idx, [NaN, 0, 0, 0, 0], [0, 0, 0, 0, 0]), /Non-finite/)
 })

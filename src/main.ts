@@ -227,8 +227,14 @@ async function start(assets: Assets) {
         b = pair?.after ?? after
       if (a && b) {
         byId('compare-name').textContent = site.sensors[k].name + ' · Model'
-        byId('compare-a').textContent = u.d(modelDepth(a, minute, k), 2)
-        byId('compare-b').textContent = u.d(modelDepth(b, minute, k), 2)
+        const before = modelDepth(a, minute, k),
+          after = modelDepth(b, minute, k)
+        const left = byId('compare-a'),
+          right = byId('compare-b')
+        left.textContent = u.d(before, 2)
+        right.textContent = u.d(after, 2)
+        right.dataset.direction =
+          left.textContent === right.textContent ? 'same' : after < before ? 'lower' : 'higher'
       }
     }
     dirty = true

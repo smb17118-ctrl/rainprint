@@ -1,3 +1,4 @@
+import { perimeterDepths, type ExposureChange } from './metrics.ts'
 import data from '../../results/damage.json' with { type: 'json' }
 import P from './parameters.json' with { type: 'json' }
 import type { ExposureIndex } from './hydrology.ts'
@@ -5,7 +6,7 @@ import { INCH } from './hydrology.ts'
 import { hazardAreas } from './hazard.ts'
 
 export type Triple = [number, number, number]
-export type Impact = { damage: Triple; hazard: number[] }
+export type Impact = { damage: Triple; hazard: number[]; paired?: ExposureChange }
 const { curves, entry, cpi, exchange } = P.impact
 if (!curves.value.endsWith('/damage.json')) throw new Error('Missing JRC source')
 const toUSD = (exchange.value * cpi.value[1]) / cpi.value[0]
@@ -24,12 +25,8 @@ export function lossFraction(depth: number, residential: boolean) {
 }
 
 export function damage(index: ExposureIndex, peak: ArrayLike<number>): Triple {
-  const { footprints, building, cells } = index
-  const depths = new Float64Array(footprints.length)
-  for (let j = 0; j < cells.length; j++) {
-    const b = building[j] - 1
-    depths[b] = Math.max(depths[b], peak[cells[j]])
-  }
+  const { footprints } = index
+  const depths = perimeterDepths(index, peak)
   const loss: Triple = [0, 0, 0]
   for (let b = 0; b < depths.length; b++) {
     const d = depths[b]

@@ -111,7 +111,7 @@ export function groupSelect(data: DesignAssets, ids: Key[], active?: Key) {
   return `<div class="picker comparison-picker" aria-label="Change selected plan">${data.plans.options.map((o) => `<button data-plan="${o.id}" aria-pressed="${o.id === active}" ${ids.includes(o.id) ? '' : 'disabled'}>${o.id === 'grey' ? 'Sewer' : shortMoney(o.cost.capital[1]) + ' plan'}</button>`).join('')}</div>`
 }
 const compareLine = (label: string, a: number, b: number, fmt: (v: number) => string, shade = true) =>
-  `<div class="compare-line"><span>${label}</span><span>${fmt(a)}</span><strong class="${!shade ? '' : b < a ? 'good' : b > a ? 'warn' : ''}">${fmt(b)}</strong></div>`
+  `<div class="compare-line"><span>${label}</span><span>${fmt(a)}</span><strong class="${!shade || fmt(a) === fmt(b) ? '' : b < a ? 'good' : b > a ? 'warn' : ''}">${fmt(b)}</strong></div>`
 
 export function pairPanel(pair: Pair, k: number, u: Units, data: DesignAssets | undefined, ids: Key[]) {
   const { before: a, after: b, cost: e } = pair
@@ -152,9 +152,20 @@ export function allImpacts(pair: Pair, u: Units) {
  ${thresholds.map((t, i) => compareLine(u.d(t, u.metric ? 1 : 0) + '+', a.kpi.affected[i], b.kpi.affected[i], count)).join('')}
  <p>Homes are main residential buildings. Below-grade risk requires a below-grade basement code and deep exterior water. No indoor depth was measured.</p>
  ${
+   y?.paired
+     ? `<h3>Which buildings changed?</h3>
+ <p>Compare the same buildings at ${u.d(thresholds[1], u.metric ? 1 : 0)} of water outside. The totals above can hide changes in both directions.</p>
+ <div class="compare-line compare-head"><span>At this depth</span><span>Residential</span><span>Below grade</span></div>
+ ${compareLine('Fell below', y.paired.residential.dropped, y.paired.basements.dropped, count, false)}
+ ${compareLine('Newly reached', y.paired.residential.added, y.paired.basements.added, count, false)}
+ ${compareLine('Still reached', y.paired.residential.persistent, y.paired.basements.persistent, count, false)}
+ <p>Below-grade buildings are a subset of residential buildings. Small changes near the threshold can move a building between groups.</p>`
+     : ''
+ }
+ ${
    x && y
-     ? `<h3>Hazard area</h3><p>Worst simultaneous depth and speed per cell, sampled at one-minute intervals. Uses an urban debris allowance.</p>
- ${['Low', 'Moderate', 'Significant', 'Extreme'].map((s, i) => compareLine(s, x.hazard[i], y.hazard[i], (v) => u.a(v))).join('')}
+     ? `<h3>Hazard area</h3><p>Highest hazard rating per wet cell from depth, speed and an urban debris allowance, sampled each minute. Even a shallow film can count as Low. A shrinking class may mean water shifted to a higher class.</p>
+ ${['Low', 'Moderate', 'Significant', 'Extreme'].map((s, i) => compareLine(s, x.hazard[i], y.hazard[i], (v) => u.a(v), false)).join('')}
  <h3>Direct loss estimates</h3>${compareLine('Middle case', x.damage[1], y.damage[1], shortMoney)}
  ${row('Avoided', signedMoney(saved![1]))}${row('Sensitivity range', range(saved!))}
  <p>Published North American loss curves are applied at three assumed water entry heights. Negative savings indicate increased exposure.</p>${priceNote}

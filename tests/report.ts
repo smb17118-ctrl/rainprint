@@ -52,10 +52,33 @@ try {
       await click('#tab-fix')
       await click('[data-plan="' + target + '"]')
       await page.waitForSelector('#comparison:visible')
+      if (outDir === 'dist') {
+        const colors = await page.locator('.pair-summary .compare-line').evaluateAll((rows) =>
+          rows.map((row) => {
+            const after = row.querySelector('strong')
+            return (
+              !after ||
+              after.previousElementSibling?.textContent !== after.textContent ||
+              !after.className
+            )
+          }),
+        )
+        assert(colors.length > 0 && colors.every(Boolean), 'Equal displayed values must be neutral')
+        await page.screenshot({ path: root + width + '-pair.png' })
+        await click('#impact-detail')
+        await page.getByRole('heading', { name: 'Which buildings changed?' }).waitFor()
+        const panel = el('#dialog-body')
+        assert((await panel.innerText()).includes('Newly reached'))
+        assert(await panel.evaluate((n) => n.scrollWidth <= n.clientWidth + 1), 'paired table overflow')
+        await page.screenshot({ path: root + width + '-crossings.png' })
+        await click('#close')
+      }
       await click('#open-report')
       await page.waitForSelector('#print-report:enabled')
       await frame.locator('.sheet').first().waitFor()
       await snap('summary')
+      if (outDir === 'dist')
+        assert((await frame.locator('.sheet').first().innerText()).includes('newly reached it'))
       await click('#go-plan')
       await snap('sheet')
       if (width < 760) {

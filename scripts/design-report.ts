@@ -1,3 +1,4 @@
+import { INCH } from '../src/model/hydrology.ts'
 import { distribution } from '../src/view/distribution.ts'
 import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -104,39 +105,81 @@ The automated checks reconstruct every layout from its seed or recorded selectio
 
 export function designReport(suite?: Suite) {
   const first = screeningReport()
-  if (!suite?.complete) return first
+  if (!suite) return first
   const data = readPlans()
-  const may = suite.models.find((r) => r.storm === data.storm && r.plan === 'base')!
-  const plan = suite.models.find((r) => r.storm === data.storm && r.plan === 'showcase')!
+  const lookup = (storm: string, key: string) =>
+    suite.models.find((r) => r.storm === storm && r.plan === key)
+  const may = lookup(data.storm, 'base')
+  const plan = lookup(data.storm, 'showcase')
+  if (!may || !plan) return first
   const gain = may.kpi.harmful - plan.kpi.harmful
   const target = data.baseline - data.options.find((o) => o.id === 'showcase')!.harmful
-  const rows = suite.stormIds.flatMap((id) => {
-    const base = suite.models.find((r) => r.storm === id && r.plan === 'base')!
-    return data.options.map((o) => {
-      const a = suite.models.find((r) => r.storm === id && r.plan === o.id)!
-      return [
-        id,
-        o.label,
-        fmt(base.kpi.harmful),
-        fmt(a.kpi.harmful),
-        fmt(base.kpi.harmful - a.kpi.harmful),
-        base.kpi.residential + ' → ' + a.kpi.residential,
-        base.kpi.basements + ' → ' + a.kpi.basements,
-        (a.impact.damage[1] > base.impact.damage[1] ? '−' : '') +
-          money(Math.abs(base.impact.damage[1] - a.impact.damage[1])),
-      ]
+  const pipe = lookup(data.storm, 'grey')
+  const benefit = (n: number) => (n >= 0 ? fmt(n) + ' m³ less' : fmt(-n) + ' m³ more')
+  const verdict = pipe
+    ? (() => {
+        const delta = pipe.kpi.harmful - plan.kpi.harmful
+        const best = delta > 0 ? 'roof and garden plan' : 'sewer comparator'
+        return (
+          ' The equal-budget sewer alternative produced ' +
+          benefit(may.kpi.harmful - pipe.kpi.harmful) +
+          ' than baseline.' +
+          (Math.abs(delta) < 0.05
+            ? ' They tied to the precision shown.'
+            : ' The **' +
+              best +
+              '** had ' +
+              fmt(Math.abs(delta)) +
+              ' m³ less exposed volume than the other proposal in this event.')
+        )
+      })()
+    : ''
+  const available = suite.stormIds.flatMap((id) => {
+    const base = lookup(id, 'base')!
+    return data.options.flatMap((o) => {
+      const a = lookup(id, o.id)
+      return a ? [{ id, base, o, a }] : []
     })
   })
+  const rows = available.map(({ id, base, o, a }) => [
+    id,
+    o.label,
+    fmt(base.kpi.harmful),
+    fmt(a.kpi.harmful),
+    fmt(base.kpi.harmful - a.kpi.harmful),
+    base.kpi.residential + ' → ' + a.kpi.residential,
+    base.kpi.basements + ' → ' + a.kpi.basements,
+    (a.impact.damage[1] > base.impact.damage[1] ? '−' : '') +
+      money(Math.abs(base.impact.damage[1] - a.impact.damage[1])),
+  ])
+  const paired = available.map(({ id, o, a }) => {
+    const { residential: r, basements: b } = a.impact.paired!
+    const change = (m: number | null) => (m === null ? '—' : m < 0.001 ? '<0.1' : fmt(100 * m))
+    return [id, o.label, r.dropped, r.added, r.persistent, change(r.medianChange), b.dropped, b.added]
+  })
+  const intro = `## What held up at ${may.dx} m?
+
+In May, the selected roofs and gardens produced **${benefit(gain)} deep water beside buildings** than baseline at peak exposure. The fine-grid volume went from ${fmt(may.kpi.harmful)} to ${fmt(plan.kpi.harmful)} m³. The sensor cell at 183rd Street reached ${fmt(may.deepest[0] / INCH, 2)} inches before and ${fmt(plan.deepest[0] / INCH, 2)} inches with the plan.${verdict}
+
+The signed reduction was ${fmt(gain)} m³ at ${may.dx} m and ${fmt(target)} m³ at ${data.dx} m. ${gain < 0 ? 'The direction reversed. The improvement on the screening grid failed to transfer.' : 'The difference shows sensitivity to mesh size.'} Coarsening changes street connectivity, roof fractions, local storage and the number of cells touching a building. The coarse ranking cannot establish the best ${may.dx} m plan. [Compare the fine-grid results](#performance-by-storm).
+
+## May placement test`
   return (
-    first +
+    first.replace('## May placement test', () => intro) +
     `
-## Rechecking the selected sites on the ${may.dx} m grid
+## Performance by storm
 
-For May, the larger surface and roof plan changed peak exposure from **${fmt(may.kpi.harmful)} to ${fmt(plan.kpi.harmful)} m³**. The signed reduction was ${fmt(gain)} m³ at ${may.dx} m and ${fmt(target)} m³ at ${data.dx} m. ${gain < 0 ? 'The direction reversed. Treat the selected portfolio as a failed transfer from the screening mesh.' : 'The difference is a measure of sensitivity to mesh size.'} Coarsening changes street connectivity, raised footprint fractions, local storage and the number of cells that touch a building. The coarse ranking cannot establish the best ${may.dx} m plan.
-
-All scenarios here use the [same fixed sites](../results/suite.json). Residential and basement-proxy counts use exterior water at 12 inches or more. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). Rainfall tests compare simulations. No proposed design has been observed in service here.
+The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.${suite.complete ? '' : ' This interim table includes the completed comparisons only.'}
 
 ${table(['Event', 'Plan', 'Base m³', 'Plan m³', 'Saved m³', 'Residential', 'Below grade', 'Loss avoided'], rows)}
+
+## Who crosses the threshold?
+
+A net decrease can hide a new exposure elsewhere. We matched each main residential footprint across both runs. **Below** counts those falling below 12 inches after the intervention. **New** counts those newly reaching that depth. **Both** counts those at or above it in both runs. Median change is the absolute change in peak depth for buildings that switched sides of the threshold, in centimeters. The last two columns repeat the directional counts for the subset with a below-grade basement code.
+
+${table(['Event', 'Plan', 'Below', 'New', 'Both', 'Median cm', 'Basement below', 'Basement new'], paired)}
+
+The [machine-readable results](../results/suite.json) include both directions at 4, 12 and 24 inches for all main buildings. A crossing can reflect a small depth change. It does not establish water entry, a safe basement or harm to a resident. Check downstream effects in the field and in a calibrated pipe network before recommending construction.
 `
   )
 }
