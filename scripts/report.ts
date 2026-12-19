@@ -228,7 +228,7 @@ ${table(['Slope', 'HLL + Chen–Noelle', 'HLL + Audusse', 'Local inertia, Fr ≤
 
 ### G1 on the full Hollis extent
 
-The hour uses ${d(g.mm / 25.4)} in/h. L0 uses its default capacity. The ${g1.dx} m L1 test uses ${g1.drainage.capacity} mm/h with ${pct(g1.drainage.clog!, 0)} obstruction.${fitted} The map error divides the sum of absolute peak differences by the sum of reference peaks over the union of cells exceeding 5 cm. Volume compares the final surface volume. KPIs include all threshold counts, residential and basement counts, peak area, road length, harmful volume, peak surface volume and all four sensor peaks. The extended comparisons also include the hazard areas and damage estimates.
+The hour uses ${d(g.mm / 25.4)} in/h. L0 uses its default capacity. The ${g1.dx} m L1 test uses ${g1.drainage.capacity} mm/h with ${pct(g1.drainage.clog!, 0)} obstruction.${fitted} The map error divides the sum of absolute peak differences by the sum of reference peaks over the union of cells exceeding 5 cm. Volume compares the final surface volume. KPIs include all threshold counts, residential and basement counts, peak area, road length, harmful volume, peak surface volume and all four sensor peaks. G1 reads each sensor from the maximum over all solver steps on both devices. The field comparison and public gauge plots instead use minute samples. The extended comparisons also include the hazard areas and damage estimates.
 
 ${table(['Drain', 'Cell m', 'Time steps', 'Steps', 'Wet cells', 'GPU seconds', 'Wet map', 'Worst KPI', 'Volume', 'Gate'], [gpuRow(g, 'L0'), gpuRow(g1, 'L1'), ...extra.map(({ value: t }) => gpuRow(t, t.drainage.level))])}
 
