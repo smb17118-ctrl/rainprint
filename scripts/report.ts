@@ -2,6 +2,7 @@ import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { json, localSite } from './local-site.ts'
 import { peakCheck } from '../src/model/peak-check.ts'
+import { profileFit } from '../src/model/profile-fit.ts'
 import { profileFigure } from '../src/view/profiles.ts'
 import { writeDesignReport } from './design-report.ts'
 import { writeTraceReport } from './trace-report.ts'
@@ -265,6 +266,7 @@ This is an exploratory comparison added after the search. It changes no settings
 }
 function group(title: string, g: Group, names: string[]) {
   const p = g.pooled
+  const fit = profileFit(g.pairs)
   const matrix = (row: Pair) => [
     row.storm,
     row.sensor + 1,
@@ -283,6 +285,8 @@ function group(title: string, g: Group, names: string[]) {
 ${table(summaryHead, [scoreRow('All', p), ...g.sensors.map((s) => scoreRow(names[s.sensor], s))])}
 
 Mean signed peak error ${d(p.bias, 3)} m (${pct(p.signedRelative)}). Mean signed peak-time error ${d(p.meanTiming, 1)} min over ${p.timingCount} timed pairs. Pooled RMSE ${d(p.rmse, 3)} m over ${p.samples} paired instants.
+
+**How well did the curves track each flood?** ${fit.worse} of ${fit.scored} profiles with a defined Nash–Sutcliffe efficiency (NSE) had a negative score. A constant line at that profile’s measured mean would have made less squared error. As a diagnostic, keeping the same model error but centering observations separately within each profile gives an efficiency of **${d(fit.withinNse, 3)}**.
 
 ${table(['Date', 'Sensor', 'Setting', 'Observed m', 'Model m', 'Error m', 'Error %', 'Δt min', 'NSE', 'Samples'], g.pairs.map(matrix))}
 
@@ -415,7 +419,7 @@ Both rows evaluate the settings selected on the screening mesh against the same 
 
 ${v.sensors.map((n, i) => i + 1 + '. ' + n).join('\n')}
 
-The November Liberty Avenue profile is absent. It is excluded from all denominators. Model peaks and durations use one-minute output over the full event. NSE uses only paired observed instants. Positive errors mean overprediction. TP, FP, FN and TN are the threshold classifications. Hit uses observed positives, false-positive rate uses observed negatives and false alarm ratio uses predicted positives. Rates with no denominator remain undefined.
+The November Liberty Avenue profile is absent. It is excluded from all denominators. Model peaks and durations use one-minute output over the full event. NSE uses only paired observed instants. Pooled NSE compares the sum of squared prediction errors to the variation of all observed depths around one common mean. It can look good because storms have different typical depths. The additional within-profile efficiency is one minus the same error sum divided by the sum of squared deviations from each profile’s own mean. This comparison is descriptive. The means require the observed floods and never enter model selection. Positive errors mean overprediction. TP, FP, FN and TN are the threshold classifications. Hit uses observed positives, false-positive rate uses observed negatives and false alarm ratio uses predicted positives. Rates with no denominator remain undefined.
 
 ${peakComparison(v)}
 

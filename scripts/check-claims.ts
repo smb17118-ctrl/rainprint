@@ -29,7 +29,7 @@ const runtime = {
   reference:
     'results/suite.json#/models. Each row pins a complete time series and map with separate dataHash and mapHash. tests/suite.test.ts checks decoded cells against offset-corrected hydrographs and verifies every reported maximum and budget.',
   evaluation:
-    'results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero. results/peak-check.json compares each withheld prediction with the median at the same sensor across the other training storms.',
+    'results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero. results/peak-check.json compares each withheld prediction with the median at the same sensor across the other training storms. src/model/profile-fit.ts uses the paired counts, observation moments, squared errors and individual efficiencies in each results/validation.json group to compare fit within and across profiles.',
   solver:
     'results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.',
   rainprint:

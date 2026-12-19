@@ -61,6 +61,7 @@ try {
       if (name === 'folds') {
         assert.equal(await page.locator('dialog [data-storm]').count(), mainIds.length)
         assert.equal(await page.locator('dialog [data-profile]').count(), mainIds.length * 4)
+        assert.match(await page.locator('#within-fit').innerText(), /On \d+ of \d+ profiles/)
         const reference = page.locator('#typical-peak')
         await reference.scrollIntoViewIfNeeded()
         assert.match(await reference.innerText(), /came closer on \d+ of \d+ profiles/)

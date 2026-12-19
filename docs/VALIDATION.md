@@ -76,7 +76,7 @@ Both rows evaluate the settings selected on the screening mesh against the same 
 3. Liberty Ave / 183rd St
 4. Woodhull Ave / 193rd St
 
-The November Liberty Avenue profile is absent. It is excluded from all denominators. Model peaks and durations use one-minute output over the full event. NSE uses only paired observed instants. Positive errors mean overprediction. TP, FP, FN and TN are the threshold classifications. Hit uses observed positives, false-positive rate uses observed negatives and false alarm ratio uses predicted positives. Rates with no denominator remain undefined.
+The November Liberty Avenue profile is absent. It is excluded from all denominators. Model peaks and durations use one-minute output over the full event. NSE uses only paired observed instants. Pooled NSE compares the sum of squared prediction errors to the variation of all observed depths around one common mean. It can look good because storms have different typical depths. The additional within-profile efficiency is one minus the same error sum divided by the sum of squared deviations from each profile’s own mean. This comparison is descriptive. The means require the observed floods and never enter model selection. Positive errors mean overprediction. TP, FP, FN and TN are the threshold classifications. Hit uses observed positives, false-positive rate uses observed negatives and false alarm ratio uses predicted positives. Rates with no denominator remain undefined.
 
 ### Would a typical peak be enough?
 
@@ -105,6 +105,8 @@ This is an exploratory comparison added after the search. It changes no settings
 | Woodhull Ave / 193rd St | 4 | 0.064 | 18.3% | 5.3 | 0.826 | 3/4 (75.0%) | 4/4 (100.0%) |
 
 Mean signed peak error -0.164 m (-31.9%). Mean signed peak-time error -2.9 min over 14 timed pairs. Pooled RMSE 0.184 m over 1565 paired instants.
+
+**How well did the curves track each flood?** 8 of 15 profiles with a defined Nash–Sutcliffe efficiency (NSE) had a negative score. A constant line at that profile’s measured mean would have made less squared error. As a diagnostic, keeping the same model error but centering observations separately within each profile gives an efficiency of **0.091**.
 
 | Date | Sensor | Setting | Observed m | Model m | Error m | Error % | Δt min | NSE | Samples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -162,6 +164,8 @@ Durations below give observed / modeled minutes. Positive peak-time error means 
 
 Mean signed peak error -0.164 m (-31.9%). Mean signed peak-time error -2.9 min over 14 timed pairs. Pooled RMSE 0.184 m over 1565 paired instants.
 
+**How well did the curves track each flood?** 8 of 15 profiles with a defined Nash–Sutcliffe efficiency (NSE) had a negative score. A constant line at that profile’s measured mean would have made less squared error. As a diagnostic, keeping the same model error but centering observations separately within each profile gives an efficiency of **0.091**.
+
 | Date | Sensor | Setting | Observed m | Model m | Error m | Error % | Δt min | NSE | Samples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2025-10-30 | 1 | L1-44.45-0.75 | 0.295 | 0.239 | -0.056 | -18.9% | 8.5 | 0.499 | 91 |
@@ -215,6 +219,8 @@ Durations below give observed / modeled minutes. Positive peak-time error means 
 | Woodhull Ave / 193rd St | 1 | 0.005 | 14.4% | 0.9 | -0.335 | 1/1 (100.0%) | 1/1 (100.0%) |
 
 Mean signed peak error -0.006 m (-42.8%). Mean signed peak-time error -0.9 min over 1 timed pairs. Pooled RMSE 0.010 m over 59 paired instants.
+
+**How well did the curves track each flood?** 2 of 2 profiles with a defined Nash–Sutcliffe efficiency (NSE) had a negative score. A constant line at that profile’s measured mean would have made less squared error. As a diagnostic, keeping the same model error but centering observations separately within each profile gives an efficiency of **-0.459**.
 
 | Date | Sensor | Setting | Observed m | Model m | Error m | Error % | Δt min | NSE | Samples |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

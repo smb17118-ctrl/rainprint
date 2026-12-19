@@ -96,8 +96,16 @@ def ratio(a, b):
 def verify_group(name, group, rows):
     pairs = {(p["storm"], p["sensor"]): p for p in group["pairs"]}
     assert len(pairs) == len(group["pairs"]) == len(rows)
+    by_profile = []
     for r in rows:
+        observed = r["observations"]
+        mean = fmean(observed)
+        centered = fsum((v - mean) ** 2 for v in observed)
+        by_profile.append(centered)
         p = pairs[r["storm"], r["sensor"]]
+        expect(p["nse"], 1 - r["sse"] / centered if centered else None)
+        expect(p["obsSum"], fsum(observed))
+        expect(p["obsSquare"], fsum(v * v for v in observed))
         for field in ("model", "measured", "difference", "relative", "timing", "loss", "sse"):
             expect(p[field], r[field])
         for j, interval in enumerate(p["durations"]):
@@ -110,6 +118,11 @@ def verify_group(name, group, rows):
     sst = fsum((x - avg) ** 2 for x in yy)
     sse = fsum(r["sse"] for r in rows)
     expect(pool["nse"], 1 - sse / sst if sst else None)
+    if fsum(by_profile):
+        within = 1 - sse / fsum(by_profile)
+        negative = sum(r["sse"] > d > 0 for d, r in zip(by_profile, rows))
+        eligible = sum(d > 0 for d in by_profile)
+        print(name, f"within-profile efficiency {within:.3f}, {negative}/{eligible} negative")
     expect(pool["rmse"], sqrt(sse / len(yy)))
     expect(pool["mae"], fmean(abs(r["difference"]) for r in rows))
     expect(pool["mape"], fmean(abs(r["relative"]) for r in rows))

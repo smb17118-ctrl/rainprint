@@ -8,11 +8,17 @@ Rainprint is a preliminary screening study. It cannot certify safety, predict wh
 - The published archive contains quality-controlled **events**. A gap between readings is unknown. Missing profiles do not establish dry streets. The model starts from an empty surface and a drained soil bucket. Prior rain can matter.
 - Radar accumulation represents a spatial pixel, applied uniformly across the model. The quarter-hour pattern lacks minute-scale bursts. Airport rain can differ markedly over a few kilometres. Hydraulic uncertainty and rainfall uncertainty are entangled.
 
+## What the street tests missed
+
+The [held-out comparisons](VALIDATION.md) show a tendency to underestimate peaks. The model missed every scored Liberty Avenue peak by more than half and kept the primary street sensor dry during the November flood. A regional score cannot establish local accuracy there. The [individual curves](media/validation.svg) show why even a close peak is insufficient for sizing a project. Under the same rain, a brief pulse and a long recession can have very different consequences.
+
+Pooled efficiency gives credit for separating small storms from large ones. Checking the shape of a flood also requires looking at the errors within each curve. The report gives both comparisons. The study reuses sensors and a neighborhood between folds, and short records from the same storm are correlated. There is no independent test of how a completed intervention changed water levels.
+
 ## Streets, drains and terrain
 
 - First-order finite volumes diffuse a wetting front. In the plane tests, a thin sheet on a steep slope takes too long to concentrate at the coarser spacings. Coarse preview results must be compared against a baseline at the **same** resolution.
 - The lidar predates recent works. Grid cells cannot preserve every doorstep, curb, driveway, tree pit or gap. The 183rd Street underpass needed explicit conditioning. Check the [terrain decisions](DECISIONS.md) before interpreting its results. The domain includes the mapped surface basin. Subsurface connections can cross that boundary.
-- Sewer capacity is a simplified loss. The initial replay has no pipe-by-pipe geometry, invert levels, tide, backwater or reverse flow. A pooled cap cannot demonstrate that an actual line has spare capacity. A catch basin in a database may be clogged or disconnected.
+- Sewer capacity is a simplified loss. The fitted model has no pipe-by-pipe geometry, invert levels, tide, backwater or reverse flow. A pooled cap cannot demonstrate that an actual line has spare capacity. A catch basin in a database may be clogged or disconnected.
 - Rain on a raised roof flows over its raster edge. A real downspout can discharge to a different yard or directly to a pipe. Land cover, existing stormwater assets and perviousness are approximations.
 - The map stores depths in whole centimetres, omits films below 15 mm and clips values above 2.55 m. It interpolates between saved times. The WebGL view also smooths between cells. The map probe reads the containing cell. The gauge readout uses the simulated street low point with a sensor offset, so it can differ from a nearby probe.
 - **Highlight changes** subtracts these rounded maps at the same time. Cyan indicates a reduction with the plan and orange an increase. Changes below 3 cm are hidden. Colors saturate at 12 cm. A blank patch can mean a change too small to show, clipping, or a difference at another time. Use the paired building counts for threshold decisions. They use the unrounded simulated peaks.

@@ -1062,7 +1062,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 97,
+      "line": 98,
       "claims": [
         "depthPct"
       ],
@@ -1070,7 +1070,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 98,
+      "line": 99,
       "claims": [
         "timeMin"
       ],
@@ -1078,7 +1078,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 138,
+      "line": 139,
       "claims": [
         "forcing0"
       ],
@@ -1086,7 +1086,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 139,
+      "line": 140,
       "claims": [
         "forcing2"
       ],
@@ -1094,7 +1094,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 144,
+      "line": 145,
       "claims": [
         "streetName"
       ],
@@ -1102,15 +1102,15 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 156,
+      "line": 158,
       "claims": [
         "depthPct"
       ],
-      "fingerprint": "be429aa931a30d4d8c4fbd3a86b34215de01bc9ed701d95fa43930ade8567156"
+      "fingerprint": "4cc99bffed50ec872e68a8edded8328e6724b1e42a97910792b01acc27f9a8e3"
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 166,
+      "line": 168,
       "claims": [
         "depthPct"
       ],
@@ -1118,7 +1118,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 167,
+      "line": 169,
       "claims": [
         "timeMin"
       ],
@@ -1126,7 +1126,7 @@
     },
     {
       "file": "src/view/evidence.ts",
-      "line": 176,
+      "line": 180,
       "claims": [
         "levelNames/0",
         "levelNames/1"
@@ -1992,7 +1992,7 @@
     "precipitation": "results/interface.json#/events. Rain profiles and reported depths use the exact storms.json archive pinned by results/inputs.json#/processed/storms.json. Display clocks use America/New_York or elapsed minutes for design events.",
     "geometry": "results/domain.json and results/inventory.json, plus the site and grid hashes in results/inputs.json. Cell positions, block numbers, asset IDs and projection coordinates come from those files.",
     "reference": "results/suite.json#/models. Each row pins a complete time series and map with separate dataHash and mapHash. tests/suite.test.ts checks decoded cells against offset-corrected hydrographs and verifies every reported maximum and budget.",
-    "evaluation": "results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero. results/peak-check.json compares each withheld prediction with the median at the same sensor across the other training storms.",
+    "evaluation": "results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero. results/peak-check.json compares each withheld prediction with the median at the same sensor across the other training storms. src/model/profile-fit.ts uses the paired counts, observation moments, squared errors and individual efficiencies in each results/validation.json group to compare fit within and across profiles.",
     "solver": "results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.",
     "rainprint": "results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.",
     "capitalComparison": "results/suite.json#/models and results/optimizer.json#/options. Equal-budget bars subtract each plan’s peak deep volume beside buildings from the matching baseline at the same resolution. The live chart converts cubic meters to gallons when requested.",

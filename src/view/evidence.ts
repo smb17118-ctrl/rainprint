@@ -1,4 +1,5 @@
 import { peakCheck } from '../model/peak-check.ts'
+import { profileFit } from '../model/profile-fit.ts'
 import type { Study } from '../../scripts/observational.ts'
 import type { Run } from '../model/simulate.ts'
 import type { Site, Storm } from '../model/site.ts'
@@ -151,6 +152,7 @@ export function evidenceDetails(
   }
   if (topic === 'folds') {
     const test = held ? 'withheld' : 'calibrated'
+    const curves = profileFit(totals.pairs)
     return {
       title: mode + ' across storms',
       body: `<p>${held ? 'Each event below was excluded from its own fit.' : 'All main storms were used together for this fit.'} ${p.count} available sensor profiles enter the score.</p>
@@ -166,6 +168,8 @@ export function evidenceDetails(
    ${row('Peaks within ±30%', percent(p.depthFraction, 1))}
    ${row('Timing within ±15 min', percent(p.timeFraction, 1))}
    ${row('Pooled curve fit', number(p.nse))}
+   ${row('Fit within profiles', number(curves.withinNse))}
+   <p id="within-fit">The pooled score compares all readings to one mean. The second uses a separate mean for each flood at each sensor. On ${curves.worse} of ${curves.scored} profiles, a flat line at that profile’s measured mean beat the model on squared error.</p>
    <p>${p.depthPass ? 'The peak target was met.' : 'The peak target was missed.'} A spatially uniform rain estimate and simplified drainage can miss the timing and recession. Use this for screening only.</p>
    ${held ? typicalPeak(study, u) : ''}
    ${foot('All pairs and tests', 'docs/VALIDATION.md')}`,
