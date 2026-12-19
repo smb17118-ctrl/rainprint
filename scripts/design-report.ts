@@ -1,7 +1,7 @@
 import { fieldwork } from './fieldwork.ts'
 import { optionNames, keys } from '../src/model/portfolios.ts'
 import { INCH } from '../src/model/hydrology.ts'
-import { budgetRows, lowerOption } from '../src/model/budget-rows.ts'
+import { budgetRows, lowerOption, phaseEffect } from '../src/model/budget-rows.ts'
 import { budgetPlot } from '../src/view/budget-plot.ts'
 import { distribution } from '../src/view/distribution.ts'
 import { existsSync, writeFileSync } from 'node:fs'
@@ -105,6 +105,39 @@ ${table(
 )}
 
 The automated checks reconstruct every layout from its seed or recorded selection path and compare hashes, costs, trial rankings and all feasible subsets. To repeat the underlying hydraulic trials, run \`npm run design\` and \`npm run placements\` after computing the baseline and rain tags. See the [methods](METHODS.md).
+`
+}
+
+function stages(suite: Suite) {
+  const plans = readPlans().options
+  const cap = (id: 'starter' | 'showcase') => plans.find((p) => p.id === id)!.cost.capital[1]
+  const start = cap('starter'),
+    end = cap('showcase')
+  const rows = suite.stormIds.flatMap((id) => {
+    const v = phaseEffect(suite, id)
+    if (!v) return []
+    return [
+      [
+        id,
+        fmt(v.first),
+        fmt(v.added),
+        fmt(v.total),
+        fmt((v.first * 1e6) / start),
+        fmt((v.added * 1e6) / (end - start)),
+      ],
+    ]
+  })
+  if (!rows.length) return ''
+  return `## What does the first stage buy?
+
+The **${shortMoney(start)} starter plan** is part of the **${shortMoney(end)} surface and roof plan**. Every starter cell keeps its practice and its funded share when the plan grows. We check that relationship [cell by cell](../tests/phasing.test.ts). The additional capital is ${shortMoney(end - start)} at central planning rates. These are alternative scopes on the same footprint map. No construction sequence or estimate of phased mobilization is implied.
+
+${table(['Storm', 'Starter, m³', 'Expansion, m³', 'Full, m³', 'Starter, m³ per $1M', 'Expansion, m³ per $1M'], rows)}
+
+The first difference compares the starter with the baseline. The second compares the larger plan with the starter still in place. Both use the peak volume of deep water beside buildings at each run’s own worst minute. The full reduction equals the sum before rounding. Negative numbers mean an increase. All three layouts use independent hydraulic runs.
+
+The last two columns divide each change by the extra capital for that stage, in millions of dollars. The rates describe a single storm. They exclude maintenance and cannot establish an annual return. The May event informed site selection. Other storms test these same sites.
+
 `
 }
 
@@ -213,7 +246,7 @@ The signed reduction was ${fmt(gain)} m³ at ${may.dx} m and ${fmt(target)} m³ 
   return (
     first.replace('## May placement test', () => intro) +
     `
-${equalSection(suite)}${surveyTable()}## Performance by storm
+${equalSection(suite)}${stages(suite)}${surveyTable()}## Performance by storm
 
 The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.${suite.complete ? '' : ' This interim table includes the completed comparisons only.'}
 

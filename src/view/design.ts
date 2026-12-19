@@ -1,4 +1,4 @@
-import { budgetRows, lowerOption } from '../model/budget-rows.ts'
+import { budgetRows, lowerOption, phaseEffect } from '../model/budget-rows.ts'
 import { budgetPlot } from './budget-plot.ts'
 import { distribution } from './distribution.ts'
 import { icon, esc } from './icons.ts'
@@ -229,6 +229,23 @@ export function designComparison(
   const volume = (v: number) => (v < 0 ? '−' + u.v(-v) : u.v(v))
   const depth = (h: number) => u.d(h, 2)
   const matched = suite ? budgetRows(suite) : []
+  const phase = suite && phaseEffect(suite, id)
+  const first = option('starter').cost.capital[1]
+  const full = a.cost.capital[1]
+  const phased = phase
+    ? `<details class="phase-study">
+    <summary>What does the ${shortMoney(first)} starter buy?</summary>
+    <p><b>${esc(dateName(storm))}</b> · Peak volume of deep water beside buildings. The full plan keeps every starter site. We simulated each stage separately.</p>
+    <table class="readings"><thead><tr><th>Work</th><th>Capital</th><th>Water avoided</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Starter</th><td>${shortMoney(first)}</td><td>${volume(phase.first)}</td></tr>
+    <tr><th scope="row">Expansion</th><td>${shortMoney(full - first)}</td><td>${volume(phase.added)}</td></tr>
+    <tr><th scope="row">Full plan</th><td>${shortMoney(full)}</td><td>${volume(phase.total)}</td></tr>
+    </tbody></table>
+    <p>${phase.share === null ? '' : 'The starter accounts for ' + percent(phase.share, 1) + ' of the modeled reduction. '}Expansion is the added change from the starter to the full plan. Negative values mean more water. Totals use unrounded values.</p>
+    ${foot('Compare the stages across storms', 'docs/DESIGN_RESULTS.md#what-does-the-first-stage-buy')}
+    </details>`
+    : ''
   const study = matched.length
     ? `<details class="budget-study">
     <summary>Compare equal budgets across storms</summary>
@@ -262,7 +279,7 @@ export function designComparison(
  ${reading ? `<p class="margin-check">The plans differ by ${depth(Math.abs(surface.deepest[k] - pipe.deepest[k]))} at this sensor. The baseline missed the measured peak by ${depth(Math.abs(base.deepest[k] - reading.peakIn * INCH))}. This error gives context but cannot bound the change from a project.</p>` : ''}
  <p>The surface plan adds ${u.surface(a.cost.vegetated)} of planting${a.cost.permeable ? ' and ' + u.surface(a.cost.permeable) + ' of porous paving' : ''}. Cooling and water quality benefits are unpriced.</p>`
       : ''
-  return `${equal}${study}<h3>May cost curve · ${plans.dx} m search</h3>
+  return `${equal}${study}${phased}<h3>May cost curve · ${plans.dx} m search</h3>
  <p>Each dot is a separate full storm run at the search resolution. Fine-grid results can change sign.</p>
  ${costCurve(plans.baseline, a.steps, u)}
  ${

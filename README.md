@@ -45,10 +45,13 @@ The $6M plan combines 13,341 m² of blue roofs and 4,302 m² of curb gardens acr
 | May replay at 4 m | Peak deep water beside buildings | Peak at the street sensor |
 | --- | ---: | ---: |
 | Existing conditions | 24,867 m³ | 36.73 in |
-| Roofs and gardens | 24,334 m³ | 34.99 in |
-| Sewer upgrade | 24,355 m³ | 33.56 in |
+| Starter · $2M | 24,603 m³ | 35.92 in |
+| Roofs and gardens · $6M | 24,334 m³ | 34.99 in |
+| Sewer upgrade · $6M | 24,355 m³ | 33.56 in |
 
-**The answer changes with the objective.** In May, roofs and gardens cut peak exposure by **533 m³ (2.14%)**, about 21 m³ more than the sewer upgrade. At the street sensor the sewer upgrade produced a peak 1.43 inches lower than the roof and garden plan. For context, the held-out model missed the measured peak by 9.41 inches here. We would check the drainage and elevations in the field before choosing either option.
+**The answer changes with the objective.** In May, the full roof and garden plan cut peak exposure by **533 m³ (2.14%)**, about 21 m³ more than the sewer upgrade. At the street sensor the sewer upgrade produced a peak 1.43 inches lower than the roof and garden plan. For context, the held-out model missed the measured peak by 9.41 inches here. We would check the drainage and elevations in the field before choosing either option.
+
+The [starter plan](docs/DESIGN_RESULTS.md#what-does-the-first-stage-buy) cut peak volume by **265 m³**, or **49.7%** of the larger plan’s reduction. The larger plan keeps every starter site. We calculate changes before rounding.
 
 **The answer also changes with the rain.** Under [moderate design rain](docs/DESIGN_RESULTS.md#what-changes-at-equal-capital-cost), roofs and gardens removed more deep water across the study area. Under extreme design rain, the sewer upgrade did better on both measures. The sewer estimate assumes spare capacity downstream.
 

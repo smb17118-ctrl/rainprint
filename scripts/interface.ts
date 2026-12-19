@@ -10,6 +10,7 @@ import { depthKey, usGallonsPerM3 } from '../src/view/format.ts'
 import { candidates, tolerances, mainIds, controlIds } from '../src/model/protocol.ts'
 import { INCH, designStorms } from '../src/model/hydrology.ts'
 import type { Storm, Site } from '../src/model/site.ts'
+import { phaseEffect } from '../src/model/budget-rows.ts'
 import type { Suite } from '../src/model/summary.ts'
 import type { Study } from './observational.ts'
 import P from '../src/model/parameters.json' with { type: 'json' }
@@ -62,10 +63,20 @@ export function interfaceRecord() {
   const sample = suite?.models.find((r) => r.storm === featured && r.plan === 'base')
   const plan = suite?.models.find((r) => r.storm === featured && r.plan === 'showcase')
   const grey = suite?.models.find((r) => r.storm === featured && r.plan === 'grey')
+  const small = suite?.models.find((r) => r.storm === featured && r.plan === 'starter')
+  const phases = suite && phaseEffect(suite, featured)
   const published =
     sample && plan
       ? {
           initial: sample.kpi.harmful,
+          ...(small && phases
+            ? {
+                starter: small.kpi.harmful,
+                starterSensorIn: small.deepest[0] / INCH,
+                starterGain: phases.first,
+                starterPercent: phases.share == null ? null : 100 * phases.share,
+              }
+            : {}),
           ...(grey
             ? {
                 sewer: grey.kpi.harmful,

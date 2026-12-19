@@ -77,7 +77,15 @@ test('the public explanation, exports and tour links resolve against the release
   }
   for (const file of readdirSync('src/view').filter((name) => name.endsWith('.ts'))) {
     const body = readFileSync('src/view/' + file, 'utf8')
-    for (const [, target] of body.matchAll(/foot\('[^']+',\s*'([^']+)'\)/g)) checkPath(target)
+    for (const [, target] of body.matchAll(/foot\('[^']+',\s*'([^']+)'\)/g)) follow('README.md', target)
   }
   assert.deepEqual(problems, [])
+})
+
+test('in-app documentation links must resolve to a real heading', () => {
+  assert.throws(
+    () => follow('README.md', 'docs/DESIGN_RESULTS.md#nonexistent-section'),
+    /Missing anchor/,
+  )
+  assert.throws(() => follow('README.md', 'docs/design_results.md#nonexistent-section'), /Missing docs/)
 })

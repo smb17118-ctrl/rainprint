@@ -47,3 +47,20 @@ export function lowerOption(
   if (format(surface) === format(sewer)) return 'Tie'
   return surface < sewer ? 'Surface' : 'Sewer'
 }
+
+/** Compare nested, independently simulated layouts. The second difference
+ * is conditional on keeping the first stage in place. Never add isolated
+ * interventions together as if the hydraulics were linear. */
+export function phaseEffect(suite: Suite, storm: string) {
+  const found = suite.models.filter((row) => row.storm === storm)
+  const base = found.find((r) => r.plan === 'base')
+  const start = found.find((r) => r.plan === 'starter')
+  const finish = found.find((r) => r.plan === 'showcase')
+  if (!base || !start || !finish) return
+  if (base.dx !== start.dx || base.dx !== finish.dx) throw Error('Mismatched stage grids')
+  const first = base.kpi.harmful - start.kpi.harmful
+  const added = start.kpi.harmful - finish.kpi.harmful
+  const total = base.kpi.harmful - finish.kpi.harmful
+  if (![first, added, total].every(Number.isFinite)) throw Error('Invalid staged exposure')
+  return { first, added, total, share: total > 0 && first >= 0 && added >= 0 ? first / total : null }
+}

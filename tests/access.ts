@@ -54,6 +54,9 @@ try {
         const root = document.querySelector('dialog[open]') ?? document.body
         for (const el of root.querySelectorAll<HTMLElement>('button,a,input,select,summary')) {
           if (!el.getClientRects().length) continue
+          // Chromium can retain nonzero geometry for hidden details content.
+          // Check the summary here and exercise every link after expansion.
+          if (el.closest('details:not([open])') && !el.checkVisibility()) continue
           if (
             !el.innerText.trim() &&
             !el.getAttribute('aria-label') &&
@@ -177,6 +180,33 @@ try {
     await tab('ArrowRight', 'fix')
     await expand()
     if (await get('#auto-design').isVisible()) {
+      await get('#compare-design').focus()
+      await page.keyboard.press('Enter')
+      await page.waitForSelector('#dialog[open] .budget-choice')
+      await capture('capital')
+      for (const group of ['budget-study', 'phase-study']) {
+        const name =
+          group === 'budget-study'
+            ? 'See the paired building counts'
+            : 'Compare the stages across storms'
+        const link = page.getByRole('link', { name, exact: true })
+        assert.equal(await link.count(), 0, 'Collapsed content in the accessibility tree')
+        const prompt = get('.' + group + ' summary')
+        await prompt.focus()
+        await page.keyboard.press('Enter')
+        const study = get('.' + group + '[open]')
+        await study.waitFor()
+        await study.evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'center' }))
+        assert(await study.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
+        assert.equal(await link.count(), 1, 'An open section must expose its named link')
+        await capture(group)
+        await page.keyboard.press('Enter')
+        assert.equal(await study.count(), 0)
+        assert.equal(await link.count(), 0)
+      }
+      await page.keyboard.press('Escape')
+      await page.waitForSelector('#dialog[open]', { state: 'detached' })
+      assert(await get('#compare-design').evaluate((n) => document.activeElement === n))
       await click('#auto-design')
       const handle = get('#split-handle')
       await handle.waitFor()

@@ -146,6 +146,13 @@ try {
       await shot('equal-budget')
       await click('.budget-study summary')
       assert(await plot.isHidden())
+      const phase = el('.phase-study')
+      await click('.phase-study summary')
+      await phase.evaluate((n) => n.scrollIntoView({ behavior: 'instant', block: 'center' }))
+      assert.equal(await phase.locator('tbody tr').count(), 3)
+      assert.match(await phase.innerText(), /accounts for [\d.]+% of the modeled reduction/)
+      await shot('phased')
+      await click('.phase-study summary')
     }
     const compare = async (name: string) => {
       await page.waitForSelector('.pair-summary')

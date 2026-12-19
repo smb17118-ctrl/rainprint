@@ -476,21 +476,42 @@
   }
 }
 
-.budget-study {
+.budget-study,
+.phase-study {
   color: var(--muted);
   margin: 16px 0 23px;
   line-height: 1.5;
   border-block: 1px solid var(--border);
 }
-.budget-study summary {
+.budget-study summary,
+.phase-study summary {
   padding: 12px 0;
   font-size: 13px;
   font-weight: 650;
   cursor: pointer;
   color: var(--accent, #6edbff);
 }
-.budget-study[open] summary {
+.budget-study[open] summary,
+.phase-study[open] summary {
   padding-bottom: 0;
+}
+.budget-study:has(+ .phase-study) {
+  margin-bottom: 0;
+}
+.budget-study + .phase-study {
+  margin-top: 0;
+  border-top: 0;
+}
+.budget-study[open],
+.phase-study[open] {
+  padding-bottom: 12px;
+}
+.phase-study tbody tr:last-child > * {
+  color: var(--ink);
+  font-weight: 650;
+}
+.phase-study th:first-child {
+  text-align: left;
 }
 .budget-plot {
   width: 100%;

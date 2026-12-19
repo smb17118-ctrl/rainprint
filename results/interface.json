@@ -306,6 +306,10 @@
   },
   "may": {
     "initial": 24867.32735282031,
+    "starter": 24602.558641755782,
+    "starterSensorIn": 35.91858513175962,
+    "starterGain": 264.76871106452745,
+    "starterPercent": 49.650944465640976,
     "sewer": 24354.94480043674,
     "sewerSensorIn": 33.55984246041984,
     "sewerMinusSurface": 20.87761802013847,

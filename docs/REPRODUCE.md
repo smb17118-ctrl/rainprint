@@ -83,12 +83,15 @@ node tests/figures.ts
 node tests/trace.ts --live
 node tests/spot.ts
 node tests/design.ts --full --solve
+npm run e2e:sweep
 node tests/report.ts
 node tests/tour.ts
 node tests/entries.ts
 npm run e2e -- --trial
 node tests/load.ts --mbps=25 --n=3
 ```
+
+The [replay sweep](../tests/sweep.ts) uses the controls to try every archived plan without refreshing the tab. For each storm it reads the sensor peak, exposed buildings, basement count, road length, flooded area, exposure reduction and avoided damage. It checks the displayed values against that storm’s own baseline and plan files. It switches between US customary and metric units and keeps the prior plan selected when the next storm offers it. See `test-results/sweep/` for the checked pairs. Use `npm run e2e:sweep -- --live` for Pages, `--flat` for a flat map and `--partial` during an incremental data build. The default requires a complete set of replays.
 
 The trace test's `--live` switch requests an independent local Worker calculation. The E2E live script is the one that visits GitHub Pages. The load test reports request and paint timings and checks size budgets. Results vary with network conditions, device load and drivers.
 

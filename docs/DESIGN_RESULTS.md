@@ -87,6 +87,21 @@ The first comparison uses the peak volume beside buildings across the study area
 | moderate | Surface | Sewer | — | 26.39 | 23.96 | 22.23 |
 | extreme | Sewer | Sewer | — | 60.48 | 59.34 | 58.69 |
 
+## What does the first stage buy?
+
+The **$2M starter plan** is part of the **$6M surface and roof plan**. Every starter cell keeps its practice and its funded share when the plan grows. We check that relationship [cell by cell](../tests/phasing.test.ts). The additional capital is $4M at central planning rates. These are alternative scopes on the same footprint map. No construction sequence or estimate of phased mobilization is implied.
+
+| Storm | Starter, m³ | Expansion, m³ | Full, m³ | Starter, m³ per $1M | Expansion, m³ per $1M |
+| --- | --- | --- | --- | --- | --- |
+| 2026-05-20 | 264.8 | 268.5 | 533.3 | 132.4 | 67.1 |
+| limited | 225.4 | 98.0 | 323.4 | 112.7 | 24.5 |
+| moderate | 330.6 | 246.5 | 577.1 | 165.3 | 61.6 |
+| extreme | 308.3 | 285.7 | 594.1 | 154.2 | 71.4 |
+
+The first difference compares the starter with the baseline. The second compares the larger plan with the starter still in place. Both use the peak volume of deep water beside buildings at each run’s own worst minute. The full reduction equals the sum before rounding. Negative numbers mean an increase. All three layouts use independent hydraulic runs.
+
+The last two columns divide each change by the extra capital for that stage, in millions of dollars. The rates describe a single storm. They exclude maintenance and cannot establish an annual return. The May event informed site selection. Other storms test these same sites.
+
 ## How dispersed is the work?
 
 The larger surface plan fits a single capital budget but touches **16 mapped building footprints**. Its garden cells form **197 separate patches**. Of those, **134** occupy a single model cell. A partly funded cell still counts as one location, even when the budget covers just a fraction of its area.

@@ -490,6 +490,16 @@
       "format": "fixed 2",
       "value": "36.73"
     },
+    "copy.starterExposed": {
+      "source": "results/interface.json#/may/starter",
+      "format": "grouped",
+      "value": "24,603"
+    },
+    "copy.starterPeak": {
+      "source": "results/interface.json#/may/starterSensorIn",
+      "format": "fixed 2",
+      "value": "35.92"
+    },
     "copy.reduced": {
       "source": "results/interface.json#/may/after",
       "format": "grouped",
@@ -534,6 +544,16 @@
       "source": "results/interface.json#/study/mayErrorIn",
       "format": "fixed 2",
       "value": "9.41"
+    },
+    "copy.starterSave": {
+      "source": "results/interface.json#/may/starterGain",
+      "format": "grouped",
+      "value": "265"
+    },
+    "copy.stageShare": {
+      "source": "results/interface.json#/may/starterPercent",
+      "format": "fixed 1",
+      "value": "49.7"
     },
     "copy.deltaHomes": {
       "source": "results/interface.json#/may/residential",
@@ -1797,23 +1817,35 @@
         "file": "README.md",
         "line": 48,
         "claims": [
-          "copy.reduced",
-          "copy.afterPeak"
+          "copy.starterBudget",
+          "copy.starterExposed",
+          "copy.starterPeak"
         ],
-        "fingerprint": "7b10829d3d2b2f9aa56b69337e0f448af9a3073e3b066d4dfbd1500252421db5"
+        "fingerprint": "9459596da6fa1dac1c7dfb399c91512d85afcf4e1161983fe5a97368de1f584d"
       },
       {
         "file": "README.md",
         "line": 49,
         "claims": [
-          "copy.greyExposed",
-          "copy.greyPeak"
+          "copy.experimentalBudget",
+          "copy.reduced",
+          "copy.afterPeak"
         ],
-        "fingerprint": "b52bb9003c09a990a2c1d276258508cc2f72685e05719fbe88c937d30eda752e"
+        "fingerprint": "ac9ccfc01dbabf1d88d5666bf08631f406eae8bd2e5868af837a48675700ce35"
       },
       {
         "file": "README.md",
-        "line": 51,
+        "line": 50,
+        "claims": [
+          "copy.experimentalBudget",
+          "copy.greyExposed",
+          "copy.greyPeak"
+        ],
+        "fingerprint": "36b93e196ebfae40ee8575fe4e22abedfc04c90b9d544eebd7a38ca6e4bf3d88"
+      },
+      {
+        "file": "README.md",
+        "line": 52,
         "claims": [
           "copy.saved",
           "copy.savedPct",
@@ -1821,11 +1853,20 @@
           "copy.localGap",
           "copy.mayError"
         ],
-        "fingerprint": "34fd47705d96ca3f963466ba160ba2e3c3f56f8f776e8750cfb5310c572f3cad"
+        "fingerprint": "0fa7768dbede2c85f9e3576aa9a8b04f38550c4ce9c120ddd70cafc567778a29"
       },
       {
         "file": "README.md",
-        "line": 55,
+        "line": 54,
+        "claims": [
+          "copy.starterSave",
+          "copy.stageShare"
+        ],
+        "fingerprint": "3d49c2a5ce12ad27bdc92cb2d2aae4be546c69bb56f135c58a99b63fe9aa8cfb"
+      },
+      {
+        "file": "README.md",
+        "line": 58,
         "claims": [
           "copy.threshold",
           "copy.deltaHomes",
@@ -1835,7 +1876,7 @@
       },
       {
         "file": "README.md",
-        "line": 71,
+        "line": 74,
         "claims": [
           "copy.node"
         ],
@@ -1843,7 +1884,7 @@
       },
       {
         "file": "README.md",
-        "line": 80,
+        "line": 83,
         "claims": [
           "copy.e2e",
           "copy.e2e"
@@ -1852,7 +1893,7 @@
       },
       {
         "file": "README.md",
-        "line": 97,
+        "line": 100,
         "claims": [
           "copy.webgl"
         ],
@@ -1860,7 +1901,7 @@
       },
       {
         "file": "README.md",
-        "line": 103,
+        "line": 106,
         "claims": [
           "copy.model"
         ],
@@ -2090,23 +2131,35 @@
         "file": "submission/DEVPOST.md",
         "line": 80,
         "claims": [
-          "copy.reduced",
-          "copy.afterPeak"
+          "copy.starterBudget",
+          "copy.starterExposed",
+          "copy.starterPeak"
         ],
-        "fingerprint": "7b10829d3d2b2f9aa56b69337e0f448af9a3073e3b066d4dfbd1500252421db5"
+        "fingerprint": "9459596da6fa1dac1c7dfb399c91512d85afcf4e1161983fe5a97368de1f584d"
       },
       {
         "file": "submission/DEVPOST.md",
         "line": 81,
         "claims": [
-          "copy.greyExposed",
-          "copy.greyPeak"
+          "copy.experimentalBudget",
+          "copy.reduced",
+          "copy.afterPeak"
         ],
-        "fingerprint": "b52bb9003c09a990a2c1d276258508cc2f72685e05719fbe88c937d30eda752e"
+        "fingerprint": "ac9ccfc01dbabf1d88d5666bf08631f406eae8bd2e5868af837a48675700ce35"
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 83,
+        "line": 82,
+        "claims": [
+          "copy.experimentalBudget",
+          "copy.greyExposed",
+          "copy.greyPeak"
+        ],
+        "fingerprint": "36b93e196ebfae40ee8575fe4e22abedfc04c90b9d544eebd7a38ca6e4bf3d88"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 84,
         "claims": [
           "copy.saved",
           "copy.savedPct",
@@ -2114,11 +2167,11 @@
           "copy.localGap",
           "copy.mayError"
         ],
-        "fingerprint": "d5677a80a0b73a157bd488b9668c0ba2fb40b0c5d39eb84914aae8218c52a362"
+        "fingerprint": "2503c4d18898db1574f3fb4af0e46aa74dd679018dfd0a645f948b80e6363cba"
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 85,
+        "line": 86,
         "claims": [
           "copy.deltaHomes",
           "copy.deltaBelow"
@@ -2127,17 +2180,26 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 89,
+        "line": 90,
+        "claims": [
+          "copy.starterSave",
+          "copy.stageShare"
+        ],
+        "fingerprint": "3d49c2a5ce12ad27bdc92cb2d2aae4be546c69bb56f135c58a99b63fe9aa8cfb"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 92,
         "claims": [
           "copy.touchedRoofs",
           "copy.gardenPatches",
           "copy.singleGardens"
         ],
-        "fingerprint": "f07dad1138103947cb97a1005b9ec9a37b44f026636c7807364d3b87f8100b6f"
+        "fingerprint": "657bc5100e134480c1c542e1fdb635cf97d27d87f603cd149d0cdc0cb7fba665"
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 101,
+        "line": 104,
         "claims": [
           "copy.cpu",
           "copy.webgl"
@@ -2146,7 +2208,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 127,
+        "line": 130,
         "claims": [
           "copy.model"
         ],
@@ -2471,6 +2533,7 @@
     "evaluation": "results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero. results/peak-check.json compares each withheld prediction with the median at the same sensor across the other training storms. src/model/profile-fit.ts uses the paired counts, observation moments, squared errors and individual efficiencies in each results/validation.json group to compare fit within and across profiles.",
     "solver": "results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.",
     "rainprint": "results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.",
+    "stages": "results/suite.json has the peak exposed volumes at each budget. src/model/budget-rows.ts differences the baseline and starter for the first stage, then the starter and full plan for the expansion. The May share in results/interface.json is the first reduction divided by the full reduction. Costs are the paired estimates in results/optimizer.json.",
     "fieldChecks": "results/fieldwork.json counts distinct building footprints and edge-connected garden and sewer patches in the selected plans. src/model/fieldwork.ts uses the same rule for arbitrary user plans in the report, GeoJSON and CSV.",
     "capitalComparison": "results/suite.json#/models and results/optimizer.json#/options. Equal-budget bars subtract each plan’s peak deep volume beside buildings from the matching baseline at the same resolution. The live chart converts cubic meters to gallons when requested.",
     "placement": "results/optimizer.json and results/placements.json. Every dot in the control figure is one sample. The site and unit-price checks reprice the stored plans. User paintings are priced from the same parameter register.",
