@@ -8,6 +8,9 @@ import type { Page } from 'playwright'
 const remote = process.argv.includes('--live')
 const trial = process.argv.includes('--trial')
 const quick = process.argv.includes('--quick')
+const expected = process.argv.find((arg) => arg.startsWith('--revision='))?.slice('--revision='.length)
+if (expected !== undefined) assert.match(expected, /^[0-9a-f]{40}$/, 'Pass the full commit SHA')
+let servedRevision: string | null | undefined
 const scored = existsSync('results/validation.json')
 const server = remote ? null : await localServer(),
   url = server?.url ?? live
@@ -34,6 +37,13 @@ async function inspect(page: Page, name: string, query = '') {
   await page.goto(url + query, { waitUntil: 'domcontentloaded' })
   await page.waitForSelector('#app[data-ready]', { timeout: 30000 })
   const elapsed = Math.round(performance.now() - started)
+  const revision = await page.evaluate(
+    () => document.querySelector<HTMLMetaElement>('meta[name="rainprint-revision"]')?.content ?? null,
+  )
+  if (revision !== null) assert.match(revision, /^[0-9a-f]{40}$/)
+  if (expected !== undefined) assert.equal(revision, expected, 'Page serves a different build')
+  if (servedRevision !== undefined) assert.equal(revision, servedRevision, 'Mixed releases')
+  servedRevision = revision
   const mode = await page.locator('#app').getAttribute('data-mode')
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(300)
@@ -178,6 +188,10 @@ try {
   await server?.close()
   writeFileSync(
     root + 'browser.json',
-    JSON.stringify({ url, checkedAt: new Date().toISOString(), checks, errors }, null, 2) + '\n',
+    JSON.stringify(
+      { url, revision: servedRevision, checkedAt: new Date().toISOString(), checks, errors },
+      null,
+      2,
+    ) + '\n',
   )
 }

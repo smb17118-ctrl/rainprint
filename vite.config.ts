@@ -6,6 +6,18 @@ export default defineConfig({
     {
       name: 'rainprint-software-notices',
       apply: 'build',
+      // A browser test can distinguish a new release from a cached Pages build.
+      transformIndexHtml(html) {
+        const sha = process.env.GITHUB_SHA
+        if (!sha || !/^[0-9a-f]{40}$/.test(sha)) return html
+        return [
+          {
+            tag: 'meta',
+            attrs: { name: 'rainprint-revision', content: sha },
+            injectTo: 'head' as const,
+          },
+        ]
+      },
       generateBundle() {
         const source = packages
           .map((name) => name + '\n\n' + readFileSync('node_modules/' + name + '/LICENSE', 'utf8'))

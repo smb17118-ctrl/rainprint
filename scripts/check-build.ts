@@ -35,6 +35,12 @@ for (const file of inventory('public')) {
   )
 }
 const html = read('index.html').toString()
+if (process.env.GITHUB_SHA && /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA)) {
+  assert(
+    html.includes('name="rainprint-revision" content="' + process.env.GITHUB_SHA + '"'),
+    'Missing release revision',
+  )
+}
 const assets = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1])
 assert(assets.some((name) => name.endsWith('.js')))
 for (const link of assets) {
