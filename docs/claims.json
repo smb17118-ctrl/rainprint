@@ -1207,7 +1207,7 @@
     },
     {
       "file": "src/view/design.ts",
-      "line": 78,
+      "line": 79,
       "claims": [
         "designGrid"
       ],
@@ -1215,7 +1215,7 @@
     },
     {
       "file": "src/view/design.ts",
-      "line": 210,
+      "line": 211,
       "claims": [
         "zero"
       ],
@@ -1506,7 +1506,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 31,
+      "line": 32,
       "claims": [
         "zero",
         "pageCountPadded"
@@ -1515,16 +1515,16 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 89,
+      "line": 90,
       "claims": [
         "thresholdsIn/1",
         "thresholdsIn/1"
       ],
-      "fingerprint": "95085960a4ee2c96d5c0f3e85da82530c798b1ebefe85f0c82823429924f94f9"
+      "fingerprint": "de949a2222ce54edca05e909872f2e6ea874966f618bf708b048862a7db3c3fc"
     },
     {
       "file": "src/view/report.ts",
-      "line": 111,
+      "line": 112,
       "claims": [
         "thresholdsIn/1"
       ],
@@ -1532,7 +1532,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 113,
+      "line": 114,
       "claims": [
         "thresholdsIn/0"
       ],
@@ -1540,7 +1540,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 114,
+      "line": 115,
       "claims": [
         "thresholdsIn/1"
       ],
@@ -1548,7 +1548,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 119,
+      "line": 126,
       "claims": [
         "thresholdsIn/1"
       ],
@@ -1556,7 +1556,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 224,
+      "line": 231,
       "claims": [
         "thresholdsIn/1",
         "hazardReference",
@@ -1566,7 +1566,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 262,
+      "line": 269,
       "claims": [
         "depthPct",
         "timeMin",
@@ -1576,7 +1576,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 268,
+      "line": 275,
       "claims": [
         "referenceGrid",
         "terrainReference",
@@ -1586,7 +1586,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 272,
+      "line": 279,
       "claims": [
         "levelNames/1"
       ],
@@ -2528,7 +2528,7 @@
     "stages": "results/suite.json has the peak exposed volumes at each budget. src/model/budget-rows.ts differences the baseline and starter for the first stage, then the starter and full plan for the expansion. The May share in results/interface.json is the first reduction divided by the full reduction. Costs are the paired estimates in results/optimizer.json.",
     "impacts": "results/suite.json#/models/*/impact. For each opening, damage and firstContact hold the original loss and the one-sided intercept contribution. Subtract plan from baseline before rounding. src/model/impact.ts returns the depth remainder. paired.changes counts lower and higher residential peaks at overlapping thresholds from src/model/parameters.json#/impact/peakChange. Deep subsets reach the middle exposure threshold in either run. These are aggregate footprint comparisons.",
     "fieldChecks": "results/fieldwork.json counts distinct building footprints and edge-connected garden and sewer patches in the selected plans. src/model/fieldwork.ts uses the same rule for arbitrary user plans in the report, GeoJSON and CSV.",
-    "capitalComparison": "results/suite.json#/models and results/optimizer.json#/options. Equal-budget bars subtract each plan’s peak deep volume beside buildings from the matching baseline at the same resolution. The live chart converts cubic meters to gallons when requested.",
+    "capitalComparison": "results/suite.json#/models and results/optimizer.json#/options. Equal-budget bars subtract each plan’s peak deep volume beside buildings from the matching baseline at the same resolution. The live chart converts cubic meters to gallons when requested. results/suite.json#/models/*/window stores the deep-water volume integral over minute intervals, the two changes at shared peak times and the largest increase. tests/window-exposure.test.ts reconstructs them from the public replays.",
     "placement": "results/optimizer.json and results/placements.json. Every dot in the control figure is one sample. The site and unit-price checks reprice the stored plans. User paintings are priced from the same parameter register.",
     "previews": "Live counts and monetary changes depend on user input. src/model/metrics.ts, impact.ts, practices.ts and optimize.ts compute them. The reference grid never inherits results from user edits.",
     "units": "results/interface.json#/configuration. Metric storage uses m³. US display multiplies by usGallonsPerM3 and rounds to whole gallons. Sensor depth divides metres by 0.0254 for inches. Tooltips specify local precision.",

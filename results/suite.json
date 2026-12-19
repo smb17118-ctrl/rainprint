@@ -13,6 +13,15 @@
   ],
   "models": [
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 55708.0788068896,
+        "endVolume": 21290.029270563606,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-05-20",
       "plan": "base",
       "dx": 4,
@@ -72,6 +81,15 @@
       "frames": 62
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 55144.69899008067,
+        "endVolume": 21109.783121760116,
+        "atBasePeak": 270.45297870591094,
+        "atPlanPeak": 251.59668047651212,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-05-20",
       "plan": "starter",
       "dx": 4,
@@ -188,6 +206,15 @@
       "frames": 61
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 54728.13665766651,
+        "endVolume": 21010.785150401,
+        "atBasePeak": 533.2601704037079,
+        "atPlanPeak": 533.2601704037079,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-05-20",
       "plan": "showcase",
       "dx": 4,
@@ -304,6 +331,15 @@
       "frames": 62
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 55093.66332383097,
+        "endVolume": 21218.7448200409,
+        "atBasePeak": 512.3825523835694,
+        "atPlanPeak": 512.3825523835694,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-05-20",
       "plan": "grey",
       "dx": 4,
@@ -420,6 +456,15 @@
       "frames": 62
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 6457.4896254108635,
+        "endVolume": 18119.679610085863,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "limited",
       "plan": "base",
       "dx": 4,
@@ -479,6 +524,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 6368.324401380172,
+        "endVolume": 17894.264614818145,
+        "atBasePeak": 225.41499526771804,
+        "atPlanPeak": 225.41499526771804,
+        "largestIncrease": 1.7763568394002505e-15,
+        "increaseMinute": 7
+      },
       "storm": "limited",
       "plan": "starter",
       "dx": 4,
@@ -595,6 +649,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 6325.895694423188,
+        "endVolume": 17796.305837470554,
+        "atBasePeak": 323.37377261530855,
+        "atPlanPeak": 323.37377261530855,
+        "largestIncrease": 8.881784197001252e-16,
+        "increaseMinute": 7
+      },
       "storm": "limited",
       "plan": "showcase",
       "dx": 4,
@@ -711,6 +774,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 6448.066177995762,
+        "endVolume": 18064.086702970853,
+        "atBasePeak": 55.59290711500944,
+        "atPlanPeak": 55.59290711500944,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "limited",
       "plan": "grey",
       "dx": 4,
@@ -827,6 +899,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 9332.195121231498,
+        "endVolume": 26277.57600972532,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "moderate",
       "plan": "base",
       "dx": 4,
@@ -886,6 +967,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 9212.482825374625,
+        "endVolume": 25947.022898723473,
+        "atBasePeak": 330.55311100184554,
+        "atPlanPeak": 330.55311100184554,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "moderate",
       "plan": "starter",
       "dx": 4,
@@ -1002,6 +1092,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 9141.867301266162,
+        "endVolume": 25700.474011861814,
+        "atBasePeak": 577.101997863505,
+        "atPlanPeak": 577.101997863505,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "moderate",
       "plan": "showcase",
       "dx": 4,
@@ -1118,6 +1217,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 9275.889667472416,
+        "endVolume": 25881.593837187316,
+        "atBasePeak": 395.9821725380025,
+        "atPlanPeak": 395.9821725380025,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "moderate",
       "plan": "grey",
       "dx": 4,
@@ -1234,6 +1342,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 29053.77297253194,
+        "endVolume": 80876.40391707231,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "extreme",
       "plan": "base",
       "dx": 4,
@@ -1293,6 +1410,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 28875.382258752357,
+        "endVolume": 80568.09043659705,
+        "atBasePeak": 308.3134804752626,
+        "atPlanPeak": 308.3134804752626,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "extreme",
       "plan": "starter",
       "dx": 4,
@@ -1409,6 +1535,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 28734.207437983863,
+        "endVolume": 80282.34402413451,
+        "atBasePeak": 594.0598929378029,
+        "atPlanPeak": 594.0598929378029,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "extreme",
       "plan": "showcase",
       "dx": 4,
@@ -1525,6 +1660,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 28790.518217136378,
+        "endVolume": 80034.0493023359,
+        "atBasePeak": 842.3546147364104,
+        "atPlanPeak": 842.3546147364104,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "extreme",
       "plan": "grey",
       "dx": 4,
@@ -1641,6 +1785,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 21362.49381871141,
+        "endVolume": 60665.00586295662,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "ida",
       "plan": "base",
       "dx": 4,
@@ -1700,6 +1853,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 21196.95189608443,
+        "endVolume": 60336.16681571635,
+        "atBasePeak": 328.839047240268,
+        "atPlanPeak": 328.839047240268,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "ida",
       "plan": "starter",
       "dx": 4,
@@ -1816,6 +1978,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 21070.301754695967,
+        "endVolume": 60010.704674261804,
+        "atBasePeak": 654.3011886948152,
+        "atPlanPeak": 654.3011886948152,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "ida",
       "plan": "showcase",
       "dx": 4,
@@ -1932,6 +2103,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 60,
+        "volumeHours": 21155.686425538934,
+        "endVolume": 59875.22902004886,
+        "atBasePeak": 789.7768429077623,
+        "atPlanPeak": 789.7768429077623,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "ida",
       "plan": "grey",
       "dx": 4,
@@ -2048,6 +2228,15 @@
       "frames": 21
     },
     {
+      "window": {
+        "minutes": 300,
+        "volumeHours": 48288.74509214161,
+        "endVolume": 15358.372614741116,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2025-10-30",
       "plan": "base",
       "dx": 4,
@@ -2107,6 +2296,140 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 300,
+        "volumeHours": 47364.532608295274,
+        "endVolume": 15069.780621398504,
+        "atBasePeak": 322.52307081054096,
+        "atPlanPeak": 311.12347409810354,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
+      "storm": "2025-10-30",
+      "plan": "showcase",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          8585,
+          1517,
+          320
+        ],
+        "residential": 1350,
+        "basements": 975,
+        "area": 607808,
+        "street": 3359.849999999968,
+        "harmful": 15572.730067261879,
+        "volume": 207920.31218440147
+      },
+      "impact": {
+        "damage": [
+          215284837.21037605,
+          589674223.664506,
+          806807138.7348063
+        ],
+        "firstContact": [
+          89679246.89544407,
+          335353380.5687467,
+          460353535.46257395
+        ],
+        "hazard": [
+          8439088,
+          120528,
+          57440,
+          64
+        ],
+        "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 50,
+              "up": 0,
+              "deepDown": 29,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 28,
+              "up": 0,
+              "deepDown": 19,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 15,
+              "up": 0,
+              "deepDown": 14,
+              "deepUp": 0
+            }
+          ],
+          "affected": [
+            {
+              "dropped": 5,
+              "added": 0,
+              "persistent": 8585,
+              "medianChange": 0.027009548758590088
+            },
+            {
+              "dropped": 12,
+              "added": 0,
+              "persistent": 1517,
+              "medianChange": 0.03425022353004398
+            },
+            {
+              "dropped": 3,
+              "added": 0,
+              "persistent": 320,
+              "medianChange": 0.3545422369900267
+            }
+          ],
+          "residential": {
+            "dropped": 10,
+            "added": 0,
+            "persistent": 1350,
+            "medianChange": 0.03425022353004398
+          },
+          "basements": {
+            "dropped": 5,
+            "added": 0,
+            "persistent": 975,
+            "medianChange": 0.11881875625917271
+          }
+        }
+      },
+      "peakMinute": 154,
+      "steps": 80627,
+      "floodMinute": 124,
+      "budget": {
+        "rain": 500054.0161655761,
+        "soil": 101946.9508481352,
+        "storedBelow": 15259.006964904936,
+        "outflow": 31972.61386643073,
+        "sewer": 238082.72937412956,
+        "surface": 112792.71511186169,
+        "relative": 2.2803298052449964e-13,
+        "clip": 0
+      },
+      "deepest": [
+        0.19006416751549376,
+        0.20778431864747804,
+        0.1793142574549882,
+        0.4090216819211774
+      ],
+      "dataHash": "04d10d347c2c8b73109c358274db05301d7be8b3625ffe025255e8a6deb3516d",
+      "mapHash": "782e4c82baeb157dd55482b9c55d984abdd749f1a10633dba27bcb3cb8a8c1ad",
+      "size": 65070,
+      "frames": 26
+    },
+    {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 51291.12593117972,
+        "endVolume": 26112.684187115086,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-08-20",
       "plan": "base",
       "dx": 4,
@@ -2166,6 +2489,15 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 50811.09777859047,
+        "endVolume": 25974.80865367909,
+        "atBasePeak": 137.91844081649106,
+        "atPlanPeak": 137.91844081649106,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-08-20",
       "plan": "starter",
       "dx": 4,
@@ -2282,6 +2614,15 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 50501.936327521296,
+        "endVolume": 25921.50902879595,
+        "atBasePeak": 191.4286888089082,
+        "atPlanPeak": 191.4286888089082,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-08-20",
       "plan": "showcase",
       "dx": 4,
@@ -2398,6 +2739,15 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 50924.29198093005,
+        "endVolume": 26097.150524527475,
+        "atBasePeak": 10.674746956923627,
+        "atPlanPeak": 10.674746956923627,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-08-20",
       "plan": "grey",
       "dx": 4,
@@ -2514,6 +2864,15 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 720,
+        "volumeHours": 142322.33232053055,
+        "endVolume": 18612.151871530645,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-11-12",
       "plan": "base",
       "dx": 4,
@@ -2573,6 +2932,15 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 720,
+        "volumeHours": 140474.8166362182,
+        "endVolume": 18372.16856038188,
+        "atBasePeak": 242.33803926637847,
+        "atPlanPeak": 242.33803926637847,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-11-12",
       "plan": "starter",
       "dx": 4,
@@ -2689,6 +3057,15 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 720,
+        "volumeHours": 139890.624692149,
+        "endVolume": 18308.722755807976,
+        "atBasePeak": 316.90482674250234,
+        "atPlanPeak": 316.90482674250234,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-11-12",
       "plan": "showcase",
       "dx": 4,
@@ -2805,6 +3182,15 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 720,
+        "volumeHours": 142319.92568380016,
+        "endVolume": 18611.968241539562,
+        "atBasePeak": 0.1851020023896126,
+        "atPlanPeak": 0.1851020023896126,
+        "largestIncrease": 4.701283867358143,
+        "increaseMinute": 432
+      },
       "storm": "2026-11-12",
       "plan": "grey",
       "dx": 4,
@@ -2921,6 +3307,15 @@
       "frames": 26
     },
     {
+      "window": {
+        "minutes": 180,
+        "volumeHours": 12034.347061483462,
+        "endVolume": 7258.271732606256,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-08-23",
       "plan": "base",
       "dx": 4,
@@ -2980,6 +3375,15 @@
       "frames": 25
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 7.504283542501979,
+        "endVolume": 19.83802036344706,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-09-27",
       "plan": "base",
       "dx": 4,
@@ -3039,6 +3443,15 @@
       "frames": 25
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 7.504283542501979,
+        "endVolume": 19.83802036344706,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-09-27",
       "plan": "starter",
       "dx": 4,
@@ -3155,6 +3568,15 @@
       "frames": 25
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 7.504283542501979,
+        "endVolume": 19.83802036344706,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-09-27",
       "plan": "showcase",
       "dx": 4,
@@ -3271,6 +3693,15 @@
       "frames": 25
     },
     {
+      "window": {
+        "minutes": 240,
+        "volumeHours": 7.504283542501979,
+        "endVolume": 19.83802036344706,
+        "atBasePeak": 0,
+        "atPlanPeak": 0,
+        "largestIncrease": 0,
+        "increaseMinute": null
+      },
       "storm": "2026-09-27",
       "plan": "grey",
       "dx": 4,

@@ -1,5 +1,6 @@
 import type { Assets } from '../data.ts'
 import { live, repo } from '../data.ts'
+import { exposureWindow } from '../model/window-exposure.ts'
 import { eventWindow } from '../model/event-time.ts'
 import type { Storm } from '../model/site.ts'
 import { names, type Estimate } from '../model/practices.ts'
@@ -113,10 +114,16 @@ function cover(c: Packet) {
      line('Peak flooded area at 4 in, ha', a.kpi.area, b.kpi.area, (v) => qty(v / 1e4, 2)),
      line('Road length at 12 in, km', a.kpi.street, b.kpi.street, (v) => qty(v / 1e3, 2)),
      line('Deep water beside buildings, m³', a.kpi.harmful, b.kpi.harmful, (v) => qty(v, 1)),
+     line(
+       'Exposure over time, m³·h',
+       exposureWindow(a.series, a.series).volumeHours,
+       exposureWindow(a.series, b.series).volumeHours,
+       (v) => qty(v, 1),
+     ),
    ],
    'compact',
  )}
- <p class="footnote">Counts use each main building’s exterior maximum. The basement proxy requires a residential below-grade code and 12 in outside. Volume is water at least 12 in deep beside buildings at each run’s worst minute.${b.impact?.paired ? ' Among residences, ' + count(b.impact.paired.residential.dropped) + ' fell below 12 in and ' + count(b.impact.paired.residential.added) + ' newly reached it.' : ''}</p>
+ <p class="footnote">Counts use each main building’s exterior maximum. The basement proxy requires a residential below-grade code and 12 in outside. Volume counts water at least 12 in deep beside buildings at its peak. The last row integrates that volume across the window.${b.impact?.paired ? ' Among residences, ' + count(b.impact.paired.residential.dropped) + ' fell below 12 in and ' + count(b.impact.paired.residential.added) + ' newly reached it.' : ''}</p>
  <div class="callout${!pair.key || gap < 0 ? ' warn' : ''}"><b>${pair.key ? 'Reference comparison.' : 'Exploratory browser comparison.'}</b> ${pair.key ? 'These paired calculations kept the drainage settings and rainfall fixed.' : 'Coarse cells blend roads, yards and buildings. Rerun at the reference resolution before using this estimate.'} No indoor flooding or structural safety has been established. ${basis}</div>`
 }
 function fieldNote(items: ReturnType<typeof lots>) {

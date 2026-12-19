@@ -184,11 +184,13 @@ try {
       await page.keyboard.press('Enter')
       await page.waitForSelector('#dialog[open] .budget-choice')
       await capture('capital')
-      for (const group of ['budget-study', 'phase-study']) {
+      for (const group of ['budget-study', 'time-study', 'phase-study']) {
         const name =
           group === 'budget-study'
             ? 'See the paired building counts'
-            : 'Compare the stages across storms'
+            : group === 'time-study'
+              ? 'Check each storm and time window'
+              : 'Compare the stages across storms'
         const link = page.getByRole('link', { name, exact: true })
         assert.equal(await link.count(), 0, 'Collapsed content in the accessibility tree')
         const prompt = get('.' + group + ' summary')

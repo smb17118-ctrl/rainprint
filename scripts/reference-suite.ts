@@ -17,6 +17,8 @@ import { designStorms } from '../src/model/hydrology.ts'
 import { physicalEdits, inventory, validatePlan } from '../src/model/practices.ts'
 import { readFrames, type Frames } from '../src/model/frames.ts'
 import { keys, type Key } from '../src/model/portfolios.ts'
+import type { Minute } from '../src/model/simulate.ts'
+import { exposureWindow } from '../src/model/window-exposure.ts'
 import type { Suite, ScenarioMetrics } from '../src/model/summary.ts'
 
 export type Name = Key | 'base'
@@ -63,7 +65,7 @@ function sequence(job: Experiment, peak: number, stride: number) {
   return packFrames(f.nx, f.ny, used)
 }
 
-function store({ name, job }: Entry, stride: number, base?: Frames) {
+function store({ name, job }: Entry, stride: number, base?: Frames, reference?: Minute[]) {
   const run = withImpacts(job)
   const raw = sequence(job, run.peakMinute, stride)
   const { storm, dx, kpi, impact, series, peakMinute, steps, floodMinute, budget } = run
@@ -83,7 +85,9 @@ function store({ name, job }: Entry, stride: number, base?: Frames) {
     'Changed plan replay',
   )
   assert(frame.time.includes(peakMinute))
+  if (name !== 'base' && !reference) throw Error('Missing baseline exposure series')
   const item: ScenarioMetrics = {
+    window: exposureWindow(reference ?? series, series),
     storm,
     plan: name,
     dx,
@@ -100,7 +104,7 @@ function store({ name, job }: Entry, stride: number, base?: Frames) {
     frames: frame.length,
   }
   console.log(name, storm, item.frames, 'frames', item.size, 'bytes', Math.round(kpi.harmful), 'm3')
-  return { item, frame }
+  return { item, frame, series }
 }
 
 export function pack(complete = true, stride = 1) {
@@ -110,14 +114,16 @@ export function pack(complete = true, stride = 1) {
   const stormIds: string[] = []
   for (const id of ids) {
     let base: Frames | undefined
+    let reference: Minute[] | undefined
     for (const e of list.filter((entry) => entry.job.storm === id)) {
       if (!ready(e.job)) {
         if (complete) throw new Error('Missing ' + id + ' ' + e.name)
         if (!base) break
         continue
       }
-      const { item, frame } = store(e, stride, base)
+      const { item, frame, series } = store(e, stride, base, reference)
       if (!base) {
+        reference = series
         base = frame
         stormIds.push(id)
       }

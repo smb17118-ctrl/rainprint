@@ -64,3 +64,7 @@ The pooled hit rate does not describe every street. Direct links to Prove now pu
 ### One window, two dates
 
 A small control starts in the evening in New York when the UTC calendar has already advanced. Switching one display to the other date would break either the local clock or the existing event key. The storm picker, [window table](VALIDATION.md#event-windows), downloadable observations and engineering report now associate the two conventions. We preserve the UTC key in file names and use the New York start date when labeling the replay. Synthetic design rainfall has elapsed time only. The clock tests include a browser outside the study time zone and both changes of daylight saving time.
+
+### Compare the same clock
+
+The original objective subtracts each run’s maximum volume of deep water beside buildings. Peaks on different minutes can conceal local increases in time. As a secondary check, the report now integrates those minute volumes over the common replay window, and the [comparison](DESIGN_RESULTS.md#does-duration-change-the-comparison) also subtracts volumes at each of the original peak times. The volume-hours give more weight to a longer exposure. They do not establish how much water a facility captured. Reusing the same replays keeps this check separate from site selection. A window ending at a peak warrants a warning about later pooling. The [dry continuation](AFTER_RAIN.md) is a distinct experiment.

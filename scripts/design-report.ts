@@ -109,6 +109,67 @@ The automated checks reconstruct every layout from its seed or recorded selectio
 `
 }
 
+function durationSection(suite: Suite) {
+  const byID = (id: string, plan: string) =>
+    suite.models.find((m) => m.storm === id && m.plan === plan)!
+  const comparisons = budgetRows(suite).map(({ id }) => {
+    const b = byID(id, 'base'),
+      s = byID(id, 'showcase'),
+      g = byID(id, 'grey')
+    const peak = (m: typeof b) => m.kpi.harmful
+    const hours = (m: typeof b) => m.window.volumeHours
+    const rank = (metric: typeof peak) =>
+      lowerOption(metric(b), metric(s), metric(g), (v) => fmt(metric(b) - v, 1))
+    const share = peak(b) > 0 ? percent(b.window.endVolume / peak(b), 1) : '—'
+    return [
+      id,
+      b.window.minutes,
+      b.peakMinute,
+      share,
+      fmt(hours(b) - hours(s)),
+      fmt(hours(b) - hours(g)),
+      rank(peak),
+      rank(hours),
+    ]
+  })
+  const rows = suite.models
+    .filter((m) => m.plan !== 'base')
+    .map((m) => {
+      const b = byID(m.storm, 'base')
+      const w = m.window
+      const delta = b.kpi.harmful - m.kpi.harmful
+      return [
+        m.storm,
+        optionNames[m.plan as keyof typeof optionNames],
+        b.peakMinute,
+        m.peakMinute,
+        fmt(delta),
+        fmt(w.atBasePeak),
+        fmt(w.atPlanPeak),
+        fmt(b.window.volumeHours - w.volumeHours),
+        w.largestIncrease >= 0.05 ? fmt(w.largestIncrease) + ' at ' + w.increaseMinute : '—',
+      ]
+    })
+  return `## Does duration change the comparison?
+
+The original score compares the largest simultaneous volume of deep water beside buildings in each run. The two peaks can occur at different times. The second measure integrates the same volumes over the same minutes. It favors relief that lasts. Neither measure estimates the quantity captured or counts people protected.
+
+${table(['Storm', 'Duration, min', 'Base peak, min', 'Still present at end', 'Surface cut, m³·h', 'Sewer cut, m³·h', 'Lower peak', 'Less over time'], comparisons)}
+
+The end fraction divides the final baseline volume by its maximum. A peak in the last minute can miss later pooling. **Design windows end when rain stops.** No extrapolation beyond the event is included. A small change can move a whole cell across the depth threshold.
+
+<details>
+<summary>Check the same minutes in each run</summary>
+
+${table(['Storm', 'Option', 'Base minute', 'Plan minute', 'Peak cut, m³', 'Cut at base minute, m³', 'Cut at plan minute, m³', 'Total cut, m³·h', 'Largest increase, m³ at minute'], rows)}
+
+A positive cut means less water. The peak cut must fall between the two same-clock cuts. The last column reports the greatest minute when the plan was worse, even if its peak improved. A dash indicates no increase visible to the stated precision. To reproduce, read the [minute records](../public/scenarios/hollis) for the same storm, subtract plan \`harmful\` from baseline \`harmful\` at each minute, average adjacent differences and sum over intervals. Divide by sixty for cubic meter-hours. The [tests](../tests/window-exposure.test.ts) allow for rounding of the public minute files.
+
+</details>
+
+`
+}
+
 function stages(suite: Suite) {
   const plans = readPlans().options
   const cap = (id: 'starter' | 'showcase') => plans.find((p) => p.id === id)!.cost.capital[1]
@@ -260,7 +321,7 @@ The signed reduction was ${fmt(gain)} m³ at ${may.dx} m and ${fmt(target)} m³ 
   return (
     first.replace('## May placement test', () => intro) +
     `
-${equalSection(suite)}${stages(suite)}${surveyTable()}## Performance by storm
+${equalSection(suite)}${durationSection(suite)}${stages(suite)}${surveyTable()}## Performance by storm
 
 Date keys refer to [UTC window starts](VALIDATION.md#event-windows). The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.${suite.complete ? '' : ' This interim table includes the completed comparisons only.'}
 
