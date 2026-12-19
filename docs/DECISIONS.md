@@ -60,3 +60,7 @@
 ### Comparing a weak sensor with the aggregate
 
 The pooled hit rate does not describe every street. Direct links to Prove now put the measured and modeled curves in the expanded mobile panel. The sensor view shows the lowest hit rate beside the selected sensor when it is lower, uses the actual denominator for each street and distinguishes a missing profile from a dry prediction. The [downloadable comparisons](EXPORTS.md#check-a-floodnet-comparison) separate readings at irregular times from the complete modeled minute series. Exporting only the paired samples can obscure a modeled peak between observations. The held-out and calibration files carry separate training lists even where the fitted settings coincide. All of this uses the frozen study without changing its scores.
+
+### One window, two dates
+
+A small control starts in the evening in New York when the UTC calendar has already advanced. Switching one display to the other date would break either the local clock or the existing event key. The storm picker, [window table](VALIDATION.md#event-windows), downloadable observations and engineering report now associate the two conventions. We preserve the UTC key in file names and use the New York start date when labeling the replay. Synthetic design rainfall has elapsed time only. The clock tests include a browser outside the study time zone and both changes of daylight saving time.

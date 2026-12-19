@@ -1,5 +1,6 @@
 import type { Study } from '../../scripts/observational.ts'
 import type { Storm } from './site.ts'
+import { eventWindow } from './event-time.ts'
 import { INCH } from './hydrology.ts'
 import { candidateKey, tolerances } from './protocol.ts'
 import { sample } from './validation.ts'
@@ -26,6 +27,9 @@ export function observationFile(study: Study, storms: Storm[], mode: Comparison,
     'protocol',
     'event_id',
     'window_start_utc',
+    'window_end_utc',
+    'window_start_new_york',
+    'window_end_new_york',
     'training_events',
     'setting',
     'mesh_m',
@@ -66,11 +70,24 @@ export function observationFile(study: Study, storms: Storm[], mode: Comparison,
     if (!storm) throw Error('Missing observation window')
     const iso = (seconds: number) =>
       new Date(Date.parse(storm.start) + Math.round(seconds * 1000)).toISOString()
+    const w = eventWindow(storm)!
     const train = held ? fold.train : study.folds.map((f) => f.heldOut)
     const setting = candidateKey(held ? fold.candidate : study.shipped)
     for (const [k, name] of study.sensors.entries()) {
       const stats = group.pairs.find((p) => p.storm === storm.id && p.sensor === k)
-      const id = [protocol, storm.id, iso(0), train.join(' | '), setting, study.dx, k + 1, name]
+      const id = [
+        protocol,
+        storm.id,
+        w.startUTC,
+        w.endUTC,
+        w.from,
+        w.to,
+        train.join(' | '),
+        setting,
+        study.dx,
+        k + 1,
+        name,
+      ]
       const obs = storm.observations[k]
       const depth = fold[mode].depth[k]
       if (

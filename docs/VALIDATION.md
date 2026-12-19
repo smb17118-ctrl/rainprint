@@ -67,6 +67,19 @@ Neither level met both targets on the screening mesh. A uniform drain or a one-w
 
 Both rows evaluate the settings selected on the screening mesh against the same observations. Street minima, roof coverage and the dilution of local intake change with resolution. Use the second row for reported skill. This pair of meshes cannot establish numerical convergence.
 
+## Event windows
+
+Recorded storms use the UTC start date as the identifier in results, tables and downloaded file names. The replay shows the New York start date. An evening in Queens can fall on the following UTC day. Each local endpoint includes its own offset. Elapsed minutes begin at the start of the window.
+
+| UTC key | Use | New York start | New York end | Minutes |
+| --- | --- | --- | --- | --- |
+| 2025-10-30 | Main | 2025-10-30T14:00-04:00 | 2025-10-30T19:00-04:00 | 300 |
+| 2026-05-20 | Main | 2026-05-20T18:00-04:00 | 2026-05-20T22:00-04:00 | 240 |
+| 2026-08-20 | Main | 2026-08-20T17:00-04:00 | 2026-08-20T21:00-04:00 | 240 |
+| 2026-11-12 | Main | 2026-11-12T11:00-05:00 | 2026-11-12T23:00-05:00 | 720 |
+| 2026-08-23 | Control | 2026-08-23T06:00-04:00 | 2026-08-23T09:00-04:00 | 180 |
+| 2026-09-27 | Control | 2026-09-26T20:00-04:00 | 2026-09-27T00:00-04:00 | 240 |
+
 ## Street measurements
 
 ![All withheld hydrographs across the four FloodNet sites](media/validation.svg)

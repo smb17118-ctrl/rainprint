@@ -1,6 +1,7 @@
 import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { json, localSite } from './local-site.ts'
+import { eventWindow } from '../src/model/event-time.ts'
 import { peakCheck } from '../src/model/peak-check.ts'
 import { profileFit } from '../src/model/profile-fit.ts'
 import { profileFigure } from '../src/view/profiles.ts'
@@ -413,6 +414,18 @@ ${search.byLevel.some((r) => r.heldOut.depthPass && r.heldOut.timePass) ? 'The s
 ${table(summaryHead, [scoreRow(v.searchDx + ' m screening mesh', search.diagnostics.held.pooled), scoreRow(v.dx + ' m final mesh', held)])}
 
 Both rows evaluate the settings selected on the screening mesh against the same observations. Street minima, roof coverage and the dilution of local intake change with resolution. Use the second row for reported skill. This pair of meshes cannot establish numerical convergence.
+
+## Event windows
+
+Recorded storms use the UTC start date as the identifier in results, tables and downloaded file names. The replay shows the New York start date. An evening in Queens can fall on the following UTC day. Each local endpoint includes its own offset. Elapsed minutes begin at the start of the window.
+
+${table(
+  ['UTC key', 'Use', 'New York start', 'New York end', 'Minutes'],
+  localSite().storms.map((s) => {
+    const w = eventWindow(s)!
+    return [s.id, s.kind === 'check' ? 'Control' : 'Main', w.from, w.to, s.rain.length]
+  }),
+)}
 
 ## Street measurements
 

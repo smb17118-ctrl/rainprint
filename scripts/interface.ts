@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { json, folder } from './local-site.ts'
+import { eventWindow } from '../src/model/event-time.ts'
 import { tour } from '../src/view/tour.ts'
 import { gates } from '../src/view/shell.ts'
 import { changeKey } from '../src/view/depth-change.ts'
@@ -140,6 +141,7 @@ export function interfaceRecord() {
       id: v.id,
       kind: v.kind,
       utc: v.start,
+      window: eventWindow(v),
       duration: v.rain.length,
       mm: v.mm,
       inches: v.mm / (INCH * 1000),

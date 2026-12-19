@@ -1007,7 +1007,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 74,
+      "line": 75,
       "claims": [
         "levelNames/0"
       ],
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 74,
+      "line": 75,
       "claims": [
         "levelNames/1"
       ],
@@ -1023,7 +1023,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 74,
+      "line": 75,
       "claims": [
         "levelNames/1"
       ],
@@ -1031,7 +1031,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 74,
+      "line": 75,
       "claims": [
         "levelNames/1"
       ],
@@ -1039,7 +1039,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 74,
+      "line": 75,
       "claims": [
         "levelNames/0"
       ],
@@ -1047,7 +1047,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 497,
+      "line": 501,
       "claims": [
         "levelNames/1"
       ],
@@ -1055,7 +1055,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 497,
+      "line": 501,
       "claims": [
         "levelNames/1"
       ],
@@ -1063,7 +1063,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 497,
+      "line": 501,
       "claims": [
         "levelNames/0"
       ],
@@ -1071,7 +1071,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 544,
+      "line": 548,
       "claims": [
         "levelNames/1"
       ],
@@ -1079,7 +1079,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 836,
+      "line": 840,
       "claims": [
         "levelNames/0"
       ],
@@ -1087,7 +1087,7 @@
     },
     {
       "file": "src/main.ts",
-      "line": 836,
+      "line": 840,
       "claims": [
         "levelNames/1"
       ],
@@ -1392,7 +1392,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/metric/0"
       ],
@@ -1400,7 +1400,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/metric/1"
       ],
@@ -1408,7 +1408,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/metric/2"
       ],
@@ -1416,7 +1416,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/metric/3"
       ],
@@ -1424,7 +1424,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/metric/4"
       ],
@@ -1432,7 +1432,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/us/0"
       ],
@@ -1440,7 +1440,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/us/1"
       ],
@@ -1448,7 +1448,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/us/2"
       ],
@@ -1456,7 +1456,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/us/3"
       ],
@@ -1464,7 +1464,7 @@
     },
     {
       "file": "src/view/format.ts",
-      "line": 41,
+      "line": 42,
       "claims": [
         "depthKey/us/4"
       ],
@@ -1506,7 +1506,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 30,
+      "line": 31,
       "claims": [
         "zero",
         "pageCountPadded"
@@ -1515,16 +1515,16 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 84,
+      "line": 89,
       "claims": [
         "thresholdsIn/1",
         "thresholdsIn/1"
       ],
-      "fingerprint": "9c79af55620bab257b646c016af8e8b19598a08826ee91f97033afe13cf003c7"
+      "fingerprint": "95085960a4ee2c96d5c0f3e85da82530c798b1ebefe85f0c82823429924f94f9"
     },
     {
       "file": "src/view/report.ts",
-      "line": 106,
+      "line": 111,
       "claims": [
         "thresholdsIn/1"
       ],
@@ -1532,7 +1532,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 108,
+      "line": 113,
       "claims": [
         "thresholdsIn/0"
       ],
@@ -1540,7 +1540,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 109,
+      "line": 114,
       "claims": [
         "thresholdsIn/1"
       ],
@@ -1548,7 +1548,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 114,
+      "line": 119,
       "claims": [
         "thresholdsIn/1"
       ],
@@ -1556,7 +1556,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 217,
+      "line": 224,
       "claims": [
         "thresholdsIn/1",
         "hazardReference",
@@ -1566,7 +1566,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 255,
+      "line": 262,
       "claims": [
         "depthPct",
         "timeMin",
@@ -1576,7 +1576,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 261,
+      "line": 268,
       "claims": [
         "referenceGrid",
         "terrainReference",
@@ -1586,7 +1586,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 265,
+      "line": 272,
       "claims": [
         "levelNames/1"
       ],

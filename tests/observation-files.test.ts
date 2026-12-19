@@ -44,6 +44,12 @@ for (const mode of ['withheld', 'calibrated'] as const)
       assert.equal(r.training_events.split(' | ').length, study.folds.length - Number(held))
       const k = Number(r.sensor_number) - 1
       const storm = storms.find((s) => s.id === r.event_id)!
+      assert.equal(Date.parse(r.window_start_new_york), Date.parse(storm.start))
+      assert.equal(Date.parse(r.window_end_new_york), Date.parse(r.window_end_utc))
+      assert.equal(
+        Date.parse(r.window_end_utc) - Date.parse(r.window_start_utc),
+        storm.rain.length * 60000,
+      )
       const o = storm.observations[k]
       const hits = data.filter((v) => v.sensor_number === r.sensor_number && v.event_id === r.event_id)
       const f = study.folds.find((f) => f.heldOut === r.event_id)!

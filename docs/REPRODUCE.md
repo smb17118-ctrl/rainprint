@@ -82,6 +82,7 @@ Run the following against a fresh production build.
 node tests/access.ts
 node tests/evidence.ts
 node tests/sensor-files.ts
+node tests/clock.ts
 node tests/recovery.ts
 node tests/figures.ts
 node tests/trace.ts --live

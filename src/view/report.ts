@@ -1,5 +1,6 @@
 import type { Assets } from '../data.ts'
 import { live, repo } from '../data.ts'
+import { eventWindow } from '../model/event-time.ts'
 import type { Storm } from '../model/site.ts'
 import { names, type Estimate } from '../model/practices.ts'
 import { avoided, lossChange, type Triple } from '../model/impact.ts'
@@ -63,6 +64,10 @@ function cover(c: Packet) {
   const saved = a.impact && b.impact ? avoided(a.impact.damage, b.impact.damage) : null
   const sensitive = a.impact && b.impact && lossChange(a.impact, b.impact)[1].contactLarger
   const profile = storm.observations[k]
+  const w = eventWindow(storm)
+  const clock = w
+    ? `New York window · ${w.date} ${w.clock}. UTC key ${esc(w.key)}. Time in elapsed minutes.`
+    : 'Time is elapsed from the start of the model window.'
   const reading = profile
     ? 'FloodNet measured ' + qty(profile.peakIn * INCH * 100, 1) + ' cm at this sensor.'
     : storm.kind === 'design'
@@ -90,7 +95,7 @@ function cover(c: Packet) {
  ${badge('Direct loss avoided', saved ? signedMoney(saved[1]) : '—', sensitive ? 'Sensitive to opening height' : 'Middle entry-height assumption', !!sensitive || (!!saved && saved[1] < 0))}
  </div>
  ${graph(c)}
- <p class="footnote">${reading} Lines use the pavement under the sensor as the reference. Time is elapsed from the start of the model window. Coincident lines may cover one another.</p>
+ <p class="footnote">${reading} Lines use the pavement under the sensor as the reference. ${clock} Coincident lines may cover one another.</p>
  <h2>Exposure during this storm</h2>
  ${table(
    ['Measure', 'Baseline', 'With works', 'Change'],
@@ -183,7 +188,9 @@ function performancePage({ assets, pair, storm }: Packet) {
   ) {
     const saving = a.impact && b.impact ? lossChange(a.impact, b.impact)[1] : null
     return [
-      dateName(s) + (s.kind === 'check' ? ' *' : ''),
+      dateName(s) +
+        (s.kind === 'check' ? ' *' : '') +
+        (eventWindow(s)?.shifted ? '<br>UTC ' + esc(s.id) : ''),
       qty(s.mm),
       pairValue(a.kpi.residential, b.kpi.residential),
       pairValue(a.kpi.basements, b.kpi.basements),
@@ -212,7 +219,7 @@ function performancePage({ assets, pair, storm }: Packet) {
   ])
   const t = P.impact.entry.value
   const liveNote = pair.key
-    ? 'Sites stay fixed. Asterisks mark extra checks. Design storms apply the stated amount over one hour.'
+    ? 'Same sites in each run. New York start dates, with UTC key when different. Asterisks mark extra checks. Design rain lasts one hour.'
     : 'Only the selected storm was run with this live plan. More storms and the full-resolution model are needed to test transfer.'
   return `<div class="kicker">Model outcomes &nbsp; / &nbsp; ${before.dx} m grid</div><h1>Performance by storm</h1>
  <p class="summary">${liveNote}</p>

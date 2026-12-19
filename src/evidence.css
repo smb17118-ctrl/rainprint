@@ -299,3 +299,22 @@ dialog:has(.profile-grid) {
   color: var(--muted);
   font-weight: 520;
 }
+
+.storm-option {
+  padding: 8px 0;
+}
+.storm-option small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-weight: 480;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.storm-option > span {
+  flex-shrink: 0;
+}
+
+.storm-option time {
+  white-space: nowrap;
+}

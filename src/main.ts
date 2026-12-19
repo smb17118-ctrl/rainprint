@@ -10,6 +10,7 @@ import './view/compact.css'
 import { Designer } from './designer.ts'
 import { installTips } from './view/terms.ts'
 import { Explorer } from './explorer.ts'
+import { eventWindow } from './model/event-time.ts'
 import { observationFile } from './model/observation-files.ts'
 import { downloadText } from './view/download.ts'
 import { chartRun, evidencePanel, evidenceDetails, type Comparison } from './view/evidence.ts'
@@ -462,12 +463,15 @@ async function start(assets: Assets) {
             assets.suite?.stormIds.includes(s.id) ||
             study?.folds.some((f) => f.heldOut === s.id),
         )
-        .map(
-          (s) =>
-            `<button class="choice" data-storm="${s.id}" aria-pressed="${storm.id === s.id}"><b>${dateName(s)}${s.kind === 'check' ? ' · check' : ''}</b><span>${s.kind === 'design' ? u.intensity(s.mm) : u.rain(s.mm)}</span></button>`,
-        )
+        .map((s) => {
+          const w = eventWindow(s)
+          const text = w
+            ? `<small><time datetime="${w.from}">${w.clock} NY</time> · <time datetime="${esc(w.key)}">UTC key ${esc(w.key)}</time></small>`
+            : ''
+          return `<button class="choice storm-option" data-storm="${s.id}" aria-pressed="${storm.id === s.id}"><b>${dateName(s)}${s.kind === 'check' ? ' · check' : ''}${text}</b><span>${s.kind === 'design' ? u.intensity(s.mm) : u.rain(s.mm)}</span></button>`
+        })
         .join('') +
-        '<p>Recorded storms use a local NOAA radar estimate spread uniformly over Hollis. Times are local to New York. Design storms use a constant rate for one hour.</p>',
+        '<p>Recorded storms use a NOAA radar estimate spread uniformly over Hollis. Dates and times are local to New York. File names use the UTC start date, which can be a day later. Design storms use a constant rate for one hour.</p>',
     )
   }
   let request = 0

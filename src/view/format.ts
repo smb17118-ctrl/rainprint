@@ -1,3 +1,4 @@
+import { siteZone } from '../model/event-time.ts'
 import type { Profile, Storm } from '../model/site.ts'
 import type { Run } from '../model/simulate.ts'
 import { INCH } from '../model/hydrology.ts'
@@ -6,13 +7,13 @@ const date = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
   year: 'numeric',
-  timeZone: 'America/New_York',
+  timeZone: siteZone,
 })
 const clock = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric',
   minute: '2-digit',
   hour12: true,
-  timeZone: 'America/New_York',
+  timeZone: siteZone,
 })
 export const stamp = (s: Storm, m: number) => new Date(Date.parse(s.start) + m * 60000)
 export const designNames: Record<string, string> = {

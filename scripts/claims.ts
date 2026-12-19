@@ -126,6 +126,8 @@ export class Register {
 // Deliberately narrow exclusions. These are DOM format strings, source
 // identifiers, drawing instructions and GLSL, never displayed as prose.
 export function technical({ file, text }: Occurrence) {
+  // Intl hour cycle, UTC suffix and offset padding are part of the timestamp format.
+  if (file.endsWith('/event-time.ts') && ['h23', ':00Z', '0'].includes(text)) return true
   if (
     [
       ':00',

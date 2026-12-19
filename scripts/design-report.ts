@@ -262,7 +262,7 @@ The signed reduction was ${fmt(gain)} m³ at ${may.dx} m and ${fmt(target)} m³ 
     `
 ${equalSection(suite)}${stages(suite)}${surveyTable()}## Performance by storm
 
-The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.${suite.complete ? '' : ' This interim table includes the completed comparisons only.'}
+Date keys refer to [UTC window starts](VALIDATION.md#event-windows). The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.${suite.complete ? '' : ' This interim table includes the completed comparisons only.'}
 
 ${table(['Event', 'Plan', 'Base m³', 'Plan m³', 'Saved m³', 'Residential', 'Below grade', 'Loss avoided'], rows)}
 
