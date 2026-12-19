@@ -56,6 +56,15 @@ try {
           await page.waitForSelector('#app[data-ready]')
           const ms = Math.round(performance.now() - started)
           const mode = await page.locator('#app').getAttribute('data-mode')
+          const timing = await page.evaluate(() => ({
+            marks: Object.fromEntries(
+              performance.getEntriesByType('mark').map((e) => [e.name, Math.round(e.startTime)]),
+            ),
+            assets: performance.getEntriesByType('resource').map((v) => {
+              const r = v as PerformanceResourceTiming
+              return [new URL(r.name).pathname.split('/').at(-1), Math.round(r.responseEnd)]
+            }),
+          }))
           await page.evaluate(() => document.fonts.ready)
           await page.screenshot({ path: destination + id + '.png' })
           const scrub = page.locator('#scrub')
@@ -83,7 +92,7 @@ try {
           await page.locator('#skip').click()
           assert.equal(await page.locator('#tour').getAttribute('aria-pressed'), 'false')
           assert.deepEqual(errors, [])
-          reports.push({ id, width, height, version, mode, ms, errors })
+          reports.push({ id, width, height, version, mode, ms, errors, timing })
           console.log(id, mode, version, ms + ' ms')
         } catch (error) {
           failures.push(id + ' ' + String(error).slice(0, 500) + ' ' + errors.join(', ').slice(0, 500))

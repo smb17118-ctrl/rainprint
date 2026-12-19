@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
+import { chromium, firefox, webkit } from 'playwright'
 import { launch } from '../scripts/browser.ts'
 import { localServer } from '../scripts/preview.ts'
 import { live } from '../src/data.ts'
@@ -13,8 +14,11 @@ const mbps = Number(arg('mbps') ?? 0),
 const remote = process.argv.includes('--live')
 const name = arg('name') ?? (remote ? 'live' : 'local')
 assert(/^[a-z0-9_-]+$/i.test(name))
+const engine = arg('engine') ?? 'chromium'
+assert(engine === 'chromium' || engine === 'firefox' || engine === 'webkit')
+assert(engine === 'chromium' || !mbps, 'Network emulation requires Chromium')
 const server = remote ? null : await localServer()
-const browser = await launch()
+const browser = await launch({ chromium, firefox, webkit }[engine])
 const trials = []
 const out = 'test-results/load/'
 mkdirSync(out, { recursive: true })
@@ -105,7 +109,9 @@ const jsBytesGzip = readdirSync('dist/assets')
   .reduce((n, k) => n + gzipSync(readFileSync('dist/assets/' + k), { level: 9 }).length, 0)
 const result = {
   url: remote ? live : 'local production preview',
+  browser: engine,
   engine: browser.version(),
+  stream: !process.argv.includes('--no-stream'),
   mbps: mbps || null,
   latency: mbps ? latency : null,
   bytes,
