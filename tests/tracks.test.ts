@@ -1,7 +1,8 @@
 import { strict as assert } from 'node:assert'
 import test from 'node:test'
 import { readTracks, traceAt, shadeBlocks, cellPoint } from '../src/model/tracks.ts'
-import { concentration, harmfulSources, sourceToFate } from '../src/model/rainprint.ts'
+import { census } from '../scripts/spot-census.ts'
+import { concentration, harmfulSources, sourceToFate, sourceClass } from '../src/model/rainprint.ts'
 import { packTracks, selectPaths } from '../scripts/pack-tracks.ts'
 import { localSite } from '../scripts/local-site.ts'
 import { prepare } from '../src/model/hydrology.ts'
@@ -124,4 +125,33 @@ test('sampling and stable locality sort preserve tag identity', () => {
   localOrder(p)()
   assert.deepEqual(p.positions, copy)
   assert.deepEqual([...p.active], [3, 0, 4, 1, 5, 2])
+})
+
+test('the sensor recount includes a boundary cell, tracks the origin and excludes losses and a cell outside', () => {
+  const m = prepare(grid)
+  const n = nx * ny
+  const point = grid.site.sensors[0].cell
+  const at = cellPoint(point, nx, dx)
+  const paths = readTracks(
+    packTracks(nx, ny, [0, 3], Uint32Array.of(point), [Int32Array.of(-4), Int32Array.of(point)]),
+  )
+  const q = traceAt(paths, grid, 3, at)
+  assert.equal(q.radius, 96)
+  const state = new Int32Array(n).fill(-1)
+  state[point] = point
+  state[point + 4] = point + 24
+  state[point + 5] = point + 25
+  state[point + 8] = point
+  state[point + 9] = -3
+  const all = census(m, state, q)
+  assert.equal(all.samples, 3)
+  assert.equal(all.median, 16)
+  const expected = [0, 0, 0]
+  for (const c of [point, point + 4, point + 8]) expected[sourceClass(grid.cover[c])]++
+  assert.deepEqual(all.byCover, expected)
+  assert.equal(traceAt(paths, grid, 3, at, [all]).samples, 3)
+  assert.equal(traceAt(paths, grid, 3, at, [{ ...all, radius: 40 }]).samples, 1)
+  assert.equal(traceAt(paths, grid, 0, at, [all]).samples, 0)
+  state[point] = n
+  assert.throws(() => census(m, state, q), /beyond mesh/)
 })

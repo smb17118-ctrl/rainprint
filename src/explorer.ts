@@ -169,7 +169,7 @@ export class Explorer {
         await this.live(target, t)
         return
       }
-      const q = traceAt(a.tracks, this.view.grid, t, target)
+      const q = traceAt(a.tracks, this.view.grid, t, target, a.summary.census)
       this.api.setTime(q.minute)
       this.show(q)
     } catch {
@@ -202,7 +202,7 @@ export class Explorer {
     )
       return
     this.fresh = undefined
-    this.show(traceAt(tracks, this.view.grid, t, this.q.target), false)
+    this.show(traceAt(tracks, this.view.grid, t, this.q.target, this.refs.summary.census), false)
   }
   private async live(point: Point, minute: number) {
     const { storm, run } = this.api.state()
@@ -304,7 +304,9 @@ export class Explorer {
         this.api.refresh(false)
       } else if (this.fresh && this.refs) {
         this.fresh = undefined
-        this.show(traceAt(this.refs.tracks, this.view.grid, q.minute, q.target))
+        this.show(
+          traceAt(this.refs.tracks, this.view.grid, q.minute, q.target, this.refs.summary.census),
+        )
       } else void this.live(q.target, q.minute)
     }
   }

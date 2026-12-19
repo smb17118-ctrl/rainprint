@@ -50,6 +50,11 @@ try {
     await page.waitForSelector('#origins:visible')
     await page.waitForSelector('[data-lens=point][aria-pressed=true]')
     await screenshot('spot')
+    if (outDir === 'dist')
+      assert.match(
+        await page.locator('.trace-result .note').first().innerText(),
+        /^All [\d,]+ tags within/,
+      )
     assert.equal(await page.locator('.mix-keys strong').count(), 3)
     const labels = await page.locator('.mix-keys strong').allInnerTexts()
     assert(Math.abs(labels.reduce((s, m) => s + parseFloat(m), 0) - 100) < 0.2)
@@ -92,13 +97,18 @@ try {
     )
     await page.locator('#scrub').press('ArrowRight')
     await screenshot('center')
+    if (outDir === 'dist')
+      assert.match(await page.locator('.trace-result .note').first().innerText(), /sampled tags/)
     if (width === 1440 && recompute) {
       await click('#live-trace')
       await page.waitForSelector('#trace-status:not(:empty)')
-      await page.waitForSelector('#trace-status:empty', { timeout: 600000 })
+      await page.getByRole('button', { name: 'Restore reference tags' }).waitFor({ timeout: 600000 })
+      await page.waitForSelector('#trace-status:empty', { state: 'attached' })
       assert((await page.locator('#detail').innerText()).includes('Independent 32 m run'))
       await screenshot('worker')
       await click('#live-trace')
+      await page.getByRole('button', { name: 'Recalculate in browser' }).waitFor()
+      assert(!(await page.locator('#detail').innerText()).includes('Independent 32 m run'))
     }
     await click('#tab-prove')
     assert(await page.locator('#origins').isHidden())

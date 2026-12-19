@@ -143,4 +143,6 @@ export function rainprint(
   }
   return { summary, pass }
 }
-export type Rainprint = ReturnType<typeof rainprint>['summary']
+export type Rainprint = ReturnType<typeof rainprint>['summary'] & {
+  census?: import('./tracks.ts').SpotCensus[]
+}

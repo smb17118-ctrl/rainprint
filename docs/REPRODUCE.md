@@ -1,0 +1,100 @@
+# Reproduce a result
+
+There are two useful starting points. The first checks the versioned experiment and runs the browser app. The second solves the storms again and can take many hours.
+
+## Check the release
+
+Use a Git checkout. The privacy and provenance tests inspect the tracked files. The project was tested with Node.js 24, npm and Playwright Chromium. Keep the package lock.
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm run verify
+npm run e2e
+```
+
+The production build is in `dist/`. Serve it over HTTP. For development use `npm run dev`. GitHub Pages serves static output from the [verification workflow](../.github/workflows/verify.yml).
+
+- `npm run verify` runs unit tests, analytical checks, water balance, particle transport, GPU comparisons, the claims audit and a production build. The numerical tests require a working WebGL2 float-rendering environment. The ordinary application can fall back to CPU work and saved maps.
+- `npm run report` regenerates the [validation tables](VALIDATION.md), [hydrograph graphic](media/validation.svg), [siting comparison](DESIGN_RESULTS.md) and [source accounting](TRACE.md) from the stored data. This skips the expensive hydraulic runs. Compare local changes with `git diff -- docs`.
+- `npm run check:claims` resolves each numeric statement against its source, including the referenced public passages. See [how the checks work](CLAIMS.md).
+- `npm run e2e:live` visits the public deployment. It exercises the desktop tour, phone controls, and a browser with WebGL disabled. The output is under `test-results/live/`. The local `npm run e2e` uses a preview server and writes under `test-results/local/`.
+
+## Follow a number
+
+| Question | Starting point | Calculation |
+| --- | --- | --- |
+| What did FloodNet observe? | [Archived profiles](../public/scenarios/hollis/storms.json) and [event audit](../results/observations.json) | [Input definitions](DATA_SOURCES.md) |
+| Which setting was selected? | [Candidate losses](../results/search.json) and [frozen rules](PROTOCOL.md) | [Selection and metrics](../src/model/validation.ts) |
+| How did an unseen storm score? | [Stored hydrographs](../results/validation-inputs.json) and [per-pair results](../results/validation.json) | [Recompute scores](../scripts/observational.ts) |
+| Where did the water fall? | [Tagged May run](../results/trace-2026-05-20.json) | [Volume and fate accounting](../src/model/rainprint.ts) |
+| What was purchased? | [Plan ledger](../results/optimizer.json) and [randomized controls](../results/placements.json) | [Sizing and pricing](../src/model/practices.ts) |
+| What changed on the fine grid? | [Per-storm metrics and checksums](../results/suite.json) | [Matched runs and packing](../scripts/reference-suite.ts) |
+
+The reference replays combine full numerical summaries with compact maps. Never infer the peak volume or a duration from colors in a compressed frame. UI values come from the numerical summaries, sensor samples or explicitly labeled local calculations.
+
+## Recompute the study
+
+Retain the archived scenario for comparisons against this release. If the purpose is to refresh agency inputs, follow [the data rebuild](DATA_SOURCES.md) in a separate checkout. A new agency snapshot is a new experiment.
+
+The default implementation uses TypeScript Float64. The long runs in this study use an optional vectorized implementation of the same inner loops. On x86-64 with AVX2, `npm run native` builds kernels with a local Clang, or Zig if its Python package is present in the project's `.venv`. The research machine used Zig 0.14.1. Set the environment variable `RAINPRINT_NATIVE` to `1` to use these kernels in the batch tools. The browser needs no native libraries.
+
+```powershell
+npm run native
+$env:RAINPRINT_NATIVE = '1'
+$env:RAINPRINT_JOBS = '3'
+npm run analysis
+```
+
+On a POSIX shell the last three lines can be combined as `RAINPRINT_NATIVE=1 RAINPRINT_JOBS=3 npm run analysis`. To use the portable implementation, omit both environment assignments and the native build. `RAINPRINT_JOBS` limits concurrent jobs within the reference batch, not the number of fragments on the GPU. Run one coordinating process at a time for a given output set.
+
+These are the individual stages of `npm run analysis`, in order.
+
+| Command | Work |
+| --- | --- |
+| `npm run validate` | Search the declared L0 and L1 grid, hold out each storm in turn, select the all-event calibration, simulate finalists and controls, score the forcing variants and write the evidence. `npm run calibrate` can also run the search alone. |
+| `npm run trace` | Replay the measured and design storms with volume tags. Store the sampled paths, all-tag accounting and May weights for design. |
+| `npm run design` | Build eligible sites and a budget path with matched hydraulic simulations. |
+| `npm run placements` | Recompute the equal-quantity random layouts and small exhaustive search. |
+| `npm run reference` | Rerun the fixed portfolios and pack each compact scenario. An interrupted batch can reuse completed cases. |
+| `npm run report` | Regenerate the reports and figures. |
+
+The intermediate fields, frame sequences and particle snapshots in `.cache/` need substantially more space than the distributed assets. Use a fresh checkout or a separate cache when changing code, model settings or data. The reference runner checks an input signature, but that signature does not identify arbitrary code changes. Do not mix previously tagged paths with changed physics. Use [accelerator comparisons](../results/acceleration.json), [inlet checks](../results/acceleration-l1.json), [particle checks](../results/acceleration-tags.json) and [planning checks](../results/acceleration-planning.json) to interpret numerical differences. Floating-point order can affect the last digits and individual stochastic trajectories.
+
+Run `npm run verify` again after regeneration. A change in values may invalidate a numerical claim, a checksum, a test of the archived inputs or a statement about which plan performed better. Inspect each difference before revising the evidence. GitHub Actions checks the release snapshot without running the entire search or refreshing agency data.
+
+### Additional GPU comparisons
+
+After the reference runs, `npm run gpu:full` regenerates the 4 m default-drainage CPU case and times its GPU replay. `npm run gpu:shipped` reads the 4 m moderate-storm CPU schedule from the selected L1 run and compares it with the GPU. These commands record the comparison in `results/`. A full-resolution adaptive comparison can then be run with `node tests/gpu.ts 1 --adaptive` or `node tests/gpu.ts 1 --inlets --adaptive`. The additional `--record` switch writes an adaptive result under a distinct name. Refresh `npm run report` when the measured results change. Record device information and keep driver and background load in mind when comparing elapsed times.
+
+## Browser and export tests
+
+Run the following against a fresh production build.
+
+```sh
+node tests/access.ts
+node tests/evidence.ts
+node tests/figures.ts
+node tests/trace.ts --live
+node tests/spot.ts
+node tests/design.ts --full --solve
+node tests/report.ts
+node tests/tour.ts
+npm run e2e -- --trial
+node tests/load.ts --mbps=25 --n=3
+```
+
+The trace test's `--live` switch requests an independent local Worker calculation. The E2E live script is the one that visits GitHub Pages. The load test reports request and paint timings and checks size budgets. Results vary with network conditions, device load and drivers.
+
+For a cross-engine check install the appropriate Playwright engines locally and use `npm run browsers`. Edge requires an installed browser and the `--installed` switch. WebKit coverage on another operating system cannot certify Safari on an actual iPhone. See [the export checks](EXPORTS.md) for independent CAD and projection checks.
+
+## Rebuild the visual materials
+
+Install [the separate video dependencies](../data-pipeline/requirements-video.txt) in the project virtual environment. The media builder starts a local preview of the actual twin and drives it with Playwright. The normal production build omits the deterministic camera clock. The local narration uses a pinned public voice model on first use. No cloud speech API, credentials or upload are involved.
+
+- `npm run gallery` stages captioned views, a cover and an animated trace in `.cache/media/showcase/`. The maps, paths, plotted data and drawing come from the app. The loop freezes the camera and the water time while the reverse path reveal runs.
+- `npm run video -- --board` captures the scene previews. `npm run video -- --audio-only` renders the local narration.
+- `npm run video -- --stage` captures the complete frame sequence and stages both H.264 masters in `.cache/media/release/cuts/`. Add `--silent-only` to skip speech generation. Review the final encoded version, including captions, timing and audible speech.
+- `npm run video` writes the movie files directly to the local ignored `submission/` folder. It does not publish anything.
+
+The [cue sheet](../results/film.json), [capture driver](../scripts/cinema.ts), [caption layouts](../scripts/slate.ts), [voice provenance](NOTICES.md) and [AI disclosure](AI_DISCLOSURE.md) describe the production process.

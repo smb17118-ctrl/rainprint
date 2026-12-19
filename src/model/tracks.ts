@@ -74,7 +74,16 @@ export function cellPoint(c: number, nx: number, dx: number): XY {
   return { x: ((c % nx) + 0.5) * dx, y: (Math.floor(c / nx) + 0.5) * dx }
 }
 const distSq = (a: XY, b: XY) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2
-export function traceAt(t: Tracks, grid: Grid, minute: number, target: XY) {
+export type SpotCensus = {
+  target: XY
+  radius: number
+  minute: number
+  samples: number
+  byCover: number[]
+  blocks: { block: number; count: number }[]
+  median: number | null
+}
+export function traceAt(t: Tracks, grid: Grid, minute: number, target: XY, census?: SpotCensus[]) {
   const { origin, offset, locations, nx, start, times } = t
   const index = nearest(times, minute)
   const dx = (grid.site.nx * grid.site.dx) / nx
@@ -131,16 +140,26 @@ export function traceAt(t: Tracks, grid: Grid, minute: number, target: XY) {
       return { points, weight: 1 }
     })
     .filter((path) => path.points.length > 1)
+  // A sensor count is valid only on its original support. Never transfer
+  // it to a nearby puddle, a different radius, or another sampled minute.
+  const counted = census?.find(
+    (a) =>
+      a.minute === times[index] &&
+      a.radius === radius &&
+      a.target.x === target.x &&
+      a.target.y === target.y,
+  )
   return {
     target,
     minute: times[index],
     dx,
     radius,
-    byCover,
-    blocks,
-    samples: ids.length,
+    counted: !!counted,
+    byCover: counted?.byCover ?? byCover,
+    blocks: counted?.blocks ?? blocks,
+    samples: counted?.samples ?? ids.length,
     paths,
-    median,
+    median: counted ? counted.median : median,
   }
 }
 export type TraceQuery = ReturnType<typeof traceAt>

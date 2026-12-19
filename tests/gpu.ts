@@ -71,6 +71,7 @@ try {
         'results/' +
           (factor === 4 ? 'gpu' : 'gpu-' + result.dx + 'm') +
           (inlets ? '-l1' : '') +
+          (independent && factor === 1 ? '-adaptive' : '') +
           '.json',
         JSON.stringify(result, null, 2) + '\n',
       )

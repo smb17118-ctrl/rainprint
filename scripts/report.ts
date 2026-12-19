@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url'
 import { json, localSite } from './local-site.ts'
 import { profileFigure } from '../src/view/profiles.ts'
 import { writeDesignReport } from './design-report.ts'
+import { writeTraceReport } from './trace-report.ts'
 import type { Suite } from '../src/model/summary.ts'
 import type { Study } from './observational.ts'
 import type { Pair, pool, summarize } from '../src/model/validation.ts'
@@ -56,7 +57,44 @@ function gateReport() {
   const b = json<typeof budget>('results/budget.json')
   const g = json<typeof gpu>('results/gpu.json')
   const g1 = json<typeof gpu & { drainage: Candidate }>('results/gpu-l1.json')
-  const g4 = existsSync('results/gpu-4m.json') ? json<typeof gpu>('results/gpu-4m.json') : null
+  const extra = ['gpu-4m', 'gpu-4m-adaptive', 'gpu-4m-l1', 'gpu-4m-l1-adaptive']
+    .filter((k) => existsSync('results/' + k + '.json'))
+    .map((k) => ({ k, value: json<typeof gpu & { drainage: Candidate }>('results/' + k + '.json') }))
+  const extraLinks = extra
+    .map(
+      ({ k, value: t }) =>
+        ' · [' +
+        t.dx +
+        ' m ' +
+        t.drainage.level +
+        ' ' +
+        (t.independent ? 'adaptive' : 'scheduled') +
+        '](../results/' +
+        k +
+        '.json)',
+    )
+    .join('')
+  const timings = extra
+    .map(
+      ({ value: t }) =>
+        t.drainage.level +
+        ' (' +
+        (t.independent ? 'adaptive' : 'scheduled') +
+        ') ' +
+        (t.seconds < 60 ? 'met' : 'missed') +
+        ' the one-minute target at ' +
+        d(t.seconds) +
+        ' s.',
+    )
+    .join(' ')
+  const extraInlet = extra.find(({ value }) => value.drainage.level === 'L1')?.value.drainage
+  const fitted = extraInlet
+    ? ' At full resolution the inlet test uses the selected ' +
+      extraInlet.capacity +
+      ' mm/h and ' +
+      pct(extraInlet.clog!, 0) +
+      ' effective obstruction.'
+    : ''
   const trace = existsSync('results/tagging.json')
     ? json<{ pass: boolean; relative: number; r2: number; pondedError: number }>('results/tagging.json')
     : null
@@ -190,13 +228,15 @@ ${table(['Slope', 'HLL + Chen–Noelle', 'HLL + Audusse', 'Local inertia, Fr ≤
 
 ### G1 on the full Hollis extent
 
-The hour uses ${d(g.mm / 25.4)} in/h. L0 uses its default capacity. The L1 test uses ${g1.drainage.capacity} mm/h with ${pct(g1.drainage.clog!, 0)} obstruction. The map error divides the sum of absolute peak differences by the sum of reference peaks over the union of cells exceeding 5 cm. Volume compares the final surface volume. KPIs include all threshold counts, residential and basement counts, peak area, road length, harmful volume, peak surface volume and all four sensor peaks.
+The hour uses ${d(g.mm / 25.4)} in/h. L0 uses its default capacity. The ${g1.dx} m L1 test uses ${g1.drainage.capacity} mm/h with ${pct(g1.drainage.clog!, 0)} obstruction.${fitted} The map error divides the sum of absolute peak differences by the sum of reference peaks over the union of cells exceeding 5 cm. Volume compares the final surface volume. KPIs include all threshold counts, residential and basement counts, peak area, road length, harmful volume, peak surface volume and all four sensor peaks. The extended comparisons also include the hazard areas and damage estimates.
 
-${table(['Drain', 'Cell m', 'Time steps', 'Steps', 'Wet cells', 'GPU seconds', 'Wet map', 'Worst KPI', 'Volume', 'Gate'], [gpuRow(g, 'L0'), gpuRow(g1, 'L1'), ...(g4 ? [gpuRow(g4, 'L0')] : [])])}
+${table(['Drain', 'Cell m', 'Time steps', 'Steps', 'Wet cells', 'GPU seconds', 'Wet map', 'Worst KPI', 'Volume', 'Gate'], [gpuRow(g, 'L0'), gpuRow(g1, 'L1'), ...extra.map(({ value: t }) => gpuRow(t, t.drainage.level))])}
 
-The hardware string reported by WebGL is ${g.renderer}. The timings include readbacks and metric computation. The quick gate runs with adaptive reductions on the search mesh. ${g4 ? 'The supplemental 4 m run replays the CPU step sequence and samples stability. It does not time a fresh reduction at every step. ' + (g4.seconds < 60 ? 'Its measured run time is below one minute.' : 'It exceeds the one-minute performance target.') : ''}
+The measured WebGL renderer was ${g.renderer}. The timed section includes GPU execution, readbacks, minute-level metrics and the final peak map. It excludes downloading the scenario and compiling the program. Adaptive runs reduce the current wave speed before every step. Scheduled runs use the CPU step history for this exact scenario and sample the stability bound every 128 steps. Only the adaptive measurements represent choosing the next time step on the fly.
 
-[Analytical values](../results/analytical.json) · [B1 ledger](../results/budget.json) · [L0 GPU](../results/gpu.json) · [L1 GPU](../results/gpu-l1.json)${g4 ? ' · [Full resolution](../results/gpu-4m.json)' : ''}${trace ? ' · [Tagging](../results/tagging.json)' : ''}`
+${timings} A successful accuracy check is independent of this performance target. See [how to reproduce a run](REPRODUCE.md).
+
+[Analytical values](../results/analytical.json) · [B1 ledger](../results/budget.json) · [L0 GPU](../results/gpu.json) · [L1 GPU](../results/gpu-l1.json)${extraLinks}${trace ? ' · [Tagging](../results/tagging.json)' : ''}`
 }
 function group(title: string, g: Group, names: string[]) {
   const p = g.pooled
@@ -372,6 +412,7 @@ The result is for screening. See [limitations](LIMITATIONS.md) before using any 
 `
 }
 export function writeValidationReport() {
+  writeTraceReport()
   writeFileSync(
     'docs/media/validation.svg',
     profileFigure(json<Study>('results/validation.json'), localSite().storms),

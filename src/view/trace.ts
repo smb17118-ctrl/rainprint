@@ -111,7 +111,7 @@ export function traceResult(
    <div class="overline amber">${icon('trace', 15)} ${esc(label)} · ${timeName(s, q.minute)}</div>
    <h2>Where this water fell</h2>
    ${breakdown(q.byCover)}
-   <p class="note">${count(n)} rain tags within ${textDistance(q.radius, u)} · ${q.dx} m ${live ? 'live grid' : 'replay'}${n < 36 ? ' · Sparse sample' : ''}</p>
+   <p class="note">${q.counted ? 'All ' : ''}${count(n)} ${q.counted || live ? 'tags' : 'sampled tags'} within ${textDistance(q.radius, u)} · ${q.dx} m ${live ? 'live grid' : 'replay'}${n < 36 ? ' · Few tags' : ''}</p>
    ${
      n
        ? `<div class="trace-numbers">${row('Contributing blocks', count(q.blocks.length))}${row('Median origin distance', textDistance(q.median!, u), 'Straight line from each source to the selected point.')}</div>
@@ -184,9 +184,9 @@ export function traceTable(r: Rainprint | undefined, q: TraceQuery, lens: Lens, 
 }
 export function traceHelp(r?: Rainprint) {
   return `<p>We label equal volumes of rain as they fall. Each tag moves with water crossing the model’s cell boundaries and can leave through a drain or the soil.</p>
- <p>Amber paths connect sampled positions through time. Straight links between samples can cross a building or street. Dots move toward the dashed search area at an illustrative speed. The warmest blocks contributed most. The sample expands in sparse water. It can include nearby puddles.</p>
- <p>Percentages for a spot count every sampled tag in the circle. The map draws a subset that favors longer paths. The block analysis uses all tags in deep water next to buildings at the peak, across the entire model.</p>
- <p>These are model estimates. The water that started on a block is not necessarily the amount a project there could prevent.</p>
+ <p>Amber paths connect sampled positions through time. Straight links between samples can cross a building or street. Dots move toward the dashed search area at an illustrative speed. The warmest blocks contributed most. The search radius expands in sparse water. It can include nearby puddles.</p>
+ <p>At each sensor’s selected peak, the archive counts all tags in the circle. Other map selections use a sample. The drawn paths favor longer trips. The All blocks analysis uses every tag in deep water beside buildings at peak exposure across the model.</p>
+ <p>These are model estimates. Test a project with a new simulation. Water may take a different route after construction.</p>
  ${r ? row('Reference tags', count(r.tags)) + row('Volume per tag', uShort(r.unit)) : ''}
  ${foot('Read the method', 'docs/METHODS.md')}`
 }

@@ -1,3 +1,4 @@
+import { census } from './spot-census.ts'
 import { storeWeights } from './weight-fields.ts'
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
@@ -8,7 +9,7 @@ import { events, key, readExperiment, trial, type Experiment } from './batch.ts'
 import { readPlane, readPositions, tagRoot, shipped, type TraceRecord } from './tag-experiment.ts'
 import { prepare, thresholds } from '../src/model/hydrology.ts'
 import { rainCell, rainprint } from '../src/model/rainprint.ts'
-import { readTracks, traceAt } from '../src/model/tracks.ts'
+import { readTracks, traceAt, type SpotCensus } from '../src/model/tracks.ts'
 import { packTracks, selectPaths } from './pack-tracks.ts'
 import { mainIds } from '../src/model/protocol.ts'
 import { featured } from '../src/data.ts'
@@ -100,11 +101,23 @@ export function analyze(
     }
   }
   assert.equal(p, tracks.origin.length)
-  const targetMinute = storm?.observations[0]?.peakSec ? storm.observations[0].peakSec / 60 : peak
+  const counts: SpotCensus[] = []
   const sensors = grid.site.sensors.map((s, i) => {
     const obs = storm?.observations[i]
-    const q = traceAt(tracks, grid, obs ? obs.peakSec / 60 : targetMinute, s)
+    const q = traceAt(tracks, grid, obs ? obs.peakSec / 60 : peak, s)
+    const all = census(mesh, readPositions(root, q.minute), q)
+    counts.push(all)
+    const gap = q.samples
+      ? Math.max(...q.byCover.map((n, k) => Math.abs(n / q.samples - all.byCover[k] / all.samples)))
+      : null
     return {
+      census: {
+        samples: all.samples,
+        blocks: all.blocks.length,
+        byCover: all.byCover,
+        median: all.median,
+        largestShareGap: gap,
+      },
       sensor: i,
       at: q.minute,
       radius: q.radius,
@@ -115,7 +128,7 @@ export function analyze(
       byCover: q.byCover,
     }
   })
-  const data = gzipSync(JSON.stringify(summary), { level: 9 })
+  const data = gzipSync(JSON.stringify({ ...summary, census: counts }), { level: 9 })
   const directory = publish ? folder : root
   if (publish) {
     assert.equal(j.factor, 1, 'Only full-resolution traces can be published')
