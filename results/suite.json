@@ -35,6 +35,11 @@
           661033113.583396,
           868968875.6702514
         ],
+        "firstContact": [
+          114562653.21211924,
+          354671857.40834993,
+          469859750.9935663
+        ],
         "hazard": [
           8271088,
           181408,
@@ -61,9 +66,9 @@
         0.4800511619699376,
         0.941287948274234
       ],
-      "dataHash": "491e893e51ce17aa38fb6bee5cce777d571f3893968458a1139e7e303a98d900",
+      "dataHash": "f31ab50472ea304a8ca45604d52db0fe5544bd6d103285501afb99e53fb1bced",
       "mapHash": "29df2c378e88a61e4d69fa30db2a3a12aa9e6f6e67936640c643e046b3664158",
-      "size": 1253437,
+      "size": 1253484,
       "frames": 62
     },
     {
@@ -89,6 +94,11 @@
           660365930.5366682,
           868325557.0788051
         ],
+        "firstContact": [
+          114502059.39139427,
+          354647619.88005996,
+          469835840.99944234
+        ],
         "hazard": [
           8271952,
           181344,
@@ -96,6 +106,29 @@
           144
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 64,
+              "up": 0,
+              "deepDown": 56,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 15,
+              "up": 0,
+              "deepDown": 14,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 7,
+              "up": 0,
+              "deepDown": 7,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 1,
@@ -149,9 +182,9 @@
         0.4800510155446863,
         0.9412856590080678
       ],
-      "dataHash": "c8bd2aff3b9726b03cedee093e0b00c35b59d2bd173a7fe2b4ab622c6134d2ad",
+      "dataHash": "a5026e66650fae7030daf7d0fe2b0f1703e1cf603ad68407c210b7800692aa41",
       "mapHash": "a67931a3f349eed2bd6e37f1b867148b181b4d770b8ed3b70d50513cbfcbfcdc",
-      "size": 61294,
+      "size": 61512,
       "frames": 61
     },
     {
@@ -177,6 +210,11 @@
           659501091.0695443,
           867567664.0274451
         ],
+        "firstContact": [
+          114234791.51187228,
+          354604385.37013733,
+          469811603.47115237
+        ],
         "hazard": [
           8273408,
           181200,
@@ -184,6 +222,29 @@
           128
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 113,
+              "up": 0,
+              "deepDown": 95,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 84,
+              "up": 0,
+              "deepDown": 72,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 18,
+              "up": 0,
+              "deepDown": 17,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 2,
@@ -237,9 +298,9 @@
         0.480055944433624,
         0.9375771527316916
       ],
-      "dataHash": "aa438b12b9b6f8e367cc9a9df4b6f3b184eba00a44de4b3797273ca3b3839ba9",
+      "dataHash": "b5261970c635bfdd8d1256240f3437d8550cc2546cf828a5fdc04c0a0872ab8d",
       "mapHash": "f930b70ef99aea10b349955236c520453a2da64f8494fd8ec152e42f1c3f2fba",
-      "size": 90412,
+      "size": 90633,
       "frames": 62
     },
     {
@@ -265,6 +326,11 @@
           660019131.6720778,
           867952223.687684
         ],
+        "firstContact": [
+          114319299.16241056,
+          354620576.8183712,
+          469787854.2771314
+        ],
         "hazard": [
           8274608,
           181040,
@@ -272,6 +338,29 @@
           144
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 82,
+              "up": 0,
+              "deepDown": 64,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 74,
+              "up": 0,
+              "deepDown": 59,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 31,
+              "up": 0,
+              "deepDown": 26,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 4,
@@ -325,9 +414,9 @@
         0.4792646412442255,
         0.9412577781842137
       ],
-      "dataHash": "01894ef44ee1f986298b26ec012457ea71bea94efdbfd9234f5da9e20800f3b5",
+      "dataHash": "4b7b5e5cbe77d37759d4b571e968dc1492407beea4d0ff8f2b70397f6a19ace4",
       "mapHash": "34580e81b9ca2a373bc69bfa139397f7dcde0fc8bbf147fe66e51ba163a31139",
-      "size": 86682,
+      "size": 86902,
       "frames": 62
     },
     {
@@ -352,6 +441,11 @@
           222582292.72003707,
           598810965.410534,
           807708894.1243833
+        ],
+        "firstContact": [
+          93319700.24834758,
+          338399362.4847227,
+          455852191.39107203
         ],
         "hazard": [
           8428752,
@@ -379,9 +473,9 @@
         0.23014243228934728,
         0.3736149465464703
       ],
-      "dataHash": "f9200684a1459e28fcb5063ceefc4bd730f2b1a33a4f9328f9f5dce2ea1c66b9",
+      "dataHash": "a591a23617cecf660f51f0cb935f2f0b1faaf90692c01edfc8f53a71039ef6a0",
       "mapHash": "5dcc1ce262af78775c3f9eeb63e437bde54262a841e96508425c21f90d295c8b",
-      "size": 696530,
+      "size": 696578,
       "frames": 21
     },
     {
@@ -407,6 +501,11 @@
           597750883.3401991,
           806676492.0516801
         ],
+        "firstContact": [
+          93173712.74905062,
+          338376762.6272631,
+          455844481.1492631
+        ],
         "hazard": [
           8429744,
           128048,
@@ -414,6 +513,29 @@
           80
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 36,
+              "up": 0,
+              "deepDown": 20,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 14,
+              "up": 0,
+              "deepDown": 11,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 13,
+              "up": 0,
+              "deepDown": 11,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 1,
@@ -467,9 +589,9 @@
         0.23014211248480476,
         0.3736077358092704
       ],
-      "dataHash": "e86cad283930f2cea1387bcfa3d4aad31f901d15a4c74d845856c0cb2e174ebb",
+      "dataHash": "40c90d1c83e6314efe7c780a9ea6f873d778d27c14ec5df701f66099606b28b2",
       "mapHash": "878a37d74ea78b0e8582b5aa56bf8b8eb416dda0d2210cf772dadf005a5fd127",
-      "size": 25162,
+      "size": 25383,
       "frames": 21
     },
     {
@@ -495,6 +617,11 @@
           596904453.6930155,
           805889761.6251636
         ],
+        "firstContact": [
+          92972279.23691086,
+          338294224.01741076,
+          455783887.3285382
+        ],
         "hazard": [
           8431440,
           127264,
@@ -502,6 +629,29 @@
           80
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 63,
+              "up": 0,
+              "deepDown": 29,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 27,
+              "up": 0,
+              "deepDown": 17,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 18,
+              "up": 0,
+              "deepDown": 14,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 3,
@@ -555,9 +705,9 @@
         0.23014152092021045,
         0.3695759254828105
       ],
-      "dataHash": "75627b181ab455e5cb4c9e42d0b1b9d5c1f691852e0618c16b88bb598b52ff1a",
+      "dataHash": "13f35fe33a3bb103b221dbfed49b584a957534ec4115c8475e75d0d7382d2967",
       "mapHash": "177590db6c2290445d9a97859d9a977daa0b99af38a95264281f6f019bf04b34",
-      "size": 41047,
+      "size": 41268,
       "frames": 21
     },
     {
@@ -583,6 +733,11 @@
           598298814.1762708,
           807303847.2206885
         ],
+        "firstContact": [
+          93290549.70756638,
+          338216270.8858835,
+          455805354.00532246
+        ],
         "hazard": [
           8431424,
           127360,
@@ -590,6 +745,29 @@
           80
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 32,
+              "up": 0,
+              "deepDown": 8,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 11,
+              "up": 0,
+              "deepDown": 3,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 3,
+              "up": 0,
+              "deepDown": 1,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 5,
@@ -643,9 +821,9 @@
         0.23001768353788832,
         0.37352054938627066
       ],
-      "dataHash": "ec1890a27220bfb1be1849066f4f606b154da46fe9eabbc952889292fbb5ecf3",
+      "dataHash": "546b02512b8d6c9024bdc1feae67bd083996aa45e45bb23238a57c75b2584565",
       "mapHash": "694960985b633cf3e6089d2b0e11ba2bfb221b4a9ea058afd8ea68f1eb2afa56",
-      "size": 24911,
+      "size": 25128,
       "frames": 21
     },
     {
@@ -670,6 +848,11 @@
           273567519.3387257,
           652721881.5122637,
           856028813.6838778
+        ],
+        "firstContact": [
+          114254814.15850726,
+          349695557.84108776,
+          461610824.5867029
         ],
         "hazard": [
           8322784,
@@ -697,9 +880,9 @@
         0.4269213467122779,
         0.7662406836499798
       ],
-      "dataHash": "9002c0e96c6d4f0541d5cf704246697707a84d5e88a270d3d6e124b0328cfd29",
+      "dataHash": "914b5ba3a2b78183e8e1e223f198aeee3f495f84ed3d76ec67789f2ff3ddf58e",
       "mapHash": "68a59f92c38dcbb13fd187f5e042c7ce62a1b111e0ebb564c470823855331d54",
-      "size": 778708,
+      "size": 778755,
       "frames": 21
     },
     {
@@ -725,6 +908,11 @@
           651827156.8434204,
           855203259.3441982
         ],
+        "firstContact": [
+          114004015.72606443,
+          349650836.23851174,
+          461610824.5867029
+        ],
         "hazard": [
           8323760,
           167744,
@@ -732,6 +920,29 @@
           96
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 49,
+              "up": 0,
+              "deepDown": 43,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 30,
+              "up": 0,
+              "deepDown": 26,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 12,
+              "up": 0,
+              "deepDown": 12,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 2,
@@ -785,9 +996,9 @@
         0.42692122473447314,
         0.7662370671729142
       ],
-      "dataHash": "3448f2ca26ce331ced61da7998a853aca7b0d070110f886935d92f5afeb8e025",
+      "dataHash": "e20c3291e1d87525e4bfb8527cd06cd6f73429066361abc734ce38944b70ad2c",
       "mapHash": "94e7289a8ba0a4e67f839e3d8fe1f2c0abf0f328c97810cefddaa3f3d068ba99",
-      "size": 29245,
+      "size": 29465,
       "frames": 21
     },
     {
@@ -813,6 +1024,11 @@
           651003765.175078,
           854413731.7955797
         ],
+        "firstContact": [
+          113662397.59084207,
+          349590242.4177868,
+          461495860.09440845
+        ],
         "hazard": [
           8325440,
           167472,
@@ -820,6 +1036,29 @@
           96
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 95,
+              "up": 0,
+              "deepDown": 65,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 64,
+              "up": 0,
+              "deepDown": 41,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 32,
+              "up": 0,
+              "deepDown": 29,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 4,
@@ -873,9 +1112,9 @@
         0.4269210370267045,
         0.7614154582480306
       ],
-      "dataHash": "2ad92f4dacbeac4d1ff8d5edd1a3dc74a90faaeafb905dfac62e3a376ffb2bd4",
+      "dataHash": "dd1c8edf85776ddcb108c74982bfb4c0bbcfe4b5f65fef939c0ffaab4cda1a05",
       "mapHash": "528361a3d923c10d2767f02529ef29046f9addb6bb494ed7300ae18c2f8c7e8b",
-      "size": 47173,
+      "size": 47393,
       "frames": 21
     },
     {
@@ -901,6 +1140,11 @@
           651923616.8718309,
           855295583.3856854
         ],
+        "firstContact": [
+          113992459.29147646,
+          349568698.81457734,
+          461531888.85267735
+        ],
         "hazard": [
           8326704,
           167456,
@@ -908,6 +1152,29 @@
           96
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 72,
+              "up": 0,
+              "deepDown": 38,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 55,
+              "up": 0,
+              "deepDown": 31,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 39,
+              "up": 0,
+              "deepDown": 20,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 5,
@@ -961,9 +1228,9 @@
         0.4263816101605009,
         0.7662079784604703
       ],
-      "dataHash": "e8aa85d10179dd44f3ce5d818914ccc01f0f6e815f1ab1afe8b85f316e8aea62",
+      "dataHash": "a703eac74411c5ef8830e6f55f053edab236857c1058c69ceb938cb95b1c0042",
       "mapHash": "1a2d24dc3d9ebd7deacf32188816ba8a9dc36b60a608675447afd7b8f7e8c79d",
-      "size": 38455,
+      "size": 38675,
       "frames": 21
     },
     {
@@ -988,6 +1255,11 @@
           494554420.3365245,
           840989136.9188199,
           1035075313.3977826
+        ],
+        "firstContact": [
+          192526831.84729645,
+          371823801.7769588,
+          477905762.3316909
         ],
         "hazard": [
           7868864,
@@ -1015,9 +1287,9 @@
         1.3687658345906792,
         1.6612235859972877
       ],
-      "dataHash": "8f762989abaa99148b2f850466f87d458fc9d6827e9fcd96b6bc5e3375387c33",
+      "dataHash": "6183f11226a08272c348ac020e7681d217d04dabfa03613403dfbd8c6814cf02",
       "mapHash": "53f4929a7f27ed47de51338416eef836f2e1cb99a75ac79b5505535f2b0a7eb5",
-      "size": 1027758,
+      "size": 1027805,
       "frames": 21
     },
     {
@@ -1043,6 +1315,11 @@
           840625742.7137135,
           1034772939.1318488
         ],
+        "firstContact": [
+          192384682.01921734,
+          371776636.85704315,
+          477905762.3316909
+        ],
         "hazard": [
           7869616,
           282864,
@@ -1050,6 +1327,29 @@
           3312
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 104,
+              "up": 0,
+              "deepDown": 96,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 5,
+              "up": 0,
+              "deepDown": 5,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 5,
+              "up": 0,
+              "deepDown": 5,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 2,
@@ -1103,9 +1403,9 @@
         1.3687530391174227,
         1.661222306681886
       ],
-      "dataHash": "55b52e3a1f5706d05e77cc8fdce86087f1ebb7bfe5c33a82b00a4d629555936d",
+      "dataHash": "07926f707c691aada1b26a942f78bbdd897d509e417e4a5cbfd4ea78fdfe3e13",
       "mapHash": "46553cda5f54bfe906a3a053abd04a9f5ac4ea26e0c3f717d55efcf58f8bcf5d",
-      "size": 40813,
+      "size": 41030,
       "frames": 21
     },
     {
@@ -1131,6 +1431,11 @@
           840272149.3316594,
           1034494347.8510226
         ],
+        "firstContact": [
+          192384682.01921734,
+          371731764.67629004,
+          477905762.3316909
+        ],
         "hazard": [
           7870768,
           282656,
@@ -1138,6 +1443,29 @@
           3296
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 173,
+              "up": 0,
+              "deepDown": 160,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 102,
+              "up": 0,
+              "deepDown": 93,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 5,
+              "up": 0,
+              "deepDown": 5,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 4,
@@ -1191,9 +1519,9 @@
         1.3682154050402962,
         1.6573935267377744
       ],
-      "dataHash": "16c0d58057264fc6306fe3228247b49a954b94c85459a3e31af6ec1a6d858815",
+      "dataHash": "664f74b444e2410c85341891a17baef1ba98114e6b4c45b595a5c22bf3ed8b94",
       "mapHash": "a4b252c8a96fd9fc9c6096fef272f859d264cbfb363246bb4ec125368c95d5c9",
-      "size": 63326,
+      "size": 63547,
       "frames": 21
     },
     {
@@ -1219,6 +1547,11 @@
           839168705.6136054,
           1033422702.5702103
         ],
+        "firstContact": [
+          192345500.25617796,
+          371717353.1729825,
+          477905762.3316909
+        ],
         "hazard": [
           7871872,
           282496,
@@ -1226,6 +1559,29 @@
           3312
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 178,
+              "up": 0,
+              "deepDown": 156,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 146,
+              "up": 0,
+              "deepDown": 135,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 14,
+              "up": 0,
+              "deepDown": 14,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 4,
@@ -1279,9 +1635,9 @@
         1.3337145540121818,
         1.661200428713638
       ],
-      "dataHash": "f2b5bb958f2c8c02c93084a5457e2ebb1660e6760880cd2f6aeca44337f1b857",
+      "dataHash": "1f4312bbf24220f02cb119e00dcb989138d20f48ab1a439fe723f0315c0d0ff1",
       "mapHash": "440fbb5620c2715212df492d33faeb0773cdfe2b2ea524e85f5b433f1235b84e",
-      "size": 63591,
+      "size": 63815,
       "frames": 21
     },
     {
@@ -1306,6 +1662,11 @@
           424107491.7132501,
           784658527.6485732,
           981119276.0517552
+        ],
+        "firstContact": [
+          167865627.15132692,
+          365988057.6960482,
+          472845932.1803344
         ],
         "hazard": [
           8009968,
@@ -1333,9 +1694,9 @@
         0.9860079667888351,
         1.4272573308124978
       ],
-      "dataHash": "609c787d7ef8701c337d2c3696365f7be94669f1c1fa8d205286d4e44fa7107c",
+      "dataHash": "ce81ed5219448b95279dfa9047ed08cd87729b05dbe38d9eabe8cca5a27cc0e1",
       "mapHash": "ec9cf2cdbd6fdcdcdcd728bd3834ee09e6615fc202bb4b02a3d4b43417529d3f",
-      "size": 961166,
+      "size": 961213,
       "frames": 21
     },
     {
@@ -1361,6 +1722,11 @@
           784197827.4539865,
           980732671.7940456
         ],
+        "firstContact": [
+          167774900.1873225,
+          365934997.1611432,
+          472845932.1803344
+        ],
         "hazard": [
           8010608,
           251136,
@@ -1368,6 +1734,29 @@
           2352
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 67,
+              "up": 0,
+              "deepDown": 63,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 44,
+              "up": 0,
+              "deepDown": 41,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 4,
+              "up": 0,
+              "deepDown": 4,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 1,
@@ -1421,9 +1810,9 @@
         0.9860010275226148,
         1.4272556358398407
       ],
-      "dataHash": "ccc23bd52ae59c08a0630c96a2e5e3c7f6891db7e7074682f816601d0df94638",
+      "dataHash": "eb31a8c62c3848e7c338caf1efb3dcf4419deb97b77fea779a0bc37d1d518641",
       "mapHash": "e8c478e3ad59bd8816267edf1554d3f27b08b02d3c612d7a5d71ba8e8353c4b2",
-      "size": 38088,
+      "size": 38306,
       "frames": 21
     },
     {
@@ -1449,6 +1838,11 @@
           783752395.5355928,
           980253604.38352
         ],
+        "firstContact": [
+          167661573.36585853,
+          365934997.1611432,
+          472807938.21706903
+        ],
         "hazard": [
           8011952,
           251280,
@@ -1456,6 +1850,29 @@
           2368
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 168,
+              "up": 0,
+              "deepDown": 151,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 47,
+              "up": 0,
+              "deepDown": 43,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 45,
+              "up": 0,
+              "deepDown": 42,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 1,
@@ -1509,9 +1926,9 @@
         0.9856966536146912,
         1.4230282813280875
       ],
-      "dataHash": "6d2c940bea0c0c707017cb67c0199bdd6f9e00f984a2ed620b5275acbfb79325",
+      "dataHash": "2e16edf32650d6edf8634d4435dfa275cddb9445c19a0eaac0c7ed28cfea99fc",
       "mapHash": "6eafef77333c6c8eb22b912c203b5a2f77d5daf9f3cc6e46118ab20e1d191987",
-      "size": 59067,
+      "size": 59289,
       "frames": 21
     },
     {
@@ -1537,6 +1954,11 @@
           783129697.2526351,
           979629952.1655523
         ],
+        "firstContact": [
+          167614371.39392886,
+          365931394.28531617,
+          472807938.21706903
+        ],
         "hazard": [
           8013376,
           250992,
@@ -1544,6 +1966,29 @@
           2352
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 151,
+              "up": 0,
+              "deepDown": 130,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 115,
+              "up": 0,
+              "deepDown": 101,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 39,
+              "up": 0,
+              "deepDown": 36,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 3,
@@ -1597,9 +2042,9 @@
         0.9640201093021279,
         1.427232417455183
       ],
-      "dataHash": "fb7795745fcf81514ca6aabd80f353dd33906a152c07a39e2e01bac95c5ef0b5",
+      "dataHash": "5671f14dd128247adaba46b093a0d3ff8e74e91724e8663e7ec976219939c0cd",
       "mapHash": "3f8b0baf23368cc3b96e4e22b4f1eace85e52f27423ebbd2be3fd24bbe01f307",
-      "size": 56885,
+      "size": 57109,
       "frames": 21
     },
     {
@@ -1624,6 +2069,11 @@
           217690220.565835,
           591514504.1196865,
           808547448.031469
+        ],
+        "firstContact": [
+          90459450.7917634,
+          335486359.4401756,
+          460439349.41408706
         ],
         "hazard": [
           8437024,
@@ -1651,9 +2101,9 @@
         0.17931294439427625,
         0.413148047371821
       ],
-      "dataHash": "88de96ebb62844e3c26211c2ff189902d435953c629d9ae437c140cc4658885c",
+      "dataHash": "3f94c79bedfee5ee7cfba04bbe54a5a23c6dfec82cd2323d00c6e1eebc7d8c8c",
       "mapHash": "b01e3b328dbdd33a0384341ac686d82ad41a2ae8e224e0293ff2e5580a1935ce",
-      "size": 743464,
+      "size": 743512,
       "frames": 26
     },
     {
@@ -1678,6 +2128,11 @@
           299204856.60630345,
           674568807.9192127,
           877939735.9461695
+        ],
+        "firstContact": [
+          123838610.20261575,
+          351905793.07569444,
+          464198203.6358445
         ],
         "hazard": [
           8313648,
@@ -1705,9 +2160,125 @@
         0.37058643708904004,
         0.7801476246177945
       ],
-      "dataHash": "4a5d7832f2526487e472c9f7c1154c3c81a634ba6b2a8f8a78a93a18b1ff7b7f",
+      "dataHash": "7476e7d9a8fd748083a6966021887fd180a93b2a38bf8cf801faddec2cfa3e6f",
       "mapHash": "e96ec060cebd76ef712203d0bfd3fd7b87ea5a01b45bae91ab6a51bed3105b50",
-      "size": 854370,
+      "size": 854417,
+      "frames": 26
+    },
+    {
+      "storm": "2026-08-20",
+      "plan": "starter",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          9128,
+          2435,
+          513
+        ],
+        "residential": 2213,
+        "basements": 1714,
+        "area": 810016,
+        "street": 6532.429999999847,
+        "harmful": 25979.293170422192,
+        "volume": 275425.4656734597
+      },
+      "impact": {
+        "damage": [
+          298365842.3816402,
+          673773437.8558173,
+          877217830.5273563
+        ],
+        "firstContact": [
+          123780964.18938552,
+          351843561.58413905,
+          464198203.6358445
+        ],
+        "hazard": [
+          8314768,
+          178384,
+          123904,
+          64
+        ],
+        "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 56,
+              "up": 0,
+              "deepDown": 50,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 25,
+              "up": 0,
+              "deepDown": 21,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 7,
+              "up": 0,
+              "deepDown": 7,
+              "deepUp": 0
+            }
+          ],
+          "affected": [
+            {
+              "dropped": 1,
+              "added": 0,
+              "persistent": 9128,
+              "medianChange": 0.03204514255929111
+            },
+            {
+              "dropped": 2,
+              "added": 0,
+              "persistent": 2435,
+              "medianChange": 0.11278074682049204
+            },
+            {
+              "dropped": 3,
+              "added": 0,
+              "persistent": 513,
+              "medianChange": 0.03205642971479716
+            }
+          ],
+          "residential": {
+            "dropped": 2,
+            "added": 0,
+            "persistent": 2213,
+            "medianChange": 0.11278074682049204
+          },
+          "basements": {
+            "dropped": 2,
+            "added": 0,
+            "persistent": 1714,
+            "medianChange": 0.11278074682049204
+          }
+        }
+      },
+      "peakMinute": 239,
+      "steps": 61112,
+      "floodMinute": 120,
+      "budget": {
+        "rain": 693231.6155584437,
+        "soil": 78336.854332872,
+        "storedBelow": 36002.46377765799,
+        "outflow": 56708.83871142683,
+        "sewer": 357837.4747442586,
+        "surface": 164345.98399202258,
+        "relative": 2.967346973961714e-13,
+        "clip": 0
+      },
+      "deepest": [
+        0.6648475887492332,
+        0.3057358456833591,
+        0.3705858647328133,
+        0.7801443869968543
+      ],
+      "dataHash": "24daa501e5665c7dab768eabc59375d396da5de9dee72277cdb060a52b979bda",
+      "mapHash": "23b3aa8329bb43e2243a1a66359fddfc67f75229e26863b6d08ce7cebbf39a50",
+      "size": 40773,
       "frames": 26
     },
     {
@@ -1733,6 +2304,11 @@
           673102539.3788183,
           876639333.1994632
         ],
+        "firstContact": [
+          123448517.0108134,
+          351767901.1917743,
+          464165777.75340253
+        ],
         "hazard": [
           8316416,
           178144,
@@ -1740,6 +2316,29 @@
           64
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 98,
+              "up": 0,
+              "deepDown": 72,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 71,
+              "up": 0,
+              "deepDown": 49,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 35,
+              "up": 0,
+              "deepDown": 30,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 3,
@@ -1793,9 +2392,9 @@
         0.3705879920720644,
         0.7758930586582864
       ],
-      "dataHash": "70eb6ca87a811299fe41fdc0e2bbbf1cd1637cd590cdf3e345d287deac95ca0b",
+      "dataHash": "51cf9037e04496c32be195dff1b956527b1b1f24e3c666fe4c19a125defe8786",
       "mapHash": "199baf6afeb34b28d359bfe7d5dafad5fc8deaa15e63042f2d5de6763005b2d0",
-      "size": 51710,
+      "size": 51930,
       "frames": 26
     },
     {
@@ -1821,6 +2420,11 @@
           673601025.5404099,
           877040682.9704133
         ],
+        "firstContact": [
+          123598200.12471236,
+          351662792.9923339,
+          464039349.5652952
+        ],
         "hazard": [
           8318032,
           177808,
@@ -1828,6 +2432,29 @@
           64
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 74,
+              "up": 0,
+              "deepDown": 42,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 59,
+              "up": 0,
+              "deepDown": 36,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 56,
+              "up": 0,
+              "deepDown": 35,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 7,
@@ -1881,9 +2508,9 @@
         0.36998406517683424,
         0.780115349770566
       ],
-      "dataHash": "a96fb408fac415af45cc7325ffb9a483dd9d4266a619c339bd8a73c0648343f2",
+      "dataHash": "f373f68f42ed4a91b4cb512ed2354ec143db505a10888d862749badc206ec9a5",
       "mapHash": "8751804ea83b2f54b8e388f22dee18f3cb55a56e43a799faf633221c1cba43a0",
-      "size": 46642,
+      "size": 46862,
       "frames": 26
     },
     {
@@ -1908,6 +2535,11 @@
           251405109.7094079,
           621663073.4917498,
           827892534.3668911
+        ],
+        "firstContact": [
+          103719756.39251873,
+          339140899.13234127,
+          455598347.3285813
         ],
         "hazard": [
           8474032,
@@ -1935,9 +2567,357 @@
         0.04718273144669061,
         0.10367639003670984
       ],
-      "dataHash": "be4f5f25bcac18343a02064d71072e86aa7a498211be054499df9a6846b597ae",
+      "dataHash": "f47e145a1c0a4248d70496782514df836c1414af914874bc4d6c76b5d530f7fc",
       "mapHash": "c21ebdb3e2d3dc35954cd47f4daf402d6bcedc16d4a14e8b4a1c110499aed7f5",
-      "size": 720677,
+      "size": 720724,
+      "frames": 26
+    },
+    {
+      "storm": "2026-11-12",
+      "plan": "starter",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          8735,
+          1856,
+          373
+        ],
+        "residential": 1682,
+        "basements": 1262,
+        "area": 460560,
+        "street": 1527.670000000005,
+        "harmful": 19257.784352038678,
+        "volume": 166705.21104301812
+      },
+      "impact": {
+        "damage": [
+          250037162.36743587,
+          620450731.4472876,
+          826750330.7725985
+        ],
+        "firstContact": [
+          103516412.45759124,
+          339098142.3368556,
+          455598347.3285813
+        ],
+        "hazard": [
+          8474880,
+          106896,
+          35296,
+          48
+        ],
+        "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 33,
+              "up": 0,
+              "deepDown": 22,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 14,
+              "up": 0,
+              "deepDown": 12,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 13,
+              "up": 0,
+              "deepDown": 12,
+              "deepUp": 0
+            }
+          ],
+          "affected": [
+            {
+              "dropped": 4,
+              "added": 0,
+              "persistent": 8735,
+              "medianChange": 0.0025029597596057662
+            },
+            {
+              "dropped": 7,
+              "added": 0,
+              "persistent": 1856,
+              "medianChange": 0.13185152803761208
+            },
+            {
+              "dropped": 3,
+              "added": 0,
+              "persistent": 373,
+              "medianChange": 0.3788114962019591
+            }
+          ],
+          "residential": {
+            "dropped": 5,
+            "added": 0,
+            "persistent": 1682,
+            "medianChange": 0.13185152803761208
+          },
+          "basements": {
+            "dropped": 3,
+            "added": 0,
+            "persistent": 1262,
+            "medianChange": 0.2188747047711989
+          }
+        }
+      },
+      "peakMinute": 529,
+      "steps": 209554,
+      "floodMinute": 225,
+      "budget": {
+        "rain": 675569.663503275,
+        "soil": 195390.28701700608,
+        "storedBelow": 13536.739859037712,
+        "outflow": 32120.85680527247,
+        "sewer": 319500.90354017296,
+        "surface": 115020.87628167265,
+        "relative": 1.6749670526795656e-13,
+        "clip": 0
+      },
+      "deepest": [
+        0,
+        0.13780274360814537,
+        0.04718206194486796,
+        0.10367426142370686
+      ],
+      "dataHash": "7f48dcaa0c2799d9576fe28da3a1a038f1f024699755241069cd02ba2804d66b",
+      "mapHash": "4aafc1133dabdb78fe0c5c59e1e2e899acb04077b05f6243edec29b0361d1b52",
+      "size": 72897,
+      "frames": 26
+    },
+    {
+      "storm": "2026-11-12",
+      "plan": "showcase",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          8735,
+          1854,
+          372
+        ],
+        "residential": 1680,
+        "basements": 1261,
+        "area": 459520,
+        "street": 1503.8900000000049,
+        "harmful": 19183.217564562554,
+        "volume": 166318.3046535257
+      },
+      "impact": {
+        "damage": [
+          249100782.2553438,
+          619818221.1630564,
+          826092899.6100531
+        ],
+        "firstContact": [
+          103314978.94545148,
+          339098142.3368556,
+          455526617.3462096
+        ],
+        "hazard": [
+          8475808,
+          106336,
+          34928,
+          48
+        ],
+        "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 46,
+              "up": 0,
+              "deepDown": 27,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 19,
+              "up": 0,
+              "deepDown": 15,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 16,
+              "up": 0,
+              "deepDown": 15,
+              "deepUp": 0
+            }
+          ],
+          "affected": [
+            {
+              "dropped": 4,
+              "added": 0,
+              "persistent": 8735,
+              "medianChange": 0.008201041797723907
+            },
+            {
+              "dropped": 9,
+              "added": 0,
+              "persistent": 1854,
+              "medianChange": 0.1426216564811009
+            },
+            {
+              "dropped": 4,
+              "added": 0,
+              "persistent": 372,
+              "medianChange": 0.35600563319441936
+            }
+          ],
+          "residential": {
+            "dropped": 7,
+            "added": 0,
+            "persistent": 1680,
+            "medianChange": 0.1426216564811009
+          },
+          "basements": {
+            "dropped": 4,
+            "added": 0,
+            "persistent": 1261,
+            "medianChange": 0.20752932605392896
+          }
+        }
+      },
+      "peakMinute": 529,
+      "steps": 209507,
+      "floodMinute": 225,
+      "budget": {
+        "rain": 675569.6635032622,
+        "soil": 195924.3868074019,
+        "storedBelow": 14740.491829237202,
+        "outflow": 32121.061220225645,
+        "sewer": 317942.5376407131,
+        "surface": 114841.18600569562,
+        "relative": 1.6715206184148243e-14,
+        "clip": 0
+      },
+      "deepest": [
+        0,
+        0.13780911221112202,
+        0.047188637875559436,
+        0.10191968223182721
+      ],
+      "dataHash": "2b101c3f32553b34d9a1837016b620f87d186f511c6f1cb3d2f63dcb80cfc738",
+      "mapHash": "797044366e3f57b6a62f0421d782b54abb895cb8836c2f9b594b72953ef9e6ea",
+      "size": 79517,
+      "frames": 26
+    },
+    {
+      "storm": "2026-11-12",
+      "plan": "grey",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          8737,
+          1863,
+          376
+        ],
+        "residential": 1687,
+        "basements": 1265,
+        "area": 461456,
+        "street": 1533.650000000005,
+        "harmful": 19499.937289302667,
+        "volume": 167051.83093349612
+      },
+      "impact": {
+        "damage": [
+          251392431.76558468,
+          621627129.3934073,
+          827881287.0932617
+        ],
+        "firstContact": [
+          103719756.39251873,
+          339114263.7515469,
+          455598347.3285813
+        ],
+        "hazard": [
+          8474080,
+          107344,
+          35648,
+          48
+        ],
+        "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 0,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 0,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 0,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            }
+          ],
+          "affected": [
+            {
+              "dropped": 2,
+              "added": 0,
+              "persistent": 8737,
+              "medianChange": 0.0006851530260033878
+            },
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 1863,
+              "medianChange": null
+            },
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 376,
+              "medianChange": null
+            }
+          ],
+          "residential": {
+            "dropped": 0,
+            "added": 0,
+            "persistent": 1687,
+            "medianChange": null
+          },
+          "basements": {
+            "dropped": 0,
+            "added": 0,
+            "persistent": 1265,
+            "medianChange": null
+          }
+        }
+      },
+      "peakMinute": 529,
+      "steps": 209554,
+      "floodMinute": 225,
+      "budget": {
+        "rain": 675569.6635032692,
+        "soil": 195029.08232268397,
+        "storedBelow": 12852.759221584774,
+        "outflow": 32120.856941197253,
+        "sewer": 320201.49817097245,
+        "surface": 115365.46684671899,
+        "relative": 1.654288447090943e-13,
+        "clip": 0
+      },
+      "deepest": [
+        0,
+        0.13784730839945358,
+        0.04718206187833618,
+        0.103674260902091
+      ],
+      "dataHash": "12f0dad8c8b2bcd6352856dc1995bdde0df493114e75b5a9b0f6c6dfbb6bf64c",
+      "mapHash": "aea24172138d357ca20b4b22a5c044fb5882fdbeb13ac1702a8fa1324a52787e",
+      "size": 66152,
       "frames": 26
     },
     {
@@ -1962,6 +2942,11 @@
           133955726.39895163,
           432711874.64115196,
           706740294.0040241
+        ],
+        "firstContact": [
+          60751145.47600921,
+          261363326.2467489,
+          447832898.7464039
         ],
         "hazard": [
           8552640,
@@ -1989,9 +2974,9 @@
         0,
         0.04357626263956946
       ],
-      "dataHash": "56fea1befa917791bc938bc3b81e40eafe8aabb1c9aae00f27fcafe03718f1e2",
+      "dataHash": "ec57962c02471544fd0b29ca3af288ec0f10284698b3f3c743d20e4c6cb6c243",
       "mapHash": "70d0c4cac642225d5a89c0537d45279b607173cc718fd0312d701dadbd71e2a9",
-      "size": 509532,
+      "size": 509580,
       "frames": 25
     },
     {
@@ -2016,6 +3001,11 @@
           1193539.682094369,
           26944829.288371984,
           86708159.87663276
+        ],
+        "firstContact": [
+          583065.6695188098,
+          14535982.28623132,
+          56896452.84524795
         ],
         "hazard": [
           3797824,
@@ -2043,9 +3033,125 @@
         0,
         0
       ],
-      "dataHash": "5b3194cb23407b88e8cc7a234b24bb70e7ad9f02683c4cc850bad86b037c2fe8",
+      "dataHash": "d6a8eda0f40f3e0c3d5d0443a4162cdb8430108910e59d5eef49b9da7d82ca0b",
       "mapHash": "f7482d473a0c9c67fedb2c4e9e336e047ec87b7515d5b9882d856277318465be",
-      "size": 98250,
+      "size": 98299,
+      "frames": 25
+    },
+    {
+      "storm": "2026-09-27",
+      "plan": "starter",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          77,
+          3,
+          0
+        ],
+        "residential": 2,
+        "basements": 1,
+        "area": 10464,
+        "street": 10.96,
+        "harmful": 19.83802036344706,
+        "volume": 15604.25200771991
+      },
+      "impact": {
+        "damage": [
+          1193539.682094369,
+          26270376.334665515,
+          85351182.06101604
+        ],
+        "firstContact": [
+          583065.6695188098,
+          13984280.49137022,
+          55880924.71464989
+        ],
+        "hazard": [
+          3796944,
+          384,
+          0,
+          0
+        ],
+        "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 10,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 6,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 3,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            }
+          ],
+          "affected": [
+            {
+              "dropped": 3,
+              "added": 0,
+              "persistent": 77,
+              "medianChange": 0.09375088603933256
+            },
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 3,
+              "medianChange": null
+            },
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 0,
+              "medianChange": null
+            }
+          ],
+          "residential": {
+            "dropped": 0,
+            "added": 0,
+            "persistent": 2,
+            "medianChange": null
+          },
+          "basements": {
+            "dropped": 0,
+            "added": 0,
+            "persistent": 1,
+            "medianChange": null
+          }
+        }
+      },
+      "peakMinute": 240,
+      "steps": 20679,
+      "floodMinute": 240,
+      "budget": {
+        "rain": 73959.42405519534,
+        "soil": 41392.96875606808,
+        "storedBelow": 13650.94935373191,
+        "outflow": 365.68107502255725,
+        "sewer": 2945.572862581636,
+        "surface": 15604.25200771991,
+        "relative": 9.633143830989496e-13,
+        "clip": 0
+      },
+      "deepest": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dataHash": "78eaad1ac931b4dca9feee606ec78098ac0b47346abc8fbefc7010cb426a58fc",
+      "mapHash": "ae5e7bfabcf400f6e1ef8abd578e9516f06b5fb5c9138bc16f5db607eb0fb57e",
+      "size": 21231,
       "frames": 25
     },
     {
@@ -2071,6 +3177,11 @@
           25814333.227275886,
           85080950.44323936
         ],
+        "firstContact": [
+          583065.6695188098,
+          13566346.895450994,
+          55788455.473119445
+        ],
         "hazard": [
           3795584,
           384,
@@ -2078,6 +3189,29 @@
           0
         ],
         "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 15,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 8,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 5,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            }
+          ],
           "affected": [
             {
               "dropped": 4,
@@ -2131,9 +3265,125 @@
         0,
         0
       ],
-      "dataHash": "78dbc4118f8b277cba63f3108c63b226231c286cd1286de3c9854cc6b39ea398",
+      "dataHash": "2078469c4b5cda12b3f68a78427ffc61f8236e7dfff3cee5f228a72dbe70f153",
       "mapHash": "886fcdec7a5537579e6e64b4c3dc544d8cee751cae06e916397bcc4b86fd0325",
-      "size": 22476,
+      "size": 22693,
+      "frames": 25
+    },
+    {
+      "storm": "2026-09-27",
+      "plan": "grey",
+      "dx": 4,
+      "kpi": {
+        "affected": [
+          80,
+          3,
+          0
+        ],
+        "residential": 2,
+        "basements": 1,
+        "area": 10608,
+        "street": 10.96,
+        "harmful": 19.83802036344706,
+        "volume": 15681.381723010369
+      },
+      "impact": {
+        "damage": [
+          1193539.682094369,
+          26944829.288371984,
+          86708159.87663276
+        ],
+        "firstContact": [
+          583065.6695188098,
+          14535982.28623132,
+          56896452.84524795
+        ],
+        "hazard": [
+          3797824,
+          400,
+          0,
+          0
+        ],
+        "paired": {
+          "changes": [
+            {
+              "inch": 0.5,
+              "down": 0,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            },
+            {
+              "inch": 1,
+              "down": 0,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            },
+            {
+              "inch": 2,
+              "down": 0,
+              "up": 0,
+              "deepDown": 0,
+              "deepUp": 0
+            }
+          ],
+          "affected": [
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 80,
+              "medianChange": null
+            },
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 3,
+              "medianChange": null
+            },
+            {
+              "dropped": 0,
+              "added": 0,
+              "persistent": 0,
+              "medianChange": null
+            }
+          ],
+          "residential": {
+            "dropped": 0,
+            "added": 0,
+            "persistent": 2,
+            "medianChange": null
+          },
+          "basements": {
+            "dropped": 0,
+            "added": 0,
+            "persistent": 1,
+            "medianChange": null
+          }
+        }
+      },
+      "peakMinute": 240,
+      "steps": 20679,
+      "floodMinute": 240,
+      "budget": {
+        "rain": 73959.42405519534,
+        "soil": 41313.413327286136,
+        "storedBelow": 13622.690913086455,
+        "outflow": 365.68107502255725,
+        "sewer": 2976.2570167185145,
+        "surface": 15681.381723010369,
+        "relative": 9.642981600424739e-13,
+        "clip": 0
+      },
+      "deepest": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dataHash": "6e0f97bf1c6d51bd6a66193997bc2a71b5b084b9cf1d031600dab3c10a02609b",
+      "mapHash": "75f97068f8264cd1c5a6ee121cbad1e1887a2a1bda5f5cf522f9cf9eb54eb6bb",
+      "size": 19335,
       "frames": 25
     }
   ],

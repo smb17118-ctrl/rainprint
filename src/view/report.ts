@@ -2,7 +2,7 @@ import type { Assets } from '../data.ts'
 import { live, repo } from '../data.ts'
 import type { Storm } from '../model/site.ts'
 import { names, type Estimate } from '../model/practices.ts'
-import { avoided, type Triple } from '../model/impact.ts'
+import { avoided, lossChange, type Triple } from '../model/impact.ts'
 import { lots, drawingID, planCSV, planDXF, planGeoJSON } from '../model/deliverables.ts'
 import { INCH, thresholds } from '../model/hydrology.ts'
 import P from '../model/parameters.json' with { type: 'json' }
@@ -61,6 +61,7 @@ function cover(c: Packet) {
   const { before: a, after: b, cost: e } = pair
   const gap = a.kpi.harmful - b.kpi.harmful
   const saved = a.impact && b.impact ? avoided(a.impact.damage, b.impact.damage) : null
+  const sensitive = a.impact && b.impact && lossChange(a.impact, b.impact)[1].contactLarger
   const profile = storm.observations[k]
   const reading = profile
     ? 'FloodNet measured ' + qty(profile.peakIn * INCH * 100, 1) + ' cm at this sensor.'
@@ -86,7 +87,7 @@ function cover(c: Packet) {
  <div class="metrics">
  ${badge('Typical capital', shortMoney(e.capital[1]), moneyRange(e.capital))}
  ${badge('Peak exterior volume', a.kpi.harmful > 0 ? percent(Math.abs(gap) / a.kpi.harmful, 2) : '—', message, gap < 0)}
- ${badge('Direct loss avoided', saved ? signedMoney(saved[1]) : '—', 'Middle entry-height assumption', !!saved && saved[1] < 0)}
+ ${badge('Direct loss avoided', saved ? signedMoney(saved[1]) : '—', sensitive ? 'Sensitive to opening height' : 'Middle entry-height assumption', !!sensitive || (!!saved && saved[1] < 0))}
  </div>
  ${graph(c)}
  <p class="footnote">${reading} Lines use the pavement under the sensor as the reference. Time is elapsed from the start of the model window. Coincident lines may cover one another.</p>
@@ -180,14 +181,14 @@ function performancePage({ assets, pair, storm }: Packet) {
     a: Pick<Pair['before'], 'kpi' | 'impact'>,
     b: Pick<Pair['after'], 'kpi' | 'impact'>,
   ) {
-    const saving = a.impact && b.impact ? avoided(a.impact.damage, b.impact.damage)[1] : null
+    const saving = a.impact && b.impact ? lossChange(a.impact, b.impact)[1] : null
     return [
       dateName(s) + (s.kind === 'check' ? ' *' : ''),
       qty(s.mm),
       pairValue(a.kpi.residential, b.kpi.residential),
       pairValue(a.kpi.basements, b.kpi.basements),
       delta(a.kpi.harmful, b.kpi.harmful),
-      saving === null ? '—' : signedMoney(saving),
+      saving === null ? '—' : signedMoney(saving.total) + (saving.contactLarger ? ' †' : ''),
     ]
   }
   const rows: ReturnType<typeof result>[] = []
@@ -202,6 +203,8 @@ function performancePage({ assets, pair, storm }: Packet) {
   const a = before.impact,
     b = after.impact
   const loss = a && b ? avoided(a.damage, b.damage) : null
+  const split = a && b ? lossChange(a, b)[1] : null
+  const change = b?.paired?.changes[1]
   const hazard = ['Low', 'Moderate', 'Significant', 'Extreme'].map((n, i) => [
     n,
     a ? qty(a.hazard[i] / 1e4, 2) : '—',
@@ -214,7 +217,7 @@ function performancePage({ assets, pair, storm }: Packet) {
   return `<div class="kicker">Model outcomes &nbsp; / &nbsp; ${before.dx} m grid</div><h1>Performance by storm</h1>
  <p class="summary">${liveNote}</p>
  ${table(['Storm', 'Rain, mm', 'Residential', 'Basements', 'Saved, m³', 'Loss avoided'], rows, 'compact')}
- <p class="footnote">Arrows show baseline → with works for the 12 in residential and below-grade building counts. Volume saved is the reduction in peak deep water beside buildings. Loss avoided is a difference between middle-case direct losses. Negative savings mean an increase. ${basis}</p>
+ <p class="footnote">Arrows show residential and below-grade buildings at 12 in before → after. Saved volume is the drop in peak deep water beside buildings. Negative savings mean an increase. † The entry step exceeds the depth effect in magnitude. ${basis}</p>
  <h2>${dateName(storm)} &nbsp; / &nbsp; selected event</h2>
  <div class="twocol">
  <div><h3>Hazard area in hectares</h3>
@@ -228,9 +231,9 @@ function performancePage({ assets, pair, storm }: Packet) {
  )}
  <p class="footnote">Opening heights are scenarios. JRC North America depth–damage curves use a residential or commercial proxy and main-building area. Losses use 2025 US dollars.</p></div>
  </div>
- <div class="callout"><b>Loss sensitivity.</b> Paired estimates of avoided loss range from ${loss ? moneyRange(loss) : 'unavailable'} across entry scenarios. This event comparison excludes life safety, indirect disruption, annual probability, discounting and unpriced benefits.</div>
- <h3>How to read the signs</h3>
- <p>Counts can rise even when total exterior volume falls. Review local increases before selecting sites. Neither measure establishes avoided indoor flooding.</p>`
+ <div class="callout"><b>Loss sensitivity.</b> ${split ? `At the ${split.inch} in opening, ${signedMoney(split.contact)} comes from crossing the entry height and ${signedMoney(split.depth)} from depth changes. Even a tiny crossing can trigger a large loss.` : ''} Avoided loss across assumptions ranges from ${loss ? moneyRange(loss) : 'unavailable'}. Excludes indirect losses and life safety.</div>
+ <h3>Local changes</h3>
+ <p>${change ? `Across residential buildings, ${count(change.down)} had an outside peak at least ${change.inch} in lower and ${count(change.up)} at least that much higher. ` : 'Counts can rise even when total volume falls. '}Review increases locally. Exterior changes cannot establish avoided indoor flooding.</p>`
 }
 
 function evidencePage({ assets, storm, pair }: Packet) {

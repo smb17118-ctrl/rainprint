@@ -71,6 +71,12 @@ try {
         assert((await panel.innerText()).includes('Newly reached'))
         assert(await panel.evaluate((n) => n.scrollWidth <= n.clientWidth + 1), 'paired table overflow')
         await page.screenshot({ path: root + width + '-crossings.png' })
+        for (const section of ['peak-shifts', 'loss-split']) {
+          const item = el('#' + section)
+          assert.equal(await item.locator('.compare-line:not(.compare-head)').count(), 3)
+          await item.scrollIntoViewIfNeeded()
+          await page.screenshot({ path: root + width + '-' + section + '.png' })
+        }
         await click('#close')
       }
       await click('#open-report')

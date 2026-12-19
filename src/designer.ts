@@ -232,9 +232,14 @@ export class Designer {
     validatePlan(this.drawing.inv, o.plan)
     if (other.run.dx !== replay.run.dx || other.run.storm !== storm.id)
       throw new Error('Mismatched replay')
+    // The replay JSON rounds large absolute dollar amounts for transfer.
+    // Subtract the full-precision paired summaries when they are available.
+    const rows = this.assets.suite?.models.filter((r) => r.storm === storm.id && r.dx === replay.run.dx)
+    const before = rows?.find((r) => r.plan === 'base')
+    const after = rows?.find((r) => r.plan === key)
     return {
-      before: replay.run,
-      after: other.run,
+      before: before && after ? { ...replay.run, impact: before.impact } : replay.run,
+      after: before && after ? { ...other.run, impact: after.impact } : other.run,
       frameA: replay.frames,
       frameB: other.frames,
       plan: o.plan,

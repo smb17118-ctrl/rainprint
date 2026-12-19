@@ -5,7 +5,7 @@ import { frameMetrics, score } from '../src/model/metrics.ts'
 import type { Run } from '../src/model/simulate.ts'
 import { sum } from '../src/model/statistics.ts'
 import { sampleRGBAHazard } from '../src/model/hazard.ts'
-import { impacts } from '../src/model/impact.ts'
+import { impacts, lossParts } from '../src/model/impact.ts'
 
 const fetchBytes = async (path: string) => new Uint8Array(await (await fetch(path)).arrayBuffer())
 export async function compare(factor: number, independent: boolean) {
@@ -19,10 +19,19 @@ export async function compare(factor: number, independent: boolean) {
   const maximum = new Float64Array(await (await fetch('/reference/max.bin')).arrayBuffer())
   const schedule: number[][] = await (await fetch('/reference/schedule.json')).json()
   const storm = designStorms()[1]
+  if (!ref.impact) throw new Error('Re-run the CPU gate to generate the hazard and damage baselines')
+  // Recover both parts of each CPU loss from the actual Float64 raster.
+  // Identical totals also guard against accidentally mixing reference files.
+  const check = lossParts(idx, maximum)
+  if (
+    maximum.length !== mesh.nx * mesh.ny ||
+    check.damage.some((n, i) => n !== ref.impact!.damage[i]) ||
+    ref.impact.firstContact?.some((n, i) => n !== check.firstContact[i])
+  )
+    throw Error('CPU loss and reference peak raster do not match')
+  const reference = { ...ref.impact, firstContact: check.firstContact }
   const gpu = createGPU(mesh, document.createElement('canvas'), independent)
   const hazard = new Float32Array(mesh.nx * mesh.ny)
-  const reference = ref.impact
-  if (!reference) throw new Error('Re-run the CPU gate to generate the hazard and damage baselines')
   const start = performance.now()
   try {
     let time = 0,
@@ -89,6 +98,9 @@ export async function compare(factor: number, independent: boolean) {
     const errors = {
       ...Object.fromEntries(
         impact.damage.map((v, i) => ['damage' + i, relative(v, reference.damage[i])]),
+      ),
+      ...Object.fromEntries(
+        impact.firstContact.map((v, i) => ['firstContact' + i, relative(v, reference.firstContact[i])]),
       ),
       ...Object.fromEntries(
         impact.hazard.map((v, i) => ['hazard' + i, relative(v, reference.hazard[i])]),

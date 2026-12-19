@@ -521,3 +521,20 @@
   border-radius: 10px;
   border: 1px solid var(--border);
 }
+
+.pair-summary .entry-alert {
+  color: #ffce8a;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid #ffb655;
+}
+#loss-split,
+#peak-shifts {
+  padding-top: 14px;
+}
+#loss-split .compare-line:not(.compare-head),
+#peak-shifts .compare-line:not(.compare-head) {
+  font-variant-numeric: tabular-nums;
+}

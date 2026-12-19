@@ -5,7 +5,7 @@ import { icon, esc } from './icons.ts'
 import { count, percent, dateName, shortMoney, signedMoney, money, type Units } from './format.ts'
 import { foot, row } from './details.ts'
 import { names, kinds, context, type Estimate, type Plan } from '../model/practices.ts'
-import { avoided, type Triple } from '../model/impact.ts'
+import { avoided, lossChange, type Triple } from '../model/impact.ts'
 import type { Drawing } from '../model/paint.ts'
 import type { Replay, DesignAssets } from '../data.ts'
 import type { TrialResult } from '../live.ts'
@@ -120,6 +120,7 @@ export function pairPanel(pair: Pair, k: number, u: Units, data: DesignAssets | 
   const { before: a, after: b, cost: e } = pair
   const diff = a.kpi.harmful - b.kpi.harmful
   const extra = a.impact && b.impact ? avoided(a.impact.damage, b.impact.damage) : null
+  const step = a.impact && b.impact ? lossChange(a.impact, b.impact)[1] : null
   const delta = diff > 0 ? 'less' : diff < 0 ? 'more' : 'no change in'
   return `<div class="section pair-summary">
    <div class="overline green">${pair.mode === 'Reference' ? 'SAVED PLAN' : 'LIVE ' + pair.mode.toUpperCase()} · ${a.dx} M GRID</div>
@@ -133,6 +134,7 @@ export function pairPanel(pair: Pair, k: number, u: Units, data: DesignAssets | 
    ${compareLine('Peak flood area', a.kpi.area, b.kpi.area, (x) => u.a(x))}
    ${compareLine('Road length', a.kpi.street, b.kpi.street, (x) => u.l(x))}
    ${extra ? row('Damage avoided', signedMoney(extra[1]), 'Difference in direct loss at the middle entry assumption.') : ''}
+   ${step?.contactLarger ? '<p class="entry-alert">The assumed opening height drives this estimate. See the loss breakdown below.</p>' : ''}
    <button class="text-cta" id="impact-detail">All thresholds and hazards${icon('right', 15)}</button>
    <button id="open-report">${icon('file', 17)} Report and exports</button>
    </div><div class="section design-summary">
@@ -163,7 +165,12 @@ export function allImpacts(pair: Pair, u: Units) {
  ${compareLine('Fell below', y.paired.residential.dropped, y.paired.basements.dropped, count, false)}
  ${compareLine('Newly reached', y.paired.residential.added, y.paired.basements.added, count, false)}
  ${compareLine('Still reached', y.paired.residential.persistent, y.paired.basements.persistent, count, false)}
- <p>Below-grade buildings are a subset of residential buildings. Small changes near the threshold can move a building between groups.</p>`
+ <p>Below-grade buildings are a subset of residential buildings. Small changes near the threshold can move a building between groups.</p>
+ <section id="peak-shifts"><h3>How much did water levels change?</h3>
+ <p>Count each residential building once per row, even if it stayed above or below the threshold. Compare the peak outside each building in the two runs.</p>
+ <div class="compare-line compare-head"><span>At least</span><span>Lower</span><span>Higher</span></div>
+ ${y.paired.changes.map((c) => compareLine(u.d(c.inch * INCH, u.metric ? 2 : 1), c.down, c.up, count, false)).join('')}
+ <p>Rows overlap. Small modeled changes can fall well within the error at street sensors. These counts say nothing about who lives there or whether water went inside.</p></section>`
      : ''
  }
  ${
@@ -172,7 +179,15 @@ export function allImpacts(pair: Pair, u: Units) {
  ${['Low', 'Moderate', 'Significant', 'Extreme'].map((s, i) => compareLine(s, x.hazard[i], y.hazard[i], (v) => u.a(v), false)).join('')}
  <h3>Direct loss estimates</h3>${compareLine('Middle case', x.damage[1], y.damage[1], shortMoney)}
  ${row('Avoided', signedMoney(saved![1]))}${row('Sensitivity range', range(saved!))}
- <p>Published North American loss curves are applied at three assumed water entry heights. Negative savings indicate increased exposure.</p>${priceNote}
+ <section id="loss-split"><h3>What drives the estimate?</h3>
+ <p>The loss curve jumps as soon as water rises above an assumed opening. <b>Entry</b> is the net effect of crossing that height. <b>Depth</b> is the rest of the change. Add the columns to get estimated savings at each height.</p>
+ <div class="compare-line compare-head"><span>Opening</span><span>Entry</span><span>Depth</span></div>
+ ${lossChange(x, y)
+   .map((r) =>
+     compareLine(u.d(r.inch * INCH, u.metric ? 2 : 0), r.contact, r.depth, signedMoney, false),
+   )
+   .join('')}
+ <p>Displayed amounts are rounded. A negative amount adds to losses. Even a tiny level change can cause a large jump. Check actual opening heights before relying on these estimates.</p></section>${priceNote}
  ${foot('Loss assumptions', 'docs/ECONOMICS.md')}`
      : ''
  }

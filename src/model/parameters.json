@@ -364,6 +364,12 @@
     "source": "scripts/reference.ts. Display threshold for centimetre frames, independent of solver depths."
   },
   "impact": {
+    "peakChange": {
+      "value": [0.5, 1, 2],
+      "unit": "in of absolute change in peak exterior depth",
+      "range": [0.5, 2],
+      "source": "Exploratory display bands. One inch and half or twice that change. These are descriptive cuts, with no assumed detection or safety threshold. docs/ECONOMICS.md"
+    },
     "exchange": {
       "value": 1.3261,
       "unit": "USD per EUR, 2010 average",

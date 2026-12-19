@@ -1,4 +1,5 @@
-import { thresholds, type Mesh, type ExposureIndex } from './hydrology.ts'
+import { INCH, thresholds, type Mesh, type ExposureIndex } from './hydrology.ts'
+import P from './parameters.json' with { type: 'json' }
 
 export function frameMetrics(mesh: Mesh, idx: ExposureIndex, h: ArrayLike<number>) {
   let area = 0,
@@ -84,7 +85,29 @@ export function exposureChange(
     const medianChange = n ? (shifts[n >> 1] + shifts[(n - 1) >> 1]) / 2 : null
     return { dropped, added, persistent, medianChange }
   }
+  // Compare each main residential footprint to itself irrespective of
+  // whether it changed threshold class. Perimeter maxima may differ in time.
+  const changes = P.impact.peakChange.value.map((inch) => {
+    const limit = inch * INCH
+    let down = 0,
+      up = 0,
+      deepDown = 0,
+      deepUp = 0
+    for (let i = 0; i < a.length; i++) {
+      if ((idx.footprints[i][0] & 3) !== 3) continue
+      const delta = b[i] - a[i]
+      if (delta <= -limit) {
+        down++
+        if (a[i] >= thresholds[1]) deepDown++
+      } else if (delta >= limit) {
+        up++
+        if (b[i] >= thresholds[1]) deepUp++
+      }
+    }
+    return { inch, down, up, deepDown, deepUp }
+  })
   return {
+    changes,
     affected: thresholds.map((t) => cross(t, 1)),
     residential: cross(thresholds[1], 3),
     basements: cross(thresholds[1], 5),

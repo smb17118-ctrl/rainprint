@@ -334,16 +334,16 @@ The hour uses 2.13 in/h. L0 uses its default capacity. The 16 m L1 test uses 38.
 
 | Drain | Cell m | Time steps | Steps | Wet cells | GPU seconds | Wet map | Worst KPI | Volume | Gate |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| L0 | 16 | adaptive | 2785 | 5471 | 3.40 | 0.000272% | 0.000196% | 0.000100% | Pass |
-| L1 | 16 | adaptive | 2855 | 4976 | 4.53 | 0.000306% | 0.000904% | 0.000026% | Pass |
-| L0 | 4 | Float64 schedule | 17522 | 103819 | 65.10 | 0.005509% | 0.008183% | 0.004208% | Pass |
-| L0 | 4 | adaptive | 17522 | 103819 | 82.41 | 0.005511% | 0.008183% | 0.004210% | Pass |
-| L1 | 4 | Float64 schedule | 17366 | 92471 | 81.06 | 0.002344% | 0.009540% | 0.001667% | Pass |
-| L1 | 4 | adaptive | 17365 | 92471 | 93.77 | 0.002373% | 0.009540% | 0.001665% | Pass |
+| L0 | 16 | adaptive | 2785 | 5471 | 3.36 | 0.000272% | 0.000196% | 0.000100% | Pass |
+| L1 | 16 | adaptive | 2855 | 4976 | 3.50 | 0.000306% | 0.000904% | 0.000026% | Pass |
+| L0 | 4 | Float64 schedule | 17522 | 103819 | 53.48 | 0.005509% | 0.008183% | 0.004208% | Pass |
+| L0 | 4 | adaptive | 17522 | 103819 | 76.62 | 0.005511% | 0.008183% | 0.004210% | Pass |
+| L1 | 4 | Float64 schedule | 17366 | 92471 | 74.98 | 0.002344% | 0.009540% | 0.001667% | Pass |
+| L1 | 4 | adaptive | 17365 | 92471 | 94.12 | 0.002373% | 0.009540% | 0.001665% | Pass |
 
 The measured WebGL renderer was ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11). The timed section includes GPU execution, readbacks, minute-level metrics and the final peak map. It excludes downloading the scenario and compiling the program. Adaptive runs find the maximum characteristic speed before every step and keep the remaining time on the GPU. Scheduled runs use the CPU step history for this exact scenario and sample the stability bound every 128 steps. Only the adaptive measurements represent choosing the next time step on the fly.
 
-L0 (scheduled) missed the one-minute target at 65.10 s. L0 (adaptive) missed the one-minute target at 82.41 s. L1 (scheduled) missed the one-minute target at 81.06 s. L1 (adaptive) missed the one-minute target at 93.77 s. A successful accuracy check is independent of this performance target. See [how to reproduce a run](REPRODUCE.md).
+L0 (scheduled) met the one-minute target at 53.48 s. L0 (adaptive) missed the one-minute target at 76.62 s. L1 (scheduled) missed the one-minute target at 74.98 s. L1 (adaptive) missed the one-minute target at 94.12 s. A successful accuracy check is independent of this performance target. See [how to reproduce a run](REPRODUCE.md).
 
 [Analytical values](../results/analytical.json) · [B1 ledger](../results/budget.json) · [L0 GPU](../results/gpu.json) · [L1 GPU](../results/gpu-l1.json) · [4 m L0 scheduled](../results/gpu-4m.json) · [4 m L0 adaptive](../results/gpu-4m-adaptive.json) · [4 m L1 scheduled](../results/gpu-4m-l1.json) · [4 m L1 adaptive](../results/gpu-4m-l1-adaptive.json) · [Tagging](../results/tagging.json)
 

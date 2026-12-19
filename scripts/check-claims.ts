@@ -38,6 +38,8 @@ const runtime = {
     'results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.',
   stages:
     'results/suite.json has the peak exposed volumes at each budget. src/model/budget-rows.ts differences the baseline and starter for the first stage, then the starter and full plan for the expansion. The May share in results/interface.json is the first reduction divided by the full reduction. Costs are the paired estimates in results/optimizer.json.',
+  impacts:
+    'results/suite.json#/models/*/impact. For each opening, damage and firstContact hold the original loss and the one-sided intercept contribution. Subtract plan from baseline before rounding. src/model/impact.ts returns the depth remainder. paired.changes counts lower and higher residential peaks at overlapping thresholds from src/model/parameters.json#/impact/peakChange. Deep subsets reach the middle exposure threshold in either run. These are aggregate footprint comparisons.',
   fieldChecks:
     'results/fieldwork.json counts distinct building footprints and edge-connected garden and sewer patches in the selected plans. src/model/fieldwork.ts uses the same rule for arbitrary user plans in the report, GeoJSON and CSV.',
   capitalComparison:

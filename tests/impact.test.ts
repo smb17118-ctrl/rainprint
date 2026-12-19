@@ -1,9 +1,10 @@
-import { thresholds } from '../src/model/hydrology.ts'
+import { INCH, thresholds } from '../src/model/hydrology.ts'
+import P from '../src/model/parameters.json' with { type: 'json' }
 import { exposureChange } from '../src/model/metrics.ts'
 import { test } from 'node:test'
 import { strict as assert } from 'node:assert'
 import data from '../results/damage.json' with { type: 'json' }
-import { lossFraction, avoided, impacts } from '../src/model/impact.ts'
+import { lossFraction, damage, lossParts, lossChange, avoided, impacts } from '../src/model/impact.ts'
 import type { ExposureIndex } from '../src/model/hydrology.ts'
 
 test('Published curves keep the above-zero basement intercept, dry limit and tail', () => {
@@ -79,4 +80,79 @@ test('A zero net change can hide new exposures. Equality counts and repeated edg
   assert.equal(movement.affected[0].medianChange, null)
   assert.throws(() => exposureChange(idx, [0], [0]), /paired/)
   assert.throws(() => exposureChange(idx, [NaN, 0, 0, 0, 0], [0, 0, 0, 0, 0]), /Non-finite/)
+})
+
+test('Separate the jump at water entry from the increase with depth, including penalties', () => {
+  const index: ExposureIndex = {
+    footprints: [
+      [3, 60, 0, 100, 1, [], []],
+      [1, 60, 0, 50, 1, [], []],
+      [0, 60, 0, 600, 1, [], []],
+    ],
+    building: Uint16Array.of(1, 1, 2, 3),
+    cells: Uint32Array.of(0, 1, 2, 3),
+    perimeter: Uint8Array.of(1, 1, 1, 0),
+  }
+  const opening = P.impact.entry.value[1] * INCH
+  const { exchange, cpi } = P.impact
+  const usd = (exchange.value * cpi.value[1]) / cpi.value[0]
+  const baseline = [opening, 0, opening, 8]
+  const dry = lossParts(index, baseline)
+  assert.equal(dry.firstContact[1], 0)
+  assert.equal(dry.damage[1], 0)
+  assert.deepEqual(damage(index, baseline), dry.damage)
+  for (const [key, i, area] of [
+    ['residential', 0, 100],
+    ['commercial', 2, 50],
+  ] as const) {
+    const wet = [...baseline]
+    wet[i] += 1e-9
+    const first = lossParts(index, wet)
+    const penalty = lossChange(dry, first)[1]
+    const use = data.uses[key]
+    const expected = area * usd * use.maximum * use.fractions[0]
+    assert(Math.abs(penalty.contact + expected) < 1e-9)
+    assert(penalty.total < 0 && penalty.depth < 0 && Math.abs(penalty.depth) < 0.001)
+    assert(penalty.contactLarger)
+    const deeper = [...wet]
+    deeper[i] = opening + 0.5
+    const more = lossParts(index, deeper)
+    const sameSide = lossChange(more, first)[1]
+    assert.equal(sameSide.contact, 0)
+    assert(!sameSide.contactLarger)
+    assert.equal(sameSide.total, sameSide.depth)
+    assert.equal(sameSide.total, more.damage[1] - first.damage[1])
+    const reverse = lossChange(first, dry)[1]
+    assert.equal(reverse.depth, -penalty.depth)
+    assert.equal(reverse.contact, -penalty.contact)
+    assert.equal(reverse.total, -penalty.total)
+  }
+})
+
+test('Peak changes include both signs, even without a crossing, and exclude ancillary and nonresidential sites', () => {
+  const index: ExposureIndex = {
+    footprints: [3, 7, 3, 7, 2, 1].map((flags) => [flags, 60, 0, 10, 1, [], []]),
+    building: Uint16Array.of(1, 1, 2, 3, 4, 5, 6),
+    cells: Uint32Array.of(0, 1, 2, 3, 4, 5, 6),
+    perimeter: Uint8Array.of(1, 1, 1, 1, 1, 1, 1),
+  }
+  const a = [0.5, 0.3, 0.35, INCH, 0, 3, 0]
+  const b = [0.2, 0.46, 0.45, 0, INCH, 0, 3]
+  const diff = exposureChange(index, a, b)
+  assert.equal(diff.residential.dropped + diff.residential.added, 0)
+  assert.deepEqual(diff.changes, [
+    { inch: 0.5, down: 2, up: 2, deepDown: 1, deepUp: 1 },
+    { inch: 1, down: 2, up: 2, deepDown: 1, deepUp: 1 },
+    { inch: 2, down: 0, up: 1, deepDown: 0, deepUp: 1 },
+  ])
+  assert.deepEqual(
+    exposureChange(index, b, a).changes,
+    diff.changes.map(({ inch, up, down, deepUp, deepDown }) => ({
+      inch,
+      up: down,
+      down: up,
+      deepDown: deepUp,
+      deepUp: deepDown,
+    })),
+  )
 })

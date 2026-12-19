@@ -84,6 +84,8 @@ The first comparison uses the peak volume beside buildings across the study area
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-05-20 | Surface | Sewer | 46.14 | 36.73 | 34.99 | 33.56 |
 | 2026-08-20 | Surface | Sewer | 24.06 | 27.45 | 24.77 | 22.71 |
+| 2026-11-12 | Surface | Neither | 7.28 | 0.00 | 0.00 | 0.00 |
+| 2026-09-27 | Neither | Neither | 0.67 | 0.00 | 0.00 | 0.00 |
 | limited | Surface | Sewer | — | 9.19 | 6.97 | 5.94 |
 | moderate | Surface | Sewer | — | 26.39 | 23.96 | 22.23 |
 | extreme | Sewer | Sewer | — | 60.48 | 59.34 | 58.69 |
@@ -100,6 +102,9 @@ The **$2M starter plan** is part of the **$6M surface and roof plan**. Every sta
 | moderate | 330.6 | 246.5 | 577.1 | 165.3 | 61.6 |
 | extreme | 308.3 | 285.7 | 594.1 | 154.2 | 71.4 |
 | ida | 328.8 | 325.5 | 654.3 | 164.4 | 81.4 |
+| 2026-08-20 | 137.9 | 53.5 | 191.4 | 69.0 | 13.4 |
+| 2026-11-12 | 242.3 | 74.6 | 316.9 | 121.2 | 18.6 |
+| 2026-09-27 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
 The first difference compares the starter with the baseline. The second compares the larger plan with the starter still in place. Both use the peak volume of deep water beside buildings at each run’s own worst minute. The full reduction equals the sum before rounding. Negative numbers mean an increase. All three layouts use independent hydraulic runs.
 
@@ -142,9 +147,15 @@ The [same fixed sites](../results/suite.json) are used across storms. Each pair 
 | ida | Starter portfolio | 60,665.0 | 60,336.2 | 328.8 | 3437 → 3433 | 2815 → 2812 | $460,700 |
 | ida | Surface & roof plan | 60,665.0 | 60,010.7 | 654.3 | 3437 → 3428 | 2815 → 2809 | $906,132 |
 | ida | Sewer upgrade | 60,665.0 | 59,875.2 | 789.8 | 3437 → 3425 | 2815 → 2807 | $1,528,830 |
+| 2026-08-20 | Starter portfolio | 26,117.2 | 25,979.3 | 137.9 | 2215 → 2213 | 1716 → 1714 | $795,370 |
 | 2026-08-20 | Surface & roof plan | 26,117.2 | 25,925.8 | 191.4 | 2215 → 2205 | 1716 → 1707 | $1,466,269 |
 | 2026-08-20 | Sewer upgrade | 26,117.2 | 26,106.5 | 10.7 | 2215 → 2204 | 1716 → 1705 | $967,782 |
+| 2026-11-12 | Starter portfolio | 19,500.1 | 19,257.8 | 242.3 | 1687 → 1682 | 1265 → 1262 | $1,212,342 |
+| 2026-11-12 | Surface & roof plan | 19,500.1 | 19,183.2 | 316.9 | 1687 → 1680 | 1265 → 1261 | $1,844,852 |
+| 2026-11-12 | Sewer upgrade | 19,500.1 | 19,499.9 | 0.2 | 1687 → 1687 | 1265 → 1265 | $35,944 |
+| 2026-09-27 | Starter portfolio | 19.8 | 19.8 | 0.0 | 2 → 2 | 1 → 1 | $674,453 |
 | 2026-09-27 | Surface & roof plan | 19.8 | 19.8 | 0.0 | 2 → 2 | 1 → 1 | $1,130,496 |
+| 2026-09-27 | Sewer upgrade | 19.8 | 19.8 | 0.0 | 2 → 2 | 1 → 1 | $0 |
 
 ## Who crosses the threshold?
 
@@ -167,8 +178,80 @@ A net decrease can hide a new exposure elsewhere. We matched each main residenti
 | ida | Starter portfolio | 4 | 0 | 3433 | 2.1 | 3 | 0 |
 | ida | Surface & roof plan | 9 | 0 | 3428 | 6.5 | 6 | 0 |
 | ida | Sewer upgrade | 12 | 0 | 3425 | 6.8 | 8 | 0 |
+| 2026-08-20 | Starter portfolio | 2 | 0 | 2213 | 11.3 | 2 | 0 |
 | 2026-08-20 | Surface & roof plan | 10 | 0 | 2205 | 6.8 | 9 | 0 |
 | 2026-08-20 | Sewer upgrade | 11 | 0 | 2204 | 5.6 | 11 | 0 |
+| 2026-11-12 | Starter portfolio | 5 | 0 | 1682 | 13.2 | 3 | 0 |
+| 2026-11-12 | Surface & roof plan | 7 | 0 | 1680 | 14.3 | 4 | 0 |
+| 2026-11-12 | Sewer upgrade | 0 | 0 | 1687 | — | 0 | 0 |
+| 2026-09-27 | Starter portfolio | 0 | 0 | 2 | — | 0 | 0 |
 | 2026-09-27 | Surface & roof plan | 0 | 0 | 2 | — | 0 | 0 |
+| 2026-09-27 | Sewer upgrade | 0 | 0 | 2 | — | 0 | 0 |
 
 The [machine-readable results](../results/suite.json) include both directions at 4, 12 and 24 inches for all main buildings. A crossing can reflect a small depth change. It does not establish water entry, a safe basement or harm to a resident. Check downstream effects in the field and in a calibrated pipe network before recommending construction.
+
+## How far do residential peaks move?
+
+Each column counts **lower / higher** modeled peaks outside main residential buildings. Compare each building to itself, including those that change threshold class. The last column restricts the middle band to buildings that reach 12 inches in either run. Rows use the same rain and fixed sites as the [performance table](#performance-by-storm).
+
+| Event | Plan | ≥ 0.5 in | ≥ 1 in | ≥ 2 in | ≥ 1 in, deep |
+| --- | --- | --- | --- | --- | --- |
+| 2026-05-20 | Starter portfolio | 64 / 0 | 15 / 0 | 7 / 0 | 14 / 0 |
+| 2026-05-20 | Surface & roof plan | 113 / 0 | 84 / 0 | 18 / 0 | 72 / 0 |
+| 2026-05-20 | Sewer upgrade | 82 / 0 | 74 / 0 | 31 / 0 | 59 / 0 |
+| limited | Starter portfolio | 36 / 0 | 14 / 0 | 13 / 0 | 11 / 0 |
+| limited | Surface & roof plan | 63 / 0 | 27 / 0 | 18 / 0 | 17 / 0 |
+| limited | Sewer upgrade | 32 / 0 | 11 / 0 | 3 / 0 | 3 / 0 |
+| moderate | Starter portfolio | 49 / 0 | 30 / 0 | 12 / 0 | 26 / 0 |
+| moderate | Surface & roof plan | 95 / 0 | 64 / 0 | 32 / 0 | 41 / 0 |
+| moderate | Sewer upgrade | 72 / 0 | 55 / 0 | 39 / 0 | 31 / 0 |
+| extreme | Starter portfolio | 104 / 0 | 5 / 0 | 5 / 0 | 5 / 0 |
+| extreme | Surface & roof plan | 173 / 0 | 102 / 0 | 5 / 0 | 93 / 0 |
+| extreme | Sewer upgrade | 178 / 0 | 146 / 0 | 14 / 0 | 135 / 0 |
+| ida | Starter portfolio | 67 / 0 | 44 / 0 | 4 / 0 | 41 / 0 |
+| ida | Surface & roof plan | 168 / 0 | 47 / 0 | 45 / 0 | 43 / 0 |
+| ida | Sewer upgrade | 151 / 0 | 115 / 0 | 39 / 0 | 101 / 0 |
+| 2026-08-20 | Starter portfolio | 56 / 0 | 25 / 0 | 7 / 0 | 21 / 0 |
+| 2026-08-20 | Surface & roof plan | 98 / 0 | 71 / 0 | 35 / 0 | 49 / 0 |
+| 2026-08-20 | Sewer upgrade | 74 / 0 | 59 / 0 | 56 / 0 | 36 / 0 |
+| 2026-11-12 | Starter portfolio | 33 / 0 | 14 / 0 | 13 / 0 | 12 / 0 |
+| 2026-11-12 | Surface & roof plan | 46 / 0 | 19 / 0 | 16 / 0 | 15 / 0 |
+| 2026-11-12 | Sewer upgrade | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 2026-09-27 | Starter portfolio | 10 / 0 | 6 / 0 | 3 / 0 | 0 / 0 |
+| 2026-09-27 | Surface & roof plan | 15 / 0 | 8 / 0 | 5 / 0 | 0 / 0 |
+| 2026-09-27 | Sewer upgrade | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+The bands overlap. A larger change counts in the smaller bands too. These are exploratory summaries of modeled changes, including effects smaller than field errors. They do not measure safety, indoor flooding, the number of people affected or the distribution of benefits among demographic groups.
+
+## What causes the estimated savings?
+
+At a hypothetical **4 inch opening**, the published [damage curve](ECONOMICS.md#why-a-small-change-can-move-a-large-dollar-amount) assigns a loss the instant water rises past the opening. **Entry** isolates the net effect of crossing that step. **Depth** is the remaining contribution, including changes where both peaks exceed the opening. Add the two columns before rounding to get the estimated difference in direct losses. A minus sign means added loss. **Step larger** flags cases where the absolute entry amount exceeds the absolute depth amount.
+
+| Event | Plan | Avoided | Entry | Depth | Step larger |
+| --- | --- | --- | --- | --- | --- |
+| 2026-05-20 | Starter portfolio | $667,183 | $24,238 | $642,946 | — |
+| 2026-05-20 | Surface & roof plan | $1,532,023 | $67,472 | $1,464,550 | — |
+| 2026-05-20 | Sewer upgrade | $1,013,982 | $51,281 | $962,701 | — |
+| limited | Starter portfolio | $1,060,082 | $22,600 | $1,037,482 | — |
+| limited | Surface & roof plan | $1,906,512 | $105,138 | $1,801,373 | — |
+| limited | Sewer upgrade | $512,151 | $183,092 | $329,060 | — |
+| moderate | Starter portfolio | $894,725 | $44,722 | $850,003 | — |
+| moderate | Surface & roof plan | $1,718,116 | $105,315 | $1,612,801 | — |
+| moderate | Sewer upgrade | $798,265 | $126,859 | $671,406 | — |
+| extreme | Starter portfolio | $363,394 | $47,165 | $316,229 | — |
+| extreme | Surface & roof plan | $716,988 | $92,037 | $624,950 | — |
+| extreme | Sewer upgrade | $1,820,431 | $106,449 | $1,713,983 | — |
+| ida | Starter portfolio | $460,700 | $53,061 | $407,640 | — |
+| ida | Surface & roof plan | $906,132 | $53,061 | $853,072 | — |
+| ida | Sewer upgrade | $1,528,830 | $56,663 | $1,472,167 | — |
+| 2026-08-20 | Starter portfolio | $795,370 | $62,231 | $733,139 | — |
+| 2026-08-20 | Surface & roof plan | $1,466,269 | $137,892 | $1,328,377 | — |
+| 2026-08-20 | Sewer upgrade | $967,782 | $243,000 | $724,782 | — |
+| 2026-11-12 | Starter portfolio | $1,212,342 | $42,757 | $1,169,585 | — |
+| 2026-11-12 | Surface & roof plan | $1,844,852 | $42,757 | $1,802,096 | — |
+| 2026-11-12 | Sewer upgrade | $35,944 | $26,635 | $9,309 | Yes |
+| 2026-09-27 | Starter portfolio | $674,453 | $551,702 | $122,751 | Yes |
+| 2026-09-27 | Surface & roof plan | $1,130,496 | $969,635 | $160,861 | Yes |
+| 2026-09-27 | Sewer upgrade | $0 | $0 | $0 | — |
+
+All amounts are planning-level, order of magnitude. No opening was surveyed. Check the other heights in [the release data](../results/suite.json). These numbers use the same inventory and original curve throughout.

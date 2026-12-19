@@ -1,6 +1,7 @@
 import { fieldwork } from './fieldwork.ts'
 import { optionNames, keys } from '../src/model/portfolios.ts'
 import { INCH } from '../src/model/hydrology.ts'
+import { lossChange } from '../src/model/impact.ts'
 import { budgetRows, lowerOption, phaseEffect } from '../src/model/budget-rows.ts'
 import { budgetPlot } from '../src/view/budget-plot.ts'
 import { distribution } from '../src/view/distribution.ts'
@@ -231,6 +232,19 @@ export function designReport(suite?: Suite) {
     (a.impact.damage[1] > base.impact.damage[1] ? '−' : '') +
       money(Math.abs(base.impact.damage[1] - a.impact.damage[1])),
   ])
+  const levels = P.impact.peakChange.value
+  const shifts = available.map(({ id, o, a }) => {
+    const changes = a.impact.paired!.changes
+    const both = (c: (typeof changes)[number]) => c.down + ' / ' + c.up
+    const middle = changes[1]
+    return [id, o.label, ...changes.map(both), middle.deepDown + ' / ' + middle.deepUp]
+  })
+  const middleEntry = P.impact.entry.value[1]
+  const dollars = (x: number) => (x <= -0.5 ? '−' : '') + money(Math.abs(x))
+  const breakdown = available.map(({ id, base, o, a }) => {
+    const { total, contact, depth, contactLarger } = lossChange(base.impact, a.impact)[1]
+    return [id, o.label, dollars(total), dollars(contact), dollars(depth), contactLarger ? 'Yes' : '—']
+  })
   const paired = available.map(({ id, o, a }) => {
     const { residential: r, basements: b } = a.impact.paired!
     const change = (m: number | null) => (m === null ? '—' : m < 0.001 ? '<0.1' : fmt(100 * m))
@@ -259,6 +273,22 @@ A net decrease can hide a new exposure elsewhere. We matched each main residenti
 ${table(['Event', 'Plan', 'Below', 'New', 'Both', 'Median cm', 'Basement below', 'Basement new'], paired)}
 
 The [machine-readable results](../results/suite.json) include both directions at 4, 12 and 24 inches for all main buildings. A crossing can reflect a small depth change. It does not establish water entry, a safe basement or harm to a resident. Check downstream effects in the field and in a calibrated pipe network before recommending construction.
+
+## How far do residential peaks move?
+
+Each column counts **lower / higher** modeled peaks outside main residential buildings. Compare each building to itself, including those that change threshold class. The last column restricts the middle band to buildings that reach 12 inches in either run. Rows use the same rain and fixed sites as the [performance table](#performance-by-storm).
+
+${table(['Event', 'Plan', ...levels.map((inch) => '≥ ' + inch + ' in'), '≥ ' + levels[1] + ' in, deep'], shifts)}
+
+The bands overlap. A larger change counts in the smaller bands too. These are exploratory summaries of modeled changes, including effects smaller than field errors. They do not measure safety, indoor flooding, the number of people affected or the distribution of benefits among demographic groups.
+
+## What causes the estimated savings?
+
+At a hypothetical **${middleEntry} inch opening**, the published [damage curve](ECONOMICS.md#why-a-small-change-can-move-a-large-dollar-amount) assigns a loss the instant water rises past the opening. **Entry** isolates the net effect of crossing that step. **Depth** is the remaining contribution, including changes where both peaks exceed the opening. Add the two columns before rounding to get the estimated difference in direct losses. A minus sign means added loss. **Step larger** flags cases where the absolute entry amount exceeds the absolute depth amount.
+
+${table(['Event', 'Plan', 'Avoided', 'Entry', 'Depth', 'Step larger'], breakdown)}
+
+All amounts are planning-level, order of magnitude. No opening was surveyed. Check the other heights in [the release data](../results/suite.json). These numbers use the same inventory and original curve throughout.
 `
   )
 }

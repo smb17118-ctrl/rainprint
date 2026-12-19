@@ -65,16 +65,31 @@ for (const id of suite.stormIds)
       assert.deepEqual(run.kpi, round(record.kpi))
       assert.deepEqual(run.budget, round(record.budget))
       assert.deepEqual(run.impact, round(record.impact))
+      for (const [level, step] of record.impact.firstContact.entries()) {
+        assert(step >= 0 && step <= record.impact.damage[level])
+        if (level > 0) assert(step >= record.impact.firstContact[level - 1])
+      }
       const transition = record.impact.paired
       if (record.plan === 'base') assert.equal(transition, undefined)
       else {
         assert(transition, 'Missing paired building check')
+        let previous = { down: Infinity, up: Infinity, deepDown: Infinity, deepUp: Infinity, inch: 0 }
+        assert(transition.changes.length > 0)
+        for (const band of transition.changes) {
+          assert(band.inch > previous.inch)
+          for (const k of ['down', 'up', 'deepDown', 'deepUp'] as const) {
+            assert(Number.isInteger(band[k]) && band[k] >= 0 && band[k] <= previous[k])
+          }
+          assert(band.deepDown <= band.down && band.deepUp <= band.up)
+          assert(band.deepDown <= rows[0].kpi.residential && band.deepUp <= record.kpi.residential)
+          previous = band
+        }
         const a = suite.models.find((m) => m.storm === record.storm && m.plan === 'base')!.kpi
         const b = record.kpi
-        const rows = [...transition.affected, transition.residential, transition.basements]
+        const crossings = [...transition.affected, transition.residential, transition.basements]
         const before = [...a.affected, a.residential, a.basements]
         const after = [...b.affected, b.residential, b.basements]
-        for (const [index, t] of rows.entries()) {
+        for (const [index, t] of crossings.entries()) {
           assert.equal(t.dropped + t.persistent, before[index])
           assert.equal(t.added + t.persistent, after[index])
           assert([t.dropped, t.added, t.persistent].every((n) => Number.isInteger(n) && n >= 0))

@@ -5,7 +5,8 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { preview } from 'vite'
 import { launch } from '../scripts/browser.ts'
 import { json, localSite } from '../scripts/local-site.ts'
-import { designStorms } from '../src/model/hydrology.ts'
+import { designStorms, INCH } from '../src/model/hydrology.ts'
+import parameters from '../src/model/parameters.json' with { type: 'json' }
 import { live, featured } from '../src/data.ts'
 import { keys, type Key } from '../src/model/portfolios.ts'
 import type { Suite } from '../src/model/summary.ts'
@@ -81,10 +82,22 @@ try {
         await pair.locator('.headline-benefit strong').textContent(),
         before.kpi.harmful ? percent(Math.abs(saved) / before.kpi.harmful, 2) : '—',
       )
+      const a0 = suite.models.find((m) => m.storm === id && m.plan === 'base')!.impact
+      const b0 = suite.models.find((m) => m.storm === id && m.plan === key)!.impact
+      const change = a0.damage.map((v, i) => {
+        const total = v - b0.damage[i]
+        const contact = a0.firstContact[i] - b0.firstContact[i]
+        return { total, contact, other: total - contact }
+      })
       assert.equal(
         await pair.locator('.pair strong').first().textContent(),
-        signedMoney(before.impact!.damage[1] - after.impact!.damage[1]),
+        signedMoney(change[1].total),
       )
+      assert.equal(
+        await pair.locator('.entry-alert').count(),
+        Number(Math.abs(change[1].contact) > Math.abs(change[1].other)),
+      )
+
       for (const metric of [false, true]) {
         if (u.metric !== metric) {
           await click('#units')
@@ -111,6 +124,37 @@ try {
         )
         assert(await pair.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), 'Comparison overflow')
         assert(!/NaN|undefined|Infinity/.test(await pair.innerText()))
+        await click('#impact-detail')
+        const getRows = async (id: string) =>
+          page
+            .locator('#' + id + ' .compare-line:not(.compare-head)')
+            .evaluateAll((rows) => rows.map((row) => [...row.children].map((x) => x.textContent)))
+        assert.deepEqual(
+          await getRows('peak-shifts'),
+          b0.paired!.changes.map((c) => [
+            u.d(c.inch * INCH, metric ? 2 : 1),
+            count(c.down),
+            count(c.up),
+          ]),
+        )
+        assert.deepEqual(
+          await getRows('loss-split'),
+          change.map((c, i) => [
+            u.d(parameters.impact.entry.value[i] * INCH, metric ? 2 : 0),
+            signedMoney(c.contact),
+            signedMoney(c.other),
+          ]),
+        )
+        assert(
+          await page.locator('#dialog-body').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+          'Impact details overflow',
+        )
+        if (change[1].total && Math.abs(change[1].contact) > Math.abs(change[1].other) && !metric) {
+          await page.locator('#loss-split').scrollIntoViewIfNeeded()
+          await page.screenshot({ path: root + '/' + id + '-' + key + '-sensitivity.png' })
+        }
+        await page.keyboard.press('Escape')
+        await page.locator('#dialog').waitFor({ state: 'hidden' })
       }
       seen.push(id + '/' + key)
       prior = key

@@ -40,6 +40,7 @@ for (const name of checks)
       a.forEach((v, i) => check(prefix + i, v, b[i]))
     }
     group('damage', x.impact.damage, x.referenceImpact.damage, 3)
+    group('firstContact', x.impact.firstContact, x.referenceImpact.firstContact, 3)
     group('hazard', x.impact.hazard, x.referenceImpact.hazard, 4)
     group('sensor', x.sensor, x.refSensor, site.sensors.length)
     group('buildings', x.gpu.affected, x.cpu.affected, 3)
