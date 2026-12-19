@@ -155,6 +155,9 @@ export function traceAt(t: Tracks, grid: Grid, minute: number, target: XY, censu
     dx,
     radius,
     counted: !!counted,
+    // Preserve the actual trajectory subset for a same-place, same-minute
+    // comparison. Only expose a full count on an exact match above.
+    sampleByCover: counted ? byCover : undefined,
     byCover: counted?.byCover ?? byCover,
     blocks: counted?.blocks ?? blocks,
     samples: counted?.samples ?? ids.length,

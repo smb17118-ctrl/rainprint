@@ -66,6 +66,19 @@ try {
     if (width < 760) await click('#drawer')
     await click('#source-table')
     assert((await page.locator('dialog [data-block]').count()) > 0)
+    const check = page.locator('#sample-check')
+    assert.equal(await check.locator('tbody tr').count(), 3)
+    assert((await check.innerText()).includes('percentage points'))
+    assert(
+      await check
+        .locator('thead')
+        .evaluate(
+          (n) => n.getBoundingClientRect().height > 10 && getComputedStyle(n).clipPath === 'none',
+        ),
+      'The sample and full count must be labelled',
+    )
+    assert(await check.locator('.table-scroll').evaluate((n) => n.scrollWidth <= n.clientWidth + 1))
+    assert(await check.evaluate((n) => n.scrollWidth <= n.clientWidth + 1))
     await screenshot('sources')
     await click('dialog [data-block]')
     await page.waitForSelector('#map-hint:visible')
@@ -99,6 +112,14 @@ try {
     await screenshot('center')
     if (outDir === 'dist')
       assert.match(await page.locator('.trace-result .note').first().innerText(), /sampled tags/)
+    if (outDir === 'dist' && (await page.locator('#source-table').count())) {
+      assert(await page.locator('#sample-note').isVisible())
+      await click('#source-table')
+      assert.match(await check.innerText(), /of the sample in this circle/)
+      assert.equal(await check.locator('table').count(), 0)
+      await screenshot('margin')
+      await click('#close')
+    }
     if (width === 1440 && recompute) {
       await click('#live-trace')
       await page.waitForSelector('#trace-status:not(:empty)')

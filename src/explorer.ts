@@ -273,7 +273,7 @@ export class Explorer {
     if (button.id === 'source-table')
       this.api.dialog(
         this.lens === 'flow' ? 'From surface to fate' : 'Sources by block',
-        traceTable(this.refs?.summary, q, this.lens, this.u),
+        traceTable(this.refs?.summary, q, this.lens, this.u, !!this.fresh),
       )
     if (button.id === 'how-trace') this.api.dialog('How tracing works', traceHelp(this.refs?.summary))
     if (button.dataset.block) {

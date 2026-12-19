@@ -32,6 +32,24 @@ The rows above count **every** tag in each sensor circle. The browser can also q
 
 The full simulation released **2,759,680** equal-volume tags. A reproducible probability sample of 75,000 tags was drawn without looking at their fate. Only 69,091 had a surface position at a recorded instant. The paths connect saved positions, so they can miss turns between frames. The sensor peak summaries include the full counts in a separate table. Other spot estimates use all sampled tags in the circle. The map draws a subset of paths favoring longer trips. Small samples can miss source blocks or change their apparent rank. These differences measure sampling within one model run. They exclude rainfall and routing uncertainty.
 
+## Does sampling change which surface leads?
+
+In **7 of 28** matched circles, the path sample and the full count have no leading surface in common. **4** comparisons have a tie for the lead in at least one count. Each leader includes all covers with the highest count. A tie can also be a mismatch if the two sets do not overlap.
+
+| Event | Pairs | Different leaders | Ties | Worst gap, points |
+| --- | ---: | ---: | ---: | ---: |
+| [2025-10-30](../results/trace-2025-10-30.json) | 4 | 2 | 1 | 15.7 |
+| [2026-05-20](../results/trace-2026-05-20.json) | 4 | 1 | 0 | 10.6 |
+| [2026-08-20](../results/trace-2026-08-20.json) | 4 | 1 | 1 | 7.9 |
+| [extreme](../results/trace-extreme.json) | 4 | 0 | 0 | 8.2 |
+| [ida](../results/trace-ida.json) | 4 | 0 | 0 | 14.3 |
+| [limited](../results/trace-limited.json) | 4 | 1 | 2 | 16.3 |
+| [moderate](../results/trace-moderate.json) | 4 | 2 | 0 | 13.5 |
+
+Each comparison uses the same radius, location and stored minute. The worst gap is the largest absolute difference for any of the three surface shares, in percentage points. Empty counts cannot identify a leading surface and are excluded. The search radius itself depends on the sampled paths. These are descriptive checks at sensor sites. They give no confidence limit for an arbitrary click and cannot validate origins in the street.
+
+For a sensor peak, open **See every block** to compare the full and sampled shares. At other points that list shows how many tags separate the leading covers. Clicking a nearby puddle can include water from a different street.
+
 ## Exposure across the neighborhood
 
 Peak exposure occurs at minute **119**. Count water at least 12 inches deep on open ground beside a building. A shared cell counts once. Of all released tags, 118,826 qualified at this instant. They represented **24,763.3 m³** against the solver's **24,867.3 m³**. The signed difference relative to the solver was -0.42%. This compares tag volume with the numerical water depth. The [field validation](VALIDATION.md) addresses a different question.

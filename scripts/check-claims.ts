@@ -35,7 +35,7 @@ const runtime = {
   solver:
     'results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.',
   rainprint:
-    'results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.',
+    'results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. src/model/sample-check.ts compares sample and census shares from the same sensor ring and minute, retains ties and reports the largest absolute difference in percentage points. For sampled clicks it counts tags between first and second place. Live requests recompute a finite sample, with time, sample size and radius on screen.',
   stages:
     'results/suite.json has the peak exposed volumes at each budget. src/model/budget-rows.ts differences the baseline and starter for the first stage, then the starter and full plan for the expansion. The May share in results/interface.json is the first reduction divided by the full reduction. Costs are the paired estimates in results/optimizer.json.',
   impacts:

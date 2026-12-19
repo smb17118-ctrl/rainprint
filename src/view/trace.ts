@@ -1,6 +1,7 @@
 import type { Storm } from '../model/site.ts'
 import { covers, fates, concentration, type Rainprint } from '../model/rainprint.ts'
 import type { TraceQuery } from '../model/tracks.ts'
+import { checkShares, surfaceRanks } from '../model/sample-check.ts'
 import type { LiveTrace } from '../model/live-trace.ts'
 import { row, foot } from './details.ts'
 import { count, percent, timeName, type Units } from './format.ts'
@@ -112,6 +113,7 @@ export function traceResult(
    <h2>Where this water fell</h2>
    ${breakdown(q.byCover)}
    <p class="note">${q.counted ? 'All ' : ''}${count(n)} ${q.counted || live ? 'tags' : 'sampled tags'} within ${textDistance(q.radius, u)} · ${q.dx} m ${live ? 'live grid' : 'replay'}${n < 36 ? ' · Few tags' : ''}</p>
+   ${n && !q.counted && !live ? '<p id="sample-note" class="note">A sample can change which surface leads. Open the block list to check the margin.</p>' : ''}
    ${
      n
        ? `<div class="trace-numbers">${row('Contributing blocks', count(q.blocks.length))}${row('Median origin distance', textDistance(q.median!, u), 'Straight line from each source to the selected point.')}</div>
@@ -161,13 +163,52 @@ export function traceResult(
     `<div class="section action trace-end"><button class="primary green-btn" data-open="fix">Design a fix${icon('arrow', 17)}</button></div>`
   )
 }
-export function traceTable(r: Rainprint | undefined, q: TraceQuery, lens: Lens, u: Units) {
+function shareCheck(q: TraceQuery) {
+  const ranks = surfaceRanks(q.byCover)
+  if (!ranks) return ''
+  const proof = foot('See all sensor checks', 'docs/TRACE.md#does-sampling-change-which-surface-leads')
+  if (q.sampleByCover) {
+    const check = checkShares(q.sampleByCover, q.byCover)
+    if (!check)
+      return '<p>The trajectory sample missed all the tags in this circle. The map reports the full count.</p>'
+    const direction = check.disjoint
+      ? 'The leading surface changes.'
+      : check.tie
+        ? 'At least one count has a tie for the lead.'
+        : 'Both counts give the same leading surface.'
+    const rows = covers
+      .map(
+        (c, i) =>
+          `<tr><th scope="row">${c}</th><td>${percent(check.subset.portions[i], 1)}</td><td>${percent(check.full.portions[i], 1)}</td></tr>`,
+      )
+      .join('')
+    return `<section id="sample-check"><h3>How much does sampling change the result?</h3>
+    <p>The map uses all ${count(check.full.total)} tags for this reading. Other locations rely on sampled paths. Here ${count(check.subset.total)} sampled tags reached the same circle at the same time.</p>
+    <div class="table-scroll"><table><thead><tr><th>Source</th><th>Sample</th><th>All tags</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p><b>${direction}</b> The largest difference is ${(100 * check.gap).toFixed(1)} percentage points. This checks the path sample against the simulation. Sensors only measure depth.</p>${proof}</section>`
+  }
+  const lead =
+    ranks.leaders.length > 1
+      ? 'The largest shares are tied.'
+      : `The lead for ${covers[ranks.leaders[0]].toLowerCase()} is ${count(ranks.margin)} ${ranks.margin === 1 ? 'tag' : 'tags'}.`
+  return `<section id="sample-check"><h3>How close are the leading shares?</h3>
+  <p>${lead} Each of the ${count(ranks.total)} tags represents ${percent(1 / ranks.total, 2)} of the sample in this circle.</p>
+  <p>A different sample could change the order. The search area can also include neighboring puddles. There is no full count for this selection.</p>${proof}</section>`
+}
+export function traceTable(
+  r: Rainprint | undefined,
+  q: TraceQuery,
+  lens: Lens,
+  u: Units,
+  live = false,
+) {
   if (lens === 'flow' && r) {
-    return `<p>All rain, from the first drop to the end of the run. Each group covers one source surface. Volumes in ${u.volume}.</p><div class="table-scroll"><table><thead><tr><th>Source</th>${fates.map((f) => `<th>${f}</th>`).join('')}</tr></thead>
+    return `<p>All rain, from the first drop to the end of the run. Each group covers one source surface. Volumes in ${u.volume}.</p><div class="table-scroll fate-table"><table><thead><tr><th>Source</th>${fates.map((f) => `<th>${f}</th>`).join('')}</tr></thead>
   <tbody>${r.ledger.matrix.map((row, i) => `<tr><th>${covers[i]}</th>${row.map((v, j) => `<td data-fate="${fates[j]}">${u.v(v).split(' ')[0]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
   }
   const all = lens === 'blocks' && r
   return (
+    (!all && !live ? shareCheck(q) : '') +
     '<p>Select a block to locate it on the map. Block boundaries approximate the influence area of the nearest tax-lot points.</p>' +
     (all
       ? rankings(

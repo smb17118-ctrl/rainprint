@@ -289,28 +289,28 @@
 }
 
 @media (max-width: 540px) {
-  .table-scroll table,
-  .table-scroll tbody {
+  .fate-table table,
+  .fate-table tbody {
     display: block;
   }
-  .table-scroll thead {
+  .fate-table thead {
     position: absolute;
     clip-path: inset(50%);
     height: 1px;
     width: 1px;
     overflow: hidden;
   }
-  .table-scroll tr {
+  .fate-table tr {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px;
     margin-bottom: 14px;
   }
-  .table-scroll tr th {
+  .fate-table tr th {
     grid-column: 1/-1;
     color: var(--amber);
   }
-  .table-scroll tr td {
+  .fate-table tr td {
     display: flex;
     flex-direction: column;
     text-align: left;
@@ -318,7 +318,7 @@
     padding: 4px 5px;
     font-size: 13px;
   }
-  .table-scroll td:before {
+  .fate-table td:before {
     content: attr(data-fate);
     font:
       500 12px Inter,
