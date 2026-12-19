@@ -50,6 +50,9 @@ try {
     await page.locator('[data-score="calibrated"]').click()
     await page.waitForSelector('[data-score="calibrated"][aria-pressed=true]')
     await mark('calibration')
+    await page.locator('[data-evidence="folds"]').click()
+    assert.equal(await page.locator('#typical-peak').count(), 0)
+    await page.locator('#close').click()
     await page.locator('[data-score="withheld"]').click()
     for (const name of ['rain', 'folds', 'method']) {
       await page.locator('[data-evidence="' + name + '"]').click()
@@ -58,6 +61,10 @@ try {
       if (name === 'folds') {
         assert.equal(await page.locator('dialog [data-storm]').count(), mainIds.length)
         assert.equal(await page.locator('dialog [data-profile]').count(), mainIds.length * 4)
+        const reference = page.locator('#typical-peak')
+        await reference.scrollIntoViewIfNeeded()
+        assert.match(await reference.innerText(), /came closer on \d+ of \d+ profiles/)
+        await mark('typical')
         const pick = page.locator('dialog [data-profile="2026-11-12"][data-station="2"]')
         assert((await pick.getAttribute('aria-label'))?.includes('Excluded'))
         await pick.click()

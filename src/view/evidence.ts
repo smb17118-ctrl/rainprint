@@ -1,3 +1,4 @@
+import { peakCheck } from '../model/peak-check.ts'
 import type { Study } from '../../scripts/observational.ts'
 import type { Run } from '../model/simulate.ts'
 import type { Site, Storm } from '../model/site.ts'
@@ -106,6 +107,16 @@ export function evidencePanel(
    <div class="links">${foot('Full study', 'docs/VALIDATION.md')}${foot('Data', 'docs/DATA_SOURCES.md')}${foot('Limits', 'docs/LIMITATIONS.md')}</div>
  </div>`
 }
+function typicalPeak(study: Study, u: Units) {
+  const a = peakCheck(study.held.pairs).pooled
+  return `<section id="typical-peak">
+ <h3>How well would a typical peak do?</h3>
+ <p>For each test, take the middle peak measured at that sensor in the other storms. Average the middle two if needed. This comparison ignores the rain in the test storm.</p>
+ ${row('Mean error size · model', u.d(a.modelMae, 2))}
+ ${row('Mean error size · typical peak', u.d(a.medianMae, 2))}
+ <p>The model came closer on ${a.closer} of ${a.count} profiles. This extra check did not affect which drainage settings were chosen.</p>
+ </section>`
+}
 export function evidenceDetails(
   study: Study,
   storm: Storm,
@@ -156,6 +167,7 @@ export function evidenceDetails(
    ${row('Timing within ±15 min', percent(p.timeFraction, 1))}
    ${row('Pooled curve fit', number(p.nse))}
    <p>${p.depthPass ? 'The peak target was met.' : 'The peak target was missed.'} A spatially uniform rain estimate and simplified drainage can miss the timing and recession. Use this for screening only.</p>
+   ${held ? typicalPeak(study, u) : ''}
    ${foot('All pairs and tests', 'docs/VALIDATION.md')}`,
     }
   }

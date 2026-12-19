@@ -1,6 +1,7 @@
 import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { json, localSite } from './local-site.ts'
+import { peakCheck } from '../src/model/peak-check.ts'
 import { profileFigure } from '../src/view/profiles.ts'
 import { writeDesignReport } from './design-report.ts'
 import { writeTraceReport } from './trace-report.ts'
@@ -238,6 +239,30 @@ ${timings} A successful accuracy check is independent of this performance target
 
 [Analytical values](../results/analytical.json) · [B1 ledger](../results/budget.json) · [L0 GPU](../results/gpu.json) · [L1 GPU](../results/gpu-l1.json)${extraLinks}${trace ? ' · [Tagging](../results/tagging.json)' : ''}`
 }
+function peakComparison(v: Study) {
+  const c = peakCheck(v.held.pairs)
+  const line = (title: string, h: typeof c.pooled) => [
+    title,
+    h.count,
+    d(h.modelMae, 3),
+    d(h.medianMae, 3),
+    d(h.bias, 3),
+    h.below,
+    h.closer,
+  ]
+  return `### Would a typical peak be enough?
+
+For each held-out sensor and storm, predict the median peak measured by that sensor in the other main storms. Average the middle two peaks when the count is even. Missing profiles and small control events contribute nothing. This comparator uses no information about rainfall in the test storm. The hydraulic model uses the storm’s recorded rainfall.
+
+${table(
+  ['Sensor', 'Pairs', 'Model MAE m', 'Median MAE m', 'Model bias m', 'Model too low', 'Model closer'],
+  [line('All', c.pooled), ...c.sensors.map((h) => line(v.sensors[h.sensor], h))],
+)}
+
+MAE measures absolute peak error. Bias is the signed average of modeled minus measured peaks. “Model closer” counts strictly smaller absolute errors, with ${c.pooled.ties} ties overall. Repeated underestimates warrant checking the local elevation datum, the inlet condition and the possibility of surcharging pipes before relying on a design comparison there.
+
+This is an exploratory comparison added after the search. It changes no settings, event selection or score. The other storms can include later dates, and only a few events enter each median. Treat both estimates as retrospective. [Individual comparisons and training peaks](../results/peak-check.json).`
+}
 function group(title: string, g: Group, names: string[]) {
   const p = g.pooled
   const matrix = (row: Pair) => [
@@ -390,6 +415,8 @@ ${v.sensors.map((n, i) => i + 1 + '. ' + n).join('\n')}
 
 The November Liberty Avenue profile is absent. It is excluded from all denominators. Model peaks and durations use one-minute output over the full event. NSE uses only paired observed instants. Positive errors mean overprediction. TP, FP, FN and TN are the threshold classifications. Hit uses observed positives, false-positive rate uses observed negatives and false alarm ratio uses predicted positives. Rates with no denominator remain undefined.
 
+${peakComparison(v)}
+
 ${group('Held out across storms', v.held, v.sensors)}
 
 ${group('Calibration on all main storms', v.calibration, v.sensors)}
@@ -413,10 +440,9 @@ The result is for screening. See [limitations](LIMITATIONS.md) before using any 
 }
 export function writeValidationReport() {
   writeTraceReport()
-  writeFileSync(
-    'docs/media/validation.svg',
-    profileFigure(json<Study>('results/validation.json'), localSite().storms),
-  )
+  const study = json<Study>('results/validation.json')
+  writeFileSync('results/peak-check.json', JSON.stringify(peakCheck(study.held.pairs), null, 2) + '\n')
+  writeFileSync('docs/media/validation.svg', profileFigure(study, localSite().storms))
   writeFileSync('docs/VALIDATION.md', validationReport())
   if (existsSync('results/placements.json'))
     writeDesignReport(existsSync('results/suite.json') ? json<Suite>('results/suite.json') : undefined)
