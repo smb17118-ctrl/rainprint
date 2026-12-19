@@ -1,3 +1,5 @@
+import { budgetRows } from '../model/budget-rows.ts'
+import { budgetPlot } from './budget-plot.ts'
 import { distribution } from './distribution.ts'
 import { icon, esc } from './icons.ts'
 import { count, percent, shortMoney, signedMoney, money, type Units } from './format.ts'
@@ -54,7 +56,7 @@ export function designHome(data: DesignAssets, available: Key[], u: Units, budge
    <button id="auto-design" class="primary green-btn" data-plan="showcase" ${available.includes('showcase') ? '' : 'disabled'}>${icon('fix', 17)} Auto-design · ${shortMoney(cap)} ${icon('arrow', 17)}</button>
    <div class="side-actions"><button data-plan="starter" class="secondary" ${available.includes('starter') ? '' : 'disabled'}>${shortMoney(plans.options[0].cost.capital[1])} plan</button><button data-plan="grey" class="secondary" ${available.includes('grey') ? '' : 'disabled'}>Sewer · ${shortMoney(equal)}</button></div>
    <p class="note">Precomputed reference runs · ${plans.dx} m search</p>
-   <button class="text-cta" id="compare-design">See the cost curve${placements ? ' and controls' : ''} ${icon('right', 15)}</button>
+   <button class="text-cta" id="compare-design">Compare plans and see the cost curve ${icon('right', 15)}</button>
    ${priceNote}
    </div>
    <div class="section quick-search"><div class="section-heading"><h3>Quick search</h3><strong id="budget-output">${shortMoney(budget)}</strong></div>
@@ -221,6 +223,16 @@ export function designComparison(
     surface = pick('showcase'),
     pipe = pick('grey')
   const volume = (v: number) => (v < 0 ? '−' + u.v(-v) : u.v(v))
+  const matched = suite ? budgetRows(suite) : []
+  const study = matched.length
+    ? `<details class="budget-study">
+    <summary>Compare equal budgets across storms</summary>
+    <p>Both plans cost ${shortMoney(a.cost.capital[1])} up front. The bars compare deep water beside buildings at each run’s worst minute. Positive numbers mean less water than the baseline.</p>
+    ${budgetPlot(matched, u.metric, true)}
+    <p>The May storm guided site selection. The upper bar shows the surface and roof plan. The lower bar assumes spare sewer capacity downstream. Annual costs differ. Small differences may reverse with better data.</p>
+    ${foot('See the paired building counts', 'docs/DESIGN_RESULTS.md')}
+    </details>`
+    : ''
   const equal =
     base && surface && pipe
       ? `<h3>${esc(title)} · ${base.dx} m check</h3>
@@ -232,7 +244,7 @@ export function designComparison(
  ${compareLine('Annual care', a.cost.maintenance[1], b.cost.maintenance[1], shortMoney, false)}
  <p>¹ Change in the number of residential buildings with deep exterior water.</p><p>The surface plan adds ${u.surface(a.cost.vegetated)} of planting${a.cost.permeable ? ' and ' + u.surface(a.cost.permeable) + ' of porous paving' : ''}. Cooling and water quality benefits are unpriced.</p>`
       : ''
-  return `${equal}<h3>May cost curve · ${plans.dx} m search</h3>
+  return `${equal}${study}<h3>May cost curve · ${plans.dx} m search</h3>
  <p>Each dot is a separate full storm run at the search resolution. Fine-grid results can change sign.</p>
  ${costCurve(plans.baseline, a.steps, u)}
  ${

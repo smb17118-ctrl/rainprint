@@ -635,7 +635,7 @@
     },
     {
       "file": "src/view/design.ts",
-      "line": 75,
+      "line": 77,
       "claims": [
         "designGrid"
       ],
@@ -643,7 +643,7 @@
     },
     {
       "file": "src/view/design.ts",
-      "line": 192,
+      "line": 194,
       "claims": [
         "zero"
       ],
@@ -1242,6 +1242,7 @@
     "evaluation": "results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero.",
     "solver": "results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.",
     "rainprint": "results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.",
+    "capitalComparison": "results/suite.json#/models and results/optimizer.json#/options. Equal-budget bars subtract each plan’s peak deep volume beside buildings from the matching baseline at the same resolution. The live chart converts cubic meters to gallons when requested.",
     "placement": "results/optimizer.json and results/placements.json. Every dot in the control figure is one sample. The site and unit-price checks reprice the stored plans. User paintings are priced from the same parameter register.",
     "previews": "Live counts and monetary changes depend on user input. src/model/metrics.ts, impact.ts, practices.ts and optimize.ts compute them. The reference grid never inherits results from user edits.",
     "units": "results/interface.json#/configuration. Metric storage uses m³. US display multiplies by usGallonsPerM3 and rounds to whole gallons. Sensor depth divides metres by 0.0254 for inches. Tooltips specify local precision.",

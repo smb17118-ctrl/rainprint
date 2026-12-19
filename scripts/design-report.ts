@@ -1,4 +1,6 @@
 import { INCH } from '../src/model/hydrology.ts'
+import { budgetRows } from '../src/model/budget-rows.ts'
+import { budgetPlot } from '../src/view/budget-plot.ts'
 import { distribution } from '../src/view/distribution.ts'
 import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -167,7 +169,7 @@ The signed reduction was ${fmt(gain)} m³ at ${may.dx} m and ${fmt(target)} m³ 
   return (
     first.replace('## May placement test', () => intro) +
     `
-## Performance by storm
+${equalSection(suite)}## Performance by storm
 
 The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here.${suite.complete ? '' : ' This interim table includes the completed comparisons only.'}
 
@@ -184,6 +186,29 @@ The [machine-readable results](../results/suite.json) include both directions at
   )
 }
 
+export function equalFigure(suite: Suite) {
+  const chart = budgetPlot(budgetRows(suite), true)
+  return chart ? chart + '\n' : ''
+}
+function equalSection(suite: Suite) {
+  const matched = budgetRows(suite)
+  if (!matched.length) return ''
+  const data = readPlans()
+  const option = (id: string) => data.options.find((o) => o.id === id)!.cost
+  const a = option('showcase'),
+    b = option('grey')
+  if (Math.abs(a.capital[1] - b.capital[1]) > 0.01) throw Error('Capital budgets differ')
+  return `## What changes at equal capital cost?
+
+The surface and roof plan and the sewer option each cost **${shortMoney(a.capital[1])}** at the middle unit prices. Their annual maintenance allowances are ${money(a.maintenance[1])} and ${money(b.maintenance[1])}, respectively. The sewer alternative assumes the trunk can take the added flow. The surface plan adds ${fmt(a.vegetated, 0)} m² of planting. Cooling and water quality benefits remain unpriced.
+
+![Volume removed from peak exposure by the two equal-cost options](media/at-equal-cost.svg)
+
+Each pair uses one rainfall input and the same baseline at ${matched[0].dx} m. The upper bar shows the surface and roof plan. The lower bar shows the sewer. Larger positive values indicate less deep water beside buildings. Negative numbers indicate more. The May storm guided the layout. All other storms use those sites unchanged. A small difference can reverse with another inlet assumption, grid or rainfall field. These events have no assigned annual probabilities.
+
+`
+}
+
 export function controlFigure() {
   const p = json<{ result: ComparisonSet; samples: { avoided: number }[] }>('results/placements.json')
   return (
@@ -197,6 +222,8 @@ export function controlFigure() {
 export function writeDesignReport(suite?: Suite) {
   writeFileSync('docs/DESIGN_RESULTS.md', designReport(suite))
   writeFileSync('docs/media/placement.svg', controlFigure())
+  const matched = suite && equalFigure(suite)
+  if (matched) writeFileSync('docs/media/at-equal-cost.svg', matched)
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   writeDesignReport(existsSync('results/suite.json') ? json<Suite>('results/suite.json') : undefined)

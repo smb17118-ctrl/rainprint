@@ -475,3 +475,28 @@
     margin-top: 1px;
   }
 }
+
+.budget-study {
+  color: var(--muted);
+  margin: 16px 0 23px;
+  line-height: 1.5;
+  border-block: 1px solid var(--border);
+}
+.budget-study summary {
+  padding: 12px 0;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--accent, #6edbff);
+}
+.budget-study[open] summary {
+  padding-bottom: 0;
+}
+.budget-plot {
+  width: 100%;
+  height: auto;
+  margin: 10px 0 0;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}

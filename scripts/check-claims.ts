@@ -33,6 +33,8 @@ const runtime = {
     'results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.',
   rainprint:
     'results/trace-<event>.json records the all-tag accounting and the hash of sampled trajectories. Queries use src/model/tracks.ts. Live requests recompute a finite sample, with time, sample size and radius on screen.',
+  capitalComparison:
+    'results/suite.json#/models and results/optimizer.json#/options. Equal-budget bars subtract each plan’s peak deep volume beside buildings from the matching baseline at the same resolution. The live chart converts cubic meters to gallons when requested.',
   placement:
     'results/optimizer.json and results/placements.json. Every dot in the control figure is one sample. The site and unit-price checks reprice the stored plans. User paintings are priced from the same parameter register.',
   previews:

@@ -68,6 +68,14 @@ Use one indivisible project in each of 6 different blocks and a ceiling of **$33
 
 The automated checks reconstruct every layout from its seed or recorded selection path and compare hashes, costs, trial rankings and all feasible subsets. To repeat the underlying hydraulic trials, run `npm run design` and `npm run placements` after computing the baseline and rain tags. See the [methods](METHODS.md).
 
+## What changes at equal capital cost?
+
+The surface and roof plan and the sewer option each cost **$6M** at the middle unit prices. Their annual maintenance allowances are $302,965 and $60,000, respectively. The sewer alternative assumes the trunk can take the added flow. The surface plan adds 4,302 m² of planting. Cooling and water quality benefits remain unpriced.
+
+![Volume removed from peak exposure by the two equal-cost options](media/at-equal-cost.svg)
+
+Each pair uses one rainfall input and the same baseline at 4 m. The upper bar shows the surface and roof plan. The lower bar shows the sewer. Larger positive values indicate less deep water beside buildings. Negative numbers indicate more. The May storm guided the layout. All other storms use those sites unchanged. A small difference can reverse with another inlet assumption, grid or rainfall field. These events have no assigned annual probabilities.
+
 ## Performance by storm
 
 The [same fixed sites](../results/suite.json) are used across storms. Each pair has the same rain and boundary conditions. Saved volume is the difference between each run’s peak volume of deep water beside buildings. A negative value means the plan increased that measure. Residential and basement-proxy counts use each building’s maximum exterior depth over the event. The last column shows the middle opening-height scenario in 2025 US dollars. See [loss assumptions](ECONOMICS.md). No proposed design has been observed in service here. This interim table includes the completed comparisons only.

@@ -97,6 +97,37 @@ try {
       assert((await el('.difference-key').count()) === 0)
       console.log(width, flat ? 'flat' : 'WebGL', 'change map, time, probe, units, reset')
     }
+    const compareBudgets = async () => {
+      const box = el('.budget-study')
+      await box.waitFor()
+      await click('.budget-study summary')
+      const plot = el('svg.budget-plot')
+      await plot.scrollIntoViewIfNeeded()
+      assert(await plot.isVisible())
+      const desc = await plot.locator('desc').textContent()
+      assert(desc?.includes('Moderate, surface'))
+      if (full) assert(desc?.includes('2026-05-20, surface'))
+      const bounds = await plot.locator('text').evaluateAll((nodes) =>
+        nodes.map((el) => {
+          const { x, y, width, height } = el.getBoundingClientRect()
+          return { x, y, width, height }
+        }),
+      )
+      for (const [i, a] of bounds.entries()) {
+        assert(a.height >= 11, 'Readability of numbers')
+        for (const b of bounds.slice(i + 1)) {
+          const overlaps =
+            a.x + a.width > b.x + 0.5 &&
+            b.x + b.width > a.x + 0.5 &&
+            a.y + a.height > b.y + 1 &&
+            b.y + b.height > a.y + 1
+          assert(!overlaps, 'Overlapping comparison labels')
+        }
+      }
+      await shot('equal-budget')
+      await click('.budget-study summary')
+      assert(await plot.isHidden())
+    }
     const compare = async (name: string) => {
       await page.waitForSelector('.pair-summary')
       await page.waitForSelector('#comparison:visible')
@@ -123,6 +154,13 @@ try {
       await page.waitForSelector('#app[data-ready]')
       await page.evaluate(() => document.fonts.ready)
       await click('#tab-fix')
+      if (process.argv.includes('--budgets')) {
+        await expand(true)
+        await click('#compare-design')
+        await compareBudgets()
+        await click('#close')
+        continue
+      }
       if (process.argv.includes('--changes')) {
         await click('#auto-design')
         await highlight()
@@ -134,6 +172,7 @@ try {
         await expand(true)
         await click('#compare-design')
         await shot('curve')
+        await compareBudgets()
         const plot = page.locator('.placement-plot')
         if (await plot.count()) {
           await plot.scrollIntoViewIfNeeded()
