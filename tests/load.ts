@@ -90,6 +90,9 @@ try {
           assets,
         }
       })
+      for (const key of ['base-2026-05-20.gz', 'grid.gz', 'buildings.gz']) {
+        assert.equal(sample.assets.filter((a) => a.key === key).length, 1, 'Load once: ' + key)
+      }
       await page.locator('#units').click()
       await page.waitForFunction(() => document.querySelector('.peaks')?.textContent?.includes('cm'))
       assert.deepEqual(errors, [])

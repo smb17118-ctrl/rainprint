@@ -10,9 +10,16 @@
     />
     <link rel="icon" type="image/svg+xml" href="./rainprint.svg" />
     <link rel="preload" as="image" href="./poster.jpg" />
-    <link rel="preload" as="fetch" href="./scenarios/hollis/base-2026-05-20.gz" crossorigin />
-    <link rel="preload" as="fetch" href="./scenarios/hollis/grid.gz" crossorigin />
-    <link rel="preload" as="fetch" href="./scenarios/hollis/buildings.gz" crossorigin />
+    <script id="opening">
+      // WebKit may transfer a preloaded fetch twice. Hand the requests to
+      // the module so each compressed response has exactly one reader.
+      document.currentScript.pending = new Map(
+        ['base-2026-05-20.gz', 'grid.gz', 'buildings.gz'].map((name) => [
+          name,
+          fetch('./scenarios/hollis/' + name).catch(() => null),
+        ]),
+      )
+    </script>
     <title>Rainprint · Hollis, Queens</title>
     <style>
       html,

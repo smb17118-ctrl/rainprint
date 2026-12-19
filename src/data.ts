@@ -23,7 +23,11 @@ export function traceIds(): string[] {
   return Object.keys(results).map((name) => name.slice(name.lastIndexOf('/trace-') + 7, -5))
 }
 async function file(name: string) {
-  const response = await fetch(path + name)
+  const opening = typeof document === 'undefined' ? null : document.getElementById('opening')
+  const pending = (opening as { pending?: Map<string, Promise<Response | null>> } | null)?.pending
+  const early = pending?.get(name)
+  pending?.delete(name)
+  const response = (early && (await early)) || (await fetch(path + name))
   if (!response.ok) throw new Error('Cannot open ' + name)
   return response
 }
