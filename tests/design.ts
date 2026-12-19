@@ -110,6 +110,12 @@ try {
       await current.waitFor()
       assert.equal(await current.getAttribute('data-sensor'), '0')
       assert.match(await current.innerText(), /Baseline peak [\d.]+ in/)
+      const measure = await current.innerText()
+      assert(measure.includes('FloodNet measured 46.14 in'))
+      assert.match(
+        await el('.margin-check').innerText(),
+        /differ by [\d.]+ in .*missed the measured peak by [\d.]+ in/,
+      )
       await shot('choice')
       const box = el('.budget-study')
       await box.waitFor()

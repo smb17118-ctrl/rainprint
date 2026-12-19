@@ -6,7 +6,7 @@ import { keys, type Key } from './model/portfolios.ts'
 import { greedy } from './model/optimize.ts'
 import { Drawing, type Brush } from './model/paint.ts'
 import P from './model/parameters.json' with { type: 'json' }
-import { dateName, shortMoney, type Units } from './view/format.ts'
+import { shortMoney, type Units } from './view/format.ts'
 import {
   type DesignMode,
   type Pair,
@@ -435,8 +435,7 @@ export class Designer {
           designComparison(
             this.loaded!,
             this.assets.suite,
-            storm.id,
-            dateName(storm),
+            storm,
             this.u,
             k,
             this.assets.site.sensors[k].name,

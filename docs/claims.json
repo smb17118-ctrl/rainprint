@@ -635,7 +635,7 @@
     },
     {
       "file": "src/view/design.ts",
-      "line": 77,
+      "line": 78,
       "claims": [
         "designGrid"
       ],
@@ -643,7 +643,7 @@
     },
     {
       "file": "src/view/design.ts",
-      "line": 194,
+      "line": 195,
       "claims": [
         "zero"
       ],

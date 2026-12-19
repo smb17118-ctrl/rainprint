@@ -116,6 +116,8 @@ export const copyFacts: Record<string, Spec> = {
   exhaustive: control('fraction', 'percent 0'),
   mayHeldWhole: ui('study/mayHeldIn', 'fixed 0'),
   mayHeld: ui('study/mayHeldIn', 'fixed 2'),
+  mayError: ui('study/mayErrorIn', 'fixed 2'),
+  medianCloser: from('peak-check', 'pooled/closer'),
   mayPeak: ui('may/sensorIn/0', 'fixed 2'),
   afterPeak: ui('may/sensorIn/1', 'fixed 2'),
   greyPeak: ui('may/sewerSensorIn', 'fixed 2'),

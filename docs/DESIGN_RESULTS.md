@@ -78,13 +78,13 @@ Each pair uses one rainfall input and the same baseline at 4 m. The upper bar sh
 
 ### Does the preferred plan depend on where we measure?
 
-The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **183rd St / 90th Ave**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. These are simulated alternatives. A small margin has no established statistical significance.
+The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **183rd St / 90th Ave**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. FloodNet measured the existing street. All other depths are simulated. An em dash means no observed event was available at this sensor. Comparing the baseline miss with the gap between plans gives context. The measured error cannot be used as a confidence interval for the difference.
 
-| Storm | Less deep water overall | Lower sensor peak | Existing in | Surface in | Sewer in |
-| --- | --- | --- | --- | --- | --- |
-| 2026-05-20 | Surface | Sewer | 36.73 | 34.99 | 33.56 |
-| limited | Surface | Sewer | 9.19 | 6.97 | 5.94 |
-| moderate | Surface | Sewer | 26.39 | 23.96 | 22.23 |
+| Storm | Less deep water overall | Lower sensor peak | FloodNet in | Baseline in | Surface in | Sewer in |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-05-20 | Surface | Sewer | 46.14 | 36.73 | 34.99 | 33.56 |
+| limited | Surface | Sewer | — | 9.19 | 6.97 | 5.94 |
+| moderate | Surface | Sewer | — | 26.39 | 23.96 | 22.23 |
 
 ## Performance by storm
 

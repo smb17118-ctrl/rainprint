@@ -5,7 +5,7 @@ import { distribution } from '../src/view/distribution.ts'
 import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { json, folder } from './local-site.ts'
-import type { Site } from '../src/model/site.ts'
+import type { Site, Storm } from '../src/model/site.ts'
 import { readPlans } from './optimize.ts'
 import { type ComparisonSet } from '../src/model/portfolios.ts'
 import { type exhaustive } from '../src/model/optimize.ts'
@@ -200,12 +200,14 @@ function equalSection(suite: Suite) {
     b = option('grey')
   if (Math.abs(a.capital[1] - b.capital[1]) > 0.01) throw Error('Capital budgets differ')
   const sensor = json<Site>(folder + 'site.json').sensors[0].name
+  const observed = json<Storm[]>(folder + 'storms.json')
   const inches = (h: number) => fmt(h / INCH, 2)
   const outcomes = matched.map((m) => {
     const record = (key: string) => suite.models.find((r) => r.storm === m.id && r.plan === key)!
     const base = record('base'),
       surface = record('showcase'),
       sewer = record('grey')
+    const observation = observed.find((s) => s.id === m.id)?.observations[0]
     const a = base.deepest[0],
       b = surface.deepest[0],
       c = sewer.deepest[0]
@@ -215,6 +217,7 @@ function equalSection(suite: Suite) {
         fmt(base.kpi.harmful - h),
       ),
       lowerOption(a, b, c, inches),
+      observation ? fmt(observation.peakIn, 2) : '—',
       inches(a),
       inches(b),
       inches(c),
@@ -230,9 +233,9 @@ Each pair uses one rainfall input and the same baseline at ${matched[0].dx} m. T
 
 ### Does the preferred plan depend on where we measure?
 
-The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **${sensor}**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. These are simulated alternatives. A small margin has no established statistical significance.
+The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **${sensor}**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. FloodNet measured the existing street. All other depths are simulated. An em dash means no observed event was available at this sensor. Comparing the baseline miss with the gap between plans gives context. The measured error cannot be used as a confidence interval for the difference.
 
-${table(['Storm', 'Less deep water overall', 'Lower sensor peak', 'Existing in', 'Surface in', 'Sewer in'], outcomes)}
+${table(['Storm', 'Less deep water overall', 'Lower sensor peak', 'FloodNet in', 'Baseline in', 'Surface in', 'Sewer in'], outcomes)}
 
 `
 }

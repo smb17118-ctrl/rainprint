@@ -2,7 +2,7 @@ import { budgetRows, lowerOption } from '../model/budget-rows.ts'
 import { budgetPlot } from './budget-plot.ts'
 import { distribution } from './distribution.ts'
 import { icon, esc } from './icons.ts'
-import { count, percent, shortMoney, signedMoney, money, type Units } from './format.ts'
+import { count, percent, dateName, shortMoney, signedMoney, money, type Units } from './format.ts'
 import { foot, row } from './details.ts'
 import { names, kinds, context, type Estimate, type Plan } from '../model/practices.ts'
 import { avoided, type Triple } from '../model/impact.ts'
@@ -12,7 +12,8 @@ import type { TrialResult } from '../live.ts'
 import type { Key } from '../model/portfolios.ts'
 import type { Suite } from '../model/summary.ts'
 import type { Step } from '../model/optimize.ts'
-import { thresholds } from '../model/hydrology.ts'
+import { thresholds, INCH } from '../model/hydrology.ts'
+import type { Storm } from '../model/site.ts'
 import P from '../model/parameters.json' with { type: 'json' }
 
 export type DesignMode = 'auto' | 'paint' | 'drains'
@@ -210,13 +211,14 @@ export function costCurve(baseline: number, steps: Step[], u: Units) {
 export function designComparison(
   data: DesignAssets,
   suite: Suite | null,
-  id: string,
-  title: string,
+  storm: Storm,
   u: Units,
   k: number,
   sensor: string,
 ) {
   const { plans, placements: r } = data
+  const { id } = storm
+  const reading = storm.observations[k]
   const option = (name: Key) => plans.options.find((o) => o.id === name)!
   const a = option('showcase')
   const b = option('grey')
@@ -238,7 +240,7 @@ export function designComparison(
     : ''
   const equal =
     base && surface && pipe
-      ? `<h3>${esc(title)} · ${base.dx} m check</h3>
+      ? `<h3>${esc(dateName(storm))} · ${base.dx} m check</h3>
  <p>Compare two ${shortMoney(a.cost.capital[1])} plans. Positive savings mean less water or damage. The sewer upgrade assumes spare capacity downstream.</p>
  <div class="budget-choice" data-sensor="${k}">
  ${row(
@@ -248,7 +250,7 @@ export function designComparison(
    ),
  )}
  ${row('Lower peak at the sensor', lowerOption(base.deepest[k], surface.deepest[k], pipe.deepest[k], depth))}
- <p>${esc(sensor)} · Baseline peak ${depth(base.deepest[k])}. Small differences may reverse with better data.</p>
+ <p>${esc(sensor)} · Baseline peak ${depth(base.deepest[k])}.${reading ? ' FloodNet measured ' + depth(reading.peakIn * INCH) + '.' : ' Small differences may reverse with better data.'}</p>
  </div>
  <div class="compare-line compare-head"><span>At equal cost</span><span>Surface</span><span>Sewer</span></div>
  ${compareLine('Water avoided', base.kpi.harmful - surface.kpi.harmful, base.kpi.harmful - pipe.kpi.harmful, volume, false)}
@@ -256,7 +258,9 @@ export function designComparison(
  ${compareLine('Fewer at risk¹', base.kpi.residential - surface.kpi.residential, base.kpi.residential - pipe.kpi.residential, count, false)}
  ${compareLine('Loss avoided', avoided(base.impact.damage, surface.impact.damage)[1], avoided(base.impact.damage, pipe.impact.damage)[1], signedMoney, false)}
  ${compareLine('Annual care', a.cost.maintenance[1], b.cost.maintenance[1], shortMoney, false)}
- <p>¹ Change in the number of residential buildings with deep exterior water.</p><p>The surface plan adds ${u.surface(a.cost.vegetated)} of planting${a.cost.permeable ? ' and ' + u.surface(a.cost.permeable) + ' of porous paving' : ''}. Cooling and water quality benefits are unpriced.</p>`
+ <p>¹ Change in the number of residential buildings with deep exterior water.</p>
+ ${reading ? `<p class="margin-check">The plans differ by ${depth(Math.abs(surface.deepest[k] - pipe.deepest[k]))} at this sensor. The baseline missed the measured peak by ${depth(Math.abs(base.deepest[k] - reading.peakIn * INCH))}. This error gives context but cannot bound the change from a project.</p>` : ''}
+ <p>The surface plan adds ${u.surface(a.cost.vegetated)} of planting${a.cost.permeable ? ' and ' + u.surface(a.cost.permeable) + ' of porous paving' : ''}. Cooling and water quality benefits are unpriced.</p>`
       : ''
   return `${equal}${study}<h3>May cost curve · ${plans.dx} m search</h3>
  <p>Each dot is a separate full storm run at the search resolution. Fine-grid results can change sign.</p>

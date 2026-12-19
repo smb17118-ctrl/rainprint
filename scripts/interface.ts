@@ -150,7 +150,9 @@ export function interfaceRecord() {
         minimumPct: 100 * tolerances.share,
       },
       forcingPct: rainfall.map((h) => Math.round(100 * (h - 1))),
-      ...(mayHeld ? { mayHeldIn: mayHeld.model / INCH } : {}),
+      ...(mayHeld
+        ? { mayHeldIn: mayHeld.model / INCH, mayErrorIn: Math.abs(mayHeld.difference) / INCH }
+        : {}),
       depthHits: study?.held.pooled.depthHits ?? null,
       timingHits: study?.held.pooled.timeHits ?? null,
     },
