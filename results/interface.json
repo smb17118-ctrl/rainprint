@@ -287,8 +287,20 @@
     "smallSites": 6,
     "reductionVsMeanPercent": 62.858564189605445,
     "plans": 3,
-    "publishedRuns": 4,
+    "publishedRuns": 6,
     "complete": false
   },
-  "may": null
+  "may": {
+    "initial": 24867.32735282031,
+    "after": 24334.067182416602,
+    "avoided": 533.2601704037079,
+    "percent": 2.1444209216284316,
+    "residential": 7,
+    "belowGrade": 5,
+    "avoidedUSD": 1532022.5138516426,
+    "sensorIn": [
+      36.73499547636887,
+      34.987149237812
+    ]
+  }
 }

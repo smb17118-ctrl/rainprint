@@ -1,5 +1,5 @@
 import { distribution } from '../src/view/distribution.ts'
-import { writeFileSync } from 'node:fs'
+import { existsSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { json } from './local-site.ts'
 import { readPlans } from './optimize.ts'
@@ -155,4 +155,5 @@ export function writeDesignReport(suite?: Suite) {
   writeFileSync('docs/DESIGN_RESULTS.md', designReport(suite))
   writeFileSync('docs/media/placement.svg', controlFigure())
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) writeDesignReport()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  writeDesignReport(existsSync('results/suite.json') ? json<Suite>('results/suite.json') : undefined)
