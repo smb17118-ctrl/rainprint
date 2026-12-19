@@ -9,11 +9,10 @@ import { esc, icon } from './icons.ts'
 import { graph } from './charts.ts'
 import { profileGrid } from './profiles.ts'
 import { peakDisplay, row, foot, sensorHeading } from './details.ts'
-import { dateName, percent, Units } from './format.ts'
+import { dateName, percent, Units, efficiencyText } from './format.ts'
 import { gateLine } from './shell.ts'
 
 export type Comparison = 'withheld' | 'calibrated'
-const number = (v: number | null) => (v === null ? '—' : v.toFixed(2))
 const pm = (v: number) => (v >= 0 ? '+' : '')
 const modelName = (c: Candidate, u: Units) =>
   c.level +
@@ -88,7 +87,7 @@ export function evidencePanel(
         ) +
         row(
           'Curve fit · NSE',
-          number(pair.nse),
+          efficiencyText(pair.nse),
           'Nash–Sutcliffe efficiency is one for an exact match. A negative score is worse than using the measured mean.',
         )
       : '<p>No quality-controlled flood profile here. Missing readings are excluded.</p>'
@@ -169,8 +168,8 @@ export function evidenceDetails(
    <p>MAE is mean absolute peak error. A missing November profile at Liberty Avenue contributes no score.</p>
    ${row('Peaks within ±30%', percent(p.depthFraction, 1))}
    ${row('Timing within ±15 min', percent(p.timeFraction, 1))}
-   ${row('Pooled curve fit', number(p.nse))}
-   ${row('Fit within profiles', number(curves.withinNse))}
+   ${row('Pooled curve fit', efficiencyText(p.nse))}
+   ${row('Fit within profiles', efficiencyText(curves.withinNse))}
    <p id="within-fit">The pooled score compares all readings to one mean. The second uses a separate mean for each flood at each sensor. On ${curves.worse} of ${curves.scored} profiles, a flat line at that profile’s measured mean beat the model on squared error.</p>
    <p>${p.depthPass ? 'The peak target was met.' : 'The peak target was missed.'} A spatially uniform rain estimate and simplified drainage can miss the timing and recession. Use this for screening only.</p>
    ${held ? typicalPeak(study, u) : ''}

@@ -7,7 +7,9 @@ import { lots, drawingID, planCSV, planDXF, planGeoJSON } from '../model/deliver
 import { INCH, thresholds } from '../model/hydrology.ts'
 import P from '../model/parameters.json' with { type: 'json' }
 import { esc } from './icons.ts'
-import { count, percent, shortMoney, signedMoney, dateName } from './format.ts'
+import { count, percent, shortMoney, signedMoney, dateName, efficiencyText } from './format.ts'
+import { profileFit } from '../model/profile-fit.ts'
+import { candidateKey } from '../model/protocol.ts'
 import type { Pair } from './design.ts'
 import { planSheet } from './plan-sheet.ts'
 import { gateLine } from './shell.ts'
@@ -217,21 +219,22 @@ function evidencePage({ assets, storm, pair }: Packet) {
   const model = assets.suite?.models.find((m) => m.plan === 'base' && m.storm === storm.id)
   const c = assets.study?.shipped ?? assets.replay.run.candidate
   const held = s?.held.pooled
+  const curves = s && profileFit(s.held.pairs)
   const row = (name: string, totals: NonNullable<typeof held>) => [
     name,
     totals.depthHits + ' / ' + totals.count,
     qty(totals.mae * 100),
     totals.timeHits + ' / ' + totals.count,
     md(totals.timeMae),
-    md(totals.nse),
+    efficiencyText(totals.nse),
   ]
   const study =
-    s && held
+    s && held && curves
       ? `<h2>Checks against FloodNet</h2>
- <p>Each row tests a storm withheld from selection. The other three storms chose among ${s.settings} settings at ${s.searchDx} m. Scores use ${s.dx} m cells. The calibrated setting used all four storms.</p>
+ <p>Each dated row tests a storm held back while the other three selected from ${s.settings} settings at ${s.searchDx} m. Scores use ${s.dx} m cells. Calibration uses all four storms.${s.folds.every((f) => candidateKey(f.candidate) === candidateKey(s.shipped)) ? ' Every fold chose the same setting as calibration.' : ''}</p>
  ${table(['Comparison', 'Peak hits', 'MAE, cm', 'Time hits', 'MAE, min', 'NSE'], [...s.folds.map((f) => row(f.heldOut, f.withheld.summary)), row('Pooled held out', held), row('Calibration', s.calibration.pooled)], 'compact')}
  <p class="footnote">Peak hits fall within ±30% of observed depth. Time hits fall within ±15 min. MAE is mean absolute error for available pairs. Nash–Sutcliffe efficiency (NSE) equals one for a perfect fit and zero for the observed mean.</p>
- <div class="callout${held.depthPass && held.timePass ? '' : ' warn'}"><b>Held-out result.</b> ${percent(held.depthFraction, 1)} of peaks fell within tolerance, ${held.depthPass ? 'meeting' : 'below'} the 60% target. ${held.timeHits} of ${held.count} peak times fell within tolerance. Parameter selection cannot establish whether any proposed works would perform as simulated.</div>`
+ <div class="callout${held.depthPass && held.timePass ? '' : ' warn'}"><b>Held-out result.</b> ${percent(held.depthFraction, 1)} of peaks fell within tolerance, ${held.depthPass ? 'meeting' : 'below'} the 60% target. ${held.timeHits} of ${held.count} peak times fell within tolerance. The pooled score combines different storms. Efficiency is ${efficiencyText(curves.withinNse)} when each profile supplies its own mean. On ${curves.worse} of ${curves.scored} profiles, a flat line at that mean fit better than the model. No observed data test the proposed works.</div>`
       : '<p>Matched FloodNet studies are unavailable in this build.</p>'
   return `<div class="kicker">Evidence &nbsp; / &nbsp; assumptions and limits</div><h1>Design basis</h1>
  <p class="summary">USGS terrain and City records define the ${assets.site.nx} × ${assets.site.ny} cell domain. From a dry start, a first-order HLL solver advances shallow water with Chen–Noelle reconstruction and Manning friction.</p>

@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { profileFit } from '../src/model/profile-fit.ts'
+import { efficiencyText } from '../src/view/format.ts'
 import { nse, sum } from '../src/model/statistics.ts'
 
 function curve(obs: number[], prediction: number[]) {
@@ -12,6 +13,14 @@ function curve(obs: number[], prediction: number[]) {
     obsSquare: sum(obs.map((x) => x * x)),
   }
 }
+
+test('the score retains the sign of a near-zero efficiency in tables', () => {
+  assert.equal(efficiencyText(-0.0000222, 3), '-2.2e-5')
+  assert.equal(efficiencyText(0.0000222), '2.2e-5')
+  assert.equal(efficiencyText(0), '0.00')
+  assert.equal(efficiencyText(null), '—')
+  assert.equal(efficiencyText(-0.379), '-0.38')
+})
 
 test('pooled NSE can mask a poor fit within every individual flood', () => {
   const a = [0, 2],

@@ -26,6 +26,12 @@ export const dateName = (s: Storm) =>
 export const timeName = (s: Storm, m: number) =>
   s.kind === 'design' ? Math.round(m) + ' min' : clock.format(stamp(s, Math.round(m)))
 export const count = (x: number) => Math.round(x).toLocaleString('en-US')
+/** A small negative efficiency still indicates a worse fit than the mean. */
+export function efficiencyText(v: number | null, digits = 2) {
+  if (v === null) return '—'
+  const rounded = v.toFixed(digits)
+  return v !== 0 && Number(rounded) === 0 ? v.toExponential(1) : rounded
+}
 export const percent = (f: number, dp = 0) => (f * 100).toFixed(dp) + '%'
 export const money = (x: number) => '$' + count(x)
 export const shortMoney = (x: number) =>

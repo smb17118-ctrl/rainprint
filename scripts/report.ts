@@ -4,6 +4,7 @@ import { json, localSite } from './local-site.ts'
 import { peakCheck } from '../src/model/peak-check.ts'
 import { profileFit } from '../src/model/profile-fit.ts'
 import { profileFigure } from '../src/view/profiles.ts'
+import { efficiencyText } from '../src/view/format.ts'
 import { writeDesignReport } from './design-report.ts'
 import { writeTraceReport } from './trace-report.ts'
 import type { Suite } from '../src/model/summary.ts'
@@ -37,7 +38,7 @@ const scoreRow = (label: string, v: Metrics) => [
   d(v.mae, 3),
   pct(v.mape),
   d(v.timeMae, 1),
-  d(v.nse, 3),
+  efficiencyText(v.nse, 3),
   fraction(v.depthHits, v.count),
   fraction(v.timeHits, v.count),
 ]
@@ -276,7 +277,7 @@ function group(title: string, g: Group, names: string[]) {
     d(row.difference, 3),
     pct(row.relative),
     d(row.timing, 1),
-    d(row.nse, 3),
+    efficiencyText(row.nse, 3),
     row.samples,
   ]
   const both = (a: number, b: number) => d(a, 1) + ' / ' + d(b, 1)
@@ -286,7 +287,7 @@ ${table(summaryHead, [scoreRow('All', p), ...g.sensors.map((s) => scoreRow(names
 
 Mean signed peak error ${d(p.bias, 3)} m (${pct(p.signedRelative)}). Mean signed peak-time error ${d(p.meanTiming, 1)} min over ${p.timingCount} timed pairs. Pooled RMSE ${d(p.rmse, 3)} m over ${p.samples} paired instants.
 
-**How well did the curves track each flood?** ${fit.worse} of ${fit.scored} profiles with a defined Nash–Sutcliffe efficiency (NSE) had a negative score. A constant line at that profile’s measured mean would have made less squared error. As a diagnostic, keeping the same model error but centering observations separately within each profile gives an efficiency of **${d(fit.withinNse, 3)}**.
+**How well did the curves track each flood?** ${fit.worse} of ${fit.scored} profiles with a defined Nash–Sutcliffe efficiency (NSE) had a negative score. A constant line at that profile’s measured mean would have made less squared error. As a diagnostic, keeping the same model error but centering observations separately within each profile gives an efficiency of **${efficiencyText(fit.withinNse, 3)}**.
 
 ${table(['Date', 'Sensor', 'Setting', 'Observed m', 'Model m', 'Error m', 'Error %', 'Δt min', 'NSE', 'Samples'], g.pairs.map(matrix))}
 
@@ -381,7 +382,7 @@ ${table(
     name(f.candidate),
     d(f.loss, 4),
     d(f.withheld.summary.mae, 3),
-    d(f.withheld.summary.nse, 3),
+    efficiencyText(f.withheld.summary.nse, 3),
   ]),
 )}
 
