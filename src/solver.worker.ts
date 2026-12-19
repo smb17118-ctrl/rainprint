@@ -25,22 +25,15 @@ function frames(mesh: Mesh, storm: Trial['storm']) {
   return { sample, result: { nx, ny, time, values, length } }
 }
 function runGpu(mesh: Mesh, { storm, buildings }: Trial): TrialResult {
-  const gpu = createGPU(mesh, new OffscreenCanvas(1, 1))
+  const gpu = createGPU(mesh, new OffscreenCanvas(1, 1), true)
   try {
     const idx = exposureIndex(mesh, buildings)
     const hazard = new Float32Array(mesh.nx * mesh.ny)
     const series: Minute[] = []
     const { sample, result } = frames(mesh, storm)
-    let time = 0,
-      steps = 0
+    let steps = 0
     for (let i = 0; i <= storm.rain.length; i++) {
-      while (time < i * 60) {
-        const dt = Math.min(i * 60 - time, gpu.stableDt())
-        if (!Number.isFinite(dt) || dt < 0.001) throw new Error('CFL reduction failed')
-        gpu.step(dt, storm.rain[i - 1] / 60000)
-        time += dt
-        steps++
-      }
+      if (i > 0) steps += gpu.advanceInterval(60, storm.rain[i - 1] / 60000).steps
       const h = gpu.depth((rgba) => sampleRGBAHazard(hazard, rgba))
       series.push({ sensor: readSensors(mesh, h), ...frameMetrics(mesh, idx, h) })
       sample(h, i)

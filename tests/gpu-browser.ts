@@ -19,7 +19,7 @@ export async function compare(factor: number, independent: boolean) {
   const maximum = new Float64Array(await (await fetch('/reference/max.bin')).arrayBuffer())
   const schedule: number[][] = await (await fetch('/reference/schedule.json')).json()
   const storm = designStorms()[1]
-  const gpu = createGPU(mesh, document.createElement('canvas'))
+  const gpu = createGPU(mesh, document.createElement('canvas'), independent)
   const hazard = new Float32Array(mesh.nx * mesh.ny)
   const reference = ref.impact
   if (!reference) throw new Error('Re-run the CPU gate to generate the hazard and damage baselines')
@@ -35,15 +35,20 @@ export async function compare(factor: number, independent: boolean) {
     let worstCFL = 0
     for (let minute = 1; minute <= storm.rain.length; minute++) {
       const stop = minute * 60
-      while (time < stop) {
-        const estimate = independent || steps % 128 === 0 ? gpu.stableDt() : null
-        const dt = independent ? Math.min(estimate!, stop - time) : schedule[steps][0]
-        if (estimate) worstCFL = Math.max(worstCFL, dt / estimate)
-        if (!(dt > 0)) throw new Error('Invalid GPU clock')
-        gpu.step(dt, storm.rain[minute - 1] / 60000)
-        time += dt
-        steps++
-      }
+      if (independent) {
+        const group = gpu.advanceInterval(60, storm.rain[minute - 1] / 60000)
+        steps += group.steps
+        worstCFL = Math.max(worstCFL, group.worstCFL)
+      } else
+        while (time < stop) {
+          const estimate = steps % 128 === 0 ? gpu.stableDt() : null
+          const dt = schedule[steps][0]
+          if (estimate) worstCFL = Math.max(worstCFL, dt / estimate)
+          if (!(dt > 0)) throw new Error('Invalid GPU clock')
+          gpu.step(dt, storm.rain[minute - 1] / 60000)
+          time += dt
+          steps++
+        }
       const metrics = frameMetrics(
         mesh,
         idx,
@@ -99,6 +104,8 @@ export async function compare(factor: number, independent: boolean) {
         ]),
       ),
     }
+    if (!independent && steps !== schedule.length) throw Error('Incomplete reference schedule')
+    if (independent && worstCFL > 1.00001) throw Error('Adaptive time step exceeded the CFL tolerance')
     const mapError = delta / volume,
       volumeError = relative(finalVolume, ref.budget.surface)
     const maxKpi = Math.max(...Object.values(errors))

@@ -26,7 +26,7 @@ function link(g: GL, fragment: string) {
 }
 type Target = { fb: WebGLFramebuffer; tex: WebGLTexture[]; w: number; h: number }
 
-export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElement) {
+export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElement, deviceTime = false) {
   if (mesh.candidate.level === 'L2') throw new Error('Surcharge requires the reference backend')
   const drainage = mesh.candidate.level === 'L1' ? new Drainage(mesh) : null
   const gl = canvas.getContext('webgl2', {
@@ -77,11 +77,12 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     g.viewport(0, 0, out.w, out.h)
     g.drawArrays(g.TRIANGLES, 0, 3)
   }
-  const advance = link(
-      g,
-      drainage ? stepShader.replace('#version 300 es', '#version 300 es\n#define INLETS') : stepShader,
-    ),
-    reduce = link(g, reduceShader)
+  function compile(code: string) {
+    const flags = (deviceTime ? '\n#define DEVICE_TIME' : '') + (drainage ? '\n#define INLETS' : '')
+    return link(g, code.replace('#version 300 es', '#version 300 es' + flags))
+  }
+  const advance = compile(stepShader),
+    reduce = compile(reduceShader)
   const debug = g.getExtension('WEBGL_debug_renderer_info')
   const renderer = String(g.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : g.RENDERER))
   let src = target(nx, ny, 2),
@@ -94,6 +95,9 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     h = Math.ceil(h / 4)
     pyramid.push(target(w, h))
   } while (w > 1 || h > 1)
+  const last = pyramid[pyramid.length - 1]
+  const other = deviceTime ? target(1, 1) : null
+  let clock = other ?? last
   const buf = new Float32Array(nx * ny * 4)
   for (let c = 0; c < nx * ny; c++) {
     buf[4 * c] = mesh.z[c]
@@ -112,7 +116,7 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     }
   }
   const rates = texture(nx, ny, buf, !drainage)
-  const demand = drainage ? link(g, demandShader) : null
+  const demand = drainage ? compile(demandShader) : null
   let collect: ((dt: number, rain: number) => void) | null = null
   if (demand && drainage) {
     const width = 256,
@@ -137,6 +141,7 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     const addresses = texture(width, items.length / 4 / width, items)
     g.useProgram(demand)
     const here = (name: string) => g.getUniformLocation(demand, name)
+    if (deviceTime) g.uniform1i(here('stepInfo'), 7)
     g.uniform1i(here('state'), 0)
     g.uniform1i(here('material'), 2)
     g.uniform1i(here('rates'), 3)
@@ -150,12 +155,21 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
       rs = here('rain')
     collect = (dt, rain) => {
       g.useProgram(demand)
-      g.uniform1f(ds, dt)
+      if (!deviceTime) g.uniform1f(ds, dt)
       g.uniform1f(rs, rain)
       bind(0, src.tex[0])
       draw(factors)
       bind(4, factors.tex[0])
     }
+  }
+  const maximumStep = dx * parameters.maxStepPerMetre.value,
+    cflScale = dx * parameters.cfl.value
+  const interval = g.getUniformLocation(reduce, 'interval')
+  if (deviceTime) {
+    g.useProgram(reduce)
+    g.uniform2f(g.getUniformLocation(reduce, 'stepLimits'), maximumStep, cflScale)
+    g.uniform1i(g.getUniformLocation(reduce, 'stepInfo'), 7)
+    bind(7, clock.tex[0])
   }
   g.disable(g.DITHER)
   g.disable(g.BLEND)
@@ -165,6 +179,7 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
   g.useProgram(advance)
   const loc = (name: string) => g.getUniformLocation(advance, name)
   ;['state', 'history', 'material', 'rates'].forEach((name, slot) => g.uniform1i(loc(name), slot))
+  if (deviceTime) g.uniform1i(loc('stepInfo'), 7)
   g.uniform1f(loc('dx'), dx)
   if (drainage) {
     g.uniform1f(loc('clog'), drainage.clog)
@@ -194,26 +209,67 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
     for (let c = 0; c < data.length; c++) data[c] = rgba[4 * c + component]
     return data
   }
-  function stableDt() {
+  function reduceMaximum(out: Target, reset: number) {
     g.useProgram(reduce)
+    if (deviceTime) g.uniform1f(interval, reset)
     let prev = src.tex[0]
     for (const level of pyramid) {
+      const dest = level === last ? out : level
       g.uniform1i(first, prev === src.tex[0] ? 1 : 0)
       bind(0, prev)
-      draw(level)
-      prev = level.tex[0]
+      draw(dest)
+      prev = dest.tex[0]
     }
+  }
+  function readLimit() {
     g.readBuffer(g.COLOR_ATTACHMENT0)
     g.readPixels(0, 0, 1, 1, g.RGBA, g.FLOAT, pixel)
     check()
-    return (
-      dx * Math.min(parameters.maxStepPerMetre.value, parameters.cfl.value / Math.max(1e-9, pixel[1]))
-    )
   }
-  function step(dt: number, rain: number) {
+  function stableDt() {
+    if (deviceTime) throw new Error('Use advanceInterval for a device clock')
+    reduceMaximum(last, 0)
+    readLimit()
+    return Math.min(maximumStep, cflScale / Math.max(1e-9, pixel[1]))
+  }
+  // A step cannot exceed the configured cap. Therefore at least floor(t/cap)
+  // steps will fit before the next forcing boundary. Recompute the global speed
+  // reduction for EVERY step, synchronizing only after such a group. The final
+  // fragment in the reduction provides dt to both inlet and update shaders.
+  function advanceInterval(seconds: number, rain: number) {
+    if (
+      !deviceTime ||
+      !(seconds > 0) ||
+      !Number.isFinite(seconds) ||
+      Math.fround(seconds) !== seconds ||
+      !Number.isFinite(rain) ||
+      rain < 0
+    )
+      throw new Error('Invalid device time interval')
+    let left = seconds,
+      steps = 0
+    while (left > 0) {
+      const count = Math.max(1, Math.floor(left / maximumStep))
+      for (let j = 0; j < count; j++) {
+        const out: Target = clock === last ? other! : last
+        reduceMaximum(out, steps === 0 ? seconds : 0)
+        clock = out
+        bind(7, clock.tex[0])
+        drawStep(0, rain)
+        steps++
+      }
+      g.bindFramebuffer(g.FRAMEBUFFER, clock.fb)
+      readLimit()
+      if (!(pixel[0] > 0 && pixel[2] >= 0 && pixel[2] < left && pixel[3] >= 0 && pixel[3] < 1.00001))
+        throw new Error('Invalid adaptive GPU time step')
+      left = pixel[2]
+    }
+    return { steps, worstCFL: pixel[3] }
+  }
+  function drawStep(dt: number, rain: number) {
     collect?.(dt, rain)
     g.useProgram(advance)
-    g.uniform1f(timestep, dt)
+    if (!deviceTime) g.uniform1f(timestep, dt)
     g.uniform1f(forcing, rain)
     bind(0, src.tex[0])
     bind(1, src.tex[1])
@@ -232,8 +288,12 @@ export function createGPU(mesh: Mesh, canvas: OffscreenCanvas | HTMLCanvasElemen
   check()
   return {
     renderer,
-    step,
+    step(dt: number, rain: number) {
+      if (deviceTime || !(dt > 0) || !Number.isFinite(dt)) throw Error('Invalid prescribed GPU step')
+      drawStep(dt, rain)
+    },
     stableDt,
+    advanceInterval,
     depth: (inspect?: (rgba: Float32Array) => void) => channel(0, 0, inspect),
     peak: () => channel(1, 0),
     clip: () => channel(1, 1),

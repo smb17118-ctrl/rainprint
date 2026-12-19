@@ -232,7 +232,7 @@ The hour uses ${d(g.mm / 25.4)} in/h. L0 uses its default capacity. The ${g1.dx}
 
 ${table(['Drain', 'Cell m', 'Time steps', 'Steps', 'Wet cells', 'GPU seconds', 'Wet map', 'Worst KPI', 'Volume', 'Gate'], [gpuRow(g, 'L0'), gpuRow(g1, 'L1'), ...extra.map(({ value: t }) => gpuRow(t, t.drainage.level))])}
 
-The measured WebGL renderer was ${g.renderer}. The timed section includes GPU execution, readbacks, minute-level metrics and the final peak map. It excludes downloading the scenario and compiling the program. Adaptive runs reduce the current wave speed before every step. Scheduled runs use the CPU step history for this exact scenario and sample the stability bound every 128 steps. Only the adaptive measurements represent choosing the next time step on the fly.
+The measured WebGL renderer was ${g.renderer}. The timed section includes GPU execution, readbacks, minute-level metrics and the final peak map. It excludes downloading the scenario and compiling the program. Adaptive runs find the maximum characteristic speed before every step and keep the remaining time on the GPU. Scheduled runs use the CPU step history for this exact scenario and sample the stability bound every 128 steps. Only the adaptive measurements represent choosing the next time step on the fly.
 
 ${timings} A successful accuracy check is independent of this performance target. See [how to reproduce a run](REPRODUCE.md).
 

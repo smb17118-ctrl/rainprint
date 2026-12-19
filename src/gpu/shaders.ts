@@ -7,6 +7,19 @@ void main(){
     gl_Position=vec4(uv*2.0-1.0,0.0,1.0);
 }`
 
+// An adaptive pass shares its step between inlet competition and both
+// sides of every face. A prescribed comparison uses the CPU time history.
+const stepLength = `
+#ifdef DEVICE_TIME
+uniform sampler2D stepInfo;
+float dt;
+#define READ_STEP dt=texelFetch(stepInfo,ivec2(0),0).r;
+#else
+uniform float dt;
+#define READ_STEP
+#endif
+`
+
 const sink = `
 uniform float clog;
 float capture(float h,float count){
@@ -22,10 +35,12 @@ precision highp float;
 precision highp int;
 precision highp sampler2D;
 uniform sampler2D state,material,rates,ranges,addresses;
-uniform float dt,dx,rain;
+uniform float dx,rain;
+${stepLength}
 out vec4 factor;
 ${sink}
 void main(){
+    READ_STEP
     vec3 info=texelFetch(ranges,ivec2(gl_FragCoord.xy),0).xyz;
     float demand=0.;
     int width=textureSize(addresses,0).x;
@@ -52,7 +67,8 @@ uniform sampler2D state;
 uniform sampler2D history;
 uniform sampler2D material; // bed, Manning n, bucket capacity, capacity loss
 uniform sampler2D rates; // intake, percolation
-uniform float dt, dx, rain, slope;
+uniform float dx, rain, slope;
+${stepLength}
 #ifdef INLETS
 uniform sampler2D factors;
 ${sink}
@@ -106,6 +122,7 @@ vec4 face(Cell a,Cell b,bool vertical){
     return vec4(f.x,f.z,f.y+0.5*G*(l+a.h)*dl,f.y+0.5*G*(r+b.h)*dr);
 }
 void main(){
+    READ_STEP
     ivec2 p=ivec2(gl_FragCoord.xy), size=textureSize(state,0);
     Cell c=source(p);
     vec4 w=face(neighbor(p-ivec2(1,0),c,p.x==0),c,false);
@@ -134,6 +151,11 @@ precision highp int;
 precision highp sampler2D;
 uniform sampler2D image;
 uniform bool fromState;
+#ifdef DEVICE_TIME
+uniform sampler2D stepInfo;
+uniform float interval;
+uniform vec2 stepLimits;
+#endif
 out vec4 highest;
 float characteristic(ivec2 p){
     vec4 a=texelFetch(image,p,0);
@@ -149,4 +171,17 @@ void main(){
         if(all(lessThan(p,limit)))speed=max(speed,characteristic(p));
     }
     highest=vec4(0.0,speed,0.0,0.0);
+#ifdef DEVICE_TIME
+    // Only the last reduction, from at most 4 by 4 cells to one texel,
+    // advances the simulation clock. Store seconds left in this minute.
+    if(all(lessThanEqual(limit,ivec2(4)))){
+        vec4 prev=texelFetch(stepInfo,ivec2(0),0);
+        float remaining=interval>0.0?interval:prev.z;
+        float bound=min(stepLimits.x,stepLimits.y/max(speed,1e-9));
+        float take=min(remaining,bound);
+        float left=remaining-take;
+        float worst=max(interval>0.0?0.:prev.w,max(take/stepLimits.x,take*speed/stepLimits.y));
+        highest=vec4(take,speed,left,worst);
+    }
+#endif
 }`
