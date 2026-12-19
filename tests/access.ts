@@ -193,6 +193,33 @@ try {
         assert.equal(await handle.getAttribute('aria-valuenow'), String(n))
       }
       await capture('comparison')
+      await get('#depth-change').focus()
+      await page.keyboard.press('Enter')
+      await page.waitForSelector('.difference-key:visible')
+      await capture('depth-change')
+      await get('#tour').focus()
+      await page.keyboard.press('Enter')
+      assert(await get('#tour-pause').evaluate((e) => e === document.activeElement))
+      await page.keyboard.press('Enter')
+      assert.equal(await get('#tour-pause').innerText(), 'Resume')
+      for (let i = 0; i < 6; i++) {
+        if (i > 0) await get('#next').press('Enter')
+        await page.waitForSelector('#app[data-stage="' + i + '"]')
+        if (i === 2) await page.waitForSelector('.ranked')
+        if (i === 3) await page.waitForSelector('.pair-summary')
+        if (i === 5) await page.waitForSelector('#tour-drawing svg')
+        if (i > 0) assert(await get('#next').evaluate((e) => e === document.activeElement))
+        await capture('tour-' + i)
+      }
+      await get('#tour-export').press('Enter')
+      await page.waitForSelector('#print-report:enabled')
+      await capture('report')
+      await page.keyboard.press('Escape')
+      await page.waitForSelector('dialog', { state: 'hidden' })
+      assert(
+        await get('#tour').evaluate((e) => e === document.activeElement),
+        'Return focus after closing tour report',
+      )
     }
     assert.deepEqual(errors, [])
     await page.close()
