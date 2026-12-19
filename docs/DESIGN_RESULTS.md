@@ -85,6 +85,7 @@ The first comparison uses the peak volume beside buildings across the study area
 | 2026-05-20 | Surface | Sewer | 46.14 | 36.73 | 34.99 | 33.56 |
 | limited | Surface | Sewer | — | 9.19 | 6.97 | 5.94 |
 | moderate | Surface | Sewer | — | 26.39 | 23.96 | 22.23 |
+| extreme | Sewer | Sewer | — | 60.48 | 59.34 | 58.69 |
 
 ## Performance by storm
 
@@ -100,6 +101,9 @@ The [same fixed sites](../results/suite.json) are used across storms. Each pair 
 | moderate | Starter portfolio | 26,277.6 | 25,947.0 | 330.6 | 1937 → 1929 | 1463 → 1455 | $894,725 |
 | moderate | Surface & roof plan | 26,277.6 | 25,700.5 | 577.1 | 1937 → 1921 | 1463 → 1448 | $1,718,116 |
 | moderate | Sewer upgrade | 26,277.6 | 25,881.6 | 396.0 | 1937 → 1926 | 1463 → 1452 | $798,265 |
+| extreme | Starter portfolio | 80,876.4 | 80,568.1 | 308.3 | 4185 → 4181 | 3503 → 3500 | $363,394 |
+| extreme | Surface & roof plan | 80,876.4 | 80,282.3 | 594.1 | 4185 → 4181 | 3503 → 3500 | $716,988 |
+| extreme | Sewer upgrade | 80,876.4 | 80,034.0 | 842.4 | 4185 → 4180 | 3503 → 3498 | $1,820,431 |
 
 ## Who crosses the threshold?
 
@@ -115,5 +119,8 @@ A net decrease can hide a new exposure elsewhere. We matched each main residenti
 | moderate | Starter portfolio | 8 | 0 | 1929 | 1.2 | 8 | 0 |
 | moderate | Surface & roof plan | 16 | 0 | 1921 | 5.1 | 15 | 0 |
 | moderate | Sewer upgrade | 11 | 0 | 1926 | 5.1 | 11 | 0 |
+| extreme | Starter portfolio | 4 | 0 | 4181 | 1.6 | 3 | 0 |
+| extreme | Surface & roof plan | 4 | 0 | 4181 | 3.0 | 3 | 0 |
+| extreme | Sewer upgrade | 5 | 0 | 4180 | 4.8 | 5 | 0 |
 
 The [machine-readable results](../results/suite.json) include both directions at 4, 12 and 24 inches for all main buildings. A crossing can reflect a small depth change. It does not establish water entry, a safe basement or harm to a resident. Check downstream effects in the field and in a calibrated pipe network before recommending construction.

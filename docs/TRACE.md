@@ -60,6 +60,7 @@ The whole-storm matrix covers **all** rain, including tags that never reached a 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [`2026-05-20`](../results/trace-2026-05-20.json) | 119 | 24,867.3 | 24,763.3 | -0.42% | 18.9% | 0.048% |
 | [`2026-08-20`](../results/trace-2026-08-20.json) | 239 | 26,117.2 | 26,049.9 | -0.26% | 17.4% | 0.011% |
+| [`extreme`](../results/trace-extreme.json) | 60 | 80,876.4 | 80,693.9 | -0.23% | 23.9% | 0.033% |
 | [`limited`](../results/trace-limited.json) | 60 | 18,119.7 | 18,170.9 | 0.28% | 16.7% | 0.057% |
 | [`moderate`](../results/trace-moderate.json) | 60 | 26,277.6 | 26,317.8 | 0.15% | 18.3% | 0.033% |
 
