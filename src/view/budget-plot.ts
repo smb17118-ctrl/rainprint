@@ -32,6 +32,9 @@ export function budgetPlot(rows: BudgetRow[], metric: boolean, compact = false) 
     white = '#eff8ff',
     muted = '#b1c5d2'
   const head = 'Reduction in peak volume of deep water beside buildings (' + unit + ')'
+  const dateNote = rows.some((r) => r.group !== 'Design storms')
+    ? 'Dates identify the start of each simulation in UTC. '
+    : ''
   const label = (r: BudgetRow) => designNames[r.id] ?? r.id
   const summary = rows
     .map((r) => label(r) + ', surface ' + print(r.surface) + ', sewer ' + print(r.sewer))
@@ -59,7 +62,15 @@ export function budgetPlot(rows: BudgetRow[], metric: boolean, compact = false) 
       group = r.group
       content +=
         `<path d="M${padding} ${y}H${sewer}" stroke="#284355"/>` +
-        txt(group, padding, y + 21, muted, false, 650, 13)
+        txt(
+          group === 'Design storms' ? group : group + ' · UTC start',
+          padding,
+          y + 21,
+          muted,
+          false,
+          650,
+          13,
+        )
       y += 30
     }
     content +=
@@ -72,5 +83,5 @@ export function budgetPlot(rows: BudgetRow[], metric: boolean, compact = false) 
     y += 34
   }
   const h = y + 12
-  return `<svg class="budget-plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${h}" role="img" font-family="Arial, sans-serif" aria-label="${esc(head + '. ' + summary)}"><title>${esc(head)}</title><desc>${esc(summary)}</desc><rect width="${width}" height="${h}" fill="#0b1b28" rx="10"/>${content}</svg>`
+  return `<svg class="budget-plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${h}" role="img" font-family="Arial, sans-serif" aria-label="${esc(head + '. ' + dateNote + summary)}"><title>${esc(head)}</title><desc>${esc(dateNote + summary)}</desc><rect width="${width}" height="${h}" fill="#0b1b28" rx="10"/>${content}</svg>`
 }

@@ -38,6 +38,10 @@ test('Only compare storm pairs on the same grid, against that storm’s baseline
     assert.equal(chart.match(/<rect /g)?.length, 1 + 2 * rows.length)
     assert(!/Infinity|NaN|undefined/.test(chart))
     assert(chart.includes(metric ? 'm³' : 'gal'))
+    for (const row of rows) {
+      const group = row.group + ' · UTC start'
+      assert.equal(chart.includes(group), row.group !== 'Design storms')
+    }
   }
 })
 test('Equal-cost chart keeps the sign of an adverse result and handles no difference', () => {

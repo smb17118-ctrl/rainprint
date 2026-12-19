@@ -190,6 +190,16 @@ try {
       if (id === '2026-09-27')
         assert((await price.innerText()).includes('positive reduction from both'))
       await click('.price-study summary')
+      if (id === '2026-09-27') {
+        await click('.budget-study summary')
+        const chart = at('.budget-plot')
+        await chart.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+        assert((await chart.getAttribute('aria-label'))?.includes('in UTC'))
+        assert((await chart.textContent())?.includes('Additional checks · UTC start'))
+        assert((await chart.textContent())?.includes(id))
+        await shot(id + '-all')
+        await click('.budget-study summary')
+      }
       await click('#close')
       if (id === 'extreme') {
         await click('#open-report')

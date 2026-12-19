@@ -450,7 +450,7 @@ The surface and roof plan and the sewer option each cost **${shortMoney(a.capita
 
 ![Volume removed from peak exposure by the two equal-cost options](media/at-equal-cost.svg)
 
-Each pair uses one rainfall input and the same baseline at ${matched[0].dx} m. The upper bar shows the surface and roof plan. The lower bar shows the sewer. Larger positive values indicate less deep water beside buildings. Negative numbers indicate more. The May storm guided the layout. All other storms use those sites unchanged. A small difference can reverse with another inlet assumption, grid or rainfall field. These events have no assigned annual probabilities.
+Dates on this chart mark [window starts in UTC](VALIDATION.md#event-windows). Each pair uses one rainfall input and the same baseline at ${matched[0].dx} m. The upper bar shows the surface and roof plan. The lower bar shows the sewer. Larger positive values indicate less deep water beside buildings. Negative numbers indicate more. The May storm guided the layout. All other storms use those sites unchanged. A small difference can reverse with another inlet assumption, grid or rainfall field. These events have no assigned annual probabilities.
 
 ### Does the preferred plan depend on where we measure?
 
