@@ -16,7 +16,7 @@ On May 20, 2026, a FloodNet sensor at 183rd Street and 90th Avenue measured **46
 - **See the concentration.** In May, 18.9% of the modeled area supplied 50.6% of the tagged water at least 12 inches deep beside buildings at peak exposure.
 - **[Test a design](https://smb17118-ctrl.github.io/rainprint/?show=plan).** Paint an intervention or compare a $2M starter plan, a $6M roof and garden plan and a same-price sewer upgrade.
 - **Challenge the siting.** On the 32 m planning grid the roof and garden layout beat 189 of 200 random layouts with the same quantities. [See every trial](docs/DESIGN_RESULTS.md).
-- **[Take the evidence](https://smb17118-ctrl.github.io/rainprint/?show=report).** Export a 5-page engineering report, concept drawing, quantities CSV, GeoJSON and DXF from the browser.
+- **[Take the evidence](https://smb17118-ctrl.github.io/rainprint/?show=report).** Export a 5-page report, GeoJSON, DXF and [tables for costs, field visits and performance](docs/EXPORTS.md).
 
 Source-to-impact analysis has a [research history](docs/REFERENCES.md). To our knowledge, the contribution here is linking a single tagged run to interactive queries, a priced design and a test against measured street depths. Tags estimate where water came from. Only a rerun can estimate the effect of removing it.
 
@@ -40,7 +40,7 @@ The result is a **screening study**. The main uncertainties include rainfall ove
 
 ## What the budget buys
 
-The $6M plan combines 13,341 m² of blue roofs and 4,302 m² of curb gardens across 18 blocks. Together they hold about 2,164 m³. Planning-level capital ranges from $3.18M to $11.27M. The central annual upkeep estimate is $302,965.
+The $6M plan combines 13,341 m² of blue roofs and 4,302 m² of curb gardens across 18 blocks. Together they hold about 2,164 m³. Capital ranges from $3.18M to $11.27M, with annual upkeep around $302,965 at middle rates. These [costs](docs/COSTS.md) and [loss estimates](docs/ECONOMICS.md) are planning-level, order of magnitude.
 
 | May replay at 4 m | Peak deep water beside buildings | Peak at the street sensor |
 | --- | ---: | ---: |
@@ -53,7 +53,9 @@ The $6M plan combines 13,341 m² of blue roofs and 4,302 m² of curb gardens acr
 
 The [starter plan](docs/DESIGN_RESULTS.md#what-does-the-first-stage-buy) cut peak volume by **265 m³**, or **49.7%** of the larger plan’s reduction. The larger plan keeps every starter site. We calculate changes before rounding.
 
-**The answer also changes with the rain.** Under [moderate design rain](docs/DESIGN_RESULTS.md#what-changes-at-equal-capital-cost), roofs and gardens removed more deep water across the study area. Under extreme design rain, the sewer upgrade did better on both measures. The sewer estimate assumes spare capacity downstream.
+**The clock matters.** During [moderate design rain](docs/DESIGN_RESULTS.md#what-changes-at-equal-capital-cost), roofs and gardens cut the district peak more. During extreme rain the sewer upgrade cut both peaks more, assuming spare capacity downstream. The roof and garden plan reduced [exposure over time](docs/DESIGN_RESULTS.md#does-duration-change-the-comparison) more during that same hour.
+
+The [extended GPU replay](docs/AFTER_RAIN_RESULTS.md) follows the water for 180 minutes. In the extreme design case, rain stopped at minute 60. Baseline exposure peaked at **minute 68**. Over the full window the sewer upgrade avoided more volume-hours. This extension has no field observations.
 
 The comparison counts water in open cells at least 12 inches deep beside buildings at each run’s worst minute. During the event, 7 fewer residential buildings reached this depth outside, including 5 fewer with a possible basement. These counts do not establish that any home stayed dry. The [storm-by-storm comparison](docs/DESIGN_RESULTS.md) reports the fine-grid reruns separately from the coarser search.
 

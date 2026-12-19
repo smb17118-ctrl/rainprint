@@ -14,6 +14,8 @@ The [interface record](../results/interface.json) is recomputed in memory from p
 
 A moving marker, a user's budget or a depth at a chosen pixel can take many values. The ledger groups these by the generating series or calculation under `runtime`. The [suite](../results/suite.json) contains checksums for individual storm and design files. The [map tests](../tests/suite.test.ts) decode them, check all sensors at all saved frame times against the model series, account for road offsets and centimetre rounding, and reconcile the summary metrics. The [control tests](../tests/placements.test.ts) regenerate all random placements and enumerate the smaller problem. Trial calculations and diagrams use the corresponding input parameters and model outputs.
 
+The design-storm follow-up has a separate [minute archive](../results/recession.json). The ledger checks the [browser summary](../results/after-rain.json) against a fresh calculation, including the order of the time-integrated benefits. The [independent reader](../data-pipeline/check_after_rain.py) repeats the comparison using only Python’s standard library. The primary reference scores and the validation folds do not use the additional minutes.
+
 ## Public and private checks
 
 The public repository contains numeric references and fingerprints for the submission text, along with [the film cue sheet](../results/film.json). The handoff documents remain private. The local release check reads both private texts, checks each occurrence and verifies an exact match between caption script and cue sheet. A public clone can still re-evaluate every registered private claim and check every caption. Only the local workspace can check the private files themselves.

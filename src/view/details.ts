@@ -18,7 +18,7 @@ export function peakDisplay(storm: Storm, run: Run, k: number, u: Units) {
   const height = (m: number) => `${u.depth(m).toFixed(2)} <small>${u.height}</small>`
   return `<div class="peaks">
    <div><span>Measured peak</span><strong>${obs ? height(obs.peakIn * INCH) : '—'}</strong></div>
-   <div><span>Model peak</span><strong class="water-text">${height(run.deepest[k])}</strong></div>
+   <div><span>${storm.kind === 'design' ? 'One-hour peak' : 'Model peak'}</span><strong class="water-text">${height(run.deepest[k])}</strong></div>
  </div>`
 }
 export function sensorHeading(site: Site, k: number) {
@@ -103,10 +103,10 @@ export function provePanel(site: Site, storm: Storm, run: Run, k: number, u: Uni
  ${sensorHeading(site, k)}
  ${peakDisplay(storm, run, k, u)}
  ${graph(storm, run, k, u)}
- ${obs ? row('Peak difference', (run.deepest[k] >= obs.peakIn * INCH ? '+' : '') + u.d(run.deepest[k] - obs.peakIn * INCH, 2)) : '<p>No recorded event profile at this sensor.</p>'}
+ ${obs ? row('Peak difference', (run.deepest[k] >= obs.peakIn * INCH ? '+' : '') + u.d(run.deepest[k] - obs.peakIn * INCH, 2)) : storm.kind === 'design' ? '<p>Design rainfall has no observed flood to compare.</p>' : '<p>No recorded event profile at this sensor.</p>'}
  ${row(storm.kind === 'design' ? 'Design rainfall' : 'Radar rainfall', u.rain(storm.mm))}
  ${row('Water balance error', run.budget.relative.toExponential(1))}
- <p class="note">${storm.kind === 'design' ? 'Uniform one-hour design rain. No sensor readings apply.' : storm.kind === 'check' ? 'Smaller event outside calibration. Gaps in sensor readings stay open.' : 'Screening run. Gaps in sensor readings stay open.'}</p>
+ <p class="note">${storm.kind === 'design' ? 'The design replay stops with the rain. Water can peak later. ' + foot('See the dry follow-up', 'docs/AFTER_RAIN_RESULTS.md') : storm.kind === 'check' ? 'Smaller event outside calibration. Gaps in sensor readings stay open.' : 'Screening run. Gaps in sensor readings stay open.'}</p>
  </div><div class="section">
   <div class="section-heading"><h3>Verification</h3><span class="good">${gateLine}</span></div>
   <button id="scorecard" class="secondary">${icon('verified', 18)} See benchmark results</button>

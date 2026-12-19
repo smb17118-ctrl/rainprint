@@ -555,6 +555,21 @@
       "format": "fixed 1",
       "value": "49.7"
     },
+    "copy.followWindow": {
+      "source": "results/after-rain.json#/2/minutes",
+      "format": "as written",
+      "value": "180"
+    },
+    "copy.rainEnd": {
+      "source": "results/after-rain.json#/2/rain",
+      "format": "as written",
+      "value": "60"
+    },
+    "copy.latePeak": {
+      "source": "results/after-rain.json#/2/base/minute",
+      "format": "as written",
+      "value": "68"
+    },
     "copy.deltaHomes": {
       "source": "results/interface.json#/may/residential",
       "format": "as written",
@@ -1556,7 +1571,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 224,
+      "line": 225,
       "claims": [
         "thresholdsIn/1",
         "hazardReference",
@@ -1566,7 +1581,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 262,
+      "line": 263,
       "claims": [
         "depthPct",
         "timeMin",
@@ -1576,7 +1591,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 268,
+      "line": 269,
       "claims": [
         "referenceGrid",
         "terrainReference",
@@ -1586,7 +1601,7 @@
     },
     {
       "file": "src/view/report.ts",
-      "line": 272,
+      "line": 273,
       "claims": [
         "levelNames/1"
       ],
@@ -1646,6 +1661,30 @@
         "designGrid"
       ],
       "fingerprint": "f962c3bb4592ac1a403b809049275e0752c4b0de866bdc744e40d6b18380810f"
+    },
+    {
+      "file": "src/view/window.ts",
+      "line": 29,
+      "claims": [
+        "zero"
+      ],
+      "fingerprint": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "src/view/window.ts",
+      "line": 30,
+      "claims": [
+        "zero"
+      ],
+      "fingerprint": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "src/view/window.ts",
+      "line": 40,
+      "claims": [
+        "zero"
+      ],
+      "fingerprint": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     }
   ],
   "media": {
@@ -1699,7 +1738,7 @@
         "claims": [
           "copy.sheets"
         ],
-        "fingerprint": "16155e322549657e0785b4de21d6586e0f7b4cb5961256211d67a732826f107b"
+        "fingerprint": "711730f8c50648ec2ef98f279908c3b782678e7c62398b4144c337f2700311ae"
       },
       {
         "file": "README.md",
@@ -1786,7 +1825,7 @@
           "copy.maxCost",
           "copy.annual"
         ],
-        "fingerprint": "5a54e52d240d1006666c495b756868ebbc6621e738f9f0b937a66de2f92e3c19"
+        "fingerprint": "57a6c61ec099e478517a30b958b0e47933590ecfd63dcba00e170d108a29890c"
       },
       {
         "file": "README.md",
@@ -1860,6 +1899,16 @@
         "file": "README.md",
         "line": 58,
         "claims": [
+          "copy.followWindow",
+          "copy.rainEnd",
+          "copy.latePeak"
+        ],
+        "fingerprint": "992b1f535a08b83b9d4784cc10d1dc74c2f37c8119f6af09e1e4d61bce2b9a70"
+      },
+      {
+        "file": "README.md",
+        "line": 60,
+        "claims": [
           "copy.threshold",
           "copy.deltaHomes",
           "copy.deltaBelow"
@@ -1868,7 +1917,7 @@
       },
       {
         "file": "README.md",
-        "line": 74,
+        "line": 76,
         "claims": [
           "copy.node"
         ],
@@ -1876,7 +1925,7 @@
       },
       {
         "file": "README.md",
-        "line": 83,
+        "line": 85,
         "claims": [
           "copy.e2e",
           "copy.e2e"
@@ -1885,7 +1934,7 @@
       },
       {
         "file": "README.md",
-        "line": 100,
+        "line": 102,
         "claims": [
           "copy.webgl"
         ],
@@ -1893,7 +1942,7 @@
       },
       {
         "file": "README.md",
-        "line": 106,
+        "line": 108,
         "claims": [
           "copy.model"
         ],
@@ -2098,7 +2147,7 @@
           "copy.maxCost",
           "copy.annual"
         ],
-        "fingerprint": "da3246fbb11c4f8b552f2ec96388c66e7dd2673df36172d1f682ce31414a9a90"
+        "fingerprint": "cd701fea81582ef7933df76556042e91fd5e9ea6b4242da5cb7fe60d2f10ec9e"
       },
       {
         "file": "submission/DEVPOST.md",
@@ -2156,32 +2205,43 @@
           "copy.saved",
           "copy.savedPct",
           "copy.districtGap",
-          "copy.localGap",
-          "copy.mayError"
+          "copy.deltaHomes",
+          "copy.threshold",
+          "copy.deltaBelow"
         ],
-        "fingerprint": "2503c4d18898db1574f3fb4af0e46aa74dd679018dfd0a645f948b80e6363cba"
+        "fingerprint": "4bd03534b23e51c7f07a0e3acee29cb8942f763dfecf7898735679ee34e9c881"
       },
       {
         "file": "submission/DEVPOST.md",
         "line": 86,
         "claims": [
-          "copy.deltaHomes",
-          "copy.deltaBelow"
+          "copy.localGap",
+          "copy.mayError"
         ],
-        "fingerprint": "00cfc3f548462f66dd1a353d0983df5e615610fa7aa4699ec73dcffc6c8ec161"
+        "fingerprint": "a721db8438b5ff024fd0f576953d7381f63ebaf87c1ac9b36c8da685bc5bcb35"
       },
       {
         "file": "submission/DEVPOST.md",
         "line": 90,
         "claims": [
-          "copy.starterSave",
-          "copy.stageShare"
+          "copy.followWindow",
+          "copy.rainEnd",
+          "copy.latePeak"
         ],
-        "fingerprint": "3d49c2a5ce12ad27bdc92cb2d2aae4be546c69bb56f135c58a99b63fe9aa8cfb"
+        "fingerprint": "07f3d8907b4ce15069741da5be885dc0ccb2b5b801b3d3ff73340bd184263a19"
       },
       {
         "file": "submission/DEVPOST.md",
         "line": 92,
+        "claims": [
+          "copy.starterSave",
+          "copy.stageShare"
+        ],
+        "fingerprint": "abd2cc66d27913184756adc5f50bae136dcc1585d6215a254a700e3fbf8ca782"
+      },
+      {
+        "file": "submission/DEVPOST.md",
+        "line": 94,
         "claims": [
           "copy.touchedRoofs",
           "copy.gardenPatches",
@@ -2191,7 +2251,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 104,
+        "line": 106,
         "claims": [
           "copy.cpu",
           "copy.webgl"
@@ -2200,7 +2260,7 @@
       },
       {
         "file": "submission/DEVPOST.md",
-        "line": 130,
+        "line": 132,
         "claims": [
           "copy.model"
         ],
@@ -2521,6 +2581,7 @@
     "changeMap": "results/interface.json#/configuration/changeKey sets the cutoff and colors. The replay interpolates the paired centimetre rasters at the selected time. The point readout uses the containing cell. Building and damage estimates use the run records.",
     "precipitation": "results/interface.json#/events. Rain profiles and reported depths use the exact storms.json archive pinned by results/inputs.json#/processed/storms.json. Display clocks use America/New_York or elapsed minutes for design events.",
     "geometry": "results/domain.json and results/inventory.json, plus the site and grid hashes in results/inputs.json. Cell positions, block numbers, asset IDs and projection coordinates come from those files.",
+    "continuation": "results/after-rain.json reports the original and extended GPU maxima, first minute at the maximum, final exposure, volume at rainfall cutoff, total surface water at both endpoints of the peak delay and volume-hours in both windows. If the ordering by integrated volume changes, reversal is the first minute after the last tie or opposite ordering. scripts/recession-results.ts reconstructs it from results/recession.json, checks rainfall-period agreement and matches the source and reference fingerprints. The extra table in src/view/window.ts subtracts only like-for-like GPU runs. The originally recorded reference window remains in the main table.",
     "reference": "results/suite.json#/models. Each row pins a complete time series and map with separate dataHash and mapHash. tests/suite.test.ts checks decoded cells against offset-corrected hydrographs and verifies every reported maximum and budget.",
     "evaluation": "results/validation-inputs.json and results/validation.json. The withheld, calibration, control and forcing results are distinct. No empty sensor is scored as zero. results/peak-check.json compares each withheld prediction with the median at the same sensor across the other training storms. src/model/profile-fit.ts uses the paired counts, observation moments, squared errors and individual efficiencies in each results/validation.json group to compare fit within and across profiles. The sensor table reads the selected group’s sensors and pairs, selects the lowest depthFraction and counts negative peak errors. src/model/observation-files.ts joins pairs to QC observations by event and site and linearly interpolates the paired model series at their original timestamps.",
     "solver": "results/analytical.json, results/budget.json, results/tagging.json, results/gpu.json and results/gpu-l1.json. See the benchmark report for acceptance limits and the separate full-grid experiment.",

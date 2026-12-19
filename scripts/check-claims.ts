@@ -10,6 +10,7 @@ import { live } from '../src/data.ts'
 import { checkViewer } from './watch.ts'
 import { checkLoop } from './loop-proof.ts'
 import { fieldwork } from './fieldwork.ts'
+import { analyze, digestPath, forDisplay } from './recession-results.ts'
 
 const ledger = 'docs/claims.json'
 const summary = 'results/interface.json'
@@ -28,6 +29,8 @@ const runtime = {
     'results/interface.json#/events. Rain profiles and reported depths use the exact storms.json archive pinned by results/inputs.json#/processed/storms.json. Display clocks use America/New_York or elapsed minutes for design events.',
   geometry:
     'results/domain.json and results/inventory.json, plus the site and grid hashes in results/inputs.json. Cell positions, block numbers, asset IDs and projection coordinates come from those files.',
+  continuation:
+    'results/after-rain.json reports the original and extended GPU maxima, first minute at the maximum, final exposure, volume at rainfall cutoff, total surface water at both endpoints of the peak delay and volume-hours in both windows. If the ordering by integrated volume changes, reversal is the first minute after the last tie or opposite ordering. scripts/recession-results.ts reconstructs it from results/recession.json, checks rainfall-period agreement and matches the source and reference fingerprints. The extra table in src/view/window.ts subtracts only like-for-like GPU runs. The originally recorded reference window remains in the main table.',
   reference:
     'results/suite.json#/models. Each row pins a complete time series and map with separate dataHash and mapHash. tests/suite.test.ts checks decoded cells against offset-corrected hydrographs and verifies every reported maximum and budget.',
   evaluation:
@@ -112,6 +115,11 @@ export function check() {
   assert.deepEqual(record.publications, publications, 'External citation changed')
   assert.deepEqual(record.runtime, runtime, 'Numeric output documentation changed')
   assert.deepEqual(book(summary), interfaceRecord(), 'Interface evidence is not current')
+  assert.deepEqual(
+    book(digestPath),
+    forDisplay(analyze()),
+    'Post-rain comparison differs from the simulation',
+  )
   r.audit(record.facts)
   const ui = bindApp(appCopy(), r)
   assert.deepEqual(record.ui, ui, 'Untracked numeric interface copy')

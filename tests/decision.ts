@@ -6,6 +6,7 @@ import { readPlans } from '../scripts/optimize.ts'
 import { json } from '../scripts/local-site.ts'
 import { featured, live } from '../src/data.ts'
 import type { Suite } from '../src/model/summary.ts'
+import type { RecessionFile } from '../scripts/recession-study.ts'
 import { Units, count, usGallonsPerM3 } from '../src/view/format.ts'
 
 const remote = process.argv.includes('--live')
@@ -17,6 +18,31 @@ const root = 'test-results/' + (remote ? 'live-' : '') + 'decision/'
 mkdirSync(root, { recursive: true })
 const suite = json<Suite>('results/suite.json')
 const design = readPlans()
+const source = json<RecessionFile>('results/recession.json')
+function measures(id: string, plan: string) {
+  const r = source.runs.find((x) => x.storm === id && x.plan === plan)!
+  const v = r.samples.map((row) => row[0])
+  const max = Math.max(...v)
+  return {
+    totalChange: r.samples[v.indexOf(max)][1] / r.samples[r.duration][1],
+    adjacentChange: max / v[r.duration],
+    rain: r.duration,
+    peak: max,
+    peakMinute: v.indexOf(max),
+    end: v.at(-1)!,
+    firstHours: v.slice(1, r.duration + 1).reduce((sum, y, i) => sum + (v[i] + y) / 120, 0),
+    first: Math.max(...v.slice(0, r.duration + 1)),
+    hours: v.slice(1).reduce((sum, y, i) => sum + (v[i] + y) / 120, 0),
+  }
+}
+const events: Record<string, string> = {
+  limited: 'Limited design',
+  moderate: 'Moderate design',
+  extreme: 'Extreme design',
+  ida: 'Ida-like design',
+  '2026-09-27': 'Sep 26, 2026',
+  '2026-11-12': 'Nov 12, 2026',
+}
 const browser = await launch()
 try {
   for (const [width, height] of [
@@ -52,7 +78,7 @@ try {
     await page.evaluate(() => document.fonts.ready)
     await click('#tab-fix')
     const u = new Units()
-    for (const id of [featured, 'extreme', '2026-11-12', '2026-09-27']) {
+    for (const id of [featured, 'limited', 'extreme', 'moderate', 'ida', '2026-11-12', '2026-09-27']) {
       const sample = (key: string) => suite.models.find((m) => m.storm === id && m.plan === key)!
       const b = sample('base'),
         a = sample('showcase'),
@@ -63,7 +89,7 @@ try {
         await at('#storm-button').waitFor()
         await page.waitForFunction(
           (expected) => document.querySelector('#storm-button b')?.textContent === expected,
-          id === 'extreme' ? 'Extreme design' : id === '2026-11-12' ? 'Nov 12, 2026' : 'Sep 26, 2026',
+          events[id],
         )
       }
       if (id === featured) await click('[data-plan="showcase"]')
@@ -104,6 +130,43 @@ try {
       await sheet.evaluate((el) => el.scrollIntoView({ block: 'center' }))
       await shot(id + '-time')
       await click('.time-study summary')
+      const added = at('.rain-study')
+      if (source.runs.some((x) => x.storm === id)) {
+        await at('.rain-study summary').focus()
+        await page.keyboard.press('Enter')
+        assert(await added.evaluate((e) => (e as HTMLDetailsElement).open))
+        const base = measures(id, 'base')
+        const alternatives = ['showcase', 'grey'].map((plan) => measures(id, plan))
+        await added.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+        await shot(id + '-follow')
+        const readings = await added
+          .locator('tbody tr')
+          .evaluateAll((rows) => rows.map((r) => [...r.querySelectorAll('td')].map((t) => t.innerText)))
+        assert.deepEqual(readings, [
+          alternatives.map((x) => String(x.peakMinute)),
+          alternatives.map((x) => q(base.first - x.first)),
+          alternatives.map((x) => q(base.peak - x.peak)),
+          alternatives.map((x) => q(base.firstHours - x.firstHours)),
+          alternatives.map((x) => q(base.hours - x.hours)),
+        ])
+        const copy = await added.innerText()
+        if (id === 'extreme')
+          assert(
+            copy.includes(
+              'The surface plan saves more volume-hours in the first hour. The sewer plan leads from minute ',
+            ),
+          )
+        assert(copy.includes('at minute ' + base.peakMinute))
+        for (const ratio of [base.totalChange, base.adjacentChange])
+          assert(
+            copy.includes(
+              (ratio >= 1 ? 'rose by ' : 'fell by ') + (100 * Math.abs(ratio - 1)).toFixed(1) + '%',
+            ),
+          )
+        assert(copy.includes(((base.end / base.peak) * 100).toFixed(1) + '%'))
+        assert((await added.locator('a').getAttribute('href'))?.endsWith('/docs/AFTER_RAIN_RESULTS.md'))
+        await click('.rain-study summary')
+      } else assert.equal(await added.count(), 0)
       await click('.price-study summary')
       const price = at('.price-study')
       await price.evaluate((el) => el.scrollIntoView({ block: 'center' }))
@@ -128,6 +191,23 @@ try {
         assert((await price.innerText()).includes('positive reduction from both'))
       await click('.price-study summary')
       await click('#close')
+      if (id === 'extreme') {
+        await click('#open-report')
+        const report = page.frameLocator('#print-page')
+        const performance = report.locator('.p4')
+        await performance.waitFor()
+        const url = await performance.locator('a').getAttribute('href')
+        assert(url?.endsWith('/docs/AFTER_RAIN_RESULTS.md'))
+        assert((await report.locator('.p1').innerText()).includes('Later pools can grow.'))
+        await click('#close')
+        await click('#tab-prove')
+        assert((await at('#detail .peaks').innerText()).toLowerCase().includes('one-hour peak'))
+        const follow = at('#detail a[href$="/docs/AFTER_RAIN_RESULTS.md"]')
+        await follow.scrollIntoViewIfNeeded()
+        assert.equal(await follow.getAttribute('href'), url)
+        await shot(id + '-prove')
+        await click('#tab-fix')
+      }
       console.log(width, id, u.volume, answers.join(', '), 'verified against saved moments')
     }
     await page.close()

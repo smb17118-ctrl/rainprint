@@ -285,7 +285,7 @@ export function designComparison(
       : ''
   const equal =
     base && surface && pipe && timing
-      ? `<h3>${esc(dateName(storm))} · ${base.dx} m check</h3>
+      ? `<h3>${esc(dateName(storm))} · ${timing.extension ? base.window.minutes + ' min · ' : ''}${base.dx} m</h3>
  <p>Compare two ${shortMoney(a.cost.capital[1])} plans. Positive savings mean less water or damage. The sewer upgrade assumes spare capacity downstream.</p>
  <div class="budget-choice" data-sensor="${k}">
  ${row(
@@ -300,8 +300,9 @@ export function designComparison(
  <p>${esc(sensor)} · Baseline peak ${depth(base.deepest[k])}.${reading ? ' FloodNet measured ' + depth(reading.peakIn * INCH) + '.' : ' Small differences may reverse with better data.'}</p>
  </div>
  ${timing.notice}
+ ${timing.extension}
  <div class="compare-line compare-head"><span>At equal cost</span><span>Surface</span><span>Sewer</span></div>
- ${compareLine('Water avoided', base.kpi.harmful - surface.kpi.harmful, base.kpi.harmful - pipe.kpi.harmful, volume, false)}
+ ${compareLine('Peak cut', base.kpi.harmful - surface.kpi.harmful, base.kpi.harmful - pipe.kpi.harmful, volume, false)}
  ${compareLine('Sensor peak', surface.deepest[k], pipe.deepest[k], depth, false)}
  ${compareLine('Fewer at risk¹', base.kpi.residential - surface.kpi.residential, base.kpi.residential - pipe.kpi.residential, count, false)}
  ${compareLine('Loss avoided', avoided(base.impact.damage, surface.impact.damage)[1], avoided(base.impact.damage, pipe.impact.damage)[1], signedMoney, false)}

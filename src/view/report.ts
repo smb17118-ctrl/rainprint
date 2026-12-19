@@ -73,7 +73,7 @@ function cover(c: Packet) {
   const reading = profile
     ? 'FloodNet measured ' + qty(profile.peakIn * INCH * 100, 1) + ' cm at this sensor.'
     : storm.kind === 'design'
-      ? 'A design storm has no observed profile.'
+      ? 'No measurements apply. This design replay ends with rain. Later pools can grow.'
       : 'There is no matched sensor profile. Missing readings are not zero.'
   const message =
     gap > 0
@@ -219,7 +219,8 @@ function performancePage(packet: Packet) {
   ])
   const t = P.impact.entry.value
   const liveNote = pair.key
-    ? 'Same sites in each run. New York start dates, with UTC key when different. Asterisks mark extra checks. Design rain lasts one hour.'
+    ? 'Same sites throughout. New York dates, with UTC key when different. Asterisks mark extra checks. Design cases end with the rain. ' +
+      link('AFTER_RAIN_RESULTS', 'Check later pooling')
     : 'Only the selected storm was run with this live plan. More storms and the full-resolution model are needed to test transfer.'
   return `<div class="kicker">Model outcomes &nbsp; / &nbsp; ${before.dx} m grid</div><h1>Performance by storm</h1>
  <p class="summary">${liveNote}</p>

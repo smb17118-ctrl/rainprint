@@ -478,6 +478,7 @@
 
 .budget-study,
 .time-study,
+.rain-study,
 .price-study,
 .phase-study {
   color: var(--muted);
@@ -487,6 +488,7 @@
 }
 .budget-study summary,
 .time-study summary,
+.rain-study summary,
 .price-study summary,
 .phase-study summary {
   padding: 12px 0;
@@ -497,19 +499,24 @@
 }
 .budget-study[open] summary,
 .time-study[open] summary,
+.rain-study[open] summary,
 .price-study[open] summary,
 .phase-study[open] summary {
   padding-bottom: 0;
 }
-:is(.budget-study, .time-study, .price-study):has(+ :is(.phase-study, .time-study, .price-study)) {
+:is(.budget-study, .time-study, .rain-study, .price-study):has(
+  + :is(.phase-study, .time-study, .rain-study, .price-study)
+) {
   margin-bottom: 0;
 }
-:is(.budget-study, .time-study, .price-study) + :is(.phase-study, .time-study, .price-study) {
+:is(.budget-study, .time-study, .rain-study, .price-study)
+  + :is(.phase-study, .time-study, .rain-study, .price-study) {
   margin-top: 0;
   border-top: 0;
 }
 .budget-study[open],
 .time-study[open],
+.rain-study[open],
 .price-study[open],
 .phase-study[open] {
   padding-bottom: 12px;
@@ -547,8 +554,20 @@
   font-variant-numeric: tabular-nums;
 }
 
-.time-study .readings td {
+.time-study .readings td,
+.rain-study .readings td {
   white-space: nowrap;
+}
+#dialog-body .rain-study .readings :is(th, td) {
+  padding-block: 7px;
+}
+#dialog-body .rain-study p {
+  margin-block: 10px;
+}
+#dialog-body p.time-shift {
+  color: var(--ink);
+  padding-left: 10px;
+  border-left: 2px solid var(--accent, #6edbff);
 }
 #dialog-body p.interval-warning {
   color: var(--amber);
