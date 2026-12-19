@@ -78,16 +78,16 @@ Dates on this chart mark [window starts in UTC](VALIDATION.md#event-windows). Ea
 
 ### Does the preferred plan depend on where we measure?
 
-The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **183rd St / 90th Ave**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. FloodNet measured the existing street. All other depths are simulated. An em dash means no observed event was available at this sensor. Comparing the baseline miss with the gap between plans gives context. The measured error cannot be used as a confidence interval for the difference.
+The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **183rd St / 90th Ave**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. “Unresolved” means the baseline stayed dry where FloodNet measured water, so the model has no local peak to reduce. FloodNet measured the existing street. All other depths are simulated. An em dash means no observed event was available at this sensor. Comparing the baseline miss with the gap between plans gives context. The measured error cannot be used as a confidence interval for the difference.
 
 | Storm | Less deep water overall | Lower sensor peak | FloodNet in | Baseline in | Surface in | Sewer in |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-05-20 | Surface | Sewer | 46.14 | 36.73 | 34.99 | 33.56 |
 | 2025-10-30 | Surface | Sewer | 11.61 | 9.41 | 7.48 | 5.46 |
 | 2026-08-20 | Surface | Sewer | 24.06 | 27.45 | 24.77 | 22.71 |
-| 2026-11-12 | Surface | Neither | 7.28 | 0.00 | 0.00 | 0.00 |
+| 2026-11-12 | Surface | Unresolved | 7.28 | 0.00 | 0.00 | 0.00 |
 | 2026-08-23 | Surface | Neither | — | 0.00 | 0.00 | 0.00 |
-| 2026-09-27 | Neither | Neither | 0.67 | 0.00 | 0.00 | 0.00 |
+| 2026-09-27 | Neither | Unresolved | 0.67 | 0.00 | 0.00 | 0.00 |
 | limited | Surface | Sewer | — | 9.19 | 6.97 | 5.94 |
 | moderate | Surface | Sewer | — | 26.39 | 23.96 | 22.23 |
 | extreme | Sewer | Sewer | — | 60.48 | 59.34 | 58.69 |

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { json } from '../scripts/local-site.ts'
 import type { Suite } from '../src/model/summary.ts'
-import { budgetRows, lowerOption } from '../src/model/budget-rows.ts'
+import { budgetRows, lowerOption, sensorOption } from '../src/model/budget-rows.ts'
 import { budgetPlot } from '../src/view/budget-plot.ts'
 import { INCH } from '../src/model/hydrology.ts'
 import { equalFigure } from '../scripts/design-report.ts'
@@ -65,6 +65,17 @@ test('compare against baseline before ranking an apparent improvement', () => {
   assert.equal(lowerOption(5, 5, 6, round), 'Neither')
   assert.equal(lowerOption(5, 7, 6, round), 'Neither')
   assert.throws(() => lowerOption(5, NaN, 6, round), /Invalid matched/)
+})
+
+test('A dry simulation cannot evaluate a local reduction where a sensor measured water', () => {
+  const round = (v: number) => v.toFixed(2)
+  assert.equal(sensorOption(0, 0, 0, round, 2), 'Unresolved')
+  assert.equal(sensorOption(0, 0, 0.02, round, 2), 'Unresolved')
+  assert.equal(sensorOption(0, 0, 0, round), 'Neither')
+  assert.equal(sensorOption(0, 0, 0, round, 0), 'Neither')
+  assert.equal(sensorOption(0.001, 0, 0, round, 2), 'Neither')
+  assert.equal(sensorOption(0.5, 0.45, 0.4, round, 2), 'Sewer')
+  assert.throws(() => sensorOption(0, NaN, 0, round, 2), /Invalid matched/)
 })
 
 test('The published comparison distinguishes the May tradeoff from the reversal under extreme design rain', () => {

@@ -1,4 +1,4 @@
-import { budgetRows, lowerOption, phaseEffect } from '../model/budget-rows.ts'
+import { budgetRows, lowerOption, phaseEffect, sensorOption } from '../model/budget-rows.ts'
 import { priceStudy } from './price-study.ts'
 import { acrossWindow } from './window.ts'
 import { budgetPlot } from './budget-plot.ts'
@@ -245,6 +245,15 @@ export function designComparison(
     pipe = pick('grey')
   const volume = (v: number) => (v < 0 ? '−' + u.v(-v) : u.v(v))
   const depth = (h: number) => u.d(h, 2)
+  const street =
+    base && surface && pipe
+      ? sensorOption(base.deepest[k], surface.deepest[k], pipe.deepest[k], depth, reading?.peakIn)
+      : ''
+  const threshold = [
+    base && surface && lossChange(base.impact, surface.impact)[1].contactLarger ? 'surface' : '',
+    base && pipe && lossChange(base.impact, pipe.impact)[1].contactLarger ? 'sewer' : '',
+  ].filter(Boolean)
+  const entry = threshold.length === 1 ? 'the ' + threshold[0] + ' plan' : 'both plans'
   const matched = suite ? budgetRows(suite) : []
   const phase = suite && phaseEffect(suite, id)
   const first = option('starter').cost.capital[1]
@@ -296,9 +305,10 @@ export function designComparison(
    'Compare the volume of deep water beside buildings at the worst minute of each run.',
  )}
  ${timing.marker}
- ${row('Lower peak at the sensor', lowerOption(base.deepest[k], surface.deepest[k], pipe.deepest[k], depth))}
+ ${row('Lower peak at the sensor', street)}
  <p>${esc(sensor)} · Baseline peak ${depth(base.deepest[k])}.${reading ? ' FloodNet measured ' + depth(reading.peakIn * INCH) + '.' : ' Small differences may reverse with better data.'}</p>
  </div>
+ ${street === 'Unresolved' ? '<p class="dry-warning">The baseline stayed dry where FloodNet recorded water. This run cannot show which plan helps at that sensor.</p>' : ''}
  ${timing.notice}
  ${timing.extension}
  <div class="compare-line compare-head"><span>At equal cost</span><span>Surface</span><span>Sewer</span></div>
@@ -308,7 +318,8 @@ export function designComparison(
  ${compareLine('Loss avoided', avoided(base.impact.damage, surface.impact.damage)[1], avoided(base.impact.damage, pipe.impact.damage)[1], signedMoney, false)}
  ${compareLine('Annual care', a.cost.maintenance[1], b.cost.maintenance[1], shortMoney, false)}
  <p>¹ Change in the number of residential buildings with deep exterior water.</p>
- ${reading ? `<p class="margin-check">The plans differ by ${depth(Math.abs(surface.deepest[k] - pipe.deepest[k]))} at this sensor. The baseline missed the measured peak by ${depth(Math.abs(base.deepest[k] - reading.peakIn * INCH))}. This error gives context but cannot bound the change from a project.</p>` : ''}
+ ${threshold.length ? `<p class="loss-warning">For ${entry}, the jump in estimated losses at the assumed entry height outweighs the remaining depth effect. Check actual opening heights before using this estimate.</p>` : ''}
+ ${reading && street !== 'Unresolved' ? `<p class="margin-check">The plans differ by ${depth(Math.abs(surface.deepest[k] - pipe.deepest[k]))} at this sensor. The baseline missed the measured peak by ${depth(Math.abs(base.deepest[k] - reading.peakIn * INCH))}. This error gives context but cannot bound the change from a project.</p>` : ''}
  <p>The surface plan adds ${u.surface(a.cost.vegetated)} of planting${a.cost.permeable ? ' and ' + u.surface(a.cost.permeable) + ' of porous paving' : ''}. Cooling and water quality benefits are unpriced.</p>`
       : ''
   return `${equal}${study}${timing?.detail ?? ''}${prices}${phased}<h3>May cost curve · ${plans.dx} m search</h3>

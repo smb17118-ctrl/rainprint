@@ -110,7 +110,19 @@ try {
       const answers = await head.locator('.pair strong').allInnerTexts()
       if (id === 'extreme') assert.deepEqual(answers, ['Sewer', 'Surface', 'Sewer'])
       if (id === featured) assert.deepEqual(answers, ['Surface', 'Surface', 'Sewer'])
-      if (id === '2026-09-27') assert.deepEqual(answers, ['Neither', 'Neither', 'Neither'])
+      if (id === '2026-09-27') assert.deepEqual(answers, ['Neither', 'Neither', 'Unresolved'])
+      const dry = id === '2026-09-27' || id === '2026-11-12'
+      assert.equal(await at('.dry-warning').count(), Number(dry))
+      assert.equal(await at('.loss-warning').count(), Number(dry))
+      if (dry) {
+        assert.equal(answers[2], 'Unresolved')
+        assert.equal(b.deepest[0], 0)
+        const effect = id === '2026-09-27' ? 'surface' : 'sewer'
+        assert((await at('.loss-warning').innerText()).includes('the ' + effect + ' plan'))
+        await at('.loss-warning').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+        await shot(id + '-loss')
+        await at('.budget-choice').evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      }
       assert.equal(
         await at('.interval-warning').count(),
         Number(b.peakMinute === b.window.minutes && b.kpi.harmful > 0) +

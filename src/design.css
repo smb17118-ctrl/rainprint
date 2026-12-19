@@ -569,6 +569,8 @@
   padding-left: 10px;
   border-left: 2px solid var(--accent, #6edbff);
 }
+#dialog-body p.dry-warning,
+#dialog-body p.loss-warning,
 #dialog-body p.interval-warning {
   color: var(--amber);
   border-left: 2px solid var(--amber);

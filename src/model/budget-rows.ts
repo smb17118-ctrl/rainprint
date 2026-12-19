@@ -48,6 +48,19 @@ export function lowerOption(
   return surface < sewer ? 'Surface' : 'Sewer'
 }
 
+// A missed measurement leaves no local baseline water to remove. Check the
+// modeled peak itself so a unit change or rounding cannot trigger this flag.
+export function sensorOption(
+  base: number,
+  surface: number,
+  sewer: number,
+  format: (v: number) => string,
+  observedPeakIn?: number,
+) {
+  const result = lowerOption(base, surface, sewer, format)
+  return base === 0 && observedPeakIn !== undefined && observedPeakIn > 0 ? 'Unresolved' : result
+}
+
 /** Compare nested, independently simulated layouts. The second difference
  * is conditional on keeping the first stage in place. Never add isolated
  * interventions together as if the hydraulics were linear. */

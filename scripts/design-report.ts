@@ -4,7 +4,7 @@ import { fieldwork } from './fieldwork.ts'
 import { optionNames, keys } from '../src/model/portfolios.ts'
 import { INCH } from '../src/model/hydrology.ts'
 import { lossChange } from '../src/model/impact.ts'
-import { budgetRows, lowerOption, phaseEffect } from '../src/model/budget-rows.ts'
+import { budgetRows, lowerOption, phaseEffect, sensorOption } from '../src/model/budget-rows.ts'
 import { budgetPlot } from '../src/view/budget-plot.ts'
 import { distribution } from '../src/view/distribution.ts'
 import { existsSync, writeFileSync } from 'node:fs'
@@ -437,7 +437,7 @@ function equalSection(suite: Suite) {
       lowerOption(base.kpi.harmful, surface.kpi.harmful, sewer.kpi.harmful, (h) =>
         fmt(base.kpi.harmful - h),
       ),
-      lowerOption(a, b, c, inches),
+      sensorOption(a, b, c, inches, observation?.peakIn),
       observation ? fmt(observation.peakIn, 2) : '—',
       inches(a),
       inches(b),
@@ -454,7 +454,7 @@ Dates on this chart mark [window starts in UTC](VALIDATION.md#event-windows). Ea
 
 ### Does the preferred plan depend on where we measure?
 
-The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **${sensor}**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. FloodNet measured the existing street. All other depths are simulated. An em dash means no observed event was available at this sensor. Comparing the baseline miss with the gap between plans gives context. The measured error cannot be used as a confidence interval for the difference.
+The first comparison uses the peak volume beside buildings across the study area. The second uses the peak modeled depth at **${sensor}**. A plan can rank well at one scale and poorly at the other. “Tie” means both improve on the baseline and round to the same value. “Neither” means neither improves on it at the displayed precision. “Unresolved” means the baseline stayed dry where FloodNet measured water, so the model has no local peak to reduce. FloodNet measured the existing street. All other depths are simulated. An em dash means no observed event was available at this sensor. Comparing the baseline miss with the gap between plans gives context. The measured error cannot be used as a confidence interval for the difference.
 
 ${table(['Storm', 'Less deep water overall', 'Lower sensor peak', 'FloodNet in', 'Baseline in', 'Surface in', 'Sewer in'], outcomes)}
 
