@@ -1487,7 +1487,7 @@
     },
     {
       "file": "src/view/plan-sheet.ts",
-      "line": 165,
+      "line": 167,
       "claims": [
         "zero"
       ],
@@ -1495,7 +1495,7 @@
     },
     {
       "file": "src/view/plan-sheet.ts",
-      "line": 239,
+      "line": 241,
       "claims": [
         "drawNumber"
       ],
@@ -1503,7 +1503,7 @@
     },
     {
       "file": "src/view/plan-sheet.ts",
-      "line": 241,
+      "line": 243,
       "claims": [
         "sensorNumber",
         "streetName"
@@ -1512,7 +1512,7 @@
     },
     {
       "file": "src/view/plan-sheet.ts",
-      "line": 250,
+      "line": 252,
       "claims": [
         "datum",
         "utmZone"
