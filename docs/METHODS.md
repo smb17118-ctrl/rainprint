@@ -123,6 +123,14 @@ The [selection protocol](OPTIMIZATION.md) groups eligible cells by approximate b
 
 We fix the sites before re-running each storm. The performance estimate for the built plan comes from that paired run. The coarse search and the fine reference can disagree, even about the sign of the effect. No site was moved after checking the reference runs. The highest-valued opportunity need not be buildable. A roof of adequate area may be structurally unsuitable and a surface project may conflict with utilities.
 
+## Reading a storm window
+
+At each saved minute, let $V(t)$ be the volume of water in building-perimeter cells at least one foot deep. A plan's peak cut is $\max_t V_{base}(t)-\max_t V_{plan}(t)$. These two maxima may occur at different times. The simultaneous cut $V_{base}(t)-V_{plan}(t)$ can be negative even when the separate peaks give a positive cut. The [time comparison](DESIGN_RESULTS.md#does-duration-change-the-comparison) also reports the largest adverse interval at a common minute.
+
+For duration, integrate the same difference by trapezoids in hours. This gives relief in cubic meter-hours. One cubic meter remaining for two hours counts as much as two cubic meters for one hour. Water can move between counted cells, so this integral cannot be used to size a tank. A one-minute sample can miss a shorter fluctuation.
+
+The [dry-period check](AFTER_RAIN_RESULTS.md) keeps the original design rainfall. Each layout starts dry and the same GPU simulation continues after the rain stops. It retains velocities, surface water, soil and facility state, and hydraulic time. The first hour is checked against its own Float64 reference. The comparison uses the GPU baseline for every GPU plan. When the full-budget options exchange the lead on duration, the reported minute is the first one after the last tied or opposing cumulative result, counted from the start of rainfall. This is a diagnostic of the time window. It does not predict a field response time.
+
 ## Sizing, loss estimates and the price basis
 
 - For a practice covering $Q$ square metres with effective storage depth $d$ metres, the incremental volume is $S=Qd$. Divide by the assumed emptying period in seconds to get the constant outlet rate required. The drawdown column checks the implied duration against the assumed limit. It cannot verify that an outlet of this capacity exists. Field infiltration, head, drawdown testing and an outlet design are still required.

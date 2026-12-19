@@ -27,6 +27,7 @@ jobs:
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm run verify
       - run: python3 data-pipeline/check_validation.py
+      - run: python3 data-pipeline/check_after_rain.py
       - run: npm run e2e -- --quick
       - uses: actions/upload-pages-artifact@v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

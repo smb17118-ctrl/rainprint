@@ -106,7 +106,7 @@ The original score compares the largest simultaneous volume of deep water beside
 | extreme | 60 | 60 | 100.0% | 319.6 | 263.3 | Sewer | Surface |
 | ida | 60 | 60 | 100.0% | 292.2 | 206.8 | Sewer | Surface |
 
-The end fraction divides the final baseline volume by its maximum. A peak in the last minute can miss later pooling. **Design windows end when rain stops.** No extrapolation beyond the event is included. A small change can move a whole cell across the depth threshold.
+The end fraction divides the final baseline volume by its maximum. A peak in the last minute can miss later pooling. **Design windows end when rain stops.** A small change can move a whole cell across the depth threshold. A separate [dry follow-up](AFTER_RAIN_RESULTS.md) continues the design cases and checks the timing and the ordering of the two full-budget plans.
 
 <details>
 <summary>Check the same minutes in each run</summary>

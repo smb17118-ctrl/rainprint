@@ -7,6 +7,7 @@ import { profileFit } from '../src/model/profile-fit.ts'
 import { profileFigure } from '../src/view/profiles.ts'
 import { efficiencyText } from '../src/view/format.ts'
 import { writeDesignReport } from './design-report.ts'
+import { writeExtension } from './recession-report.ts'
 import { writeTraceReport } from './trace-report.ts'
 import type { Suite } from '../src/model/summary.ts'
 import type { Study } from './observational.ts'
@@ -460,6 +461,7 @@ The result is for screening. See [limitations](LIMITATIONS.md) before using any 
 }
 export function writeValidationReport() {
   writeTraceReport()
+  if (existsSync('results/recession.json')) writeExtension()
   const study = json<Study>('results/validation.json')
   writeFileSync('results/peak-check.json', JSON.stringify(peakCheck(study.held.pairs), null, 2) + '\n')
   writeFileSync('docs/media/validation.svg', profileFigure(study, localSite().storms))
