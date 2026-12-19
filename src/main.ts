@@ -970,11 +970,23 @@ async function start(assets: Assets) {
         if (origins.enabled) void origins.select()
         break
       case 'plan':
+      case 'compare':
         pause()
         change('fix')
         if (designer.available.includes('showcase')) {
           frameShowcase()
-          void designer.open('showcase')
+          void designer.open('showcase').then(() => {
+            if (
+              params.get('show') === 'compare' &&
+              stage === -1 &&
+              tab === 'fix' &&
+              k === 0 &&
+              storm.id === featured &&
+              designer.pair?.key === 'showcase' &&
+              !dialog.open
+            )
+              designer.comparison()
+          })
         }
         break
       case 'prove':

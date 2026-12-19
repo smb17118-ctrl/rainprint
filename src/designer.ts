@@ -245,6 +245,21 @@ export class Designer {
       steps: o.steps,
     }
   }
+  comparison() {
+    if (!this.loaded) return
+    const { storm, k } = this.ui.state()
+    this.ui.dialog(
+      'What the budget buys',
+      designComparison(
+        this.loaded,
+        this.assets.suite,
+        storm,
+        this.u,
+        k,
+        this.assets.site.sensors[k].name,
+      ),
+    )
+  }
   async open(key: Key) {
     if (!this.available.includes(key)) return
     this.page = 'auto'
@@ -395,7 +410,6 @@ export class Designer {
       return
     }
     const modal = this.ui.dialog
-    const { storm, k } = this.ui.state()
     switch (el.id) {
       case 'end-pair':
         this.select(this.page)
@@ -430,17 +444,7 @@ export class Designer {
         modal('Exposure and direct loss', allImpacts(this.pair!, this.u))
         break
       case 'compare-design':
-        modal(
-          'What the budget buys',
-          designComparison(
-            this.loaded!,
-            this.assets.suite,
-            storm,
-            this.u,
-            k,
-            this.assets.site.sensors[k].name,
-          ),
-        )
+        this.comparison()
         break
       case 'quick-details':
         modal('Live search', costCurve(this.pair!.before.kpi.harmful, this.pair!.steps!, this.u))
