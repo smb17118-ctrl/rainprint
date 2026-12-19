@@ -58,9 +58,11 @@ The whole-storm matrix covers **all** rain, including tags that never reached a 
 
 | Event | Peak minute | Solver m³ | Tag m³ | Signed error | Area for half | Largest fate gap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [`2025-10-30`](../results/trace-2025-10-30.json) | 152 | 15,889.6 | 15,858.8 | -0.19% | 15.5% | 0.024% |
 | [`2026-05-20`](../results/trace-2026-05-20.json) | 119 | 24,867.3 | 24,763.3 | -0.42% | 18.9% | 0.048% |
 | [`2026-08-20`](../results/trace-2026-08-20.json) | 239 | 26,117.2 | 26,049.9 | -0.26% | 17.4% | 0.011% |
 | [`extreme`](../results/trace-extreme.json) | 60 | 80,876.4 | 80,693.9 | -0.23% | 23.9% | 0.033% |
+| [`ida`](../results/trace-ida.json) | 60 | 60,665.0 | 60,499.7 | -0.27% | 22.4% | 0.015% |
 | [`limited`](../results/trace-limited.json) | 60 | 18,119.7 | 18,170.9 | 0.28% | 16.7% | 0.057% |
 | [`moderate`](../results/trace-moderate.json) | 60 | 26,277.6 | 26,317.8 | 0.15% | 18.3% | 0.033% |
 

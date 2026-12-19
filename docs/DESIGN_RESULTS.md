@@ -83,9 +83,11 @@ The first comparison uses the peak volume beside buildings across the study area
 | Storm | Less deep water overall | Lower sensor peak | FloodNet in | Baseline in | Surface in | Sewer in |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-05-20 | Surface | Sewer | 46.14 | 36.73 | 34.99 | 33.56 |
+| 2026-08-20 | Surface | Sewer | 24.06 | 27.45 | 24.77 | 22.71 |
 | limited | Surface | Sewer | — | 9.19 | 6.97 | 5.94 |
 | moderate | Surface | Sewer | — | 26.39 | 23.96 | 22.23 |
 | extreme | Sewer | Sewer | — | 60.48 | 59.34 | 58.69 |
+| ida | Sewer | Sewer | — | 51.69 | 50.99 | 50.69 |
 
 ## What does the first stage buy?
 
@@ -97,6 +99,7 @@ The **$2M starter plan** is part of the **$6M surface and roof plan**. Every sta
 | limited | 225.4 | 98.0 | 323.4 | 112.7 | 24.5 |
 | moderate | 330.6 | 246.5 | 577.1 | 165.3 | 61.6 |
 | extreme | 308.3 | 285.7 | 594.1 | 154.2 | 71.4 |
+| ida | 328.8 | 325.5 | 654.3 | 164.4 | 81.4 |
 
 The first difference compares the starter with the baseline. The second compares the larger plan with the starter still in place. Both use the peak volume of deep water beside buildings at each run’s own worst minute. The full reduction equals the sum before rounding. Negative numbers mean an increase. All three layouts use independent hydraulic runs.
 
@@ -136,6 +139,11 @@ The [same fixed sites](../results/suite.json) are used across storms. Each pair 
 | extreme | Starter portfolio | 80,876.4 | 80,568.1 | 308.3 | 4185 → 4181 | 3503 → 3500 | $363,394 |
 | extreme | Surface & roof plan | 80,876.4 | 80,282.3 | 594.1 | 4185 → 4181 | 3503 → 3500 | $716,988 |
 | extreme | Sewer upgrade | 80,876.4 | 80,034.0 | 842.4 | 4185 → 4180 | 3503 → 3498 | $1,820,431 |
+| ida | Starter portfolio | 60,665.0 | 60,336.2 | 328.8 | 3437 → 3433 | 2815 → 2812 | $460,700 |
+| ida | Surface & roof plan | 60,665.0 | 60,010.7 | 654.3 | 3437 → 3428 | 2815 → 2809 | $906,132 |
+| ida | Sewer upgrade | 60,665.0 | 59,875.2 | 789.8 | 3437 → 3425 | 2815 → 2807 | $1,528,830 |
+| 2026-08-20 | Surface & roof plan | 26,117.2 | 25,925.8 | 191.4 | 2215 → 2205 | 1716 → 1707 | $1,466,269 |
+| 2026-08-20 | Sewer upgrade | 26,117.2 | 26,106.5 | 10.7 | 2215 → 2204 | 1716 → 1705 | $967,782 |
 
 ## Who crosses the threshold?
 
@@ -155,5 +163,10 @@ A net decrease can hide a new exposure elsewhere. We matched each main residenti
 | extreme | Starter portfolio | 4 | 0 | 4181 | 1.6 | 3 | 0 |
 | extreme | Surface & roof plan | 4 | 0 | 4181 | 3.0 | 3 | 0 |
 | extreme | Sewer upgrade | 5 | 0 | 4180 | 4.8 | 5 | 0 |
+| ida | Starter portfolio | 4 | 0 | 3433 | 2.1 | 3 | 0 |
+| ida | Surface & roof plan | 9 | 0 | 3428 | 6.5 | 6 | 0 |
+| ida | Sewer upgrade | 12 | 0 | 3425 | 6.8 | 8 | 0 |
+| 2026-08-20 | Surface & roof plan | 10 | 0 | 2205 | 6.8 | 9 | 0 |
+| 2026-08-20 | Sewer upgrade | 11 | 0 | 2204 | 5.6 | 11 | 0 |
 
 The [machine-readable results](../results/suite.json) include both directions at 4, 12 and 24 inches for all main buildings. A crossing can reflect a small depth change. It does not establish water entry, a safe basement or harm to a resident. Check downstream effects in the field and in a calibrated pipe network before recommending construction.
