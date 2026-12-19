@@ -157,7 +157,7 @@ async function artwork(page: Page, plate: Page, url: string) {
   await wait('#comparison:visible')
   await shoot({
     ms: 6850,
-    minute: peak + 7,
+    minute: json<{ peakMinute: number }>(folder + 'base-' + featured + '.json').peakMinute,
     angle: -0.4,
     pitch: 0.77,
     east: -190,

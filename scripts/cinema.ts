@@ -24,6 +24,7 @@ const target = filmFolder + (draft ? 'draft/' : board ? 'proof/' : 'frames/')
 mkdirSync(target, { recursive: true })
 const may = json<Storm[]>(folder + 'storms.json').find((s) => s.id === featured)!
 const peak = may.observations[0]!.peakSec / 60
+const exposureMinute = json<{ peakMinute: number }>(folder + 'base-' + featured + '.json').peakMinute
 const width = 1440,
   height = 810
 const server = await preview({
@@ -206,7 +207,7 @@ try {
         await page.locator('#detail').evaluate((e) => (e.scrollTop = 0))
         await shot({
           ms,
-          minute: peak + 7,
+          minute: exposureMinute,
           east: -214,
           south: -118,
           zoom: 890,
@@ -216,6 +217,17 @@ try {
         })
         break
       case 'performance':
+        await click('#depth-change')
+        await wait('.difference-key')
+        await shot({
+          ms,
+          minute: exposureMinute,
+          east: 60,
+          south: 38,
+          zoom: 610,
+          pitch: 0.77,
+          angle: -0.405,
+        })
         await scroll('.headline-benefit')
         break
       case 'prove':
